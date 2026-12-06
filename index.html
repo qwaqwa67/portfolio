@@ -66,6 +66,8 @@ header p{font-size:18px;color:var(--mut);margin:0 0 20px}
 .cbox div:last-child{border:0;padding:0}
 .cbox span{color:var(--mut)}
 .cbox b{overflow-wrap:anywhere}
+.cbox a{color:inherit}
+.cbox .btn{color:#fff;margin-top:6px}
 footer{font-size:14px;color:var(--mut);padding:24px 0 40px}
 @media(max-width:860px){header .wrap,.inc .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.grid,.list,.steps{grid-template-columns:minmax(0,1fr)}}
@@ -80,7 +82,7 @@ footer{font-size:14px;color:var(--mut);padding:24px 0 40px}
   </div>
   <div>
     <p>Салоны, кофейни, автосервисы, мастерские. Сайт с ценами, онлайн-записью и картой, который удобно открыть с телефона.</p>
-    <div class="cta"><a class="btn" href="#kontakty">Обсудить сайт</a><a class="btn o" href="#raboty">Смотреть работы</a></div>
+    <div class="cta"><a class="btn" href="https://t.me/qwaqwatg">Обсудить сайт</a><a class="btn o" href="#raboty">Смотреть работы</a></div>
   </div>
 </div></header>
 
@@ -114,7 +116,7 @@ footer{font-size:14px;color:var(--mut);padding:24px 0 40px}
 
 <section class="band contact" id="kontakty"><div class="wrap">
   <div><h2>Расскажите о своём бизнесе, а я предложу, каким может быть сайт</h2><p style="color:var(--mut);font-size:18px">Отвечу в течение дня. Первая консультация и набросок структуры бесплатно.</p></div>
-  <div class="cbox" id="cbox"><div><span>Telegram</span><b>@ваш_ник</b></div><div><span>Телефон</span><b>+375 (__) ___-__-__</b></div><div><span>Почта</span><b>почта@пример.by</b></div></div>
+  <div class="cbox" id="cbox"><div><span>Telegram</span><b><a href="https://t.me/qwaqwatg">@qwaqwatg</a></b></div><div><span>Телефон</span><b><a href="tel:+375257419434">+375 (25) 741-94-34</a></b></div><a class="btn" href="https://t.me/qwaqwatg">Написать в Telegram</a></div>
 </div></section>
 </main>
 <footer><div class="wrap">© 2026 Илья. Сайты для малого бизнеса.</div></footer>
@@ -122,7 +124,7 @@ footer{font-size:14px;color:var(--mut);padding:24px 0 40px}
 <script>
 {
 /* Контакты: впишите свои данные сюда */
-const contact=[['Telegram','@ваш_ник'],['Телефон','+375 (__) ___-__-__'],['Почта','почта@пример.by']];
+const contact=[['Telegram','@qwaqwatg','https://t.me/qwaqwatg'],['Телефон','+375 (25) 741-94-34','tel:+375257419434']];
 const works=[
  ['siren','Студия красоты «Сирень»','Салон красоты · Минск','siren.by',['Прайс по услугам','Онлайн-запись','Мастера','Схема проезда']],
  ['korica','Кофейня «Корица»','Кофейня и пекарня · Гродно','korica.by',['Меню с вкладками','Заказ навынос с корзиной','Часы работы']],
@@ -131,7 +133,7 @@ const works=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('grid').innerHTML=works.map(w=>`<a class="w" href="${w[0]}/index.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>${w[3]}</span></div><img src="img/${w[0]}.jpg" alt="Главный экран сайта: ${esc(w[1])}" loading="lazy" width="1088" height="680"></div><div class="meta"><h3>${esc(w[1])}</h3><span>${esc(w[2])}</span></div><ul class="tags">${w[4].map(t=>`<li>${esc(t)}</li>`).join('')}</ul><span class="open">Открыть сайт →</span></a>`).join('');
-document.getElementById('cbox').innerHTML=contact.map(c=>`<div><span>${esc(c[0])}</span><b>${esc(c[1])}</b></div>`).join('');
+document.getElementById('cbox').innerHTML=contact.map(c=>`<div><span>${esc(c[0])}</span><b><a href="${esc(c[2])}">${esc(c[1])}</a></b></div>`).join('');document.getElementById('cbox').insertAdjacentHTML('beforeend','<a class="btn" href="https://t.me/qwaqwatg">Написать в Telegram</a>');
 }
 </script>
 
