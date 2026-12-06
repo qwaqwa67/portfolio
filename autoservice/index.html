@@ -83,6 +83,37 @@ legend{font-weight:700;margin-bottom:10px}
 .why li svg{width:52px;height:52px}
 .why li b{display:block;font-size:18px}
 .why li span{color:var(--mut)}
+.cal{display:grid;gap:10px}
+.cal .lb{font-weight:500}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days button{display:grid;gap:0;justify-items:center;padding:8px 0;border-radius:8px;border:1px solid #3d454d;background:transparent;color:#fff;font:inherit;cursor:pointer;line-height:1.2}
+.days button small{font-size:12px;color:var(--st);text-transform:uppercase}
+.days button b{font-size:18px}
+.days button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.days button[aria-pressed=true] small{color:#fff}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.slots button{min-height:40px;border-radius:8px;border:1px solid #3d454d;background:transparent;color:#fff;font:inherit;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.slots button[aria-pressed=true]{background:#fff;color:var(--g);border-color:#fff}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.cal .pick{font-size:14px;color:var(--st)}
+.cal .pick b{color:#fff}
+.bj{font-size:14px;color:var(--st);background:#22282e;border-radius:8px;padding:10px 12px}
+.bj b{color:#fff}
+.to{background:var(--pale)}
+.to .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.tof{--cs-border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff;color:var(--g);border:1px solid var(--line);margin-top:22px}
+.tof label{font-size:14px;color:var(--mut)}
+.tof input{border:1px solid var(--line)!important;font-variant-numeric:tabular-nums}
+.tof .cs{grid-column:auto}
+.tores{background:var(--g);color:#fff;border-radius:14px;padding:clamp(22px,3vw,34px);display:grid;gap:14px}
+.tores .big{font-family:inherit;font-size:clamp(36px,4vw,52px);font-weight:800;line-height:1}
+.tores .bar{height:12px;border-radius:6px;background:#3d454d;overflow:hidden}
+.tores .bar i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,#2fbf71,#f2c94c 70%,var(--red));transition:width .5s}
+.tores p{margin:0;color:var(--st)}
+.tores ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tores li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #3d454d;padding-bottom:8px;font-size:15px}
+.tores li span{color:var(--st)}
 .book{background:var(--g);color:#fff}
 .book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .book p{color:var(--st)}
@@ -95,13 +126,14 @@ input[type=text],input[type=tel],select{font:inherit;font-size:16px;min-height:4
 .ok{color:#ffd27a;min-height:1.2em;margin:0}
 footer{background:#000;color:var(--st);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px max(5vw,16px)}
-@media(max-width:900px){.hero .wrap,.cwrap,.why .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}.order{position:static}.links{display:none}}
+@media(max-width:900px){.to .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap,.cwrap,.why .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}.order{position:static}.links{display:none}}
+@media(max-width:480px){.tof{grid-template-columns:minmax(0,1fr)}.days button b{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){.lamp{animation:blink 2.4s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}}
 </style>
 <style id="cs-css">
 .cs-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important;border:0!important}
 .cs{position:relative;width:100%;font:inherit;font-weight:400;color:var(--cs-ink,#111)}
-.cs-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px 0 12px;border-radius:var(--cs-radius,12px);border:var(--cs-border,1px solid #d5d5d5);background:var(--cs-bg,#fff);color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.cs-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px;border-radius:var(--cs-radius,12px);border:var(--cs-border,1px solid #d5d5d5);background:var(--cs-bg,#fff);color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
 .cs-btn:hover{border-color:var(--cs-accent,#333)}
 .cs-btn:focus-visible,.cs.open .cs-btn{outline:none;border-color:var(--cs-accent,#333);box-shadow:0 0 0 3px var(--cs-ring,rgba(0,0,0,.15))}
 .cs-val{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -110,9 +142,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .cs-ic b{font-size:13px;font-weight:800;line-height:1}
 .cs-car{flex:none;width:18px;height:18px;transition:transform .25s cubic-bezier(.2,.7,.2,1);opacity:.7}
 .cs.open .cs-car{transform:rotate(180deg)}
-.cs-list{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:50;margin:0;padding:6px;list-style:none;max-height:min(320px,60vh);overflow:auto;overscroll-behavior:contain;background:var(--cs-pop,#fff);color:var(--cs-popink,inherit);border-radius:calc(var(--cs-radius,12px) + 4px);box-shadow:var(--cs-shadow,0 18px 40px -12px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06));opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top center;visibility:hidden;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s linear .22s}
-.cs.up .cs-list{top:auto;bottom:calc(100% + 8px);transform-origin:bottom center;transform:translateY(6px) scale(.98)}
-.cs.open .cs-list{opacity:1;transform:none;visibility:visible;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.cs-pop{position:absolute;left:0;right:auto;min-width:100%;width:max-content;max-width:min(360px,calc(100vw - 24px));top:calc(100% + 8px);z-index:50;display:flex;flex-direction:column;background:var(--cs-pop,#fff);color:var(--cs-popink,inherit);border-radius:calc(var(--cs-radius,12px) + 4px);box-shadow:var(--cs-shadow,0 18px 40px -12px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06));overflow:hidden;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top center;visibility:hidden;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s linear .22s}
+.cs.rt .cs-pop{left:auto;right:0}
+.cs.up .cs-pop{top:auto;bottom:calc(100% + 8px);transform-origin:bottom center;transform:translateY(6px) scale(.98)}
+.cs.open .cs-pop{opacity:1;transform:none;visibility:visible;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.cs-q{display:none;align-items:center;gap:8px;margin:6px 6px 0;padding:0 10px;border-radius:var(--cs-radius,12px);background:var(--cs-hl,rgba(0,0,0,.05))}
+.cs.has-q .cs-q{display:flex}
+.cs-q svg{width:18px;height:18px;flex:none;opacity:.6}
+.cs .cs-q input{all:unset;flex:1;min-width:0;height:40px;font:inherit;font-size:16px;color:inherit}
+.cs .cs-q input::placeholder{color:inherit;opacity:.5}
+.cs-list{margin:0;padding:6px;list-style:none;max-height:min(320px,55vh);overflow:auto;overscroll-behavior:contain;outline:none}
+.cs-empty{margin:0;padding:14px 16px 18px;font-size:15px;opacity:.6}
+.cs-grp{padding:10px 10px 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
 .cs-opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:var(--cs-radius,12px);cursor:pointer;transition:background .15s,color .15s}
 .cs-opt .cs-t{flex:1}
 .cs-opt .cs-chk{flex:none;width:18px;height:18px;opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s;color:var(--cs-accent,#333)}
@@ -121,20 +162,54 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .cs-opt[aria-selected=true] .cs-chk{opacity:1;transform:none}
 .cs-opt[aria-selected=true] .cs-ic{background:var(--cs-accent,#333);color:var(--cs-onaccent,#fff)}
 .cs-opt[aria-disabled=true]{opacity:.45;cursor:default}
-@media(prefers-reduced-motion:reduce){.cs-list,.cs.open .cs-list,.cs-car,.cs-opt .cs-chk{transition:none}}
+@media(prefers-reduced-motion:reduce){.cs-pop,.cs.open .cs-pop,.cs-car,.cs-opt .cs-chk{transition:none}}
 .cs .cs-list li.cs-opt{display:flex;margin:0;border:0;padding:6px 10px;list-style:none}
+.cs .cs-list li.cs-opt[hidden]{display:none}
+.cs .cs-list li.cs-grp{display:block;margin:0;border:0;list-style:none;background:none}
 .cs .cs-list li.cs-opt>span.cs-ic,.cs .cs-btn span.cs-ic{flex:0 0 28px}
 .cs .cs-list li.cs-opt>span.cs-t{flex:1}
 .cs .cs-btn>span.cs-bi{display:contents}
 </style>
-</head>
+<style id="kit-css">
+/* Общий набор для демо-сайтов: меню на телефоне, маска телефона, проверка форм, уведомления, вкладка «демо» в стиле портфолио */
+.demo{background:#0b0f17!important;color:#97a0b1!important;font:500 13px/1.4 Onest,system-ui,sans-serif!important;letter-spacing:.01em;padding:8px 16px!important;text-align:center}
+.demo a{color:#fff!important;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);margin-left:6px;white-space:nowrap}
+.demo a:hover{border-color:#fff}
+.kit-burger{display:none;width:44px;height:44px;margin-left:auto;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer;place-items:center;flex:none}
+.kit-burger span{position:relative;display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:background .2s}
+.kit-burger span::before,.kit-burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.kit-burger span::before{top:-7px}.kit-burger span::after{top:7px}
+nav.kit-open .kit-burger span{background:transparent}
+nav.kit-open .kit-burger span::before{transform:translateY(7px) rotate(45deg)}
+nav.kit-open .kit-burger span::after{transform:translateY(-7px) rotate(-45deg)}
+.kit-burger:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.kit-err{display:block;margin-top:4px;font-size:13px;font-weight:500;color:#d22f2f}
+[aria-invalid=true]{border-color:#d22f2f!important;box-shadow:0 0 0 3px rgba(210,47,47,.14)!important}
+.kit-toasts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:200;display:grid;gap:10px;width:min(440px,calc(100vw - 24px));pointer-events:none}
+.kit-toast{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:#0f141d;color:#eef1f6;font:15px/1.45 Onest,system-ui,sans-serif;box-shadow:0 20px 44px -16px rgba(0,0,0,.55);pointer-events:auto;animation:kitIn .35s cubic-bezier(.2,.7,.2,1)}
+.kit-toast i{flex:none;width:24px;height:24px;border-radius:50%;background:#2fbf71;display:grid;place-items:center;margin-top:1px}
+.kit-toast i svg{width:14px;height:14px}
+.kit-toast b{display:block;font-weight:600}
+.kit-toast span{color:#aab3c3;font-size:14px}
+.kit-toast.out{opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+@keyframes kitIn{from{opacity:0;transform:translateY(14px)}}
+.kit-modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;background:rgba(8,10,14,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.kit-modal.on{opacity:1;visibility:visible;transition:opacity .25s}
+.kit-modal>div{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:20px;background:#fff;color:#111;transform:translateY(16px) scale(.98);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.kit-modal.on>div{transform:none}
+.kit-x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:pointer;display:grid;place-items:center;color:#111}
+.kit-x svg{width:18px;height:18px}
+body.kit-lock{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.kit-toast{animation:none}.kit-modal,.kit-modal>div{transition:none}}
+</style>
+<style id="kit-dyn">@media(max-width:900px){nav .kit-burger{display:grid}nav.kit-open .links{display:flex!important;flex-direction:column;gap:0!important;position:absolute;left:0;right:0;top:100%;margin:0!important;padding:8px max(5vw,16px) 16px;background:var(--kit-navbg,#fff);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);border-bottom:1px solid rgba(127,127,127,.2)}nav.kit-open .links a{padding:13px 0;border-bottom:1px solid rgba(127,127,127,.18);font-size:17px}nav.kit-open .links a:last-child{border-bottom:0}nav .wrap{flex-wrap:nowrap!important}nav .wrap>.btn{padding:0 16px;min-height:44px;font-size:15px;margin-left:auto;white-space:nowrap}nav .wrap>.btn~.kit-burger{margin-left:2px}nav .logo{white-space:nowrap}}@media(max-width:560px){nav .wrap>.tel{display:none}}</style></head>
 <body>
 <div class="demo">Демо-сайт из портфолио. Автосервис «Подкапотье» придуман для портфолио, но цену всё равно называет заранее. <a href="../index.html">Вернуться в портфолио</a></div>
-<nav><div class="wrap">
+<nav style="--kit-navbg: rgb(29, 33, 37);"><div class="wrap">
   <a class="logo" href="#top">Подкапотье <i>СТО</i></a>
-  <div class="links"><a href="#uslugi">Услуги</a><a href="#kalkulyator">Калькулятор</a><a href="#zapis">Запись</a></div>
+  <div class="links" id="kit-links"><a href="#uslugi">Услуги</a><a href="#kalkulyator">Калькулятор</a><a href="#to">Расчёт ТО</a><a href="#zapis">Запись</a></div>
   <span class="tel">+375 (00) 000-00-17</span>
-</div></nav>
+<button type="button" class="kit-burger" aria-label="Меню" aria-expanded="false" aria-controls="kit-links"><span></span></button></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
@@ -208,10 +283,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <ol id="why"><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#e2262b"></rect><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><b>Цена до начала работ</b><span>Если по ходу нашли что-то ещё, звоним и спрашиваем. Без вашего «да» не делаем.</span></div></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#1d2125"></rect><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><b>Видео из бокса</b><span>Снимаем на телефон изношенные детали и присылаем в Viber.</span></div></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#e2262b"></rect><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><b>Гарантия 12 месяцев</b><span>На работы и на запчасти, купленные у нас.</span></div></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#1d2125"></rect><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><b>Зона ожидания</b><span>Кофе, Wi-Fi и окно в бокс, чтобы видеть свою машину.</span></div></li></ol>
 </div></section>
 
+<section class="band to" id="to"><div class="wrap">
+  <div>
+    <h2>Когда следующее ТО</h2>
+    <p style="color:var(--mut);max-width:36em">Введите пробег, и калькулятор покажет, сколько осталось до замены масла и примерно в какой месяц стоит записаться.</p>
+    <form class="tof" id="tof" novalidate="">
+      <label for="km">Пробег сейчас, км<input type="text" id="km" inputmode="numeric" value="148 300"></label>
+      <label for="kml">Пробег на прошлом ТО, км<input type="text" id="kml" inputmode="numeric" value="139 800"></label>
+      <label for="ivl" id="cs1l">Интервал замены масла<select id="ivl" data-cs="" data-ic="wrench" class="cs-native" tabindex="-1" aria-hidden="true"><option value="7500">7 500 км, тяжёлые условия</option><option value="10000" selected="">10 000 км</option><option value="15000">15 000 км, по регламенту</option></select><div class="cs" data-for="ivl"><button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs1x" aria-labelledby="cs1l"><span class="cs-bi"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"></path></svg></span></span><span class="cs-val">10 000 км</span><svg class="cs-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cs-pop"><div class="cs-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input type="text" placeholder="Поиск" aria-label="Поиск" autocomplete="off" spellcheck="false"></div><ul class="cs-list" id="cs1x" role="listbox" tabindex="-1" aria-labelledby="cs1l"><li role="option" id="cs1o0" class="cs-opt" data-i="0" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"></path></svg></span><span class="cs-t">7 500 км, тяжёлые условия</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs1o1" class="cs-opt" data-i="1" aria-selected="true"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"></path></svg></span><span class="cs-t">10 000 км</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs1o2" class="cs-opt" data-i="2" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"></path></svg></span><span class="cs-t">15 000 км, по регламенту</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li></ul><p class="cs-empty" hidden="">Ничего не найдено</p></div></div></label>
+      <label for="mon" id="cs2l">Пробег в месяц<select id="mon" data-cs="" data-ic="clock" class="cs-native" tabindex="-1" aria-hidden="true"><option value="800">до 1 000 км</option><option value="1500" selected="">около 1 500 км</option><option value="2500">около 2 500 км</option><option value="4000">больше 3 000 км</option></select><div class="cs" data-for="mon"><button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs2x" aria-labelledby="cs2l"><span class="cs-bi"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span></span><span class="cs-val">около 1 500 км</span><svg class="cs-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cs-pop"><div class="cs-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input type="text" placeholder="Поиск" aria-label="Поиск" autocomplete="off" spellcheck="false"></div><ul class="cs-list" id="cs2x" role="listbox" tabindex="-1" aria-labelledby="cs2l"><li role="option" id="cs2o0" class="cs-opt" data-i="0" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="cs-t">до 1 000 км</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o1" class="cs-opt" data-i="1" aria-selected="true"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="cs-t">около 1 500 км</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o2" class="cs-opt" data-i="2" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="cs-t">около 2 500 км</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o3" class="cs-opt" data-i="3" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="cs-t">больше 3 000 км</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li></ul><p class="cs-empty" hidden="">Ничего не найдено</p></div></div></label>
+    </form>
+  </div>
+  <div class="tores" aria-live="polite">
+    <p>До замены масла</p>
+    <div class="big" id="tol">1&nbsp;500 км</div>
+    <div class="bar"><i id="tobar" style="--p: 85%;"></i></div>
+    <ul id="toli"><li><span>Пройдено с прошлого ТО</span><b>8&nbsp;500 км</b></li><li><span>Следующее ТО на пробеге</span><b>149&nbsp;800 км</b></li><li><span>Примерно</span><b>январь 2027</b></li><li><span>Ориентир по цене</span><b>от 30 р. за работу</b></li></ul>
+    <a class="btn" href="#zapis" id="tobk" style="width:100%">Записаться на ТО</a>
+  </div>
+</div></section>
+
 <section class="band book" id="zapis"><div class="wrap">
   <div>
     <h2>Запись в бокс</h2>
-    <p>Оставьте номер, мастер-приёмщик перезвонит, уточнит симптомы и предложит время. Можно заехать и без записи, если есть свободный подъёмник.</p>
+    <p>Выберите свободное время на подъёмнике и оставьте номер. Мастер-приёмщик перезвонит, уточнит симптомы и подтвердит запись. Воскресенье выходной.</p>
     <dl>
       <dt>Адрес</dt><dd>г. Моторск, ул. Поршневая, 4 такта</dd>
       <dt>Телефон</dt><dd>+375 (00) 000-00-17</dd>
@@ -219,12 +314,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </dl>
   </div>
   <form id="bf" novalidate="">
-    <label for="bn">Имя<input type="text" id="bn" autocomplete="name" placeholder="Сергей"></label>
-    <label for="bp">Телефон<input type="tel" id="bp" autocomplete="tel" placeholder="+375 (00) 000-00-00"></label>
+    <div class="bj" id="bj">Работы из калькулятора: <b>замена масла и фильтра, компьютерная диагностика, шиномонтаж, 4 колеса</b> · 113 р.</div>
+    <div class="cal" role="group" aria-labelledby="calh">
+      <span class="lb" id="calh">Дата и время</span>
+      <div class="days" id="days"><button type="button" aria-pressed="false" disabled="" aria-label="6 декабря"><small>сег</small><b>6</b></button><button type="button" aria-pressed="true" aria-label="7 декабря"><small>пн</small><b>7</b></button><button type="button" aria-pressed="false" aria-label="8 декабря"><small>вт</small><b>8</b></button><button type="button" aria-pressed="false" aria-label="9 декабря"><small>ср</small><b>9</b></button><button type="button" aria-pressed="false" aria-label="10 декабря"><small>чт</small><b>10</b></button><button type="button" aria-pressed="false" aria-label="11 декабря"><small>пт</small><b>11</b></button><button type="button" aria-pressed="false" aria-label="12 декабря"><small>сб</small><b>12</b></button></div>
+      <div class="slots" id="slots"><button type="button" data-t="8:00" aria-pressed="true">8:00</button><button type="button" data-t="9:00" aria-pressed="false" disabled="">9:00</button><button type="button" data-t="10:00" aria-pressed="false" disabled="">10:00</button><button type="button" data-t="11:00" aria-pressed="false">11:00</button><button type="button" data-t="12:00" aria-pressed="false" disabled="">12:00</button><button type="button" data-t="13:00" aria-pressed="false" disabled="">13:00</button><button type="button" data-t="14:00" aria-pressed="false">14:00</button><button type="button" data-t="15:00" aria-pressed="false">15:00</button><button type="button" data-t="16:00" aria-pressed="false">16:00</button><button type="button" data-t="17:00" aria-pressed="false" disabled="">17:00</button><button type="button" data-t="18:00" aria-pressed="false">18:00</button><button type="button" data-t="19:00" aria-pressed="false">19:00</button></div>
+      <span class="pick" id="pick">Выбрано: <b>7 декабря, 8:00</b> · свободно 7 из 12</span>
+    </div>
+    <label for="bn">Имя<input type="text" id="bn" required="" autocomplete="name" placeholder="Сергей"></label>
+    <label for="bp">Телефон<input type="tel" id="bp" required="" autocomplete="tel" placeholder="+375 (00) 000-00-00" inputmode="tel"></label>
     <label for="bc">Машина<input type="text" id="bc" placeholder="VW Passat B6, 2008"></label>
-    <label for="bw" id="cs1l">Что беспокоит<select id="bw" data-cs="" class="cs-native" tabindex="-1" aria-hidden="true"><option data-ic="wrench">Плановое ТО</option><option data-ic="noise">Стук или шум</option><option data-ic="lamp">Горит лампа на панели</option><option data-ic="tire">Шиномонтаж</option><option data-ic="dots">Другое</option></select><div class="cs" data-for="bw"><button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs1l" aria-labelledby="cs1l"><span class="cs-bi"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"></path></svg></span></span><span class="cs-val">Плановое ТО</span><svg class="cs-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="cs-list" id="cs1l" role="listbox" tabindex="-1" aria-labelledby="cs1l"><li role="option" id="cs1o0" class="cs-opt" data-i="0" aria-selected="true"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"></path></svg></span><span class="cs-t">Плановое ТО</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs1o1" class="cs-opt" data-i="1" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9z"></path><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path></svg></span><span class="cs-t">Стук или шум</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs1o2" class="cs-opt" data-i="2" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 19.5h19z"></path><path d="M12 10v4.5M12 17.5h.01"></path></svg></span><span class="cs-t">Горит лампа на панели</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs1o3" class="cs-opt" data-i="3" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"></path></svg></span><span class="cs-t">Шиномонтаж</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs1o4" class="cs-opt" data-i="4" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h.01M12 12h.01M18 12h.01"></path></svg></span><span class="cs-t">Другое</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li></ul></div></label>
-    <button class="btn" type="submit">Отправить</button>
-    <p class="ok" id="bok" role="status"></p>
+    <label for="bw" id="cs3l">Что беспокоит<select id="bw" data-cs="" class="cs-native" tabindex="-1" aria-hidden="true"><option data-ic="wrench">Плановое ТО</option><option data-ic="noise">Стук или шум</option><option data-ic="lamp">Горит лампа на панели</option><option data-ic="tire">Шиномонтаж</option><option data-ic="dots">Другое</option></select><div class="cs" data-for="bw"><button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs3x" aria-labelledby="cs3l"><span class="cs-bi"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"></path></svg></span></span><span class="cs-val">Плановое ТО</span><svg class="cs-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cs-pop"><div class="cs-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input type="text" placeholder="Поиск" aria-label="Поиск" autocomplete="off" spellcheck="false"></div><ul class="cs-list" id="cs3x" role="listbox" tabindex="-1" aria-labelledby="cs3l"><li role="option" id="cs3o0" class="cs-opt" data-i="0" aria-selected="true"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"></path></svg></span><span class="cs-t">Плановое ТО</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs3o1" class="cs-opt" data-i="1" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9z"></path><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path></svg></span><span class="cs-t">Стук или шум</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs3o2" class="cs-opt" data-i="2" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 19.5h19z"></path><path d="M12 10v4.5M12 17.5h.01"></path></svg></span><span class="cs-t">Горит лампа на панели</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs3o3" class="cs-opt" data-i="3" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"></path></svg></span><span class="cs-t">Шиномонтаж</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs3o4" class="cs-opt" data-i="4" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h.01M12 12h.01M18 12h.01"></path></svg></span><span class="cs-t">Другое</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li></ul><p class="cs-empty" hidden="">Ничего не найдено</p></div></div></label>
+    <button class="btn" type="submit">Записаться</button>
   </form>
 </div></section>
 
@@ -255,11 +356,39 @@ const calc=()=>{const k=cls[+cf.querySelector('[name=cl]:checked').value][1];con
  const fr=Math.min((t-disc)/400,1);document.getElementById('ndl').setAttribute('transform',`rotate(${Math.round(-90+180*fr)} 100 100)`);document.getElementById('gz').textContent=fr>=.8?'Красная зона. Может, начнём с диагностики?':fr>=.4?'Едем уверенно':'Холостой ход, чек лёгкий';
  document.getElementById('tm').textContent=sel.length?`Около ${h.toFixed(1).replace('.',',')} ч в боксе`+(disc?` · скидка 10% за 3 работы и больше: −${disc} р.`:''):'';};
 cf.addEventListener('change',calc);calc();
-document.getElementById('tobook').addEventListener('click',()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')];document.getElementById('bw').value=sel.length&&jobs[+sel[0].value][0].includes('Шиномонтаж')?'Шиномонтаж':'Плановое ТО';document.getElementById('bw').dispatchEvent(new Event('change'))});
+const bj=document.getElementById('bj');
+const setJobs=()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')].map(x=>jobs[+x.value][0]);bj.innerHTML=sel.length?`Работы из калькулятора: <b>${sel.join(', ').toLowerCase()}</b> · ${document.getElementById('tot').textContent}`:'Работы: <b>плановое ТО</b>. Отметьте работы в калькуляторе, и они появятся здесь.'};
+document.getElementById('tobook').addEventListener('click',()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')];document.getElementById('bw').value=sel.length&&jobs[+sel[0].value][0].includes('Шиномонтаж')?'Шиномонтаж':'Плановое ТО';document.getElementById('bw').dispatchEvent(new Event('change'));setJobs()});
+cf.addEventListener('change',setJobs);setJobs();
+/* календарь записи */
+const days=document.getElementById('days'),slots=document.getElementById('slots'),pick=document.getElementById('pick'),wd=['вс','пн','вт','ср','чт','пт','сб'],mn=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const dl=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+let di=dl.findIndex(d=>d.getDay()!==0),tm='';
+const hrs=['8:00','9:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+const drawDays=()=>{days.innerHTML=dl.map((d,i)=>`<button type="button" aria-pressed="${i===di}" ${d.getDay()===0?'disabled':''} aria-label="${d.getDate()} ${mn[d.getMonth()]}"><small>${i===0?'сег':wd[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join('')};
+const drawSlots=()=>{const now=new Date();let seed=dl[di].getDate()*31+7;slots.innerHTML=hrs.map(h=>{seed=seed*16807%2147483647;const past=di===0&&parseInt(h)<=now.getHours();const busy=past||seed%3===0;return `<button type="button" data-t="${h}" aria-pressed="${h===tm}" ${busy?'disabled':''}>${h}</button>`}).join('');
+  if(!slots.querySelector(`[data-t="${tm}"]:not(:disabled)`)){const f=slots.querySelector('button:not(:disabled)');tm=f?f.dataset.t:'';if(f)f.setAttribute('aria-pressed','true')}
+  const free=slots.querySelectorAll('button:not(:disabled)').length;pick.innerHTML=tm?`Выбрано: <b>${dl[di].getDate()} ${mn[dl[di].getMonth()]}, ${tm}</b> · свободно ${free} из ${hrs.length}`:'На этот день мест нет, выберите другой.'};
+days.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;di=[...days.children].indexOf(b);drawDays();drawSlots()});
+slots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tm=b.dataset.t;slots.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawSlots()});
+if(dl[0].getHours&&new Date().getHours()>=19&&di===0)di=dl.findIndex((d,i)=>i>0&&d.getDay()!==0);
+drawDays();drawSlots();
+/* расчёт ТО */
+const tof=document.getElementById('tof'),num=v=>+String(v).replace(/\D/g,'')||0,sp=n=>n.toLocaleString('ru-RU');
+const calcTo=()=>{const km=num(document.getElementById('km').value),last=num(document.getElementById('kml').value),iv=+document.getElementById('ivl').value,mon=+document.getElementById('mon').value;
+  const used=Math.max(0,km-last),left=iv-used,p=Math.min(100,Math.round(used/iv*100));
+  document.getElementById('tol').textContent=left>0?sp(left)+' км':'пора на ТО';
+  document.getElementById('tobar').style.setProperty('--p',p+'%');
+  const months=left>0?left/mon:0,d=new Date();d.setDate(d.getDate()+Math.round(months*30.4));
+  const ml=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  document.getElementById('toli').innerHTML=`<li><span>Пройдено с прошлого ТО</span><b>${sp(used)} км</b></li><li><span>Следующее ТО на пробеге</span><b>${sp(last+iv)} км</b></li><li><span>Примерно</span><b>${left>0?ml[d.getMonth()]+' '+d.getFullYear():'в ближайшие дни'}</b></li><li><span>Ориентир по цене</span><b>от ${Math.round(25*cls[+cf.querySelector('[name=cl]:checked').value][1])} р. за работу</b></li>`};
+['km','kml'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',()=>{const n=num(el.value);el.value=n?sp(n):'';calcTo()})});
+tof.addEventListener('change',calcTo);cf.addEventListener('change',calcTo);calcTo();
+document.getElementById('tobk').addEventListener('click',()=>{const bw=document.getElementById('bw');bw.value='Плановое ТО';bw.dispatchEvent(new Event('change'))});
 const why=[['Цена до начала работ','Если по ходу нашли что-то ещё, звоним и спрашиваем. Без вашего «да» не делаем.'],['Видео из бокса','Снимаем на телефон изношенные детали и присылаем в Viber.'],['Гарантия 12 месяцев','На работы и на запчасти, купленные у нас.'],['Зона ожидания','Кофе, Wi-Fi и окно в бокс, чтобы видеть свою машину.']];
 document.getElementById('why').innerHTML=why.map((w,i)=>`<li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="${i%2?'#1d2125':'#e2262b'}"/><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${w[0]}</b><span>${w[1]}</span></div></li>`).join('');
 const bf=document.getElementById('bf');
-bf.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('bn').value.trim(),p=document.getElementById('bp').value.replace(/\D/g,'');const o=document.getElementById('bok');if(!n||p.length<9){o.textContent='Укажите имя и номер телефона.';return}o.textContent=`Спасибо, ${n}! Это демо-сайт, заявка никуда не отправлена.`;bf.reset()});
+bf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(bf))return;if(!tm){kit.toast('Выберите время','На выбранный день нет свободных мест.');return}const n=document.getElementById('bn').value.trim();kit.toast(`${n}, вы записаны`,`${dl[di].getDate()} ${mn[dl[di].getMonth()]} в ${tm}, ${document.getElementById('bw').value.toLowerCase()}. Это демо, заявка никуда не отправлена.`,6000);bf.reset();setJobs();drawSlots()});
 }
 </script>
 <script id="cs-js">
@@ -292,53 +421,125 @@ const CHK=`<svg class="cs-chk" viewBox="0 0 24 24" ${P} stroke-width="2.4"><path
 const CAR=`<svg class="cs-car" viewBox="0 0 24 24" ${P} stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>`;
 const icon=k=>{if(!k)return'';if(k.startsWith('letter:'))return`<span class="cs-ic"><b>${k.slice(7).replace(/[<>&"]/g,'')}</b></span>`;return I[k]?`<span class="cs-ic">${I[k]}</span>`:''};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let uid=0;const all=[];
+let uid=0;const all=[];const bound=new WeakSet();
+const norm=t=>t.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
 function enhance(sel){
   sel.parentNode.querySelectorAll(':scope > .cs[data-for="'+sel.id+'"]').forEach(n=>n.remove());
   const id='cs'+(++uid);
+  /* нативный список только хранит значение: его нельзя ни сфокусировать, ни открыть */
   sel.classList.add('cs-native');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
   const w=document.createElement('div');w.className='cs';w.dataset.for=sel.id||'';
   const lab=sel.closest('label')||(sel.id&&document.querySelector('label[for="'+sel.id+'"]'));let lid='';
   if(lab){if(!lab.id)lab.id=id+'l';lid=lab.id}
-  w.innerHTML=`<button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}l" ${lid?`aria-labelledby="${lid}"`:''}><span class="cs-bi"></span><span class="cs-val"></span>${CAR}</button><ul class="cs-list" id="${id}l" role="listbox" tabindex="-1" ${lid?`aria-labelledby="${lid}"`:''}></ul>`;
+  const many=sel.options.length>12||sel.hasAttribute('data-cs-search');
+  w.innerHTML=`<button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}x" ${lid?`aria-labelledby="${lid}"`:''}><span class="cs-bi"></span><span class="cs-val"></span>${CAR}</button><div class="cs-pop">${'<div class="cs-q"><svg viewBox="0 0 24 24" '+P+'><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="text" placeholder="Поиск" aria-label="Поиск" autocomplete="off" spellcheck="false"></div>'}<ul class="cs-list" id="${id}x" role="listbox" tabindex="-1" ${lid?`aria-labelledby="${lid}"`:''}></ul><p class="cs-empty" hidden>Ничего не найдено</p></div>`;
   sel.after(w);
-  const btn=w.querySelector('.cs-btn'),list=w.querySelector('.cs-list');
-  let act=-1,typed='',tt=0;
+  const btn=w.querySelector('.cs-btn'),list=w.querySelector('.cs-list'),q=w.querySelector('.cs-q input'),empty=w.querySelector('.cs-empty');
+  let act=-1,typed='',tt=0,filter='';
+  const setMany=()=>{const m=sel.options.length>12||sel.hasAttribute('data-cs-search');w.classList.toggle('has-q',m);return m};
   const opts=()=>[...sel.options];
+  const vis=()=>[...list.children].filter(li=>!li.hidden);
   const render=()=>{
-    const o=opts(),si=sel.selectedIndex;
-    list.innerHTML=o.map((op,i)=>`<li role="option" id="${id}o${i}" class="cs-opt" data-i="${i}" aria-selected="${i===si}" ${op.disabled?'aria-disabled="true"':''}>${icon(op.dataset.ic||sel.dataset.ic)}<span class="cs-t">${esc(op.textContent)}</span>${CHK}</li>`).join('');
+    setMany();
+    const o=opts(),si=sel.selectedIndex,f=norm(filter);
+    let html='',grp=null;
+    o.forEach((op,i)=>{
+      const g=op.parentNode.tagName==='OPTGROUP'?op.parentNode.label:null;
+      if(g!==grp&&g&&!f){html+=`<li class="cs-grp" role="presentation">${esc(g)}</li>`}grp=g;
+      const hide=f&&!norm(op.textContent).includes(f);
+      html+=`<li role="option" id="${id}o${i}" class="cs-opt" data-i="${i}" aria-selected="${i===si}" ${op.disabled?'aria-disabled="true"':''} ${hide?'hidden':''}>${icon(op.dataset.ic||sel.dataset.ic)}<span class="cs-t">${esc(op.textContent)}</span>${CHK}</li>`;
+    });
+    list.innerHTML=html;empty.hidden=!f||vis().some(li=>li.classList.contains('cs-opt'));
     const cur=o[si];
     btn.querySelector('.cs-val').textContent=cur?cur.textContent:'';
     btn.querySelector('.cs-bi').innerHTML=cur?icon(cur.dataset.ic||sel.dataset.ic):'';
   };
-  const setAct=i=>{const li=list.children;if(act>=0&&li[act])li[act].classList.remove('act');act=i;if(i>=0&&li[i]){li[i].classList.add('act');list.setAttribute('aria-activedescendant',li[i].id);li[i].scrollIntoView({block:'nearest'})}};
-  const open=()=>{if(w.classList.contains('open'))return;all.forEach(c=>c!==close&&c());render();const r=btn.getBoundingClientRect();w.classList.toggle('up',innerHeight-r.bottom<Math.min(330,list.scrollHeight+20)&&r.top>innerHeight-r.bottom);w.classList.add('open');btn.setAttribute('aria-expanded','true');setAct(Math.max(0,sel.selectedIndex));list.focus({preventScroll:true})};
+  const opEls=()=>vis().filter(li=>li.classList.contains('cs-opt')&&li.getAttribute('aria-disabled')!=='true');
+  const setAct=i=>{list.querySelectorAll('.act').forEach(l=>l.classList.remove('act'));act=i;const li=list.querySelector(`[data-i="${i}"]`);if(i>=0&&li){li.classList.add('act');list.setAttribute('aria-activedescendant',li.id);li.scrollIntoView({block:'nearest'})}else list.removeAttribute('aria-activedescendant')};
+  const open=()=>{if(w.classList.contains('open'))return;all.forEach(c=>c!==close&&c());filter='';if(q)q.value='';render();const r=btn.getBoundingClientRect();const need=Math.min(380,list.scrollHeight+(w.classList.contains('has-q')?70:20));w.classList.toggle('up',innerHeight-r.bottom<need&&r.top>innerHeight-r.bottom);w.classList.remove('rt');w.classList.add('open');{const pr=w.querySelector('.cs-pop').getBoundingClientRect();if(pr.right>innerWidth-8)w.classList.add('rt')}btn.setAttribute('aria-expanded','true');setAct(Math.max(0,sel.selectedIndex));
+    if(w.classList.contains('has-q')&&!matchMedia('(pointer:coarse)').matches)q.focus({preventScroll:true});else list.focus({preventScroll:true})};
   const close=(focus)=>{if(!w.classList.contains('open'))return;w.classList.remove('open');btn.setAttribute('aria-expanded','false');setAct(-1);if(focus)btn.focus({preventScroll:true})};
   all.push(close);
   const pick=i=>{const o=opts()[i];if(!o||o.disabled)return;if(sel.selectedIndex!==i){sel.selectedIndex=i;sel.dispatchEvent(new Event('change',{bubbles:true}))}render();close(true)};
-  const move=(d)=>{const o=opts();let i=act;for(let k=0;k<o.length;k++){i=(i+d+o.length)%o.length;if(!o[i].disabled)break}setAct(i)};
-  btn.addEventListener('click',()=>w.classList.contains('open')?close(true):open());
-  btn.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){e.preventDefault();open()}});
-  list.addEventListener('keydown',e=>{const o=opts();
+  const move=(d)=>{const els=opEls();if(!els.length)return;let k=els.findIndex(li=>+li.dataset.i===act);k=k<0?(d>0?0:els.length-1):(k+d+els.length)%els.length;setAct(+els[k].dataset.i)};
+  const keys=e=>{const els=opEls();
     if(e.key==='ArrowDown'){e.preventDefault();move(1)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}
-    else if(e.key==='Home'){e.preventDefault();setAct(0)}else if(e.key==='End'){e.preventDefault();setAct(o.length-1)}
-    else if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(act)}
+    else if(e.key==='Home'&&e.target===list){e.preventDefault();els[0]&&setAct(+els[0].dataset.i)}else if(e.key==='End'&&e.target===list){e.preventDefault();els.length&&setAct(+els[els.length-1].dataset.i)}
+    else if(e.key==='Enter'||(e.key===' '&&e.target===list)){e.preventDefault();if(act>=0&&opEls().some(li=>+li.dataset.i===act))pick(act)}
     else if(e.key==='Escape'){e.preventDefault();close(true)}
     else if(e.key==='Tab'){close(false)}
-    else if(e.key.length===1){clearTimeout(tt);typed+=e.key.toLowerCase();tt=setTimeout(()=>typed='',600);const i=o.findIndex(x=>!x.disabled&&x.textContent.toLowerCase().startsWith(typed));if(i>=0)setAct(i)}});
-  list.addEventListener('click',e=>{const li=e.target.closest('.cs-opt');if(li)pick(+li.dataset.i)});
+    else if(e.target===list&&e.key.length===1){clearTimeout(tt);typed+=e.key.toLowerCase();tt=setTimeout(()=>typed='',600);const o=opts();const i=o.findIndex(x=>!x.disabled&&x.textContent.toLowerCase().startsWith(typed));if(i>=0)setAct(i)}};
+  btn.addEventListener('click',()=>w.classList.contains('open')?close(true):open());
+  btn.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){e.preventDefault();open()}});
+  list.addEventListener('keydown',keys);
+  if(q){q.addEventListener('keydown',keys);q.addEventListener('input',()=>{filter=q.value;render();const els=opEls();setAct(els.length?+els[0].dataset.i:-1)})}
+  /* выбор мышью: не отдаём фокус и не даём <label> «нажать» на скрытый нативный список */
+  list.addEventListener('mousedown',e=>e.preventDefault());
+  list.addEventListener('click',e=>{e.preventDefault();const li=e.target.closest('.cs-opt');if(li)pick(+li.dataset.i)});
   list.addEventListener('pointermove',e=>{const li=e.target.closest('.cs-opt');if(li&&+li.dataset.i!==act)setAct(+li.dataset.i)});
+  w.addEventListener('click',e=>{if(e.target!==q)e.preventDefault()});
+  if(lab&&!bound.has(lab)){bound.add(lab);lab.addEventListener('click',e=>{const own=lab.querySelector('.cs');if(own&&own.contains(e.target))return;e.preventDefault();const b=lab.querySelector('.cs-btn');if(b)b.focus()})}
   document.addEventListener('pointerdown',e=>{if(!w.contains(e.target))close(false)});
   sel.addEventListener('change',render);
   sel.addEventListener('focus',()=>btn.focus());
-  new MutationObserver(render).observe(sel,{childList:true,subtree:true,attributes:true});
+  new MutationObserver(()=>{if(!w.classList.contains('open'))render()}).observe(sel,{childList:true,subtree:true,attributes:true,attributeFilter:['selected','disabled','label']});
   const f=sel.form;if(f)f.addEventListener('reset',()=>setTimeout(render));
   sel.csRefresh=render;
   render();
 }
 window.csEnhance=(root=document)=>root.querySelectorAll('select[data-cs]').forEach(enhance);
 window.csEnhance();
+})();
+</script>
+<script id="kit-js">
+/* Общий набор для демо-сайтов. Ставится сборкой после кастомных списков. */
+(()=>{
+const kit=window.kit={};
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+/* уведомления */
+let box;
+kit.toast=(title,text='',ms=4200)=>{if(!box){box=document.createElement('div');box.className='kit-toasts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
+  const t=document.createElement('div');t.className='kit-toast';t.innerHTML=`<i>${CHK}</i><div><b></b><span></span></div>`;t.querySelector('b').textContent=title;t.querySelector('span').textContent=text;box.appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320)},ms)};
+/* модальное окно */
+let lastFocus=null;
+kit.modal=(html,cls='')=>{const m=document.createElement('div');m.className='kit-modal '+cls;m.innerHTML=`<div role="dialog" aria-modal="true"><button class="kit-x" type="button" aria-label="Закрыть">${X}</button>${html}</div>`;document.body.appendChild(m);lastFocus=document.activeElement;document.body.classList.add('kit-lock');
+  const close=()=>{m.classList.remove('on');document.body.classList.remove('kit-lock');setTimeout(()=>m.remove(),260);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true});removeEventListener('keydown',esc)};
+  const esc=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc);
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.kit-x'))close()});
+  requestAnimationFrame(()=>{m.classList.add('on');m.querySelector('.kit-x').focus({preventScroll:true})});
+  m.close=close;return m};
+/* маска телефона +375 (XX) XXX-XX-XX */
+const fmt=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('375'))d=d.slice(3);else if(d.startsWith('80'))d=d.slice(2);d=d.slice(0,9);let s='+375';if(d.length)s+=' ('+d.slice(0,2);if(d.length>=2)s+=')';if(d.length>2)s+=' '+d.slice(2,5);if(d.length>5)s+='-'+d.slice(5,7);if(d.length>7)s+='-'+d.slice(7,9);return s};
+kit.phoneOk=v=>v.replace(/\D/g,'').replace(/^375/,'').length===9;
+const masked=new WeakSet();
+const mask=i=>{if(masked.has(i))return;masked.add(i);i.inputMode='tel';
+  i.addEventListener('focus',()=>{if(!i.value)i.value='+375 ('});
+  i.addEventListener('blur',()=>{if(i.value.replace(/\D/g,'').length<=3)i.value=''});
+  i.addEventListener('input',()=>{const end=i.selectionStart===i.value.length;i.value=fmt(i.value);if(end)i.setSelectionRange(i.value.length,i.value.length)})};
+/* проверка форм: показывает подсказку у поля */
+kit.check=form=>{let first=null;form.querySelectorAll('.kit-err').forEach(e=>e.remove());
+  form.querySelectorAll('input,textarea').forEach(el=>{el.removeAttribute('aria-invalid');if(el.disabled||el.type==='radio'||el.type==='checkbox'||el.type==='hidden')return;let msg='';
+    if(el.required&&!el.value.trim())msg=el.dataset.err||'Заполните это поле';
+    else if(el.type==='tel'&&el.value.trim()&&!kit.phoneOk(el.value))msg='Номер должен быть в формате +375 (XX) XXX-XX-XX';
+    if(msg){el.setAttribute('aria-invalid','true');const e=document.createElement('span');e.className='kit-err';e.textContent=msg;e.id=(el.id||'f')+'-err';el.setAttribute('aria-describedby',e.id);(el.closest('label')||el).after(e);first=first||el}});
+  if(first)first.focus();return!first};
+document.addEventListener('input',e=>{const el=e.target;if(el.getAttribute&&el.getAttribute('aria-invalid')==='true'&&el.value.trim()){el.removeAttribute('aria-invalid');const n=document.getElementById((el.id||'f')+'-err');if(n)n.remove()}});
+/* меню на телефоне */
+const burger=()=>{const nav=document.querySelector('nav'),links=nav&&nav.querySelector('.links');if(!links)return;nav.querySelectorAll('.kit-burger').forEach(n=>n.remove());nav.classList.remove('kit-open');
+  const b=document.createElement('button');b.type='button';b.className='kit-burger';b.setAttribute('aria-label','Меню');b.setAttribute('aria-expanded','false');b.innerHTML='<span></span>';
+  links.id=links.id||'kit-links';b.setAttribute('aria-controls',links.id);nav.querySelector('.wrap').appendChild(b);
+  const bg=getComputedStyle(nav).backgroundColor;nav.style.setProperty('--kit-navbg',bg&&bg!=='rgba(0, 0, 0, 0)'?bg:'#fff');
+  const set=o=>{nav.classList.toggle('kit-open',o);b.setAttribute('aria-expanded',String(o))};
+  b.addEventListener('click',()=>set(!nav.classList.contains('kit-open')));
+  links.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target))set(false)})};
+document.querySelectorAll('#kit-dyn').forEach(n=>n.remove());const st=document.createElement('style');st.id='kit-dyn';st.textContent=`@media(max-width:900px){nav .kit-burger{display:grid}nav.kit-open .links{display:flex!important;flex-direction:column;gap:0!important;position:absolute;left:0;right:0;top:100%;margin:0!important;padding:8px max(5vw,16px) 16px;background:var(--kit-navbg,#fff);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);border-bottom:1px solid rgba(127,127,127,.2)}nav.kit-open .links a{padding:13px 0;border-bottom:1px solid rgba(127,127,127,.18);font-size:17px}nav.kit-open .links a:last-child{border-bottom:0}nav .wrap{flex-wrap:nowrap!important}nav .wrap>.btn{padding:0 16px;min-height:44px;font-size:15px;margin-left:auto;white-space:nowrap}nav .wrap>.btn~.kit-burger{margin-left:2px}nav .logo{white-space:nowrap}}@media(max-width:560px){nav .wrap>.tel{display:none}}`;
+document.head.appendChild(st);
+const init=()=>{burger();document.querySelectorAll('input[type=tel]').forEach(mask)};
+init();kit.init=init;
 })();
 </script>
 

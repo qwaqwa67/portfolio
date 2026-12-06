@@ -45,7 +45,7 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 .strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;padding:22px max(5vw,16px)}
 .strip b{display:block;font-family:Unbounded,sans-serif;font-size:18px;color:var(--y)}
 .strip span{color:#e9d3bf;font-size:15px}
-.mhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.mhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ch);background:#fff;color:var(--ch);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ch);color:var(--y)}
@@ -81,6 +81,62 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 .cart .btn{width:100%}
 .cart .cs{margin-bottom:12px}
 .msg{color:var(--y);margin:12px 0 0;min-height:1em}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.fl button{font:inherit;font-size:14px;font-weight:700;min-height:38px;padding:0 14px;border-radius:999px;border:2px dashed var(--ch);background:transparent;color:var(--ch);cursor:pointer}
+.fl button[aria-pressed=true]{border-style:solid;background:var(--y)}
+.it{position:relative;transition:transform .2s,box-shadow .2s}
+.it:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ch)}
+.it .open{all:unset;cursor:pointer;display:block}
+.it .open:focus-visible{outline:3px solid var(--tom);outline-offset:-3px}
+.tag{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:999px;background:var(--ch);color:var(--y);font-size:12px;font-weight:700}
+.tag.n{background:var(--tom);color:#fff}
+.nores{grid-column:1/-1;color:var(--mut)}
+.pm{padding:0 0 22px;color:var(--ch)}
+.pm svg{width:100%;height:auto;display:block;background:var(--y)}
+.pm .in{padding:20px 24px 0;display:grid;gap:12px}
+.pm h3{font-size:24px}
+.pm p{margin:0;color:var(--mut)}
+.pm .kb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0}
+.pm .kb div{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}
+.pm .kb b{display:block;font-size:16px;color:var(--ch)}
+.pm .sz{display:flex;gap:8px;flex-wrap:wrap}
+.pm .sz label{position:relative}
+.pm .sz input{position:absolute;opacity:0}
+.pm .sz span{display:inline-flex;min-height:42px;align-items:center;padding:0 16px;border-radius:12px;border:2px solid var(--ch);font-weight:700;cursor:pointer}
+.pm .sz input:checked+span{background:var(--ch);color:var(--y)}
+.pm .sz input:focus-visible+span{outline:3px solid var(--tom);outline-offset:2px}
+.pm .ft{display:flex;gap:12px;align-items:center;margin-top:6px}
+.pm .st{display:flex;align-items:center;gap:4px;border:2px solid var(--ch);border-radius:12px;padding:2px}
+.pm .st button{width:40px;height:38px;border:0;background:none;font:inherit;font-size:20px;font-weight:700;cursor:pointer;color:var(--ch)}
+.pm .st output{min-width:24px;text-align:center;font-weight:700}
+.pm .ft .btn{flex:1;gap:6px}
+.co{padding:28px 24px 24px;display:grid;gap:14px;color:var(--ch)}
+.co h3{font-size:22px}
+.co label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.co input{font:inherit;font-size:16px;min-height:48px;border:2px solid var(--ch);border-radius:12px;padding:0 12px}
+.co .sumr{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:12px 0;border-top:2px dashed var(--line)}
+.cake{background:var(--paper)}
+.cake .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.cb{display:grid;gap:18px;margin-top:24px}
+.cb fieldset{border:0;padding:0;margin:0}
+.cb legend,.cb .lb{font-weight:700;margin-bottom:8px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--ch);background:#fff;font-weight:700;cursor:pointer}
+.opts span i{width:16px;height:16px;border-radius:50%;background:var(--c);border:2px solid var(--ch)}
+.opts input:checked+span{background:var(--y);box-shadow:3px 3px 0 var(--ch)}
+.opts input:focus-visible+span{outline:3px solid var(--tom);outline-offset:2px}
+.rng{display:flex;align-items:center;gap:14px}
+.rng input{flex:1;accent-color:var(--tom);height:28px}
+.rng output{font-family:Unbounded,sans-serif;font-weight:700;min-width:64px}
+.cvis{background:var(--y);border:2px solid var(--ch);border-radius:26px;padding:16px;box-shadow:6px 6px 0 var(--ch)}
+.cvis svg{width:100%;height:auto}
+.ctot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:14px 18px;background:#fff;border:2px solid var(--ch);border-radius:16px}
+.ctot b{font-family:Unbounded,sans-serif;font-size:26px}
+.cb .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cb label.f{display:grid;gap:6px;font-weight:700;font-size:14px}
+.cb input[type=tel],.cb input[type=text]{font:inherit;font-size:16px;min-height:48px;border:2px solid var(--ch);border-radius:12px;padding:0 12px;background:#fff}
 .about{background:var(--tom);color:#fff}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .about p{font-size:18px;max-width:34em}
@@ -95,13 +151,14 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 .hours tr.now td{color:var(--tom)}
 footer{background:var(--ch);color:#e9d3bf;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px max(5vw,16px)}
-@media(max-width:900px){.menu,.about .wrap,.visit .wrap,.hero .top{grid-template-columns:minmax(0,1fr)}.cart{position:static}.links{display:none}}
+@media(max-width:480px){.cb .row2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cake .wrap{grid-template-columns:minmax(0,1fr)}.menu,.about .wrap,.visit .wrap,.hero .top{grid-template-columns:minmax(0,1fr)}.cart{position:static}.links{display:none}}
 @media(prefers-reduced-motion:no-preference){.steam{animation:rise 3.2s ease-in-out infinite}@keyframes rise{0%{opacity:0;transform:translateY(10px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}}
 </style>
 <style id="cs-css">
 .cs-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important;border:0!important}
 .cs{position:relative;width:100%;font:inherit;font-weight:400;color:var(--cs-ink,#111)}
-.cs-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px 0 12px;border-radius:var(--cs-radius,12px);border:var(--cs-border,1px solid #d5d5d5);background:var(--cs-bg,#fff);color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.cs-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px;border-radius:var(--cs-radius,12px);border:var(--cs-border,1px solid #d5d5d5);background:var(--cs-bg,#fff);color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
 .cs-btn:hover{border-color:var(--cs-accent,#333)}
 .cs-btn:focus-visible,.cs.open .cs-btn{outline:none;border-color:var(--cs-accent,#333);box-shadow:0 0 0 3px var(--cs-ring,rgba(0,0,0,.15))}
 .cs-val{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -110,9 +167,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .cs-ic b{font-size:13px;font-weight:800;line-height:1}
 .cs-car{flex:none;width:18px;height:18px;transition:transform .25s cubic-bezier(.2,.7,.2,1);opacity:.7}
 .cs.open .cs-car{transform:rotate(180deg)}
-.cs-list{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:50;margin:0;padding:6px;list-style:none;max-height:min(320px,60vh);overflow:auto;overscroll-behavior:contain;background:var(--cs-pop,#fff);color:var(--cs-popink,inherit);border-radius:calc(var(--cs-radius,12px) + 4px);box-shadow:var(--cs-shadow,0 18px 40px -12px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06));opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top center;visibility:hidden;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s linear .22s}
-.cs.up .cs-list{top:auto;bottom:calc(100% + 8px);transform-origin:bottom center;transform:translateY(6px) scale(.98)}
-.cs.open .cs-list{opacity:1;transform:none;visibility:visible;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.cs-pop{position:absolute;left:0;right:auto;min-width:100%;width:max-content;max-width:min(360px,calc(100vw - 24px));top:calc(100% + 8px);z-index:50;display:flex;flex-direction:column;background:var(--cs-pop,#fff);color:var(--cs-popink,inherit);border-radius:calc(var(--cs-radius,12px) + 4px);box-shadow:var(--cs-shadow,0 18px 40px -12px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06));overflow:hidden;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top center;visibility:hidden;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s linear .22s}
+.cs.rt .cs-pop{left:auto;right:0}
+.cs.up .cs-pop{top:auto;bottom:calc(100% + 8px);transform-origin:bottom center;transform:translateY(6px) scale(.98)}
+.cs.open .cs-pop{opacity:1;transform:none;visibility:visible;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.cs-q{display:none;align-items:center;gap:8px;margin:6px 6px 0;padding:0 10px;border-radius:var(--cs-radius,12px);background:var(--cs-hl,rgba(0,0,0,.05))}
+.cs.has-q .cs-q{display:flex}
+.cs-q svg{width:18px;height:18px;flex:none;opacity:.6}
+.cs .cs-q input{all:unset;flex:1;min-width:0;height:40px;font:inherit;font-size:16px;color:inherit}
+.cs .cs-q input::placeholder{color:inherit;opacity:.5}
+.cs-list{margin:0;padding:6px;list-style:none;max-height:min(320px,55vh);overflow:auto;overscroll-behavior:contain;outline:none}
+.cs-empty{margin:0;padding:14px 16px 18px;font-size:15px;opacity:.6}
+.cs-grp{padding:10px 10px 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
 .cs-opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:var(--cs-radius,12px);cursor:pointer;transition:background .15s,color .15s}
 .cs-opt .cs-t{flex:1}
 .cs-opt .cs-chk{flex:none;width:18px;height:18px;opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s;color:var(--cs-accent,#333)}
@@ -121,20 +187,54 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .cs-opt[aria-selected=true] .cs-chk{opacity:1;transform:none}
 .cs-opt[aria-selected=true] .cs-ic{background:var(--cs-accent,#333);color:var(--cs-onaccent,#fff)}
 .cs-opt[aria-disabled=true]{opacity:.45;cursor:default}
-@media(prefers-reduced-motion:reduce){.cs-list,.cs.open .cs-list,.cs-car,.cs-opt .cs-chk{transition:none}}
+@media(prefers-reduced-motion:reduce){.cs-pop,.cs.open .cs-pop,.cs-car,.cs-opt .cs-chk{transition:none}}
 .cs .cs-list li.cs-opt{display:flex;margin:0;border:0;padding:6px 10px;list-style:none}
+.cs .cs-list li.cs-opt[hidden]{display:none}
+.cs .cs-list li.cs-grp{display:block;margin:0;border:0;list-style:none;background:none}
 .cs .cs-list li.cs-opt>span.cs-ic,.cs .cs-btn span.cs-ic{flex:0 0 28px}
 .cs .cs-list li.cs-opt>span.cs-t{flex:1}
 .cs .cs-btn>span.cs-bi{display:contents}
 </style>
-</head>
+<style id="kit-css">
+/* Общий набор для демо-сайтов: меню на телефоне, маска телефона, проверка форм, уведомления, вкладка «демо» в стиле портфолио */
+.demo{background:#0b0f17!important;color:#97a0b1!important;font:500 13px/1.4 Onest,system-ui,sans-serif!important;letter-spacing:.01em;padding:8px 16px!important;text-align:center}
+.demo a{color:#fff!important;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);margin-left:6px;white-space:nowrap}
+.demo a:hover{border-color:#fff}
+.kit-burger{display:none;width:44px;height:44px;margin-left:auto;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer;place-items:center;flex:none}
+.kit-burger span{position:relative;display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:background .2s}
+.kit-burger span::before,.kit-burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.kit-burger span::before{top:-7px}.kit-burger span::after{top:7px}
+nav.kit-open .kit-burger span{background:transparent}
+nav.kit-open .kit-burger span::before{transform:translateY(7px) rotate(45deg)}
+nav.kit-open .kit-burger span::after{transform:translateY(-7px) rotate(-45deg)}
+.kit-burger:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.kit-err{display:block;margin-top:4px;font-size:13px;font-weight:500;color:#d22f2f}
+[aria-invalid=true]{border-color:#d22f2f!important;box-shadow:0 0 0 3px rgba(210,47,47,.14)!important}
+.kit-toasts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:200;display:grid;gap:10px;width:min(440px,calc(100vw - 24px));pointer-events:none}
+.kit-toast{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:#0f141d;color:#eef1f6;font:15px/1.45 Onest,system-ui,sans-serif;box-shadow:0 20px 44px -16px rgba(0,0,0,.55);pointer-events:auto;animation:kitIn .35s cubic-bezier(.2,.7,.2,1)}
+.kit-toast i{flex:none;width:24px;height:24px;border-radius:50%;background:#2fbf71;display:grid;place-items:center;margin-top:1px}
+.kit-toast i svg{width:14px;height:14px}
+.kit-toast b{display:block;font-weight:600}
+.kit-toast span{color:#aab3c3;font-size:14px}
+.kit-toast.out{opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+@keyframes kitIn{from{opacity:0;transform:translateY(14px)}}
+.kit-modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;background:rgba(8,10,14,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.kit-modal.on{opacity:1;visibility:visible;transition:opacity .25s}
+.kit-modal>div{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:20px;background:#fff;color:#111;transform:translateY(16px) scale(.98);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.kit-modal.on>div{transform:none}
+.kit-x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:pointer;display:grid;place-items:center;color:#111}
+.kit-x svg{width:18px;height:18px}
+body.kit-lock{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.kit-toast{animation:none}.kit-modal,.kit-modal>div{transition:none}}
+</style>
+<style id="kit-dyn">@media(max-width:900px){nav .kit-burger{display:grid}nav.kit-open .links{display:flex!important;flex-direction:column;gap:0!important;position:absolute;left:0;right:0;top:100%;margin:0!important;padding:8px max(5vw,16px) 16px;background:var(--kit-navbg,#fff);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);border-bottom:1px solid rgba(127,127,127,.2)}nav.kit-open .links a{padding:13px 0;border-bottom:1px solid rgba(127,127,127,.18);font-size:17px}nav.kit-open .links a:last-child{border-bottom:0}nav .wrap{flex-wrap:nowrap!important}nav .wrap>.btn{padding:0 16px;min-height:44px;font-size:15px;margin-left:auto;white-space:nowrap}nav .wrap>.btn~.kit-burger{margin-left:2px}nav .logo{white-space:nowrap}}@media(max-width:560px){nav .wrap>.tel{display:none}}</style></head>
 <body>
 <div class="demo">Демо-сайт из портфолио. Пекарня «Пышка и Чашка» придумана для портфолио, но круассаны в ней всё равно хрустят. <a href="../index.html">Вернуться в портфолио</a></div>
-<nav><div class="wrap">
+<nav style="--kit-navbg: rgb(255, 207, 74);"><div class="wrap">
   <a class="logo" href="#top">пышка и чашка</a>
-  <div class="links"><a href="#menu">Меню</a><a href="#o-nas">О нас</a><a href="#kak-dojti">Адрес и часы</a></div>
+  <div class="links" id="kit-links"><a href="#menu">Меню</a><a href="#tort">Торты на заказ</a><a href="#o-nas">О нас</a><a href="#kak-dojti">Адрес и часы</a></div>
   <a class="btn" href="#menu">Заказать навынос</a>
-</div></nav>
+<button type="button" class="kit-burger" aria-label="Меню" aria-expanded="false" aria-controls="kit-links"><span></span></button></div></nav>
 
 <header class="hero" id="top">
   <div class="wrap top">
@@ -178,18 +278,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <section class="band" id="menu"><div class="wrap">
   <div class="mhead"><h2>Меню</h2><div class="tabs" role="tablist" id="tabs"><button role="tab" aria-selected="false" data-k="Кофе">Кофе</button><button role="tab" aria-selected="true" data-k="Выпечка">Выпечка</button><button role="tab" aria-selected="false" data-k="Завтраки">Завтраки</button></div></div>
+  <div class="fl" id="fl" role="group" aria-label="Фильтр"><button type="button" aria-pressed="true" data-t="">Всё</button><button type="button" aria-pressed="false" data-t="хит">Хиты</button><button type="button" aria-pressed="false" data-t="новинка">Новинки</button><button type="button" aria-pressed="false" data-t="постное">Постное</button></div>
   <div class="menu">
-    <div class="items" id="items"><article class="it"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 78) scale(1.4)"><use href="#cro"></use></g></svg><div class="b"><h3>Круассан</h3><p>Сливочное масло 82%, трёхдневное тесто</p><div class="r"><span class="pr">4,20 р.</span><button class="add" data-a="Круассан" aria-label="Добавить Круассан">+</button></div></div></article><article class="it"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 72) scale(1.5)"><use href="#bun"></use></g></svg><div class="b"><h3>Синнабон</h3><p>Булочка с корицей и сливочным кремом</p><div class="r"><span class="pr">5,80 р.</span><button class="add" data-a="Синнабон" aria-label="Добавить Синнабон">+</button></div></div></article><article class="it"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 70)"><use href="#loaf"></use></g></svg><div class="b"><h3>Хлеб на закваске</h3><p>Пшенично-ржаной, 600 г</p><div class="r"><span class="pr">7,50 р.</span><button class="add" data-a="Хлеб на закваске" aria-label="Добавить Хлеб на закваске">+</button></div></div></article><article class="it"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 72) scale(1.5)"><use href="#bun"></use></g></svg><div class="b"><h3>Пирог с вишней</h3><p>Кусок, подаём тёплым</p><div class="r"><span class="pr">6,40 р.</span><button class="add" data-a="Пирог с вишней" aria-label="Добавить Пирог с вишней">+</button></div></div></article></div>
+    <div class="items" id="items"><article class="it"><span class="tag">Хит</span><button type="button" class="open" data-o="Круассан" aria-label="Подробнее: Круассан"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 78) scale(1.4)"><use href="#cro"></use></g></svg></button><div class="b"><h3>Круассан</h3><p>Сливочное масло 82%, трёхдневное тесто</p><div class="r"><span class="pr">4,20 р.</span><button class="add" data-a="Круассан" aria-label="Добавить Круассан">+</button></div></div></article><article class="it"><button type="button" class="open" data-o="Синнабон" aria-label="Подробнее: Синнабон"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 72) scale(1.5)"><use href="#bun"></use></g></svg></button><div class="b"><h3>Синнабон</h3><p>Булочка с корицей и сливочным кремом</p><div class="r"><span class="pr">5,80 р.</span><button class="add" data-a="Синнабон" aria-label="Добавить Синнабон">+</button></div></div></article><article class="it"><span class="tag">Постное</span><button type="button" class="open" data-o="Хлеб на закваске" aria-label="Подробнее: Хлеб на закваске"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 70)"><use href="#loaf"></use></g></svg></button><div class="b"><h3>Хлеб на закваске</h3><p>Пшенично-ржаной, 600 г</p><div class="r"><span class="pr">7,50 р.</span><button class="add" data-a="Хлеб на закваске" aria-label="Добавить Хлеб на закваске">+</button></div></div></article><article class="it"><span class="tag n">Новинка</span><button type="button" class="open" data-o="Пирог с вишней" aria-label="Подробнее: Пирог с вишней"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 72) scale(1.5)"><use href="#bun"></use></g></svg></button><div class="b"><h3>Пирог с вишней</h3><p>Кусок, подаём тёплым</p><div class="r"><span class="pr">6,40 р.</span><button class="add" data-a="Пирог с вишней" aria-label="Добавить Пирог с вишней">+</button></div></div></article></div>
     <aside class="cart" aria-live="polite">
       <h3>Заказ навынос</h3>
       <div class="card6"><div class="stamps" id="stamps"><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i><i class=" gift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i></div><p id="sth">Ещё 2 кофе, и следующий в подарок</p></div>
       <div id="cl"><ul><li><span>Капучино</span><span class="q"><button data-m="Капучино" aria-label="Убрать">−</button>2<button data-p="Капучино" aria-label="Добавить">+</button></span><b>13,00 р.</b></li><li><span>Раф с корицей</span><span class="q"><button data-m="Раф с корицей" aria-label="Убрать">−</button>2<button data-p="Раф с корицей" aria-label="Добавить">+</button></span><b>16,40 р.</b></li><li><span>Круассан</span><span class="q"><button data-m="Круассан" aria-label="Убрать">−</button>2<button data-p="Круассан" aria-label="Добавить">+</button></span><b>8,40 р.</b></li></ul></div>
       <div class="tot"><span>Итого</span><span id="sum">37,80 р.</span></div>
       <label for="when" style="display:block;font-size:14px;margin-bottom:6px;color:#e9d3bf" id="cs1l">Когда заберёте</label>
-      <select id="when" data-cs="" data-ic="clock" class="cs-native" tabindex="-1" aria-hidden="true"><option>Через 15 минут</option><option>Через 30 минут</option><option>Через час</option></select><div class="cs" data-for="when"><button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs1l" aria-labelledby="cs1l"><span class="cs-bi"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span></span><span class="cs-val">Через 15 минут</span><svg class="cs-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="cs-list" id="cs1l" role="listbox" tabindex="-1" aria-labelledby="cs1l"><li role="option" id="cs1o0" class="cs-opt" data-i="0" aria-selected="true"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="cs-t">Через 15 минут</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs1o1" class="cs-opt" data-i="1" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="cs-t">Через 30 минут</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs1o2" class="cs-opt" data-i="2" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="cs-t">Через час</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li></ul></div>
+      <select id="when" data-cs="" data-ic="clock" class="cs-native" tabindex="-1" aria-hidden="true"><option>Через 15 минут</option><option>Через 30 минут</option><option>Через час</option></select><div class="cs" data-for="when"><button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs1x" aria-labelledby="cs1l"><span class="cs-bi"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span></span><span class="cs-val">Через 15 минут</span><svg class="cs-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cs-pop"><div class="cs-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input type="text" placeholder="Поиск" aria-label="Поиск" autocomplete="off" spellcheck="false"></div><ul class="cs-list" id="cs1x" role="listbox" tabindex="-1" aria-labelledby="cs1l"><li role="option" id="cs1o0" class="cs-opt" data-i="0" aria-selected="true"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="cs-t">Через 15 минут</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs1o1" class="cs-opt" data-i="1" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="cs-t">Через 30 минут</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs1o2" class="cs-opt" data-i="2" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="cs-t">Через час</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li></ul><p class="cs-empty" hidden="">Ничего не найдено</p></div></div>
       <button class="btn" id="go" type="button">Оформить заказ</button>
       <p class="msg" id="msg"></p>
     </aside>
+  </div>
+</div></section>
+
+<section class="band cake" id="tort"><div class="wrap">
+  <div>
+    <h2>Торт на заказ</h2>
+    <p style="font-size:18px;color:var(--mut);margin-top:14px">Соберите торт: вес, начинку и декор. Цена считается сразу, кондитер перезвонит и уточнит детали. Готовим за 2 дня.</p>
+    <form class="cb" id="cb" novalidate="">
+      <div><span class="lb">Вес</span><div class="rng"><input type="range" id="kg" min="1.5" max="4" step=".5" value="2" aria-label="Вес торта, кг"><output id="kgo" for="kg">2 кг</output></div></div>
+      <fieldset><legend>Начинка</legend><div class="opts" id="fill"><label><input type="radio" name="cf" value="0" checked=""><span><i style="--c:#5a2d1c"></i>Шоколад и вишня</span></label><label><input type="radio" name="cf" value="1"><span><i style="--c:#d8a14a"></i>Медовик</span></label><label><input type="radio" name="cf" value="2"><span><i style="--c:#e08a3c"></i>Морковный</span></label><label><input type="radio" name="cf" value="3"><span><i style="--c:#b3283a"></i>Красный бархат</span></label><label><input type="radio" name="cf" value="4"><span><i style="--c:#93b36a"></i>Фисташка и малина</span></label></div></fieldset>
+      <fieldset><legend>Декор</legend><div class="opts" id="dec"><label><input type="checkbox" name="cd" value="0" checked=""><span>Свежие ягоды +14 р.</span></label><label><input type="checkbox" name="cd" value="1"><span>Надпись +5 р.</span></label><label><input type="checkbox" name="cd" value="2"><span>Шоколадный декор +9 р.</span></label><label><input type="checkbox" name="cd" value="3"><span>Фигурки +18 р.</span></label></div></fieldset>
+      <div class="row2">
+        <label class="f" for="cdt" id="cs2l">Дата<select id="cdt" data-cs="" data-ic="calendar" class="cs-native" tabindex="-1" aria-hidden="true"><option>вт, 8.12</option><option>ср, 9.12</option><option>чт, 10.12</option><option>пт, 11.12</option><option>сб, 12.12</option><option>вс, 13.12</option><option>пн, 14.12</option><option>вт, 15.12</option><option>ср, 16.12</option><option>чт, 17.12</option></select><div class="cs" data-for="cdt"><button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="cs2x" aria-labelledby="cs2l"><span class="cs-bi"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span></span><span class="cs-val">вт, 8.12</span><svg class="cs-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cs-pop"><div class="cs-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input type="text" placeholder="Поиск" aria-label="Поиск" autocomplete="off" spellcheck="false"></div><ul class="cs-list" id="cs2x" role="listbox" tabindex="-1" aria-labelledby="cs2l"><li role="option" id="cs2o0" class="cs-opt" data-i="0" aria-selected="true"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span><span class="cs-t">вт, 8.12</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o1" class="cs-opt" data-i="1" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span><span class="cs-t">ср, 9.12</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o2" class="cs-opt" data-i="2" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span><span class="cs-t">чт, 10.12</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o3" class="cs-opt" data-i="3" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span><span class="cs-t">пт, 11.12</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o4" class="cs-opt" data-i="4" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span><span class="cs-t">сб, 12.12</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o5" class="cs-opt" data-i="5" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span><span class="cs-t">вс, 13.12</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o6" class="cs-opt" data-i="6" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span><span class="cs-t">пн, 14.12</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o7" class="cs-opt" data-i="7" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span><span class="cs-t">вт, 15.12</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o8" class="cs-opt" data-i="8" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span><span class="cs-t">ср, 16.12</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li><li role="option" id="cs2o9" class="cs-opt" data-i="9" aria-selected="false"><span class="cs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span><span class="cs-t">чт, 17.12</span><svg class="cs-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></li></ul><p class="cs-empty" hidden="">Ничего не найдено</p></div></div></label>
+        <label class="f" for="cph">Телефон<input id="cph" type="tel" required="" placeholder="+375 (00) 000-00-00" inputmode="tel"></label>
+      </div>
+      <label class="f" for="ctx">Надпись на торте<input id="ctx" type="text" maxlength="22" placeholder="Например: С днём рождения!"></label>
+      <button class="btn" type="submit">Заказать торт</button>
+    </form>
+  </div>
+  <div>
+    <div class="cvis"><svg viewBox="0 40 400 250" id="cv" role="img" aria-label="Предпросмотр торта"><ellipse cx="200" cy="270" rx="170" ry="16" fill="#2b170d" opacity=".2"></ellipse><rect x="40" y="258" width="320" height="12" rx="6" fill="#fff" stroke="#2b170d" stroke-width="3"></rect><rect x="75" y="200" width="250" height="62" rx="12" fill="#fffaf0" stroke="#2b170d" stroke-width="3"></rect><path d="M75 212q31.25 18 62.5 0t62.5 0t62.5 0t62.5 0v-4q0-8-8-8H83q-8 0-8 8z" fill="#5a2d1c" stroke="#2b170d" stroke-width="3"></path><rect x="75" y="250" width="250" height="6" fill="#5a2d1c" opacity=".35"></rect><circle cx="97" cy="194" r="9" fill="#d3263a" stroke="#2b170d" stroke-width="2.5"></circle><path d="M97 185l3-6" stroke="#3b7a2a" stroke-width="3"></path><circle cx="148.5" cy="194" r="9" fill="#d3263a" stroke="#2b170d" stroke-width="2.5"></circle><path d="M148.5 185l3-6" stroke="#3b7a2a" stroke-width="3"></path><circle cx="200" cy="194" r="9" fill="#d3263a" stroke="#2b170d" stroke-width="2.5"></circle><path d="M200 185l3-6" stroke="#3b7a2a" stroke-width="3"></path><circle cx="251.5" cy="194" r="9" fill="#d3263a" stroke="#2b170d" stroke-width="2.5"></circle><path d="M251.5 185l3-6" stroke="#3b7a2a" stroke-width="3"></path><circle cx="303" cy="194" r="9" fill="#d3263a" stroke="#2b170d" stroke-width="2.5"></circle><path d="M303 185l3-6" stroke="#3b7a2a" stroke-width="3"></path></svg></div>
+    <div class="ctot"><span>Стоимость торта</span><b id="ctot">98 р.</b></div>
   </div>
 </div></section>
 
@@ -202,7 +325,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <li><b>3 дня</b>на слоёное тесто для круассана</li>
     <li><b>16 мест</b>в зале и 4 столика на летней террасе</li>
     <li><b>Wi-Fi</b>и розетки у каждого столика</li>
-    <li><b>Торты</b>на заказ от 1,5 кг за 2 дня</li>
+    <li><b>Торты</b>на заказ от 1,5 кг за 2 дня, <a href="#tort" style="color:var(--tom);font-weight:700">собрать свой</a></li>
   </ul>
 </div></section>
 
@@ -220,9 +343,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <script>
 {
 const menu={
- 'Кофе':[['Капучино','Двойной эспрессо и бархатное молоко, 300 мл',6.5,'cup'],['Флэт уайт','Больше кофе, меньше пены, 200 мл',6.9,'cup'],['Раф с корицей','Наш фирменный, сливки и пряная корица',8.2,'cup'],['Фильтр-кофе','Эфиопия, ягодный и чайный, 250 мл',5.5,'cup']],
- 'Выпечка':[['Круассан','Сливочное масло 82%, трёхдневное тесто',4.2,'cro'],['Синнабон','Булочка с корицей и сливочным кремом',5.8,'bun'],['Хлеб на закваске','Пшенично-ржаной, 600 г',7.5,'loaf'],['Пирог с вишней','Кусок, подаём тёплым',6.4,'bun']],
- 'Завтраки':[['Сырники','Со сметаной и ягодным соусом',11.5,'plate'],['Яйцо бенедикт','На бриоши, с голландским соусом',14.9,'plate'],['Каша дня','Овсяная на молоке с бананом и орехами',8.9,'plate']]
+ 'Кофе':[['Капучино','Двойной эспрессо и бархатное молоко, 300 мл',6.5,'cup','хит'],['Флэт уайт','Больше кофе, меньше пены, 200 мл',6.9,'cup'],['Раф с корицей','Наш фирменный, сливки и пряная корица',8.2,'cup','хит'],['Фильтр-кофе','Эфиопия, ягодный и чайный, 250 мл',5.5,'cup','новинка постное']],
+ 'Выпечка':[['Круассан','Сливочное масло 82%, трёхдневное тесто',4.2,'cro','хит'],['Синнабон','Булочка с корицей и сливочным кремом',5.8,'bun'],['Хлеб на закваске','Пшенично-ржаной, 600 г',7.5,'loaf','постное'],['Пирог с вишней','Кусок, подаём тёплым',6.4,'bun','новинка']],
+ 'Завтраки':[['Сырники','Со сметаной и ягодным соусом',11.5,'plate','хит'],['Яйцо бенедикт','На бриоши, с голландским соусом',14.9,'plate'],['Каша дня','Овсяная на молоке с бананом и орехами',8.9,'plate','новинка']]
 };
 const pics={cup:'<rect width="250" height="130" fill="#ffcf4a"/><ellipse cx="125" cy="112" rx="60" ry="8" fill="#2b170d" opacity=".25"/><path d="M90 50h70l-6 54q-1 8-9 8h-40q-8 0-9-8z" fill="#fff" stroke="#2b170d" stroke-width="3"/><path d="M160 62q22 0 18 18t-22 14" stroke="#2b170d" stroke-width="5" fill="none"/><ellipse cx="125" cy="50" rx="35" ry="6" fill="#7a4524" stroke="#2b170d" stroke-width="3"/>',cro:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 78) scale(1.4)"><use href="#cro"/></g>',bun:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 72) scale(1.5)"><use href="#bun"/></g>',loaf:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 70)"><use href="#loaf"/></g>',plate:'<rect width="250" height="130" fill="#ffcf4a"/><ellipse cx="125" cy="70" rx="80" ry="34" fill="#fff" stroke="#2b170d" stroke-width="3"/><ellipse cx="110" cy="66" rx="22" ry="12" fill="#e9b05a"/><ellipse cx="140" cy="70" rx="22" ry="12" fill="#e9b05a"/><circle cx="160" cy="60" r="8" fill="#e5452e"/>'};
 const fmt=n=>n.toFixed(2).replace('.',',')+' р.';
@@ -231,15 +354,47 @@ const cart={'Капучино':2,'Раф с корицей':2,'Круассан'
 const tabs=document.getElementById('tabs'),items=document.getElementById('items');
 let cur='Выпечка';
 const drawTabs=()=>{tabs.innerHTML=Object.keys(menu).map(k=>`<button role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('')};
-const drawItems=()=>{items.innerHTML=menu[cur].map(i=>`<article class="it"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pics[i[3]]}</svg><div class="b"><h3>${i[0]}</h3><p>${i[1]}</p><div class="r"><span class="pr">${fmt(i[2])}</span><button class="add" data-a="${i[0]}" aria-label="Добавить ${i[0]}">+</button></div></div></article>`).join('')};
-const drawCart=()=>{const ks=Object.keys(cart).filter(k=>cart[k]>0);document.getElementById('cl').innerHTML=ks.length?'<ul>'+ks.map(k=>`<li><span>${k}</span><span class="q"><button data-m="${k}" aria-label="Убрать">−</button>${cart[k]}<button data-p="${k}" aria-label="Добавить">+</button></span><b>${fmt(all[k][2]*cart[k])}</b></li>`).join('')+'</ul>':'<p class="empty">Пока пусто. Добавьте что-нибудь из меню.</p>';const cof=menu['Кофе'].map(i=>i[0]),nc=cof.reduce((a,k)=>a+(cart[k]||0),0),cheap=Math.min(...cof.filter(k=>cart[k]>0).map(k=>all[k][2]),99),gift=Math.floor(nc/6)*(nc>=6?cheap:0);
+let tag='';
+const nut={cup:['120 ккал','6 г','5 г','10 г'],cro:['310 ккал','6 г','18 г','32 г'],bun:['380 ккал','7 г','14 г','56 г'],loaf:['240 ккал','8 г','1 г','48 г'],plate:['420 ккал','22 г','18 г','40 г']};
+const drawItems=()=>{let list=tag?Object.values(menu).flat().filter(i=>(i[4]||'').includes(tag)):menu[cur];items.innerHTML=list.length?list.map(i=>`<article class="it">${i[4]?`<span class="tag${/новинка/.test(i[4])&&!/хит/.test(i[4])?' n':''}">${/хит/.test(i[4])?'Хит':/новинка/.test(i[4])?'Новинка':'Постное'}</span>`:''}<button type="button" class="open" data-o="${i[0]}" aria-label="Подробнее: ${i[0]}"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pics[i[3]]}</svg></button><div class="b"><h3>${i[0]}</h3><p>${i[1]}</p><div class="r"><span class="pr">${fmt(i[2])}</span><button class="add" data-a="${i[0]}" aria-label="Добавить ${i[0]}">+</button></div></div></article>`).join(''):'<p class="nores">Ничего не нашлось.</p>'};
+document.getElementById('fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;document.querySelectorAll('#fl button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));tabs.style.opacity=tag?'.45':'';drawItems()});
+items.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(!o)return;const it=all[o.dataset.o],isCup=it[3]==='cup';let q=1,k=1;
+  const m=kit.modal(`<div class="pm"><svg viewBox="0 0 250 130" aria-hidden="true">${pics[it[3]]}</svg><div class="in"><h3>${it[0]}</h3><p>${it[1]}</p><div class="kb">${nut[it[3]].map((v,i)=>`<div><b>${v.split(' ')[0]}</b>${['ккал','белки','жиры','углеводы'][i]}</div>`).join('')}</div>${isCup?'<div class="sz" role="radiogroup" aria-label="Объём"><label><input type="radio" name="sz" value="1" checked><span>S</span></label><label><input type="radio" name="sz" value="1.2"><span>M +20%</span></label><label><input type="radio" name="sz" value="1.4"><span>L +40%</span></label></div>':''}<div class="ft"><div class="st"><button type="button" data-d="-1" aria-label="Меньше">−</button><output>1</output><button type="button" data-d="1" aria-label="Больше">+</button></div><button class="btn" type="button" data-add>Добавить · <span>${fmt(it[2])}</span></button></div></div></div>`);
+  const up=()=>{m.querySelector('output').textContent=q;m.querySelector('[data-add] span').textContent=fmt(it[2]*k*q)};
+  m.addEventListener('change',e=>{if(e.target.name==='sz'){k=+e.target.value;up()}});
+  m.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){q=Math.max(1,Math.min(20,q+ +d.dataset.d));up()}if(e.target.closest('[data-add]')){const name=k>1?`${it[0]} ${k>1.3?'L':'M'}`:it[0];if(!all[name])all[name]=[name,it[1],Math.round(it[2]*k*10)/10,it[3],it[4]];cart[name]=(cart[name]||0)+q;drawCart();m.close();kit.toast('Добавлено в заказ',`${name} × ${q}`,2400)}})});
+const drawCart=()=>{const ks=Object.keys(cart).filter(k=>cart[k]>0);document.getElementById('cl').innerHTML=ks.length?'<ul>'+ks.map(k=>`<li><span>${k}</span><span class="q"><button data-m="${k}" aria-label="Убрать">−</button>${cart[k]}<button data-p="${k}" aria-label="Добавить">+</button></span><b>${fmt(all[k][2]*cart[k])}</b></li>`).join('')+'</ul>':'<p class="empty">Пока пусто. Добавьте что-нибудь из меню.</p>';const cof=Object.keys(all).filter(k=>all[k][3]==='cup'),nc=cof.reduce((a,k)=>a+(cart[k]||0),0),cheap=Math.min(...cof.filter(k=>cart[k]>0).map(k=>all[k][2]),99),gift=Math.floor(nc/6)*(nc>=6?cheap:0);
  const st=nc%6===0&&nc>0?6:nc%6;document.getElementById('stamps').innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<st?'on':''}${i===5?' gift':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"/></svg></i>`).join('');
  document.getElementById('sth').textContent=nc>=6?`Шестой кофе за наш счёт: −${fmt(gift)}`:`Ещё ${6-nc} кофе, и следующий в подарок`;
  document.getElementById('sum').textContent=fmt(ks.reduce((s,k)=>s+all[k][2]*cart[k],0)-gift)};
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;drawTabs();drawItems()});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;tag='';tabs.style.opacity='';document.querySelectorAll('#fl button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===0)));drawTabs();drawItems()});
 items.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;cart[b.dataset.a]=(cart[b.dataset.a]||0)+1;drawCart()});
 document.getElementById('cl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.p||b.dataset.m;cart[k]+=b.dataset.p?1:-1;drawCart()});
-document.getElementById('go').addEventListener('click',()=>{const m=document.getElementById('msg');const n=Object.values(cart).reduce((a,b)=>a+b,0);m.textContent=n?`Заказ на ${document.getElementById('sum').textContent} готов к отправке. Это демо-сайт, заказ никуда не ушёл.`:'Добавьте хотя бы одну позицию.'});
+document.getElementById('go').addEventListener('click',()=>{const m=document.getElementById('msg');const n=Object.values(cart).reduce((a,b)=>a+b,0);if(!n){m.textContent='Добавьте хотя бы одну позицию.';return}m.textContent='';
+  const md=kit.modal(`<form class="co" novalidate><h3>Оформление заказа</h3><p style="margin:0;color:var(--mut)">Заберёте: ${document.getElementById('when').value.toLowerCase()}, ул. Сдобная, 7</p><label for="oname">Имя<input id="oname" required autocomplete="name"></label><label for="ophone">Телефон<input id="ophone" type="tel" required autocomplete="tel" placeholder="+375 (00) 000-00-00"></label><div class="sumr"><span>К оплате при получении</span><span>${document.getElementById('sum').textContent}</span></div><button class="btn" type="submit">Подтвердить заказ</button></form>`);
+  kit.init();const fm=md.querySelector('form');fm.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(fm))return;const no=100+Math.floor(Math.random()*899);md.close();kit.toast('Заказ №'+no+' принят','Соберём к выбранному времени. Это демо, заказ никуда не отправлен.',6000);Object.keys(cart).forEach(k=>cart[k]=0);drawCart()})});
+/* торт на заказ */
+const fills=[['Шоколад и вишня',42,'#5a2d1c'],['Медовик',36,'#d8a14a'],['Морковный',38,'#e08a3c'],['Красный бархат',44,'#b3283a'],['Фисташка и малина',48,'#93b36a']];
+const decs=[['Свежие ягоды',14],['Надпись',5],['Шоколадный декор',9],['Фигурки',18]];
+document.getElementById('fill').innerHTML=fills.map((f,i)=>`<label><input type="radio" name="cf" value="${i}" ${i===0?'checked':''}><span><i style="--c:${f[2]}"></i>${f[0]}</span></label>`).join('');
+document.getElementById('dec').innerHTML=decs.map((d,i)=>`<label><input type="checkbox" name="cd" value="${i}" ${i===0?'checked':''}><span>${d[0]} +${d[1]} р.</span></label>`).join('');
+const cdt=document.getElementById('cdt'),wdn=['вс','пн','вт','ср','чт','пт','сб'];
+cdt.innerHTML=Array.from({length:10},(_,i)=>{const d=new Date();d.setDate(d.getDate()+2+i);return `<option>${wdn[d.getDay()]}, ${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}</option>`}).join('');
+const cbf=document.getElementById('cb'),ctx=document.getElementById('ctx');
+const drawCake=()=>{const kg=+document.getElementById('kg').value,fi=+cbf.querySelector('[name=cf]:checked').value,ds=[...cbf.querySelectorAll('[name=cd]:checked')].map(x=>+x.value);
+  if(ctx.value.trim()&&!ds.includes(1)){cbf.querySelector('[name=cd][value="1"]').checked=true;ds.push(1)}
+  document.getElementById('kgo').textContent=String(kg).replace('.',',')+' кг';
+  const tot=Math.round(kg*fills[fi][1]+ds.reduce((a,i)=>a+decs[i][1],0));document.getElementById('ctot').textContent=tot+' р.';
+  const tiers=kg>=3.5?3:kg>=2.5?2:1,c=fills[fi][2];let y=262,w=250,svg='<ellipse cx="200" cy="270" rx="170" ry="16" fill="#2b170d" opacity=".2"/><rect x="40" y="258" width="320" height="12" rx="6" fill="#fff" stroke="#2b170d" stroke-width="3"/>';
+  for(let t=0;t<tiers;t++){const h=62-t*6;y-=h;svg+=`<rect x="${200-w/2}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fffaf0" stroke="#2b170d" stroke-width="3"/><path d="M${200-w/2} ${y+12}q${w/8} 18 ${w/4} 0t${w/4} 0t${w/4} 0t${w/4} 0v-4q0-8-8-8H${200-w/2+8}q-8 0-8 8z" fill="${c}" stroke="#2b170d" stroke-width="3"/><rect x="${200-w/2}" y="${y+h-12}" width="${w}" height="6" fill="${c}" opacity=".35"/>`;w-=70}
+  const topY=y,topW=w+70;
+  if(ds.includes(0))for(let i=0;i<5;i++)svg+=`<circle cx="${200-topW/2+22+i*(topW-44)/4}" cy="${topY-6}" r="9" fill="#d3263a" stroke="#2b170d" stroke-width="2.5"/><path d="M${200-topW/2+22+i*(topW-44)/4} ${topY-15}l3-6" stroke="#3b7a2a" stroke-width="3"/>`;
+  if(ds.includes(2))for(let i=0;i<3;i++)svg+=`<path d="M${200-topW/2+40+i*(topW-80)/2} ${topY-2}l10-26 10 26z" fill="#4a2918" stroke="#2b170d" stroke-width="2.5"/>`;
+  if(ds.includes(3))svg+=`<g transform="translate(${200+topW/2-40} ${topY-40})"><circle cx="0" cy="0" r="14" fill="#ffcf4a" stroke="#2b170d" stroke-width="3"/><rect x="-10" y="12" width="20" height="24" rx="6" fill="#e5452e" stroke="#2b170d" stroke-width="3"/><circle cx="-4" cy="-2" r="2" fill="#2b170d"/><circle cx="5" cy="-2" r="2" fill="#2b170d"/></g>`;
+  const txt=ctx.value.trim();if(ds.includes(1))svg+=`<text x="200" y="${262-31}" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="${txt.length>14?11:14}" font-weight="700" fill="#2b170d">${(txt||'С праздником!').replace(/[<>&]/g,'')}</text>`;
+  document.getElementById('cv').innerHTML=svg};
+cbf.addEventListener('input',drawCake);cbf.addEventListener('change',drawCake);drawCake();
+cbf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(cbf))return;kit.toast('Заявка на торт принята',`${document.getElementById('kgo').textContent}, ${fills[+cbf.querySelector('[name=cf]:checked').value][0].toLowerCase()}, к ${cdt.value}. Кондитер перезвонит. Это демо.`,6000)});
 drawTabs();drawItems();drawCart();
 const r1=document.getElementById('row1'),r2=document.getElementById('row2');
 let s1='';for(let i=0;i<9;i++)s1+=`<use href="#${i%2?'bun':'cro'}" x="${150+i*92}" y="${210+(i%2?6:0)}"/>`;r1.innerHTML=s1;
@@ -279,53 +434,125 @@ const CHK=`<svg class="cs-chk" viewBox="0 0 24 24" ${P} stroke-width="2.4"><path
 const CAR=`<svg class="cs-car" viewBox="0 0 24 24" ${P} stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>`;
 const icon=k=>{if(!k)return'';if(k.startsWith('letter:'))return`<span class="cs-ic"><b>${k.slice(7).replace(/[<>&"]/g,'')}</b></span>`;return I[k]?`<span class="cs-ic">${I[k]}</span>`:''};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let uid=0;const all=[];
+let uid=0;const all=[];const bound=new WeakSet();
+const norm=t=>t.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
 function enhance(sel){
   sel.parentNode.querySelectorAll(':scope > .cs[data-for="'+sel.id+'"]').forEach(n=>n.remove());
   const id='cs'+(++uid);
+  /* нативный список только хранит значение: его нельзя ни сфокусировать, ни открыть */
   sel.classList.add('cs-native');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
   const w=document.createElement('div');w.className='cs';w.dataset.for=sel.id||'';
   const lab=sel.closest('label')||(sel.id&&document.querySelector('label[for="'+sel.id+'"]'));let lid='';
   if(lab){if(!lab.id)lab.id=id+'l';lid=lab.id}
-  w.innerHTML=`<button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}l" ${lid?`aria-labelledby="${lid}"`:''}><span class="cs-bi"></span><span class="cs-val"></span>${CAR}</button><ul class="cs-list" id="${id}l" role="listbox" tabindex="-1" ${lid?`aria-labelledby="${lid}"`:''}></ul>`;
+  const many=sel.options.length>12||sel.hasAttribute('data-cs-search');
+  w.innerHTML=`<button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}x" ${lid?`aria-labelledby="${lid}"`:''}><span class="cs-bi"></span><span class="cs-val"></span>${CAR}</button><div class="cs-pop">${'<div class="cs-q"><svg viewBox="0 0 24 24" '+P+'><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="text" placeholder="Поиск" aria-label="Поиск" autocomplete="off" spellcheck="false"></div>'}<ul class="cs-list" id="${id}x" role="listbox" tabindex="-1" ${lid?`aria-labelledby="${lid}"`:''}></ul><p class="cs-empty" hidden>Ничего не найдено</p></div>`;
   sel.after(w);
-  const btn=w.querySelector('.cs-btn'),list=w.querySelector('.cs-list');
-  let act=-1,typed='',tt=0;
+  const btn=w.querySelector('.cs-btn'),list=w.querySelector('.cs-list'),q=w.querySelector('.cs-q input'),empty=w.querySelector('.cs-empty');
+  let act=-1,typed='',tt=0,filter='';
+  const setMany=()=>{const m=sel.options.length>12||sel.hasAttribute('data-cs-search');w.classList.toggle('has-q',m);return m};
   const opts=()=>[...sel.options];
+  const vis=()=>[...list.children].filter(li=>!li.hidden);
   const render=()=>{
-    const o=opts(),si=sel.selectedIndex;
-    list.innerHTML=o.map((op,i)=>`<li role="option" id="${id}o${i}" class="cs-opt" data-i="${i}" aria-selected="${i===si}" ${op.disabled?'aria-disabled="true"':''}>${icon(op.dataset.ic||sel.dataset.ic)}<span class="cs-t">${esc(op.textContent)}</span>${CHK}</li>`).join('');
+    setMany();
+    const o=opts(),si=sel.selectedIndex,f=norm(filter);
+    let html='',grp=null;
+    o.forEach((op,i)=>{
+      const g=op.parentNode.tagName==='OPTGROUP'?op.parentNode.label:null;
+      if(g!==grp&&g&&!f){html+=`<li class="cs-grp" role="presentation">${esc(g)}</li>`}grp=g;
+      const hide=f&&!norm(op.textContent).includes(f);
+      html+=`<li role="option" id="${id}o${i}" class="cs-opt" data-i="${i}" aria-selected="${i===si}" ${op.disabled?'aria-disabled="true"':''} ${hide?'hidden':''}>${icon(op.dataset.ic||sel.dataset.ic)}<span class="cs-t">${esc(op.textContent)}</span>${CHK}</li>`;
+    });
+    list.innerHTML=html;empty.hidden=!f||vis().some(li=>li.classList.contains('cs-opt'));
     const cur=o[si];
     btn.querySelector('.cs-val').textContent=cur?cur.textContent:'';
     btn.querySelector('.cs-bi').innerHTML=cur?icon(cur.dataset.ic||sel.dataset.ic):'';
   };
-  const setAct=i=>{const li=list.children;if(act>=0&&li[act])li[act].classList.remove('act');act=i;if(i>=0&&li[i]){li[i].classList.add('act');list.setAttribute('aria-activedescendant',li[i].id);li[i].scrollIntoView({block:'nearest'})}};
-  const open=()=>{if(w.classList.contains('open'))return;all.forEach(c=>c!==close&&c());render();const r=btn.getBoundingClientRect();w.classList.toggle('up',innerHeight-r.bottom<Math.min(330,list.scrollHeight+20)&&r.top>innerHeight-r.bottom);w.classList.add('open');btn.setAttribute('aria-expanded','true');setAct(Math.max(0,sel.selectedIndex));list.focus({preventScroll:true})};
+  const opEls=()=>vis().filter(li=>li.classList.contains('cs-opt')&&li.getAttribute('aria-disabled')!=='true');
+  const setAct=i=>{list.querySelectorAll('.act').forEach(l=>l.classList.remove('act'));act=i;const li=list.querySelector(`[data-i="${i}"]`);if(i>=0&&li){li.classList.add('act');list.setAttribute('aria-activedescendant',li.id);li.scrollIntoView({block:'nearest'})}else list.removeAttribute('aria-activedescendant')};
+  const open=()=>{if(w.classList.contains('open'))return;all.forEach(c=>c!==close&&c());filter='';if(q)q.value='';render();const r=btn.getBoundingClientRect();const need=Math.min(380,list.scrollHeight+(w.classList.contains('has-q')?70:20));w.classList.toggle('up',innerHeight-r.bottom<need&&r.top>innerHeight-r.bottom);w.classList.remove('rt');w.classList.add('open');{const pr=w.querySelector('.cs-pop').getBoundingClientRect();if(pr.right>innerWidth-8)w.classList.add('rt')}btn.setAttribute('aria-expanded','true');setAct(Math.max(0,sel.selectedIndex));
+    if(w.classList.contains('has-q')&&!matchMedia('(pointer:coarse)').matches)q.focus({preventScroll:true});else list.focus({preventScroll:true})};
   const close=(focus)=>{if(!w.classList.contains('open'))return;w.classList.remove('open');btn.setAttribute('aria-expanded','false');setAct(-1);if(focus)btn.focus({preventScroll:true})};
   all.push(close);
   const pick=i=>{const o=opts()[i];if(!o||o.disabled)return;if(sel.selectedIndex!==i){sel.selectedIndex=i;sel.dispatchEvent(new Event('change',{bubbles:true}))}render();close(true)};
-  const move=(d)=>{const o=opts();let i=act;for(let k=0;k<o.length;k++){i=(i+d+o.length)%o.length;if(!o[i].disabled)break}setAct(i)};
-  btn.addEventListener('click',()=>w.classList.contains('open')?close(true):open());
-  btn.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){e.preventDefault();open()}});
-  list.addEventListener('keydown',e=>{const o=opts();
+  const move=(d)=>{const els=opEls();if(!els.length)return;let k=els.findIndex(li=>+li.dataset.i===act);k=k<0?(d>0?0:els.length-1):(k+d+els.length)%els.length;setAct(+els[k].dataset.i)};
+  const keys=e=>{const els=opEls();
     if(e.key==='ArrowDown'){e.preventDefault();move(1)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}
-    else if(e.key==='Home'){e.preventDefault();setAct(0)}else if(e.key==='End'){e.preventDefault();setAct(o.length-1)}
-    else if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(act)}
+    else if(e.key==='Home'&&e.target===list){e.preventDefault();els[0]&&setAct(+els[0].dataset.i)}else if(e.key==='End'&&e.target===list){e.preventDefault();els.length&&setAct(+els[els.length-1].dataset.i)}
+    else if(e.key==='Enter'||(e.key===' '&&e.target===list)){e.preventDefault();if(act>=0&&opEls().some(li=>+li.dataset.i===act))pick(act)}
     else if(e.key==='Escape'){e.preventDefault();close(true)}
     else if(e.key==='Tab'){close(false)}
-    else if(e.key.length===1){clearTimeout(tt);typed+=e.key.toLowerCase();tt=setTimeout(()=>typed='',600);const i=o.findIndex(x=>!x.disabled&&x.textContent.toLowerCase().startsWith(typed));if(i>=0)setAct(i)}});
-  list.addEventListener('click',e=>{const li=e.target.closest('.cs-opt');if(li)pick(+li.dataset.i)});
+    else if(e.target===list&&e.key.length===1){clearTimeout(tt);typed+=e.key.toLowerCase();tt=setTimeout(()=>typed='',600);const o=opts();const i=o.findIndex(x=>!x.disabled&&x.textContent.toLowerCase().startsWith(typed));if(i>=0)setAct(i)}};
+  btn.addEventListener('click',()=>w.classList.contains('open')?close(true):open());
+  btn.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){e.preventDefault();open()}});
+  list.addEventListener('keydown',keys);
+  if(q){q.addEventListener('keydown',keys);q.addEventListener('input',()=>{filter=q.value;render();const els=opEls();setAct(els.length?+els[0].dataset.i:-1)})}
+  /* выбор мышью: не отдаём фокус и не даём <label> «нажать» на скрытый нативный список */
+  list.addEventListener('mousedown',e=>e.preventDefault());
+  list.addEventListener('click',e=>{e.preventDefault();const li=e.target.closest('.cs-opt');if(li)pick(+li.dataset.i)});
   list.addEventListener('pointermove',e=>{const li=e.target.closest('.cs-opt');if(li&&+li.dataset.i!==act)setAct(+li.dataset.i)});
+  w.addEventListener('click',e=>{if(e.target!==q)e.preventDefault()});
+  if(lab&&!bound.has(lab)){bound.add(lab);lab.addEventListener('click',e=>{const own=lab.querySelector('.cs');if(own&&own.contains(e.target))return;e.preventDefault();const b=lab.querySelector('.cs-btn');if(b)b.focus()})}
   document.addEventListener('pointerdown',e=>{if(!w.contains(e.target))close(false)});
   sel.addEventListener('change',render);
   sel.addEventListener('focus',()=>btn.focus());
-  new MutationObserver(render).observe(sel,{childList:true,subtree:true,attributes:true});
+  new MutationObserver(()=>{if(!w.classList.contains('open'))render()}).observe(sel,{childList:true,subtree:true,attributes:true,attributeFilter:['selected','disabled','label']});
   const f=sel.form;if(f)f.addEventListener('reset',()=>setTimeout(render));
   sel.csRefresh=render;
   render();
 }
 window.csEnhance=(root=document)=>root.querySelectorAll('select[data-cs]').forEach(enhance);
 window.csEnhance();
+})();
+</script>
+<script id="kit-js">
+/* Общий набор для демо-сайтов. Ставится сборкой после кастомных списков. */
+(()=>{
+const kit=window.kit={};
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+/* уведомления */
+let box;
+kit.toast=(title,text='',ms=4200)=>{if(!box){box=document.createElement('div');box.className='kit-toasts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
+  const t=document.createElement('div');t.className='kit-toast';t.innerHTML=`<i>${CHK}</i><div><b></b><span></span></div>`;t.querySelector('b').textContent=title;t.querySelector('span').textContent=text;box.appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320)},ms)};
+/* модальное окно */
+let lastFocus=null;
+kit.modal=(html,cls='')=>{const m=document.createElement('div');m.className='kit-modal '+cls;m.innerHTML=`<div role="dialog" aria-modal="true"><button class="kit-x" type="button" aria-label="Закрыть">${X}</button>${html}</div>`;document.body.appendChild(m);lastFocus=document.activeElement;document.body.classList.add('kit-lock');
+  const close=()=>{m.classList.remove('on');document.body.classList.remove('kit-lock');setTimeout(()=>m.remove(),260);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true});removeEventListener('keydown',esc)};
+  const esc=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc);
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.kit-x'))close()});
+  requestAnimationFrame(()=>{m.classList.add('on');m.querySelector('.kit-x').focus({preventScroll:true})});
+  m.close=close;return m};
+/* маска телефона +375 (XX) XXX-XX-XX */
+const fmt=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('375'))d=d.slice(3);else if(d.startsWith('80'))d=d.slice(2);d=d.slice(0,9);let s='+375';if(d.length)s+=' ('+d.slice(0,2);if(d.length>=2)s+=')';if(d.length>2)s+=' '+d.slice(2,5);if(d.length>5)s+='-'+d.slice(5,7);if(d.length>7)s+='-'+d.slice(7,9);return s};
+kit.phoneOk=v=>v.replace(/\D/g,'').replace(/^375/,'').length===9;
+const masked=new WeakSet();
+const mask=i=>{if(masked.has(i))return;masked.add(i);i.inputMode='tel';
+  i.addEventListener('focus',()=>{if(!i.value)i.value='+375 ('});
+  i.addEventListener('blur',()=>{if(i.value.replace(/\D/g,'').length<=3)i.value=''});
+  i.addEventListener('input',()=>{const end=i.selectionStart===i.value.length;i.value=fmt(i.value);if(end)i.setSelectionRange(i.value.length,i.value.length)})};
+/* проверка форм: показывает подсказку у поля */
+kit.check=form=>{let first=null;form.querySelectorAll('.kit-err').forEach(e=>e.remove());
+  form.querySelectorAll('input,textarea').forEach(el=>{el.removeAttribute('aria-invalid');if(el.disabled||el.type==='radio'||el.type==='checkbox'||el.type==='hidden')return;let msg='';
+    if(el.required&&!el.value.trim())msg=el.dataset.err||'Заполните это поле';
+    else if(el.type==='tel'&&el.value.trim()&&!kit.phoneOk(el.value))msg='Номер должен быть в формате +375 (XX) XXX-XX-XX';
+    if(msg){el.setAttribute('aria-invalid','true');const e=document.createElement('span');e.className='kit-err';e.textContent=msg;e.id=(el.id||'f')+'-err';el.setAttribute('aria-describedby',e.id);(el.closest('label')||el).after(e);first=first||el}});
+  if(first)first.focus();return!first};
+document.addEventListener('input',e=>{const el=e.target;if(el.getAttribute&&el.getAttribute('aria-invalid')==='true'&&el.value.trim()){el.removeAttribute('aria-invalid');const n=document.getElementById((el.id||'f')+'-err');if(n)n.remove()}});
+/* меню на телефоне */
+const burger=()=>{const nav=document.querySelector('nav'),links=nav&&nav.querySelector('.links');if(!links)return;nav.querySelectorAll('.kit-burger').forEach(n=>n.remove());nav.classList.remove('kit-open');
+  const b=document.createElement('button');b.type='button';b.className='kit-burger';b.setAttribute('aria-label','Меню');b.setAttribute('aria-expanded','false');b.innerHTML='<span></span>';
+  links.id=links.id||'kit-links';b.setAttribute('aria-controls',links.id);nav.querySelector('.wrap').appendChild(b);
+  const bg=getComputedStyle(nav).backgroundColor;nav.style.setProperty('--kit-navbg',bg&&bg!=='rgba(0, 0, 0, 0)'?bg:'#fff');
+  const set=o=>{nav.classList.toggle('kit-open',o);b.setAttribute('aria-expanded',String(o))};
+  b.addEventListener('click',()=>set(!nav.classList.contains('kit-open')));
+  links.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target))set(false)})};
+document.querySelectorAll('#kit-dyn').forEach(n=>n.remove());const st=document.createElement('style');st.id='kit-dyn';st.textContent=`@media(max-width:900px){nav .kit-burger{display:grid}nav.kit-open .links{display:flex!important;flex-direction:column;gap:0!important;position:absolute;left:0;right:0;top:100%;margin:0!important;padding:8px max(5vw,16px) 16px;background:var(--kit-navbg,#fff);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);border-bottom:1px solid rgba(127,127,127,.2)}nav.kit-open .links a{padding:13px 0;border-bottom:1px solid rgba(127,127,127,.18);font-size:17px}nav.kit-open .links a:last-child{border-bottom:0}nav .wrap{flex-wrap:nowrap!important}nav .wrap>.btn{padding:0 16px;min-height:44px;font-size:15px;margin-left:auto;white-space:nowrap}nav .wrap>.btn~.kit-burger{margin-left:2px}nav .logo{white-space:nowrap}}@media(max-width:560px){nav .wrap>.tel{display:none}}`;
+document.head.appendChild(st);
+const init=()=>{burger();document.querySelectorAll('input[type=tel]').forEach(mask)};
+init();kit.init=init;
 })();
 </script>
 
