@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автосервис «Гараж 17»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Exo+2:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, честно и по делу
+   IDEA табличка над боксом и заказ-наряд мастера
+   PICTURE бокс с машиной на подъёмнике, инструмент на стене, номер 17 на воротах
+   COLOUR графит #1d2125, белый, сигнальный красный #e2262b, сталь #c9d0d6
+   TYPE Russo One + Exo 2
+   LAYOUT экран 1: графитовая полоса, заголовок и калькулятор-приманка слева, бокс справа; телефон стопкой */
+:root{color-scheme:light;--g:#1d2125;--g2:#2b3137;--red:#e2262b;--st:#c9d0d6;--pale:#f1f3f5;--mut:#5b646d;--line:#dde2e6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--g);font:16px/1.6 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Russo One",system-ui,sans-serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,44px)}
+h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.demo{background:#000;color:#c9d0d6;font-size:13px;text-align:center;padding:7px 16px}
+.demo a{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;border-bottom:4px solid var(--red)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Russo One",sans-serif;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{font-style:normal;background:var(--red);padding:2px 8px;border-radius:4px}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--st);font-weight:500}
+.links a:hover{color:#fff}
+.tel{font-weight:700;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;background:var(--red);color:#fff;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer}
+.btn:hover{background:#c41b20}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #fff}
+:focus-visible{outline:3px solid #ffb02e;outline-offset:2px}
+.hero{background:var(--g);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.hero h1{font-size:clamp(36px,5vw,62px)}
+.hero p{font-size:18px;color:var(--st);margin:18px 0 26px;max-width:32em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;padding:0;list-style:none}
+.badges li{background:var(--g2);border-radius:8px;padding:8px 14px;font-size:15px}
+.bay{width:100%;height:auto;border-radius:14px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:36px}
+.s{border:2px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.s svg{width:44px;height:44px}
+.s p{margin:0;color:var(--mut);flex:1}
+.s b{font-size:18px;white-space:nowrap}
+.calc{background:var(--pale)}
+.cwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:700;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label,.chk label{cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#fff;border:2px solid var(--line);font-weight:500}
+.seg input:checked+span{border-color:var(--g);background:var(--g);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #ffb02e}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+.chk label{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:8px;padding:10px 14px;min-height:48px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.chk label span{flex:1}
+.chk label b{white-space:nowrap;color:var(--mut);font-weight:500}
+.order{background:#fff;border-radius:14px;border-top:8px solid var(--red);padding:24px;position:sticky;top:90px;box-shadow:0 1px 0 var(--line)}
+.order h3{margin-bottom:8px}
+.order ul{list-style:none;padding:0;margin:0 0 12px}
+.order li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.order li b{white-space:nowrap}
+.big{font-family:"Russo One",sans-serif;font-size:clamp(34px,4vw,46px);color:var(--red);white-space:nowrap}
+.meta{color:var(--mut);font-size:14px;margin:4px 0 16px}
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
+.why ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.why li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.why li svg{width:52px;height:52px}
+.why li b{display:block;font-size:18px}
+.why li span{color:var(--mut)}
+.book{background:var(--g);color:#fff}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.book p{color:var(--st)}
+.book dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin:24px 0 0}
+.book dt{color:var(--st)}
+.book dd{margin:0;font-weight:700}
+form{display:grid;gap:14px;background:var(--g2);border-radius:14px;padding:clamp(20px,3vw,32px)}
+form label{display:grid;gap:6px;font-weight:500}
+input[type=text],input[type=tel],select{font:inherit;font-size:16px;min-height:48px;border-radius:8px;border:0;padding:0 14px;width:100%}
+.ok{color:#ffd27a;min-height:1.2em;margin:0}
+footer{background:#000;color:var(--st);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px max(5vw,16px)}
+@media(max-width:900px){.hero .wrap,.cwrap,.why .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}.order{position:static}.links{display:none}}
+@media(prefers-reduced-motion:no-preference){.lamp{animation:blink 2.4s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Автосервис «Гараж 17» вымышлен, цены примерные. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Гараж <i>17</i></a>
+  <div class="links"><a href="#uslugi">Услуги</a><a href="#kalkulyator">Калькулятор</a><a href="#zapis">Запись</a></div>
+  <span class="tel">+375 (29) 555-17-17</span>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Ремонт и обслуживание авто в&nbsp;Бресте без&nbsp;сюрпризов в&nbsp;чеке</h1>
+    <p>Называем цену до начала работ и согласовываем каждую доплату по телефону. Старые запчасти возвращаем вам в пакете.</p>
+    <div class="cta"><a class="btn" href="#kalkulyator">Рассчитать стоимость</a><a class="btn ghost" href="#zapis">Записаться в бокс</a></div>
+    <ul class="badges"><li>4 подъёмника</li><li>Гарантия 12 месяцев</li><li>Диагностика за 30 минут</li></ul>
+  </div>
+  <svg class="bay" viewBox="0 0 640 440" role="img" aria-label="Иллюстрация: машина на подъёмнике в боксе автосервиса">
+    <defs>
+      <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a424a"></stop><stop offset="1" stop-color="#2b3137"></stop></linearGradient>
+      <linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a4f"></stop><stop offset="1" stop-color="#b5161b"></stop></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe3f3"></stop><stop offset="1" stop-color="#7d97ad"></stop></linearGradient>
+      <g id="wh"><circle r="34" fill="#111"></circle><circle r="20" fill="#9aa4ad"></circle><circle r="8" fill="#5b646d"></circle><g stroke="#5b646d" stroke-width="4"><path d="M0-18v36M-18 0h36"></path></g></g>
+    </defs>
+    <rect width="640" height="440" fill="url(#wl)"></rect>
+    <g fill="#e2262b"><path d="M0 0h640v40H0z"></path></g>
+    <g fill="#1d2125"><path d="M0 28l20-28h28L20 40H0zm60 12L88 0h28L88 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40z" opacity=".35"></path></g>
+    <text x="560" y="130" font-family="Russo One" font-size="72" fill="#3f474f" text-anchor="middle">17</text>
+    <circle class="lamp" cx="100" cy="72" r="10" fill="#ffb02e"></circle>
+    <g transform="translate(40 96)">
+      <rect width="150" height="110" rx="6" fill="#1d2125"></rect>
+      <g fill="#c9d0d6"><rect x="16" y="14" width="10" height="60" rx="4"></rect><rect x="36" y="14" width="10" height="70" rx="4"></rect><rect x="56" y="14" width="10" height="50" rx="4"></rect><rect x="78" y="14" width="56" height="12" rx="6"></rect><circle cx="96" cy="58" r="18" fill="none" stroke="#c9d0d6" stroke-width="8"></circle></g>
+      <rect x="16" y="90" width="118" height="10" rx="3" fill="#e2262b"></rect>
+    </g>
+    <rect x="0" y="380" width="640" height="60" fill="#14171a"></rect>
+    <rect x="0" y="376" width="640" height="6" fill="#ffb02e"></rect>
+    <g fill="#5b646d"><rect x="120" y="200" width="22" height="180"></rect><rect x="498" y="200" width="22" height="180"></rect></g>
+    <g fill="#c9d0d6"><rect x="116" y="196" width="30" height="10"></rect><rect x="494" y="196" width="30" height="10"></rect></g>
+    <rect x="120" y="280" width="400" height="12" rx="3" fill="#9aa4ad"></rect>
+    <ellipse cx="320" cy="388" rx="230" ry="10" fill="#000" opacity=".4"></ellipse>
+    <g transform="translate(110 150)">
+      <path d="M20 120q-14 0-14-16v-26q0-14 14-18l70-16 64-46q12-8 28-8h150q18 0 30 12l46 46 30 6q22 4 22 24v26q0 16-16 16z" fill="url(#car)"></path>
+      <path d="M180 22h66v44H118zM262 22h46q10 0 18 8l34 36H262z" fill="url(#gl)"></path>
+      <path d="M190 30l-30 30M286 30l-24 26" stroke="#fff" stroke-width="5" opacity=".6"></path>
+      <path d="M20 78h400" stroke="#ff8a8d" stroke-width="3" opacity=".7"></path>
+      <rect x="400" y="80" width="24" height="10" rx="4" fill="#ffd27a"></rect>
+      <rect x="8" y="80" width="18" height="10" rx="4" fill="#ff8a8d"></rect>
+      <use href="#wh" x="96" y="124"></use><use href="#wh" x="330" y="124"></use>
+    </g>
+    <g transform="translate(560 300)"><rect x="-26" y="0" width="52" height="80" rx="6" fill="#e2262b"></rect><rect x="-20" y="8" width="40" height="22" rx="3" fill="#1d2125"></rect><rect x="-26" y="70" width="52" height="10" fill="#b5161b"></rect></g>
+  </svg>
+</div></header>
+
+<section class="band" id="uslugi"><div class="wrap">
+  <h2>Что делаем</h2>
+  <div class="svc" id="svc"><article class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30h26l8-10h6v18H6z" fill="#e2262b"></path><path d="M14 30v-8h10v8" fill="#1d2125"></path><path d="M40 28q4 8 0 12-4-4 0-12z" fill="#1d2125"></path></svg><h3>Замена масла и фильтров</h3><p>Масло ваше или наше, сброс сервисного интервала.</p><b>от 25 р.</b></article><article class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="28" rx="4" fill="#1d2125"></rect><path d="M8 26l8-8 6 6 8-12 6 6" stroke="#e2262b" stroke-width="3" fill="none"></path><rect x="18" y="38" width="12" height="4" fill="#1d2125"></rect></svg><h3>Компьютерная диагностика</h3><p>Читаем ошибки, объясняем, что срочно, а что подождёт.</p><b>40 р.</b></article><article class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#1d2125"></circle><circle cx="24" cy="24" r="8" fill="#c9d0d6"></circle><path d="M8 14a18 18 0 0 1 14-10" stroke="#e2262b" stroke-width="6" fill="none"></path></svg><h3>Тормозная система</h3><p>Колодки, диски, суппорты, замена жидкости.</p><b>от 35 р.</b></article><article class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#1d2125"></circle><circle cx="24" cy="24" r="10" fill="#c9d0d6"></circle><circle cx="24" cy="24" r="3" fill="#e2262b"></circle></svg><h3>Шиномонтаж</h3><p>Сезонная переобувка, балансировка, хранение колёс.</p><b>от 40 р.</b></article><article class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v6M14 10h20M16 14h16M14 18h20M16 22h16M14 26h20M16 30h16M24 30v12" stroke="#1d2125" stroke-width="3"></path><rect x="18" y="38" width="12" height="6" fill="#e2262b"></rect></svg><h3>Ходовая часть</h3><p>Сход-развал, рычаги, амортизаторы, ступицы.</p><b>от 30 р.</b></article><article class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v40M7 14l34 20M41 14L7 34" stroke="#1d2125" stroke-width="4" stroke-linecap="round"></path><circle cx="24" cy="24" r="6" fill="#e2262b"></circle></svg><h3>Кондиционер</h3><p>Заправка, поиск утечки, чистка испарителя.</p><b>от 60 р.</b></article></div>
+</div></section>
+
+<section class="band calc" id="kalkulyator"><div class="wrap">
+  <h2>Калькулятор стоимости</h2>
+  <p style="color:var(--mut);max-width:40em">Отметьте работы и получите предварительный заказ-наряд. Цены за работу, запчасти считаются отдельно или привозите свои.</p>
+  <div class="cwrap">
+    <form id="cf" style="background:none;padding:0;color:inherit">
+      <fieldset><legend>Класс автомобиля</legend><div class="seg" id="cls"><label><input type="radio" name="cl" value="0"><span>Легковой</span></label><label><input type="radio" name="cl" value="1" checked=""><span>Кроссовер</span></label><label><input type="radio" name="cl" value="2"><span>Внедорожник</span></label><label><input type="radio" name="cl" value="3"><span>Микроавтобус</span></label></div></fieldset>
+      <fieldset><legend>Работы</legend><div class="chk" id="jobs"><label><input type="checkbox" value="0" checked=""><span>Замена масла и фильтра</span><b>от 25 р.</b></label><label><input type="checkbox" value="1" checked=""><span>Компьютерная диагностика</span><b>от 40 р.</b></label><label><input type="checkbox" value="2"><span>Замена передних колодок</span><b>от 35 р.</b></label><label><input type="checkbox" value="3"><span>Замена тормозной жидкости</span><b>от 30 р.</b></label><label><input type="checkbox" value="4" checked=""><span>Шиномонтаж, 4 колеса</span><b>от 40 р.</b></label><label><input type="checkbox" value="5"><span>Сход-развал</span><b>от 45 р.</b></label><label><input type="checkbox" value="6"><span>Заправка кондиционера</span><b>от 60 р.</b></label><label><input type="checkbox" value="7"><span>Замена ремня ГРМ</span><b>от 140 р.</b></label></div></fieldset>
+    </form>
+    <aside class="order" aria-live="polite">
+      <h3>Заказ-наряд</h3>
+      <ul id="ol"><li><span>Замена масла и фильтра</span><b>30 р.</b></li><li><span>Компьютерная диагностика</span><b>48 р.</b></li><li><span>Шиномонтаж, 4 колеса</span><b>48 р.</b></li></ul>
+      <div class="big" id="tot">113 р.</div>
+      <div class="meta" id="tm">Около 1,8 ч в боксе · скидка 10% за 3 работы и больше: −13 р.</div>
+      <a class="btn" href="#zapis" id="tobook" style="width:100%">Записаться с этим набором</a>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band why"><div class="wrap">
+  <h2>Почему к нам возвращаются</h2>
+  <ol id="why"><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#e2262b"></rect><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><b>Цена до начала работ</b><span>Если по ходу нашли что-то ещё, звоним и спрашиваем. Без вашего «да» не делаем.</span></div></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#1d2125"></rect><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><b>Видео из бокса</b><span>Снимаем на телефон изношенные детали и присылаем в Viber.</span></div></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#e2262b"></rect><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><b>Гарантия 12 месяцев</b><span>На работы и на запчасти, купленные у нас.</span></div></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#1d2125"></rect><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><b>Зона ожидания</b><span>Кофе, Wi-Fi и окно в бокс, чтобы видеть свою машину.</span></div></li></ol>
+</div></section>
+
+<section class="band book" id="zapis"><div class="wrap">
+  <div>
+    <h2>Запись в бокс</h2>
+    <p>Оставьте номер, мастер-приёмщик перезвонит, уточнит симптомы и предложит время. Можно заехать и без записи, если есть свободный подъёмник.</p>
+    <dl>
+      <dt>Адрес</dt><dd>Брест, ул. Моторная, 17</dd>
+      <dt>Телефон</dt><dd>+375 (29) 555-17-17</dd>
+      <dt>Часы</dt><dd>Пн–Сб 8:00–20:00</dd>
+    </dl>
+  </div>
+  <form id="bf" novalidate="">
+    <label for="bn">Имя<input type="text" id="bn" autocomplete="name" placeholder="Сергей"></label>
+    <label for="bp">Телефон<input type="tel" id="bp" autocomplete="tel" placeholder="+375 (29) 555-00-00"></label>
+    <label for="bc">Машина<input type="text" id="bc" placeholder="VW Passat B6, 2008"></label>
+    <label for="bw">Что беспокоит<select id="bw"><option>Плановое ТО</option><option>Стук или шум</option><option>Горит лампа на панели</option><option>Шиномонтаж</option><option>Другое</option></select></label>
+    <button class="btn" type="submit">Отправить</button>
+    <p class="ok" id="bok" role="status"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Автосервис «Гараж 17», Брест</span><span>Демо-проект для портфолио</span></div></footer>
+
+<script>
+{
+const ic={
+ oil:'<path d="M6 30h26l8-10h6v18H6z" fill="#e2262b"/><path d="M14 30v-8h10v8" fill="#1d2125"/><path d="M40 28q4 8 0 12-4-4 0-12z" fill="#1d2125"/>',
+ diag:'<rect x="4" y="8" width="40" height="28" rx="4" fill="#1d2125"/><path d="M8 26l8-8 6 6 8-12 6 6" stroke="#e2262b" stroke-width="3" fill="none"/><rect x="18" y="38" width="12" height="4" fill="#1d2125"/>',
+ brake:'<circle cx="24" cy="24" r="18" fill="#1d2125"/><circle cx="24" cy="24" r="8" fill="#c9d0d6"/><path d="M8 14a18 18 0 0 1 14-10" stroke="#e2262b" stroke-width="6" fill="none"/>',
+ tire:'<circle cx="24" cy="24" r="19" fill="#1d2125"/><circle cx="24" cy="24" r="10" fill="#c9d0d6"/><circle cx="24" cy="24" r="3" fill="#e2262b"/>',
+ susp:'<path d="M24 4v6M14 10h20M16 14h16M14 18h20M16 22h16M14 26h20M16 30h16M24 30v12" stroke="#1d2125" stroke-width="3"/><rect x="18" y="38" width="12" height="6" fill="#e2262b"/>',
+ ac:'<path d="M24 4v40M7 14l34 20M41 14L7 34" stroke="#1d2125" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="6" fill="#e2262b"/>'
+};
+const svc=[['oil','Замена масла и фильтров','Масло ваше или наше, сброс сервисного интервала.','от 25 р.'],['diag','Компьютерная диагностика','Читаем ошибки, объясняем, что срочно, а что подождёт.','40 р.'],['brake','Тормозная система','Колодки, диски, суппорты, замена жидкости.','от 35 р.'],['tire','Шиномонтаж','Сезонная переобувка, балансировка, хранение колёс.','от 40 р.'],['susp','Ходовая часть','Сход-развал, рычаги, амортизаторы, ступицы.','от 30 р.'],['ac','Кондиционер','Заправка, поиск утечки, чистка испарителя.','от 60 р.']];
+document.getElementById('svc').innerHTML=svc.map(s=>`<article class="s"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p><b>${s[3]}</b></article>`).join('');
+const cls=[['Легковой',1],['Кроссовер',1.2],['Внедорожник',1.4],['Микроавтобус',1.5]];
+const jobs=[['Замена масла и фильтра',25,0.5,1],['Компьютерная диагностика',40,0.5,1],['Замена передних колодок',35,0.7,0],['Замена тормозной жидкости',30,0.6,0],['Шиномонтаж, 4 колеса',40,0.8,1],['Сход-развал',45,0.8,0],['Заправка кондиционера',60,0.7,0],['Замена ремня ГРМ',140,3,0]];
+document.getElementById('cls').innerHTML=cls.map((c,i)=>`<label><input type="radio" name="cl" value="${i}" ${i===1?'checked':''}><span>${c[0]}</span></label>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<label><input type="checkbox" value="${i}" ${j[3]?'checked':''}><span>${j[0]}</span><b>от ${j[1]} р.</b></label>`).join('');
+const cf=document.getElementById('cf');
+const calc=()=>{const k=cls[+cf.querySelector('[name=cl]:checked').value][1];const sel=[...cf.querySelectorAll('#jobs input:checked')].map(x=>jobs[+x.value]);const ol=document.getElementById('ol');
+ ol.innerHTML=sel.length?sel.map(j=>`<li><span>${j[0]}</span><b>${Math.round(j[1]*k)} р.</b></li>`).join(''):'<li><span>Отметьте хотя бы одну работу</span></li>';
+ const t=sel.reduce((s,j)=>s+Math.round(j[1]*k),0),h=sel.reduce((s,j)=>s+j[2],0);
+ const disc=sel.length>=3?Math.round(t*.1):0;
+ document.getElementById('tot').textContent=(t-disc)+' р.';
+ document.getElementById('tm').textContent=sel.length?`Около ${h.toFixed(1).replace('.',',')} ч в боксе`+(disc?` · скидка 10% за 3 работы и больше: −${disc} р.`:''):'';};
+cf.addEventListener('change',calc);calc();
+document.getElementById('tobook').addEventListener('click',()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')];document.getElementById('bw').value=sel.length&&jobs[+sel[0].value][0].includes('Шиномонтаж')?'Шиномонтаж':'Плановое ТО'});
+const why=[['Цена до начала работ','Если по ходу нашли что-то ещё, звоним и спрашиваем. Без вашего «да» не делаем.'],['Видео из бокса','Снимаем на телефон изношенные детали и присылаем в Viber.'],['Гарантия 12 месяцев','На работы и на запчасти, купленные у нас.'],['Зона ожидания','Кофе, Wi-Fi и окно в бокс, чтобы видеть свою машину.']];
+document.getElementById('why').innerHTML=why.map((w,i)=>`<li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="${i%2?'#1d2125':'#e2262b'}"/><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${w[0]}</b><span>${w[1]}</span></div></li>`).join('');
+const bf=document.getElementById('bf');
+bf.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('bn').value.trim(),p=document.getElementById('bp').value.replace(/\D/g,'');const o=document.getElementById('bok');if(!n||p.length<9){o.textContent='Укажите имя и номер телефона.';return}o.textContent=`Спасибо, ${n}! Это демо-сайт, заявка никуда не отправлена.`;bf.reset()});
+}
+</script>
+
+
+</body></html>

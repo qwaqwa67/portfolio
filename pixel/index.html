@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сервис «Пиксель»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, быстро и точно
+   IDEA схема разборки смартфона из сервисного мануала
+   PICTURE смартфон в разобранном виде: экран, рамка, батарея, плата, винтики, отвёртка
+   COLOUR кобальт #1f3cff, белый, тёмный #0c1233, коралл #ff6a45 как акцент
+   TYPE Onest 800 + Onest
+   LAYOUT экран 1: кобальтовое поле, заголовок и прайс-подбор слева, разборка справа; телефон стопкой */
+:root{color-scheme:light;--co:#1f3cff;--co2:#1630d6;--dk:#0c1233;--cor:#ff6a45;--pale:#eef1ff;--mut:#525a7a;--line:#dfe3f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--dk);font:16px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,46px)}
+h3{font-size:20px;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.demo{background:var(--dk);color:#c3cbff;font-size:13px;text-align:center;padding:7px 16px}
+.demo a{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:8px;letter-spacing:-.02em}
+.logo i{width:22px;height:22px;background:var(--co);border-radius:5px;box-shadow:6px 6px 0 var(--cor)}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mut);font-weight:500}
+.links a:hover{color:var(--co)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--cor);color:#fff;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer}
+.btn:hover{background:#ef5530}
+.btn.w{background:#fff;color:var(--co)}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.hero{background:var(--co);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.hero h1{font-size:clamp(38px,5.4vw,66px)}
+.hero p{font-size:18px;color:#dfe4ff;margin:16px 0 22px;max-width:30em}
+.pick{background:#fff;color:var(--dk);border-radius:20px;padding:20px;display:grid;gap:12px}
+.pick .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pick label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mut)}
+select,input{font:inherit;font-size:16px;min-height:48px;border-radius:10px;border:1.5px solid #c9d0f2;padding:0 12px;background:#fff;color:var(--dk);width:100%}
+.res{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--pale);border-radius:14px;padding:14px 16px}
+.res b{font-size:clamp(28px,3vw,36px);font-weight:800;color:var(--co);white-space:nowrap}
+.res span{color:var(--mut);font-size:15px}
+.exp{width:100%;height:auto}
+.trust{background:var(--dk);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;padding:22px max(5vw,16px)}
+.trust b{display:block;font-size:22px;color:var(--cor)}
+.trust span{color:#c3cbff;font-size:15px}
+.tbl{overflow-x:auto;margin-top:32px;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--pale);font-size:14px;color:var(--mut);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.steps{background:var(--pale)}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.st{background:#fff;border-radius:18px;padding:22px}
+.st svg{width:100%;height:90px;margin-bottom:12px}
+.st p{margin:6px 0 0;color:var(--mut)}
+.trk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.tform{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.tform input{flex:1 1 200px;width:auto}
+.status{border:1px solid var(--line);border-radius:18px;padding:22px}
+.tl{list-style:none;padding:0;margin:14px 0 0}
+.tl li{position:relative;padding:0 0 18px 34px;color:var(--mut)}
+.tl li::before{content:"";position:absolute;left:4px;top:5px;width:14px;height:14px;border-radius:50%;border:3px solid #c9d0f2;background:#fff}
+.tl li::after{content:"";position:absolute;left:11px;top:22px;bottom:2px;width:2px;background:#c9d0f2}
+.tl li:last-child::after{display:none}
+.tl li.d{color:var(--dk)}
+.tl li.d::before{background:var(--co);border-color:var(--co)}
+.tl li.c{color:var(--dk);font-weight:700}
+.tl li.c::before{background:var(--cor);border-color:var(--cor)}
+.tl small{display:block;font-weight:400;color:var(--mut)}
+.cont{background:var(--co);color:#fff}
+.cont .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;align-items:end}
+.cont p{color:#dfe4ff;margin:6px 0 0}
+.cont b{font-size:20px}
+footer{background:var(--dk);color:#c3cbff;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px max(5vw,16px)}
+@media(max-width:900px){.hero .wrap,.trk .wrap{grid-template-columns:minmax(0,1fr)}.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
+@media(max-width:520px){.pick .row,.sg{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.float{animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Сервис «Пиксель» вымышлен, цены примерные. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Пиксель</a>
+  <div class="links"><a href="#ceny">Цены</a><a href="#kak">Как работаем</a><a href="#status">Статус ремонта</a><a href="#kontakty">Контакты</a></div>
+  <a class="btn" href="#kontakty">Вызвать курьера</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Заменим экран за 40&nbsp;минут, пока вы пьёте кофе</h1>
+    <p>Ремонт смартфонов, планшетов и ноутбуков в Витебске. Диагностика бесплатно, гарантия до 6 месяцев.</p>
+    <div class="pick" aria-live="polite">
+      <div class="row">
+        <label for="br">Марка<select id="br"><option>Apple</option><option>Samsung</option><option>Xiaomi</option></select></label>
+        <label for="md">Модель<select id="md"><option>iPhone 11</option><option>iPhone 12</option><option selected="">iPhone 13</option><option>iPhone 14</option><option>iPhone 15</option></select></label>
+        <label for="is">Поломка<select id="is"><option value="0">Замена экрана</option><option value="1">Замена батареи</option><option value="2">Разъём зарядки</option><option value="3">Замена задней крышки</option><option value="4">Камера</option><option value="5">После воды</option></select></label>
+      </div>
+      <div class="res"><div><span>Стоимость с деталью</span><br><b id="pr">390 р.</b></div><span id="tt">Срок: 40 минут</span></div>
+    </div>
+  </div>
+  <svg class="exp" viewBox="0 0 560 500" role="img" aria-label="Схема разборки смартфона: экран, рамка, батарея и плата">
+    <defs>
+      <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b74ff"></stop><stop offset="1" stop-color="#0c1233"></stop></linearGradient>
+      <linearGradient id="bat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a6a"></stop><stop offset="1" stop-color="#ff6a45"></stop></linearGradient>
+      <g id="scrw"><circle r="7" fill="#fff"></circle><path d="M-4 0h8M0-4v8" stroke="#1630d6" stroke-width="2"></path></g>
+    </defs>
+    <g opacity=".18" stroke="#fff"><path d="M0 100h560M0 200h560M0 300h560M0 400h560M100 0v500M200 0v500M300 0v500M400 0v500M500 0v500"></path></g>
+    <g transform="translate(296 36) rotate(8 100 190) scale(.9)"><rect width="200" height="380" rx="34" fill="#c3cbff"></rect><rect x="14" y="14" width="172" height="352" rx="24" fill="#a9b6ff"></rect><circle cx="52" cy="56" r="24" fill="#0c1233"></circle><circle cx="52" cy="56" r="12" fill="#3d4a8a"></circle><circle cx="52" cy="104" r="16" fill="#0c1233"></circle></g>
+    <g transform="translate(196 60) rotate(4 100 190) scale(.9)"><rect width="200" height="380" rx="34" fill="#eef1ff"></rect><rect x="10" y="10" width="180" height="360" rx="26" fill="#fff"></rect>
+      <rect x="24" y="30" width="152" height="130" rx="12" fill="#3d4a8a"></rect><g fill="#9fb0ff"><rect x="36" y="44" width="50" height="30" rx="4"></rect><rect x="96" y="44" width="68" height="30" rx="4"></rect><rect x="36" y="84" width="128" height="14" rx="4"></rect><rect x="36" y="106" width="40" height="42" rx="4"></rect><rect x="86" y="106" width="78" height="42" rx="4"></rect></g>
+      <rect x="24" y="176" width="152" height="174" rx="12" fill="url(#bat)"></rect><rect x="34" y="186" width="40" height="154" rx="8" fill="#ffb39c" opacity=".7"></rect>
+      <use href="#scrw" x="26" y="20"></use><use href="#scrw" x="174" y="20"></use><use href="#scrw" x="26" y="360"></use><use href="#scrw" x="174" y="360"></use></g>
+    <ellipse cx="190" cy="470" rx="110" ry="12" fill="#0c1233" opacity=".3"></ellipse>
+    <g class="float"><g transform="translate(96 84) scale(.9)"><rect width="200" height="380" rx="34" fill="#0c1233"></rect><rect x="8" y="8" width="184" height="364" rx="28" fill="url(#scr)"></rect><rect x="76" y="20" width="48" height="12" rx="6" fill="#0c1233"></rect>
+      <path d="M120 180l30-40M120 180l46 10M120 180l-10 50M120 180l-44-20M150 140l16-30M110 230l20 40" stroke="#fff" stroke-width="2.5" opacity=".85"></path>
+      <path d="M30 70l90-60" stroke="#fff" stroke-width="14" opacity=".12" stroke-linecap="round"></path></g></g>
+    <g transform="translate(250 440) rotate(-30)"><rect x="0" y="-9" width="120" height="18" rx="9" fill="#ff6a45"></rect><rect x="30" y="-9" width="10" height="18" fill="#e0532f"></rect><rect x="60" y="-9" width="10" height="18" fill="#e0532f"></rect><rect x="120" y="-3" width="70" height="6" fill="#c3cbff"></rect><path d="M190-3l14 3-14 3z" fill="#c3cbff"></path></g>
+    <use href="#scrw" x="470" y="80"></use><use href="#scrw" x="500" y="120"></use><use href="#scrw" x="452" y="132"></use>
+  </svg>
+</div></header>
+<div class="trust"><div class="wrap">
+  <div><b>0 р.</b><span>диагностика, даже если откажетесь от ремонта</span></div>
+  <div><b>40 минут</b><span>замена экрана на популярные модели</span></div>
+  <div><b>до 6 месяцев</b><span>гарантия на работу и детали</span></div>
+  <div><b>курьер</b><span>заберёт и вернёт телефон по Витебску</span></div>
+</div></div>
+
+<section class="band" id="ceny"><div class="wrap">
+  <h2>Цены на частые ремонты</h2>
+  <div class="tbl"><table><thead><tr><th>Ремонт</th><th class="n">iPhone</th><th class="n">Samsung</th><th class="n">Xiaomi</th><th class="n">Срок</th></tr></thead><tbody id="tb"><tr><td>Замена экрана</td><td class="n">от 390 р.</td><td class="n">от 250 р.</td><td class="n">от 150 р.</td><td class="n">40 минут</td></tr><tr><td>Замена батареи</td><td class="n">от 150 р.</td><td class="n">от 95 р.</td><td class="n">от 55 р.</td><td class="n">30 минут</td></tr><tr><td>Разъём зарядки</td><td class="n">от 95 р.</td><td class="n">от 60 р.</td><td class="n">от 35 р.</td><td class="n">1 час</td></tr><tr><td>Замена задней крышки</td><td class="n">от 175 р.</td><td class="n">от 115 р.</td><td class="n">от 70 р.</td><td class="n">2 часа</td></tr><tr><td>Камера</td><td class="n">от 195 р.</td><td class="n">от 125 р.</td><td class="n">от 75 р.</td><td class="n">1 час</td></tr></tbody></table></div>
+  <p class="note">Цены в белорусских рублях с оригинальной или проверенной деталью. Для вашей модели точную цену покажет подбор в начале страницы.</p>
+</div></section>
+
+<section class="band steps" id="kak"><div class="wrap">
+  <h2>Как проходит ремонт</h2>
+  <div class="sg" id="sg"><article class="st"><svg viewBox="0 0 150 96" aria-hidden="true"><rect x="20" y="10" width="44" height="76" rx="8" fill="#0c1233"></rect><circle cx="92" cy="44" r="22" fill="none" stroke="#1f3cff" stroke-width="8"></circle><path d="M108 60l22 22" stroke="#1f3cff" stroke-width="10" stroke-linecap="round"></path></svg><h3>Бесплатная диагностика</h3><p>Смотрим при вас и называем цену.</p></article><article class="st"><svg viewBox="0 0 150 96" aria-hidden="true"><rect x="30" y="10" width="80" height="76" rx="8" fill="#eef1ff" stroke="#0c1233" stroke-width="3"></rect><path d="M44 30h52M44 46h40" stroke="#0c1233" stroke-width="4"></path><path d="M52 66l10 10 22-22" stroke="#ff6a45" stroke-width="6" fill="none" stroke-linecap="round"></path></svg><h3>Согласуем цену</h3><p>Без вашего согласия не начинаем.</p></article><article class="st"><svg viewBox="0 0 150 96" aria-hidden="true"><rect x="40" y="10" width="44" height="76" rx="8" fill="#0c1233"></rect><rect x="45" y="16" width="34" height="64" rx="5" fill="#5b74ff"></rect><path d="M96 80l34-50" stroke="#ff6a45" stroke-width="8" stroke-linecap="round"></path></svg><h3>Ремонт при вас</h3><p>Через стекло мастерской видно рабочее место.</p></article><article class="st"><svg viewBox="0 0 150 96" aria-hidden="true"><path d="M70 8l40 14v26c0 22-18 36-40 42-22-6-40-20-40-42V22z" fill="#1f3cff"></path><path d="M54 48l12 12 22-24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"></path></svg><h3>Проверка и гарантия</h3><p>Тестируем всё и выдаём гарантийный талон.</p></article></div>
+</div></section>
+
+<section class="band trk" id="status"><div class="wrap">
+  <div>
+    <h2>Узнать статус ремонта</h2>
+    <p style="color:var(--mut)">Номер заказа написан в квитанции. Для примера введите PX-2417.</p>
+    <form class="tform" id="tf"><label for="on" class="sr" style="position:absolute;left:-9999px">Номер заказа</label><input id="on" value="PX-2417" autocomplete="off"><button class="btn" type="submit">Проверить</button></form>
+  </div>
+  <div class="status" id="ts" aria-live="polite"><h3>Заказ PX-2417</h3><p style="margin:4px 0 0;color:var(--mut)">iPhone 13, замена экрана</p><ul class="tl"><li class="d">Принят<small>сегодня, 10:12</small></li><li class="d">Диагностика<small>сегодня, 10:30</small></li><li class="c">Ждём деталь<small>деталь приедет завтра до 12:00</small></li><li class="">В ремонте<small></small></li><li class="">Готов к выдаче<small></small></li></ul></div>
+</div></section>
+
+<section class="band cont" id="kontakty"><div class="wrap">
+  <div><h2>Приносите или вызывайте курьера</h2></div>
+  <div><b>Витебск, пр-т Мастеров, 24</b><p>ТЦ «Галерея», 1 этаж, у эскалатора</p></div>
+  <div><b>+375 (44) 555-24-24</b><p>Ежедневно 10:00–21:00, Viber и Telegram</p></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Сервисный центр «Пиксель», Витебск</span><span>Демо-проект для портфолио</span></div></footer>
+
+<script>
+{
+const models={'Apple':['iPhone 11','iPhone 12','iPhone 13','iPhone 14','iPhone 15'],'Samsung':['Galaxy A34','Galaxy A54','Galaxy S22','Galaxy S23'],'Xiaomi':['Redmi Note 12','Redmi Note 13','Xiaomi 13T','POCO X5']};
+const issues=[['Замена экрана',1,'40 минут'],['Замена батареи',.38,'30 минут'],['Разъём зарядки',.24,'1 час'],['Замена задней крышки',.45,'2 часа'],['Камера',.5,'1 час'],['После воды',.3,'от 1 дня']];
+const base={'iPhone 11':260,'iPhone 12':340,'iPhone 13':390,'iPhone 14':460,'iPhone 15':560,'Galaxy A34':210,'Galaxy A54':250,'Galaxy S22':380,'Galaxy S23':440,'Redmi Note 12':150,'Redmi Note 13':170,'Xiaomi 13T':260,'POCO X5':160};
+const br=document.getElementById('br'),md=document.getElementById('md'),is=document.getElementById('is');
+br.innerHTML=Object.keys(models).map(b=>`<option>${b}</option>`).join('');
+is.innerHTML=issues.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
+const fillM=()=>{md.innerHTML=models[br.value].map(m=>`<option${m==='iPhone 13'?' selected':''}>${m}</option>`).join('')};
+const price=(m,i)=>Math.max(35,Math.round(base[m]*issues[i][1]/5)*5);
+const upd=()=>{const i=+is.value;document.getElementById('pr').textContent=price(md.value,i)+' р.';document.getElementById('tt').textContent='Срок: '+issues[i][2]};
+br.value='Apple';fillM();md.value='iPhone 13';
+br.addEventListener('change',()=>{fillM();upd()});md.addEventListener('change',upd);is.addEventListener('change',upd);upd();
+const rows=[0,1,2,3,4];
+const ref={Apple:'iPhone 13',Samsung:'Galaxy A54',Xiaomi:'Redmi Note 12'};
+document.getElementById('tb').innerHTML=rows.map(i=>`<tr><td>${issues[i][0]}</td>${Object.values(ref).map(m=>`<td class="n">от ${price(m,i)} р.</td>`).join('')}<td class="n">${issues[i][2]}</td></tr>`).join('');
+const st=[['Бесплатная диагностика','Смотрим при вас и называем цену.','<rect x="20" y="10" width="44" height="76" rx="8" fill="#0c1233"/><circle cx="92" cy="44" r="22" fill="none" stroke="#1f3cff" stroke-width="8"/><path d="M108 60l22 22" stroke="#1f3cff" stroke-width="10" stroke-linecap="round"/>'],['Согласуем цену','Без вашего согласия не начинаем.','<rect x="30" y="10" width="80" height="76" rx="8" fill="#eef1ff" stroke="#0c1233" stroke-width="3"/><path d="M44 30h52M44 46h40" stroke="#0c1233" stroke-width="4"/><path d="M52 66l10 10 22-22" stroke="#ff6a45" stroke-width="6" fill="none" stroke-linecap="round"/>'],['Ремонт при вас','Через стекло мастерской видно рабочее место.','<rect x="40" y="10" width="44" height="76" rx="8" fill="#0c1233"/><rect x="45" y="16" width="34" height="64" rx="5" fill="#5b74ff"/><path d="M96 80l34-50" stroke="#ff6a45" stroke-width="8" stroke-linecap="round"/>'],['Проверка и гарантия','Тестируем всё и выдаём гарантийный талон.','<path d="M70 8l40 14v26c0 22-18 36-40 42-22-6-40-20-40-42V22z" fill="#1f3cff"/><path d="M54 48l12 12 22-24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>']];
+document.getElementById('sg').innerHTML=st.map(s=>`<article class="st"><svg viewBox="0 0 150 96" aria-hidden="true">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
+const steps=[['Принят','сегодня, 10:12'],['Диагностика','сегодня, 10:30'],['Ждём деталь','сегодня, 11:05'],['В ремонте',''],['Готов к выдаче','']];
+const ts=document.getElementById('ts');
+const show=v=>{const ok=/^PX-?\d{3,5}$/i.test(v.trim());if(!ok){ts.innerHTML='<h3>Заказ не найден</h3><p style="color:var(--mut)">Проверьте номер в квитанции, он выглядит как PX-2417.</p>';return}const cur=2;ts.innerHTML=`<h3>Заказ ${v.trim().toUpperCase()}</h3><p style="margin:4px 0 0;color:var(--mut)">iPhone 13, замена экрана</p><ul class="tl">${steps.map((s,i)=>`<li class="${i<cur?'d':i===cur?'c':''}">${s[0]}<small>${i===cur?'деталь приедет завтра до 12:00':s[1]}</small></li>`).join('')}</ul>`};
+document.getElementById('tf').addEventListener('submit',e=>{e.preventDefault();show(document.getElementById('on').value)});
+show('PX-2417');
+}
+</script>
+
+
+</body></html>

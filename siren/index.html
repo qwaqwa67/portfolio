@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Студия «Сирень»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, тихо и элегантно
+   IDEA флакон и открытка студии: сиреневая ветка, мягкий свет, ровная типографика
+   PICTURE иллюстрация: зеркало в арке, ветка сирени, флаконы на полке
+   COLOUR глубокая сирень #4b2a6b, светлая сирень #efe6f7, акцент роза #e2738c, белый
+   TYPE Prata + Manrope
+   LAYOUT экран 1: заголовок и запись слева, сцена справа на всю высоту; телефон: заголовок, сцена, кнопки */
+:root{color-scheme:light;--deep:#4b2a6b;--deeper:#2f1846;--pale:#efe6f7;--rose:#e2738c;--ink:#24152f;--mut:#6c5a7c;--line:#dccdea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Prata,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:22px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.demo{background:var(--deeper);color:#e9dcf5;font-size:13px;text-align:center;padding:7px 16px}
+.demo a{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Prata,serif;font-size:24px;text-decoration:none;color:var(--deep);display:flex;align-items:center;gap:10px}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mut);font-weight:500}
+.links a:hover{color:var(--deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--deeper)}
+.btn.ghost{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.hero{background:var(--pale)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(32px,5vw,72px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(40px,5.6vw,72px);color:var(--deeper)}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:30em;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:32px;flex-wrap:wrap;margin:40px 0 48px;padding:0;list-style:none}
+.facts b{display:block;font-family:Prata,serif;font-size:28px;font-weight:400;color:var(--deep)}
+.facts span{font-size:14px;color:var(--mut)}
+.scene{align-self:end}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:40px}
+.card{border:1px solid var(--line);border-radius:22px;padding:28px}
+.card h3{color:var(--deep);margin-bottom:6px}
+.card p{color:var(--mut);margin:0 0 16px}
+.price{list-style:none;margin:0;padding:0}
+.price li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px dashed var(--line)}
+.price li span:first-child{flex:1}
+.price li b{white-space:nowrap;font-weight:700}
+.note{font-size:13px;color:var(--mut);margin-top:20px}
+.team{background:var(--deep);color:#fff}
+.team h2{color:#fff}
+.team .sub{color:#d9c6ec;max-width:36em}
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-top:40px}
+.ppl figure{margin:0}
+.ppl svg{border-radius:200px 200px 18px 18px;width:100%;height:auto;background:#5d3a80}
+.ppl figcaption{margin-top:14px}
+.ppl figcaption b{display:block;font-size:18px}
+.ppl figcaption span{color:#d9c6ec;font-size:14px}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.steps{list-style:none;padding:0;margin:28px 0 0;counter-reset:s}
+.steps li{position:relative;padding:0 0 22px 60px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--pale);color:var(--deep);font-family:Prata,serif;font-size:20px;display:grid;place-items:center}
+.steps b{display:block}
+.steps span{color:var(--mut)}
+form{background:var(--pale);border-radius:26px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select{font:inherit;font-size:16px;min-height:48px;border:1px solid #cdb9e0;border-radius:14px;padding:0 14px;background:#fff;color:var(--ink);width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ok{display:none;background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line)}
+.ok.on{display:block}
+.contacts{background:var(--pale)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.cinfo dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 24px;margin:28px 0 0}
+.cinfo dt{color:var(--mut)}
+.cinfo dd{margin:0;font-weight:500}
+.map{border-radius:26px;overflow:hidden;min-height:300px;background:#fff}
+.map svg{width:100%;height:100%}
+footer{background:var(--deeper);color:#cdb9e0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px)}
+@media(max-width:860px){.hero .wrap,.how,.cgrid{grid-template-columns:minmax(0,1fr)}.links{display:none}.scene{max-width:520px;margin:0 auto;width:100%}}
+@media(max-width:500px){.row{grid-template-columns:minmax(0,1fr)}.facts{gap:20px}}
+@media(prefers-reduced-motion:no-preference){.petal{animation:fall 9s linear infinite}@keyframes fall{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(-40px,520px) rotate(220deg)}}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Студия «Сирень» вымышлена, цены и контакты примерные. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26"><g fill="#7d4fa8"><circle cx="13" cy="6" r="4"></circle><circle cx="7" cy="11" r="4"></circle><circle cx="19" cy="11" r="4"></circle><circle cx="13" cy="15" r="4"></circle></g><path d="M13 17v8" stroke="#4b2a6b" stroke-width="2"></path></svg>Сирень</a>
+  <div class="links"><a href="#uslugi">Услуги и цены</a><a href="#mastera">Мастера</a><a href="#zapis">Запись</a><a href="#kontakty">Контакты</a></div>
+  <a class="btn" href="#zapis">Записаться</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Студия красоты в&nbsp;тихом дворе в&nbsp;центре Минска</h1>
+    <p class="lead">Стрижки, окрашивание, маникюр и уход за лицом. Работаем на профессиональной косметике, инструменты стерилизуем в сухожаре при вас.</p>
+    <div class="cta"><a class="btn" href="#zapis">Записаться онлайн</a><a class="btn ghost" href="#uslugi">Смотреть цены</a></div>
+    <ul class="facts">
+      <li><b>9:00–21:00</b><span>каждый день</span></li>
+      <li><b>6 мастеров</b><span>стаж от 5 лет</span></li>
+      <li><b>2 минуты</b><span>от метро «Немига»</span></li>
+    </ul>
+  </div>
+  <svg class="scene" viewBox="0 0 560 520" role="img" aria-label="Иллюстрация: зеркало в арке, ветка сирени и флаконы">
+    <defs>
+      <linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#d8c7ea"></stop></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4d5f2"></stop><stop offset="1" stop-color="#d3bfe8"></stop></linearGradient>
+      <g id="fl"><circle r="9" fill="#a678cf"></circle><circle r="5" fill="#c9a6ea"></circle><circle r="2" fill="#fff" opacity=".8"></circle></g>
+      <g id="fl2"><circle r="8" fill="#7d4fa8"></circle><circle r="4" fill="#a678cf"></circle></g>
+    </defs>
+    <path d="M60 520V170a170 170 0 0 1 340 0v350z" fill="url(#wall)"></path>
+    <path d="M100 470V190a130 130 0 0 1 260 0v280z" fill="#b99bd8"></path>
+    <path d="M112 470V192a118 118 0 0 1 236 0v278z" fill="url(#mir)"></path>
+    <path d="M140 200a90 90 0 0 1 60-80" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".9"></path>
+    <path d="M150 260l60-60M160 300l90-90" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"></path>
+    <rect x="0" y="456" width="560" height="64" fill="#4b2a6b"></rect>
+    <rect x="0" y="448" width="560" height="12" fill="#6b4592"></rect>
+    <ellipse cx="430" cy="452" rx="70" ry="8" fill="#2f1846" opacity=".35"></ellipse>
+    <g transform="translate(380 330)">
+      <rect x="0" y="40" width="44" height="82" rx="10" fill="#e2738c"></rect><rect x="4" y="44" width="10" height="70" rx="5" fill="#f4a3b5"></rect>
+      <rect x="12" y="18" width="20" height="24" rx="4" fill="#2f1846"></rect>
+      <rect x="54" y="66" width="40" height="56" rx="18" fill="#fff"></rect><rect x="60" y="72" width="8" height="40" rx="4" fill="#efe6f7"></rect>
+      <rect x="64" y="50" width="20" height="18" rx="4" fill="#a678cf"></rect>
+      <rect x="104" y="80" width="30" height="42" rx="6" fill="#7d4fa8"></rect><rect x="108" y="84" width="6" height="32" rx="3" fill="#a678cf"></rect>
+    </g>
+    <g>
+      <path d="M470 456c-10-90-40-170-110-250" stroke="#4b2a6b" stroke-width="6" fill="none" stroke-linecap="round"></path>
+      <path d="M440 380c30-20 60-10 76 6-28 14-56 12-76-6zM405 300c-26-20-58-18-74-4 26 16 54 18 74 4z" fill="#6a8f4e"></path>
+      <path d="M440 380c30-20 60-10 76 6" stroke="#4e6e38" stroke-width="2" fill="none"></path>
+    </g>
+    <g id="cluster">
+      <use href="#fl" x="360" y="200"></use><use href="#fl2" x="376" y="190"></use><use href="#fl" x="350" y="182"></use><use href="#fl" x="370" y="172"></use><use href="#fl2" x="356" y="160"></use><use href="#fl" x="380" y="154"></use><use href="#fl" x="364" y="142"></use><use href="#fl2" x="384" y="134"></use><use href="#fl" x="372" y="122"></use><use href="#fl" x="390" y="112"></use><use href="#fl2" x="378" y="100"></use><use href="#fl" x="394" y="90"></use><use href="#fl" x="342" y="208"></use><use href="#fl2" x="390" y="178"></use><use href="#fl" x="396" y="158"></use><use href="#fl" x="404" y="132"></use>
+    </g>
+    <g fill="#c9a6ea"><circle class="petal" cx="330" cy="120" r="5"></circle><circle class="petal" cx="250" cy="60" r="4" style="animation-delay:-3s"></circle><circle class="petal" cx="480" cy="90" r="4" style="animation-delay:-6s"></circle></g>
+  </svg>
+</div></header>
+
+<section class="band" id="uslugi"><div class="wrap">
+  <h2>Услуги и цены</h2>
+  <div class="svc" id="svc"><article class="card"><h3>Волосы</h3><p>Стрижки, укладки и окрашивание любой сложности.</p><ul class="price"><li><span>Женская стрижка</span><b>от 45 р.</b></li><li><span>Мужская стрижка</span><b>30 р.</b></li><li><span>Окрашивание в один тон</span><b>от 90 р.</b></li><li><span>Сложное окрашивание</span><b>от 180 р.</b></li><li><span>Укладка</span><b>от 35 р.</b></li></ul></article><article class="card"><h3>Ногти</h3><p>Маникюр и педикюр с покрытием, держится до 3 недель.</p><ul class="price"><li><span>Маникюр с покрытием</span><b>50 р.</b></li><li><span>Маникюр без покрытия</span><b>30 р.</b></li><li><span>Педикюр с покрытием</span><b>70 р.</b></li><li><span>Наращивание</span><b>от 85 р.</b></li></ul></article><article class="card"><h3>Лицо и брови</h3><p>Уход, чистки и архитектура бровей.</p><ul class="price"><li><span>Уходовая процедура</span><b>от 70 р.</b></li><li><span>Комбинированная чистка</span><b>85 р.</b></li><li><span>Коррекция и окрашивание бровей</span><b>35 р.</b></li><li><span>Ламинирование ресниц</span><b>60 р.</b></li></ul></article></div>
+  <p class="note">Цены в белорусских рублях. Точную стоимость окрашивания мастер назовёт после консультации, она бесплатная.</p>
+</div></section>
+
+<section class="band team" id="mastera"><div class="wrap">
+  <h2>Мастера</h2>
+  <p class="sub">Каждый мастер ведёт клиента от консультации до домашнего ухода. Можно выбрать мастера при записи или доверить выбор администратору.</p>
+  <div class="ppl" id="ppl"><figure><svg viewBox="0 0 240 280" aria-hidden="true"><rect width="240" height="280" fill="#5d3a80"></rect><circle cx="190" cy="60" r="40" fill="#6d4794"></circle><path d="M60 120q0-70 60-72t60 72v90H60z" fill="#2f1846"></path><ellipse cx="120" cy="120" rx="40" ry="48" fill="#f1cbb5"></ellipse><path d="M80 116q40-56 82-6-10-40-42-42-34 0-40 48z" fill="#2f1846"></path><rect x="106" y="160" width="28" height="30" fill="#e4b49b"></rect><path d="M40 280q0-90 80-96 80 6 80 96z" fill="#e2738c"></path><circle cx="104" cy="124" r="3" fill="#2f1846"></circle><circle cx="136" cy="124" r="3" fill="#2f1846"></circle><path d="M110 146q10 7 20 0" stroke="#b5655a" stroke-width="3" fill="none" stroke-linecap="round"></path></svg><figcaption><b>Ольга</b><span>Колорист, 12 лет</span></figcaption></figure><figure><svg viewBox="0 0 240 280" aria-hidden="true"><rect width="240" height="280" fill="#5d3a80"></rect><circle cx="190" cy="60" r="40" fill="#6d4794"></circle><path d="M66 110q6-62 54-62t54 62q-20-20-54-18t-54 18z" fill="#2f1846"></path><ellipse cx="120" cy="120" rx="40" ry="48" fill="#f1cbb5"></ellipse><path d="M80 116q40-56 82-6-10-40-42-42-34 0-40 48z" fill="#2f1846"></path><rect x="106" y="160" width="28" height="30" fill="#e4b49b"></rect><path d="M40 280q0-90 80-96 80 6 80 96z" fill="#c9a6ea"></path><circle cx="104" cy="124" r="3" fill="#2f1846"></circle><circle cx="136" cy="124" r="3" fill="#2f1846"></circle><path d="M110 146q10 7 20 0" stroke="#b5655a" stroke-width="3" fill="none" stroke-linecap="round"></path></svg><figcaption><b>Мария</b><span>Стилист по стрижкам</span></figcaption></figure><figure><svg viewBox="0 0 240 280" aria-hidden="true"><rect width="240" height="280" fill="#5d3a80"></rect><circle cx="190" cy="60" r="40" fill="#6d4794"></circle><path d="M60 130q0-82 60-82t60 82l10 80H50z" fill="#2f1846"></path><ellipse cx="120" cy="120" rx="40" ry="48" fill="#f1cbb5"></ellipse><path d="M80 116q40-56 82-6-10-40-42-42-34 0-40 48z" fill="#2f1846"></path><rect x="106" y="160" width="28" height="30" fill="#e4b49b"></rect><path d="M40 280q0-90 80-96 80 6 80 96z" fill="#f4c7a0"></path><circle cx="104" cy="124" r="3" fill="#2f1846"></circle><circle cx="136" cy="124" r="3" fill="#2f1846"></circle><path d="M110 146q10 7 20 0" stroke="#b5655a" stroke-width="3" fill="none" stroke-linecap="round"></path></svg><figcaption><b>Дарья</b><span>Мастер маникюра</span></figcaption></figure><figure><svg viewBox="0 0 240 280" aria-hidden="true"><rect width="240" height="280" fill="#5d3a80"></rect><circle cx="190" cy="60" r="40" fill="#6d4794"></circle><path d="M70 112q0-64 50-64 46 0 52 56-30-10-60 10-26-4-42-2z" fill="#2f1846"></path><ellipse cx="120" cy="120" rx="40" ry="48" fill="#f1cbb5"></ellipse><path d="M80 116q40-56 82-6-10-40-42-42-34 0-40 48z" fill="#2f1846"></path><rect x="106" y="160" width="28" height="30" fill="#e4b49b"></rect><path d="M40 280q0-90 80-96 80 6 80 96z" fill="#a678cf"></path><circle cx="104" cy="124" r="3" fill="#2f1846"></circle><circle cx="136" cy="124" r="3" fill="#2f1846"></circle><path d="M110 146q10 7 20 0" stroke="#b5655a" stroke-width="3" fill="none" stroke-linecap="round"></path></svg><figcaption><b>Елена</b><span>Косметолог</span></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="zapis"><div class="wrap how">
+  <div>
+    <h2>Запись за минуту</h2>
+    <ol class="steps">
+      <li><b>Выберите услугу и время</b><span>Форма покажет ближайшие свободные окна.</span></li>
+      <li><b>Получите подтверждение</b><span>Администратор перезвонит в течение 15 минут в рабочее время.</span></li>
+      <li><b>Напоминание за день</b><span>Пришлём сообщение в Viber или Telegram, как вам удобнее.</span></li>
+    </ol>
+  </div>
+  <form id="f" novalidate="">
+    <label for="nm">Имя<input id="nm" required="" autocomplete="name" placeholder="Анна"></label>
+    <label for="ph">Телефон<input id="ph" required="" type="tel" autocomplete="tel" placeholder="+375 (29) 555-12-34"></label>
+    <div class="row">
+      <label for="sv">Услуга<select id="sv"><option>Женская стрижка</option><option>Мужская стрижка</option><option>Окрашивание в один тон</option><option>Сложное окрашивание</option><option>Укладка</option><option>Маникюр с покрытием</option><option>Маникюр без покрытия</option><option>Педикюр с покрытием</option><option>Наращивание</option><option>Уходовая процедура</option><option>Комбинированная чистка</option><option>Коррекция и окрашивание бровей</option><option>Ламинирование ресниц</option></select></label>
+      <label for="dt">День<select id="dt"><option>Сегодня</option><option>Завтра</option><option>вт, 8.12</option><option>ср, 9.12</option><option>чт, 10.12</option><option>пт, 11.12</option><option>сб, 12.12</option></select></label>
+    </div>
+    <button class="btn" type="submit">Отправить заявку</button>
+    <div class="ok" id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<section class="band contacts" id="kontakty"><div class="wrap cgrid">
+  <div class="cinfo">
+    <h2>Как нас найти</h2>
+    <dl>
+      <dt>Адрес</dt><dd>Минск, ул. Сиреневая, 8, вход со двора</dd>
+      <dt>Телефон</dt><dd>+375 (29) 555-40-08</dd>
+      <dt>Часы</dt><dd>Ежедневно 9:00–21:00</dd>
+      <dt>Соцсети</dt><dd>Instagram и Telegram: @siren.studio</dd>
+    </dl>
+  </div>
+  <div class="map"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема проезда">
+    <rect width="600" height="340" fill="#f6f1fb"></rect>
+    <path d="M-10 230C120 210 240 250 360 220S560 160 620 170" stroke="#bcd7ee" stroke-width="34" fill="none"></path>
+    <g stroke="#fff" stroke-width="18"><path d="M0 110H600M180 0V340M420 0V340"></path></g>
+    <g fill="#e6dcf0"><rect x="30" y="20" width="120" height="70" rx="8"></rect><rect x="210" y="20" width="180" height="70" rx="8"></rect><rect x="450" y="20" width="130" height="70" rx="8"></rect><rect x="210" y="130" width="80" height="60" rx="8"></rect><rect x="450" y="130" width="130" height="50" rx="8"></rect></g>
+    <rect x="300" y="130" width="90" height="60" rx="8" fill="#4b2a6b"></rect>
+    <circle cx="345" cy="160" r="10" fill="#e2738c"></circle>
+    <text x="345" y="214" text-anchor="middle" font-size="15" font-family="Manrope" fill="#2f1846" font-weight="700">Сирень</text>
+    <circle cx="180" cy="110" r="14" fill="#2f6fd0"></circle><text x="180" y="115" text-anchor="middle" font-size="14" fill="#fff" font-family="Manrope" font-weight="700">М</text>
+    <path d="M196 116q60 14 100 24" stroke="#4b2a6b" stroke-width="3" stroke-dasharray="6 6" fill="none"></path>
+  </svg></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Студия «Сирень», Минск</span><span>Демо-проект для портфолио</span></div></footer>
+
+<script>
+{
+const svc=[
+  {t:'Волосы',d:'Стрижки, укладки и окрашивание любой сложности.',p:[['Женская стрижка','от 45 р.'],['Мужская стрижка','30 р.'],['Окрашивание в один тон','от 90 р.'],['Сложное окрашивание','от 180 р.'],['Укладка','от 35 р.']]},
+  {t:'Ногти',d:'Маникюр и педикюр с покрытием, держится до 3 недель.',p:[['Маникюр с покрытием','50 р.'],['Маникюр без покрытия','30 р.'],['Педикюр с покрытием','70 р.'],['Наращивание','от 85 р.']]},
+  {t:'Лицо и брови',d:'Уход, чистки и архитектура бровей.',p:[['Уходовая процедура','от 70 р.'],['Комбинированная чистка','85 р.'],['Коррекция и окрашивание бровей','35 р.'],['Ламинирование ресниц','60 р.']]}
+];
+const ppl=[['Ольга','Колорист, 12 лет','#e2738c',0],['Мария','Стилист по стрижкам','#c9a6ea',1],['Дарья','Мастер маникюра','#f4c7a0',2],['Елена','Косметолог','#a678cf',3]];
+document.getElementById('svc').innerHTML=svc.map(s=>`<article class="card"><h3>${s.t}</h3><p>${s.d}</p><ul class="price">${s.p.map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}</ul></article>`).join('');
+const hair=['M60 120q0-70 60-72t60 72v90H60z','M66 110q6-62 54-62t54 62q-20-20-54-18t-54 18z','M60 130q0-82 60-82t60 82l10 80H50z','M70 112q0-64 50-64 46 0 52 56-30-10-60 10-26-4-42-2z'];
+document.getElementById('ppl').innerHTML=ppl.map(p=>`<figure><svg viewBox="0 0 240 280" aria-hidden="true"><rect width="240" height="280" fill="#5d3a80"/><circle cx="190" cy="60" r="40" fill="#6d4794"/><path d="${hair[p[3]]}" fill="#2f1846"/><ellipse cx="120" cy="120" rx="40" ry="48" fill="#f1cbb5"/><path d="M80 116q40-56 82-6-10-40-42-42-34 0-40 48z" fill="#2f1846"/><rect x="106" y="160" width="28" height="30" fill="#e4b49b"/><path d="M40 280q0-90 80-96 80 6 80 96z" fill="${p[2]}"/><circle cx="104" cy="124" r="3" fill="#2f1846"/><circle cx="136" cy="124" r="3" fill="#2f1846"/><path d="M110 146q10 7 20 0" stroke="#b5655a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><figcaption><b>${p[0]}</b><span>${p[1]}</span></figcaption></figure>`).join('');
+const sv=document.getElementById('sv');
+sv.innerHTML=svc.flatMap(s=>s.p.map(r=>`<option>${r[0]}</option>`)).join('');
+const dt=document.getElementById('dt'),days=['вс','пн','вт','ср','чт','пт','сб'];
+const opts=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);opts.push(`<option>${i===0?'Сегодня':i===1?'Завтра':days[d.getDay()]+', '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')}</option>`)}
+dt.innerHTML=opts.join('');
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();ok.classList.add('on');if(!n||ph.replace(/\D/g,'').length<9){ok.textContent='Укажите имя и телефон, чтобы мы могли перезвонить.';return}ok.textContent=`${n}, заявка на «${sv.value}» (${dt.value.toLowerCase()}) принята. Это демо-сайт, поэтому заявка никуда не отправлена.`;f.reset()});
+}
+</script>
+
+
+</body></html>
