@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Кофейня «Корица»</title>
+<title>Пекарня «Пышка и Чашка»</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&amp;family=Golos+Text:wght@400;500;700&amp;display=swap" rel="stylesheet">
@@ -67,6 +67,14 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 .cart li b{white-space:nowrap}
 .q{display:flex;align-items:center;gap:6px}
 .q button{width:32px;height:32px;border-radius:8px;border:0;background:#4a2918;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.card6{background:#3b2014;border-radius:14px;padding:12px;margin:0 0 12px}
+.stamps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #8a5a3f;display:grid;place-items:center;color:transparent}
+.stamps i svg{width:62%;height:62%}
+.stamps i.on{border:2px solid var(--y);color:var(--y);background:#4a2918}
+.stamps i.gift{border-color:var(--tom)}
+.stamps i.gift.on{background:var(--tom);color:#fff}
+.card6 p{margin:8px 0 0;font-size:14px;color:#f3dcc4}
 .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:16px 0}
 .empty{color:#d9bfa9;margin:0 0 8px}
 .cart select{width:100%;min-height:44px;font:inherit;font-size:16px;border-radius:12px;border:0;padding:0 12px;margin-bottom:12px}
@@ -91,9 +99,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </style>
 </head>
 <body>
-<div class="demo">Демо-сайт из портфолио. Кофейня «Корица» вымышлена, меню и цены примерные. <a href="../index.html">Вернуться в портфолио</a></div>
+<div class="demo">Демо-сайт из портфолио. Пекарня «Пышка и Чашка» придумана для портфолио, но круассаны в ней всё равно хрустят. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
-  <a class="logo" href="#top">корица</a>
+  <a class="logo" href="#top">пышка и чашка</a>
   <div class="links"><a href="#menu">Меню</a><a href="#o-nas">О нас</a><a href="#kak-dojti">Адрес и часы</a></div>
   <a class="btn" href="#menu">Заказать навынос</a>
 </div></nav>
@@ -102,7 +110,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap top">
     <h1>Свежая выпечка с&nbsp;7&nbsp;утра и&nbsp;кофе, который хочется повторить</h1>
     <div>
-      <p>Пекарня-кофейня в Гродно. Печём на месте каждое утро, зерно обжариваем небольшими партиями.</p>
+      <p>Пекарня-кофейня на углу улиц Сдобной и Бодрой. Печём на месте каждое утро, зерно обжариваем небольшими партиями.</p>
       <div class="cta"><a class="btn" href="#menu">Собрать заказ</a><a class="btn alt" href="#kak-dojti">Как дойти</a></div>
     </div>
   </div>
@@ -144,8 +152,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="items" id="items"><article class="it"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 78) scale(1.4)"><use href="#cro"></use></g></svg><div class="b"><h3>Круассан</h3><p>Сливочное масло 82%, трёхдневное тесто</p><div class="r"><span class="pr">4,20 р.</span><button class="add" data-a="Круассан" aria-label="Добавить Круассан">+</button></div></div></article><article class="it"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 72) scale(1.5)"><use href="#bun"></use></g></svg><div class="b"><h3>Синнабон</h3><p>Булочка с корицей и сливочным кремом</p><div class="r"><span class="pr">5,80 р.</span><button class="add" data-a="Синнабон" aria-label="Добавить Синнабон">+</button></div></div></article><article class="it"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 70)"><use href="#loaf"></use></g></svg><div class="b"><h3>Хлеб на закваске</h3><p>Пшенично-ржаной, 600 г</p><div class="r"><span class="pr">7,50 р.</span><button class="add" data-a="Хлеб на закваске" aria-label="Добавить Хлеб на закваске">+</button></div></div></article><article class="it"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="130" fill="#ffcf4a"></rect><g transform="translate(125 72) scale(1.5)"><use href="#bun"></use></g></svg><div class="b"><h3>Пирог с вишней</h3><p>Кусок, подаём тёплым</p><div class="r"><span class="pr">6,40 р.</span><button class="add" data-a="Пирог с вишней" aria-label="Добавить Пирог с вишней">+</button></div></div></article></div>
     <aside class="cart" aria-live="polite">
       <h3>Заказ навынос</h3>
-      <div id="cl"><ul><li><span>Капучино</span><span class="q"><button data-m="Капучино" aria-label="Убрать">−</button>1<button data-p="Капучино" aria-label="Добавить">+</button></span><b>6,50 р.</b></li><li><span>Круассан</span><span class="q"><button data-m="Круассан" aria-label="Убрать">−</button>2<button data-p="Круассан" aria-label="Добавить">+</button></span><b>8,40 р.</b></li></ul></div>
-      <div class="tot"><span>Итого</span><span id="sum">14,90 р.</span></div>
+      <div class="card6"><div class="stamps" id="stamps"><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i><i class=" gift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"></path></svg></i></div><p id="sth">Ещё 2 кофе, и следующий в подарок</p></div>
+      <div id="cl"><ul><li><span>Капучино</span><span class="q"><button data-m="Капучино" aria-label="Убрать">−</button>2<button data-p="Капучино" aria-label="Добавить">+</button></span><b>13,00 р.</b></li><li><span>Раф с корицей</span><span class="q"><button data-m="Раф с корицей" aria-label="Убрать">−</button>2<button data-p="Раф с корицей" aria-label="Добавить">+</button></span><b>16,40 р.</b></li><li><span>Круассан</span><span class="q"><button data-m="Круассан" aria-label="Убрать">−</button>2<button data-p="Круассан" aria-label="Добавить">+</button></span><b>8,40 р.</b></li></ul></div>
+      <div class="tot"><span>Итого</span><span id="sum">37,80 р.</span></div>
       <label for="when" style="display:block;font-size:14px;margin-bottom:6px;color:#e9d3bf">Когда заберёте</label>
       <select id="when"><option>Через 15 минут</option><option>Через 30 минут</option><option>Через час</option></select>
       <button class="btn" id="go" type="button">Оформить заказ</button>
@@ -170,13 +179,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="band visit" id="kak-dojti"><div class="wrap">
   <div>
     <h2>Адрес и часы</h2>
-    <p style="font-size:18px">Гродно, ул. Пекарная, 3, угол с площадью.<br>Телефон: +375 (33) 555-03-07<br>Instagram: @korica.grodno</p>
+    <p style="font-size:18px">г. Вкусновск, ул. Сдобная, 7. Идите на запах корицы, не ошибётесь.<br>Телефон: +375 (00) 700-00-07<br>Соцсети: @pyshka_demo</p>
     <a class="btn" href="#menu">Заказать заранее</a>
   </div>
   <div class="hours"><h3 style="font-size:20px">Часы работы</h3><table id="hrs"><tbody><tr class=""><td>Понедельник</td><td>7:00–21:00</td></tr><tr class=""><td>Вторник</td><td>7:00–21:00</td></tr><tr class=""><td>Среда</td><td>7:00–21:00</td></tr><tr class=""><td>Четверг</td><td>7:00–21:00</td></tr><tr class=""><td>Пятница</td><td>7:00–22:00</td></tr><tr class=""><td>Суббота</td><td>8:00–22:00</td></tr><tr class="now"><td>Воскресенье (сегодня)</td><td>8:00–20:00</td></tr></tbody></table></div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Кофейня-пекарня «Корица», Гродно</span><span>Демо-проект для портфолио</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Пекарня «Пышка и Чашка», г. Вкусновск</span><span>Демо-проект для портфолио</span></div></footer>
 
 <script>
 {
@@ -188,12 +197,15 @@ const menu={
 const pics={cup:'<rect width="250" height="130" fill="#ffcf4a"/><ellipse cx="125" cy="112" rx="60" ry="8" fill="#2b170d" opacity=".25"/><path d="M90 50h70l-6 54q-1 8-9 8h-40q-8 0-9-8z" fill="#fff" stroke="#2b170d" stroke-width="3"/><path d="M160 62q22 0 18 18t-22 14" stroke="#2b170d" stroke-width="5" fill="none"/><ellipse cx="125" cy="50" rx="35" ry="6" fill="#7a4524" stroke="#2b170d" stroke-width="3"/>',cro:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 78) scale(1.4)"><use href="#cro"/></g>',bun:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 72) scale(1.5)"><use href="#bun"/></g>',loaf:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 70)"><use href="#loaf"/></g>',plate:'<rect width="250" height="130" fill="#ffcf4a"/><ellipse cx="125" cy="70" rx="80" ry="34" fill="#fff" stroke="#2b170d" stroke-width="3"/><ellipse cx="110" cy="66" rx="22" ry="12" fill="#e9b05a"/><ellipse cx="140" cy="70" rx="22" ry="12" fill="#e9b05a"/><circle cx="160" cy="60" r="8" fill="#e5452e"/>'};
 const fmt=n=>n.toFixed(2).replace('.',',')+' р.';
 const all={};Object.values(menu).flat().forEach(i=>all[i[0]]=i);
-const cart={'Капучино':1,'Круассан':2};
+const cart={'Капучино':2,'Раф с корицей':2,'Круассан':2};
 const tabs=document.getElementById('tabs'),items=document.getElementById('items');
 let cur='Выпечка';
 const drawTabs=()=>{tabs.innerHTML=Object.keys(menu).map(k=>`<button role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('')};
 const drawItems=()=>{items.innerHTML=menu[cur].map(i=>`<article class="it"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pics[i[3]]}</svg><div class="b"><h3>${i[0]}</h3><p>${i[1]}</p><div class="r"><span class="pr">${fmt(i[2])}</span><button class="add" data-a="${i[0]}" aria-label="Добавить ${i[0]}">+</button></div></div></article>`).join('')};
-const drawCart=()=>{const ks=Object.keys(cart).filter(k=>cart[k]>0);document.getElementById('cl').innerHTML=ks.length?'<ul>'+ks.map(k=>`<li><span>${k}</span><span class="q"><button data-m="${k}" aria-label="Убрать">−</button>${cart[k]}<button data-p="${k}" aria-label="Добавить">+</button></span><b>${fmt(all[k][2]*cart[k])}</b></li>`).join('')+'</ul>':'<p class="empty">Пока пусто. Добавьте что-нибудь из меню.</p>';document.getElementById('sum').textContent=fmt(ks.reduce((s,k)=>s+all[k][2]*cart[k],0))};
+const drawCart=()=>{const ks=Object.keys(cart).filter(k=>cart[k]>0);document.getElementById('cl').innerHTML=ks.length?'<ul>'+ks.map(k=>`<li><span>${k}</span><span class="q"><button data-m="${k}" aria-label="Убрать">−</button>${cart[k]}<button data-p="${k}" aria-label="Добавить">+</button></span><b>${fmt(all[k][2]*cart[k])}</b></li>`).join('')+'</ul>':'<p class="empty">Пока пусто. Добавьте что-нибудь из меню.</p>';const cof=menu['Кофе'].map(i=>i[0]),nc=cof.reduce((a,k)=>a+(cart[k]||0),0),cheap=Math.min(...cof.filter(k=>cart[k]>0).map(k=>all[k][2]),99),gift=Math.floor(nc/6)*(nc>=6?cheap:0);
+ const st=nc%6===0&&nc>0?6:nc%6;document.getElementById('stamps').innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<st?'on':''}${i===5?' gift':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5zM17 10h1.5a2.5 2.5 0 0 1 0 5H16.5" fill="currentColor"/></svg></i>`).join('');
+ document.getElementById('sth').textContent=nc>=6?`Шестой кофе за наш счёт: −${fmt(gift)}`:`Ещё ${6-nc} кофе, и следующий в подарок`;
+ document.getElementById('sum').textContent=fmt(ks.reduce((s,k)=>s+all[k][2]*cart[k],0)-gift)};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;drawTabs();drawItems()});
 items.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;cart[b.dataset.a]=(cart[b.dataset.a]||0)+1;drawCart()});
 document.getElementById('cl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.p||b.dataset.m;cart[k]+=b.dataset.p?1:-1;drawCart()});

@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Студия «Сирень»</title>
+<title>Студия «Чёлка и Ко»</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet">
@@ -73,6 +73,16 @@ form{background:var(--pale);border-radius:26px;padding:clamp(22px,3vw,36px);disp
 label{display:grid;gap:6px;font-weight:500;font-size:15px}
 input,select{font:inherit;font-size:16px;min-height:48px;border:1px solid #cdb9e0;border-radius:14px;padding:0 14px;background:#fff;color:var(--ink);width:100%}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.slots{border:0;padding:0;margin:0}
+.slots legend{font-weight:500;font-size:15px;margin-bottom:8px}
+.sl{display:flex;flex-wrap:wrap;gap:8px}
+.sl label{position:relative}
+.sl input{position:absolute;opacity:0;width:1px;height:1px}
+.sl span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid #cdb9e0;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.sl input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.sl input:disabled+span{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.sl input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+.hint{margin:8px 0 0;font-size:13px;color:var(--mut)}
 .ok{display:none;background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line)}
 .ok.on{display:block}
 .contacts{background:var(--pale)}
@@ -90,22 +100,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </style>
 </head>
 <body>
-<div class="demo">Демо-сайт из портфолио. Студия «Сирень» вымышлена, цены и контакты примерные. <a href="../index.html">Вернуться в портфолио</a></div>
+<div class="demo">Демо-сайт из портфолио. Студия «Чёлка и Ко» придумана для портфолио, все совпадения случайны. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26"><g fill="#7d4fa8"><circle cx="13" cy="6" r="4"></circle><circle cx="7" cy="11" r="4"></circle><circle cx="19" cy="11" r="4"></circle><circle cx="13" cy="15" r="4"></circle></g><path d="M13 17v8" stroke="#4b2a6b" stroke-width="2"></path></svg>Сирень</a>
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26"><g fill="#7d4fa8"><circle cx="13" cy="6" r="4"></circle><circle cx="7" cy="11" r="4"></circle><circle cx="19" cy="11" r="4"></circle><circle cx="13" cy="15" r="4"></circle></g><path d="M13 17v8" stroke="#4b2a6b" stroke-width="2"></path></svg>Чёлка и&nbsp;Ко</a>
   <div class="links"><a href="#uslugi">Услуги и цены</a><a href="#mastera">Мастера</a><a href="#zapis">Запись</a><a href="#kontakty">Контакты</a></div>
   <a class="btn" href="#zapis">Записаться</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <h1>Студия красоты в&nbsp;тихом дворе в&nbsp;центре Минска</h1>
+    <h1>Студия красоты, где зеркало всегда в&nbsp;хорошем настроении</h1>
     <p class="lead">Стрижки, окрашивание, маникюр и уход за лицом. Работаем на профессиональной косметике, инструменты стерилизуем в сухожаре при вас.</p>
     <div class="cta"><a class="btn" href="#zapis">Записаться онлайн</a><a class="btn ghost" href="#uslugi">Смотреть цены</a></div>
     <ul class="facts">
       <li><b>9:00–21:00</b><span>каждый день</span></li>
       <li><b>6 мастеров</b><span>стаж от 5 лет</span></li>
-      <li><b>2 минуты</b><span>от метро «Немига»</span></li>
+      <li><b>1 кот</b><span>администратор на полставки</span></li>
     </ul>
   </div>
   <svg class="scene" viewBox="0 0 560 520" role="img" aria-label="Иллюстрация: зеркало в арке, ветка сирени и флаконы">
@@ -165,11 +175,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
   <form id="f" novalidate="">
     <label for="nm">Имя<input id="nm" required="" autocomplete="name" placeholder="Анна"></label>
-    <label for="ph">Телефон<input id="ph" required="" type="tel" autocomplete="tel" placeholder="+375 (29) 555-12-34"></label>
+    <label for="ph">Телефон<input id="ph" required="" type="tel" autocomplete="tel" placeholder="+375 (00) 000-00-00"></label>
     <div class="row">
       <label for="sv">Услуга<select id="sv"><option>Женская стрижка</option><option>Мужская стрижка</option><option>Окрашивание в один тон</option><option>Сложное окрашивание</option><option>Укладка</option><option>Маникюр с покрытием</option><option>Маникюр без покрытия</option><option>Педикюр с покрытием</option><option>Наращивание</option><option>Уходовая процедура</option><option>Комбинированная чистка</option><option>Коррекция и окрашивание бровей</option><option>Ламинирование ресниц</option></select></label>
       <label for="dt">День<select id="dt"><option>Сегодня</option><option>Завтра</option><option>вт, 8.12</option><option>ср, 9.12</option><option>чт, 10.12</option><option>пт, 11.12</option><option>сб, 12.12</option></select></label>
     </div>
+    <fieldset class="slots"><legend>Свободное время</legend><div class="sl" id="sl"><label><input type="radio" name="tm" value="9:00" disabled=""><span>9:00</span></label><label><input type="radio" name="tm" value="10:30" disabled=""><span>10:30</span></label><label><input type="radio" name="tm" value="12:00"><span>12:00</span></label><label><input type="radio" name="tm" value="13:30"><span>13:30</span></label><label><input type="radio" name="tm" value="15:00"><span>15:00</span></label><label><input type="radio" name="tm" value="16:30" disabled=""><span>16:30</span></label><label><input type="radio" name="tm" value="18:00" disabled=""><span>18:00</span></label><label><input type="radio" name="tm" value="19:30"><span>19:30</span></label></div><p class="hint" id="slh">Свободно 4 окон из 8.</p></fieldset>
     <button class="btn" type="submit">Отправить заявку</button>
     <div class="ok" id="ok" role="status"></div>
   </form>
@@ -179,10 +190,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="cinfo">
     <h2>Как нас найти</h2>
     <dl>
-      <dt>Адрес</dt><dd>Минск, ул. Сиреневая, 8, вход со двора</dd>
-      <dt>Телефон</dt><dd>+375 (29) 555-40-08</dd>
+      <dt>Адрес</dt><dd>г. Красиво, ул. Зеркальная, 1. Вход со двора, где цветёт сирень</dd>
+      <dt>Телефон</dt><dd>+375 (00) 000-00-01</dd>
       <dt>Часы</dt><dd>Ежедневно 9:00–21:00</dd>
-      <dt>Соцсети</dt><dd>Instagram и Telegram: @siren.studio</dd>
+      <dt>Соцсети</dt><dd>@chelka_demo (не ищите, нас придумали)</dd>
     </dl>
   </div>
   <div class="map"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема проезда">
@@ -192,13 +203,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <g fill="#e6dcf0"><rect x="30" y="20" width="120" height="70" rx="8"></rect><rect x="210" y="20" width="180" height="70" rx="8"></rect><rect x="450" y="20" width="130" height="70" rx="8"></rect><rect x="210" y="130" width="80" height="60" rx="8"></rect><rect x="450" y="130" width="130" height="50" rx="8"></rect></g>
     <rect x="300" y="130" width="90" height="60" rx="8" fill="#4b2a6b"></rect>
     <circle cx="345" cy="160" r="10" fill="#e2738c"></circle>
-    <text x="345" y="214" text-anchor="middle" font-size="15" font-family="Manrope" fill="#2f1846" font-weight="700">Сирень</text>
-    <circle cx="180" cy="110" r="14" fill="#2f6fd0"></circle><text x="180" y="115" text-anchor="middle" font-size="14" fill="#fff" font-family="Manrope" font-weight="700">М</text>
+    <text x="345" y="214" text-anchor="middle" font-size="15" font-family="Manrope" fill="#2f1846" font-weight="700">Чёлка и Ко</text>
+    <circle cx="180" cy="110" r="14" fill="#2f6fd0"></circle><text x="180" y="115" text-anchor="middle" font-size="14" fill="#fff" font-family="Manrope" font-weight="700">А</text>
     <path d="M196 116q60 14 100 24" stroke="#4b2a6b" stroke-width="3" stroke-dasharray="6 6" fill="none"></path>
   </svg></div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Студия «Сирень», Минск</span><span>Демо-проект для портфолио</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Студия «Чёлка и Ко», г. Красиво</span><span>Демо-проект для портфолио</span></div></footer>
 
 <script>
 {
@@ -216,8 +227,11 @@ sv.innerHTML=svc.flatMap(s=>s.p.map(r=>`<option>${r[0]}</option>`)).join('');
 const dt=document.getElementById('dt'),days=['вс','пн','вт','ср','чт','пт','сб'];
 const opts=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);opts.push(`<option>${i===0?'Сегодня':i===1?'Завтра':days[d.getDay()]+', '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')}</option>`)}
 dt.innerHTML=opts.join('');
+const sl=document.getElementById('sl'),times=['9:00','10:30','12:00','13:30','15:00','16:30','18:00','19:30'];
+const drawSlots=()=>{let seed=dt.selectedIndex*7+3,free=0;sl.innerHTML=times.map((t,i)=>{seed=seed*16807%2147483647;const busy=seed%3===0;if(!busy)free++;return `<label><input type="radio" name="tm" value="${t}" ${busy?'disabled':''}><span>${t}</span></label>`}).join('');const first=sl.querySelector('input:not(:disabled)');if(first)first.checked=true;document.getElementById('slh').textContent=free===0?'На этот день всё занято, выберите другой.':free===1?'Осталось одно окно, кот уже нервничает.':free<=3?`Осталось ${free} окна, кот уже нервничает.`:`Свободно ${free} окон из ${times.length}.`};
+dt.addEventListener('change',drawSlots);drawSlots();
 const f=document.getElementById('f'),ok=document.getElementById('ok');
-f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();ok.classList.add('on');if(!n||ph.replace(/\D/g,'').length<9){ok.textContent='Укажите имя и телефон, чтобы мы могли перезвонить.';return}ok.textContent=`${n}, заявка на «${sv.value}» (${dt.value.toLowerCase()}) принята. Это демо-сайт, поэтому заявка никуда не отправлена.`;f.reset()});
+f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();ok.classList.add('on');if(!n||ph.replace(/\D/g,'').length<9){ok.textContent='Укажите имя и телефон, чтобы мы могли перезвонить.';return}const tm=(sl.querySelector('input:checked')||{}).value||'';ok.textContent=`${n}, заявка на «${sv.value}» (${dt.value.toLowerCase()}${tm?', '+tm:''}) принята. Это демо-сайт, поэтому заявка никуда не отправлена.`;f.reset();drawSlots()});
 }
 </script>
 

@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Автосервис «Гараж 17»</title>
+<title>Автосервис «Подкапотье»</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Exo+2:wght@400;500;700&amp;display=swap" rel="stylesheet">
@@ -71,6 +71,10 @@ legend{font-weight:700;margin-bottom:10px}
 .order ul{list-style:none;padding:0;margin:0 0 12px}
 .order li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .order li b{white-space:nowrap}
+.gauge{display:flex;align-items:center;gap:12px;margin:4px 0 6px}
+.gauge svg{width:120px;height:auto;flex:none}
+.gauge span{font-size:14px;color:var(--mut)}
+#ndl{transition:transform .5s}
 .big{font-family:"Russo One",sans-serif;font-size:clamp(34px,4vw,46px);color:var(--red);white-space:nowrap}
 .meta{color:var(--mut);font-size:14px;margin:4px 0 16px}
 .why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
@@ -96,16 +100,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </style>
 </head>
 <body>
-<div class="demo">Демо-сайт из портфолио. Автосервис «Гараж 17» вымышлен, цены примерные. <a href="../index.html">Вернуться в портфолио</a></div>
+<div class="demo">Демо-сайт из портфолио. Автосервис «Подкапотье» придуман для портфолио, но цену всё равно называет заранее. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
-  <a class="logo" href="#top">Гараж <i>17</i></a>
+  <a class="logo" href="#top">Подкапотье <i>СТО</i></a>
   <div class="links"><a href="#uslugi">Услуги</a><a href="#kalkulyator">Калькулятор</a><a href="#zapis">Запись</a></div>
-  <span class="tel">+375 (29) 555-17-17</span>
+  <span class="tel">+375 (00) 000-00-17</span>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <h1>Ремонт и обслуживание авто в&nbsp;Бресте без&nbsp;сюрпризов в&nbsp;чеке</h1>
+    <h1>Ремонт авто без сюрпризов в&nbsp;чеке и&nbsp;стуков под&nbsp;капотом</h1>
     <p>Называем цену до начала работ и согласовываем каждую доплату по телефону. Старые запчасти возвращаем вам в пакете.</p>
     <div class="cta"><a class="btn" href="#kalkulyator">Рассчитать стоимость</a><a class="btn ghost" href="#zapis">Записаться в бокс</a></div>
     <ul class="badges"><li>4 подъёмника</li><li>Гарантия 12 месяцев</li><li>Диагностика за 30 минут</li></ul>
@@ -120,7 +124,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <rect width="640" height="440" fill="url(#wl)"></rect>
     <g fill="#e2262b"><path d="M0 0h640v40H0z"></path></g>
     <g fill="#1d2125"><path d="M0 28l20-28h28L20 40H0zm60 12L88 0h28L88 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40z" opacity=".35"></path></g>
-    <text x="560" y="130" font-family="Russo One" font-size="72" fill="#3f474f" text-anchor="middle">17</text>
+    <text x="560" y="130" font-family="Russo One" font-size="72" fill="#3f474f" text-anchor="middle">П</text>
     <circle class="lamp" cx="100" cy="72" r="10" fill="#ffb02e"></circle>
     <g transform="translate(40 96)">
       <rect width="150" height="110" rx="6" fill="#1d2125"></rect>
@@ -162,6 +166,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <aside class="order" aria-live="polite">
       <h3>Заказ-наряд</h3>
       <ul id="ol"><li><span>Замена масла и фильтра</span><b>30 р.</b></li><li><span>Компьютерная диагностика</span><b>48 р.</b></li><li><span>Шиномонтаж, 4 колеса</span><b>48 р.</b></li></ul>
+      <div class="gauge"><svg viewBox="0 0 200 112" role="img" aria-label="Шкала суммы заказа"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#dde2e6" stroke-width="14"></path><path d="M155 43a80 80 0 0 1 25 57" fill="none" stroke="#e2262b" stroke-width="14"></path><g stroke="#1d2125" stroke-width="2"><path d="M20 100h10M100 20v10M170 100h10M43 43l7 7M157 43l-7 7"></path></g><g id="ndl" transform="rotate(-39 100 100)"><path d="M97 100L100 28l3 72z" fill="#e2262b"></path></g><circle cx="100" cy="100" r="9" fill="#1d2125"></circle></svg><span id="gz">Холостой ход, чек лёгкий</span></div>
       <div class="big" id="tot">113 р.</div>
       <div class="meta" id="tm">Около 1,8 ч в боксе · скидка 10% за 3 работы и больше: −13 р.</div>
       <a class="btn" href="#zapis" id="tobook" style="width:100%">Записаться с этим набором</a>
@@ -179,14 +184,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <h2>Запись в бокс</h2>
     <p>Оставьте номер, мастер-приёмщик перезвонит, уточнит симптомы и предложит время. Можно заехать и без записи, если есть свободный подъёмник.</p>
     <dl>
-      <dt>Адрес</dt><dd>Брест, ул. Моторная, 17</dd>
-      <dt>Телефон</dt><dd>+375 (29) 555-17-17</dd>
+      <dt>Адрес</dt><dd>г. Моторск, ул. Поршневая, 4 такта</dd>
+      <dt>Телефон</dt><dd>+375 (00) 000-00-17</dd>
       <dt>Часы</dt><dd>Пн–Сб 8:00–20:00</dd>
     </dl>
   </div>
   <form id="bf" novalidate="">
     <label for="bn">Имя<input type="text" id="bn" autocomplete="name" placeholder="Сергей"></label>
-    <label for="bp">Телефон<input type="tel" id="bp" autocomplete="tel" placeholder="+375 (29) 555-00-00"></label>
+    <label for="bp">Телефон<input type="tel" id="bp" autocomplete="tel" placeholder="+375 (00) 000-00-00"></label>
     <label for="bc">Машина<input type="text" id="bc" placeholder="VW Passat B6, 2008"></label>
     <label for="bw">Что беспокоит<select id="bw"><option>Плановое ТО</option><option>Стук или шум</option><option>Горит лампа на панели</option><option>Шиномонтаж</option><option>Другое</option></select></label>
     <button class="btn" type="submit">Отправить</button>
@@ -194,7 +199,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </form>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Автосервис «Гараж 17», Брест</span><span>Демо-проект для портфолио</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Автосервис «Подкапотье», г. Моторск</span><span>Демо-проект для портфолио</span></div></footer>
 
 <script>
 {
@@ -218,6 +223,7 @@ const calc=()=>{const k=cls[+cf.querySelector('[name=cl]:checked').value][1];con
  const t=sel.reduce((s,j)=>s+Math.round(j[1]*k),0),h=sel.reduce((s,j)=>s+j[2],0);
  const disc=sel.length>=3?Math.round(t*.1):0;
  document.getElementById('tot').textContent=(t-disc)+' р.';
+ const fr=Math.min((t-disc)/400,1);document.getElementById('ndl').setAttribute('transform',`rotate(${Math.round(-90+180*fr)} 100 100)`);document.getElementById('gz').textContent=fr>=.8?'Красная зона. Может, начнём с диагностики?':fr>=.4?'Едем уверенно':'Холостой ход, чек лёгкий';
  document.getElementById('tm').textContent=sel.length?`Около ${h.toFixed(1).replace('.',',')} ч в боксе`+(disc?` · скидка 10% за 3 работы и больше: −${disc} р.`:''):'';};
 cf.addEventListener('change',calc);calc();
 document.getElementById('tobook').addEventListener('click',()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')];document.getElementById('bw').value=sel.length&&jobs[+sel[0].value][0].includes('Шиномонтаж')?'Шиномонтаж':'Плановое ТО'});

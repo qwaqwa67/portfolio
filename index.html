@@ -3,137 +3,261 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Илья: сайты для бизнеса</title>
+<meta name="description" content="Илья делает сайты для малого бизнеса: салоны, кофейни, автосервисы, мастерские. Портфолио и контакты.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
 <style>
-/* VOICE work, уверенно и спокойно
-   IDEA папка с работами студии: сами сайты и есть главная картинка
-   PICTURE четыре окна браузера со скриншотами демо-сайтов
-   COLOUR камень #e9e6e1, чёрный #141414, кирпичный #c8371e, белые панели
-   TYPE Manrope 800 + Manrope
-   LAYOUT экран 1: имя и предложение сверху, ниже сетка 2×2 из работ; телефон: одна колонка */
-:root{color-scheme:light dark;--bg:light-dark(#e9e6e1,#151413);--ink:light-dark(#141414,#f1eee9);--mut:light-dark(#5c5852,#b3ada4);--card:light-dark(#fff,#1f1d1b);--line:light-dark(#d6d1c9,#34312d);--acc:#c8371e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE личный, тёплый и уверенный: человек сам рассказывает о себе
+   IDEA рабочий стол мастера: телефоны с живыми сайтами, наклейки, бегущая строка ниш
+   PICTURE коллаж из трёх телефонов с демо-сайтами и наклеек с фишками
+   COLOUR тёплый светлый #f4f1ec, чернила #121212, томатный #ff5a36, солнечный #ffd23f, карточки в цветах каждого бренда
+   TYPE Unbounded + Manrope
+   LAYOUT экран 1: слева привет и кнопки, справа коллаж телефонов; телефон: текст, коллаж, кнопки */
+:root{color-scheme:light;--bg:#f4f1ec;--ink:#121212;--mut:#5d5750;--tom:#ff5a36;--sun:#ffd23f;--card:#fff;--line:#e1dbd2}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.6vw,42px)}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,52px)}
+h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.02em}
+p{margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.band{padding:clamp(44px,6vw,88px) 0}
-header .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-top:clamp(32px,5vw,64px);padding-bottom:36px}
-.who{display:flex;align-items:center;gap:12px;font-weight:700;margin-bottom:22px}
-.who i{width:14px;height:14px;border-radius:50%;background:var(--acc)}
-h1{font-size:clamp(36px,5vw,60px)}
-header p{font-size:18px;color:var(--mut);margin:0 0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
-.btn:hover{background:#a92b15}
+.band{padding:clamp(56px,8vw,120px) 0}
+:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;border:0;font-size:16px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.t{background:var(--tom)}
 .btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
-.w{display:flex;flex-direction:column;gap:14px;text-decoration:none}
-.win{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .25s}
-.w:hover .win{transform:translateY(-4px)}
-.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line)}
-.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.bar span{margin-left:10px;font-size:13px;color:var(--mut);background:var(--bg);border-radius:6px;padding:2px 10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.win img{aspect-ratio:1088/680;width:100%;height:auto;object-fit:cover}
-.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.meta h3{font-size:22px}
-.meta span{color:var(--mut);font-size:15px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
-.tags li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
-.open{font-weight:700;color:var(--acc)}
-.inc{background:var(--ink);color:var(--bg)}
-.inc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
-.inc p{color:color-mix(in srgb,var(--bg) 72%,transparent)}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;list-style:none;margin:0;padding:0}
-.list b{display:block;font-size:18px;margin-bottom:4px}
-.list span{color:color-mix(in srgb,var(--bg) 72%,transparent);font-size:15px}
-.list li{border-top:2px solid var(--acc);padding-top:12px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px;list-style:none;padding:0;counter-reset:s}
-.steps li{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 0 0 1px var(--line)}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;margin-bottom:14px}
-.steps b{display:block;font-size:18px}
-.steps span{color:var(--mut);font-size:15px}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
-.cbox{background:var(--card);border-radius:14px;padding:26px;box-shadow:0 0 0 1px var(--line);display:grid;gap:12px}
-.cbox div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
-.cbox div:last-child{border:0;padding:0}
-.cbox span{color:var(--mut)}
-.cbox b{overflow-wrap:anywhere}
-.cbox a{color:inherit}
-.cbox .btn{color:#fff;margin-top:6px}
-footer{font-size:14px;color:var(--mut);padding:24px 0 40px}
-@media(max-width:860px){header .wrap,.inc .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.grid,.list,.steps{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.win{transition:none}}
+.btn svg{width:20px;height:20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(244,241,236,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding-top:12px;padding-bottom:12px}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.03em}
+.logo span{color:var(--tom)}
+.nl{display:flex;gap:22px;margin-left:auto}
+.nl a{text-decoration:none;font-weight:700;color:var(--mut)}
+.nl a:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 20px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(40px,6vw,80px)}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--card);border-radius:999px;padding:8px 16px 8px 12px;font-weight:700;font-size:15px;box-shadow:0 0 0 1px var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;background:#1fb85a;box-shadow:0 0 0 0 rgba(31,184,90,.5)}
+.hero h1{font-size:clamp(34px,4.1vw,56px);margin:22px 0 20px}
+.hero h1 em{font-style:normal;background:var(--sun);border-radius:.2em;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:30em;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.collage{position:relative;aspect-ratio:1/1;max-width:600px;width:100%;margin-left:auto}
+.blob{position:absolute;inset:8% 4% 4% 10%;border-radius:42% 58% 46% 54%/50% 40% 60% 50%;background:var(--sun)}
+.ph{position:absolute;width:38%;aspect-ratio:9/19.5;border-radius:12% / 5.6%;background:#121212;padding:2.2%;box-shadow:0 24px 40px -18px rgba(0,0,0,.45)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:10% / 4.6%}
+.ph::before{content:"";position:absolute;top:3.2%;left:50%;transform:translateX(-50%);width:30%;height:2.6%;border-radius:99px;background:#121212;z-index:1}
+.ph.a{left:4%;top:16%;transform:rotate(-9deg)}
+.ph.b{left:31%;top:4%;z-index:2;transform:rotate(2deg)}
+.ph.c{left:58%;top:18%;transform:rotate(10deg)}
+.stk{position:absolute;z-index:3;background:var(--card);border-radius:14px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:0 10px 24px -12px rgba(0,0,0,.35);white-space:nowrap}
+.stk.s1{left:0;bottom:16%;transform:rotate(-6deg);background:var(--tom);color:#fff}
+.stk.s2{right:0;top:6%;transform:rotate(5deg)}
+.stk.s3{right:6%;bottom:6%;transform:rotate(-3deg);background:var(--ink);color:#fff}
+.mq{background:var(--ink);color:#fff;overflow:hidden;padding:18px 0;font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(18px,2.2vw,26px)}
+.mq .tr{display:flex;width:max-content}
+.mq .tr div{display:flex;gap:28px;padding-right:28px;white-space:nowrap}
+.mq b{color:var(--sun);font-weight:600}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about .txt p{font-size:clamp(17px,1.5vw,19px);margin-top:18px}
+.about .txt p:first-of-type{margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.st{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 0 0 1px var(--line)}
+.st b{display:block;font-family:Unbounded,sans-serif;font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:-.03em;margin-bottom:10px}
+.st span{color:var(--mut);font-size:15px;line-height:1.45;display:block}
+.st.y{background:var(--sun);box-shadow:none}
+.st.k{background:var(--ink);color:#fff;box-shadow:none}
+.st.k span{color:#cfc9c0}
+.st.r{background:var(--tom);color:#fff;box-shadow:none}
+.st.r span{color:#ffe2da}
+.whead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.whead p{color:var(--mut);max-width:30em}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;padding:0;list-style:none}
+.cats button{font:inherit;font-weight:800;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.cats button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}
+.cats button:disabled{cursor:default;color:#9b948a}
+.cats small{font-size:12px;font-weight:800;border-radius:99px;padding:2px 8px;background:var(--bg)}
+.cats button[aria-selected=true] small{background:var(--tom);color:#fff}
+.works{display:grid;gap:clamp(20px,3vw,36px)}
+.wk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-radius:32px;overflow:hidden;background:var(--c);color:var(--fg)}
+.wk:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.wk:nth-child(even) .shots{order:2}
+.shots{position:relative;padding:clamp(20px,3vw,40px);padding-right:clamp(48px,7vw,96px);display:flex;align-items:center}
+.win{width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 50px -28px rgba(0,0,0,.55)}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#f1efeb}
+.bar i{width:10px;height:10px;border-radius:50%;background:#d8d2c8}
+.bar span{margin-left:8px;font-size:12px;color:#6b655d;background:#fff;border-radius:6px;padding:2px 10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win img{width:100%;height:auto;aspect-ratio:1088/680}
+.mini{position:absolute;right:clamp(12px,2vw,28px);bottom:clamp(14px,2vw,28px);width:clamp(84px,22%,150px);aspect-ratio:9/19.5;border-radius:16px;background:#121212;padding:4px;box-shadow:0 20px 34px -16px rgba(0,0,0,.6)}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12px}
+.info{padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.info .k{font-weight:800;font-size:14px;opacity:.8}
+.info p{font-size:17px;opacity:.92}
+.info ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:4px 0 0;padding:0}
+.info li{font-size:14px;font-weight:700;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--fg) 14%,transparent)}
+.info .btn{align-self:flex-start;margin-top:6px;background:var(--fg);color:var(--c)}
+.soon{border:2px dashed #cfc7bb;border-radius:32px;padding:clamp(22px,3vw,36px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--mut)}
+.soon b{color:var(--ink);font-size:18px}
+.give{background:var(--ink);color:#fff}
+.give .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,80px)}
+.give .sub{color:#cfc9c0;margin-top:18px;font-size:18px}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.gl li{background:#1f1f1f;border-radius:22px;padding:22px;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.gl svg{width:44px;height:44px}
+.gl b{display:block;font-size:18px;margin-bottom:4px}
+.gl span{color:#cfc9c0;font-size:15px;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:36px 0 0;padding:0;counter-reset:s}
+.steps li{position:relative;background:var(--card);border-radius:24px;padding:24px;box-shadow:0 0 0 1px var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--sun);font-family:Unbounded,sans-serif;font-weight:800;margin-bottom:16px}
+.steps li:nth-child(2)::before{background:var(--tom);color:#fff}
+.steps li:nth-child(3)::before{background:var(--ink);color:#fff}
+.steps li:nth-child(4)::before{background:#1fb85a;color:#fff}
+.steps b{display:block;font-size:18px;margin-bottom:6px}
+.steps span{color:var(--mut);font-size:15px;line-height:1.5;display:block}
+.steps em{display:inline-block;margin-top:12px;font-style:normal;font-size:13px;font-weight:800;background:var(--bg);border-radius:99px;padding:3px 10px}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,80px)}
+details{background:var(--card);border-radius:20px;box-shadow:0 0 0 1px var(--line);margin-bottom:12px}
+summary{cursor:pointer;list-style:none;padding:20px 60px 20px 22px;font-weight:800;font-size:18px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:22px;line-height:1}
+details[open] summary::after{content:"−";background:var(--sun)}
+details p{padding:0 22px 20px;color:var(--mut)}
+.end{background:var(--tom);color:#fff;border-radius:40px;margin:0 max(2vw,8px) max(2vw,8px)}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.end h2{font-size:clamp(32px,5vw,64px)}
+.end p{font-size:19px;margin-top:18px;color:#ffe9e3;max-width:28em}
+.card{background:#fff;color:var(--ink);border-radius:28px;padding:26px;display:grid;gap:14px}
+.card .row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.card .row span{color:var(--mut)}
+.card .row b{white-space:nowrap}
+.card .btn{width:100%}
+footer{padding:26px 0 36px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.nl{display:none}nav .btn{margin-left:auto}.hero .wrap,.about .wrap,.give .wrap,.faq .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}.collage{margin:0 auto;max-width:480px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.wk,.wk:nth-child(even){grid-template-columns:minmax(0,1fr)}.wk:nth-child(even) .shots{order:0}}
+@media(max-width:600px){.gl,.steps{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.st{padding:18px}.stk{font-size:12px;padding:6px 10px}.end{border-radius:28px}}
+@media(prefers-reduced-motion:no-preference){.mq .tr{animation:mq 34s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}.dot{animation:pulse 2s infinite}@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,184,90,0)}100%{box-shadow:0 0 0 0 rgba(31,184,90,0)}}.ph.b{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{transform:rotate(2deg) translateY(-10px)}}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<nav><div class="wrap">
+  <a class="logo" href="#top">илья<span>.</span></a>
+  <div class="nl"><a href="#raboty">Работы</a><a href="#obo-mne">Обо мне</a><a href="#kak">Как работаю</a><a href="#voprosy">Вопросы</a></div>
+  <a class="btn t tg" href="https://t.me/qwaqwatg">Написать</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
   <div>
-    <div class="who"><i></i>Илья, веб-разработчик</div>
-    <h1>Делаю сайты для малого бизнеса Беларуси, которые приводят клиентов</h1>
+    <span class="pill"><i class="dot"></i>Беру новые проекты</span>
+    <h1>Привет, я Илья. Делаю сайты, после&nbsp;которых <em>звонят</em></h1>
+    <p class="lead">Собираю сайты для салонов, кофеен, автосервисов и мастерских. Чтобы клиент с телефона за минуту понял, сколько стоит, где вы находитесь и как записаться.</p>
+    <div class="cta"><a class="btn t tg" href="https://t.me/qwaqwatg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.1 2.9 11.3c-1.3.5-1.3 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.9-1.4-1.5zM8.7 14l9.6-6.1c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4z"></path></svg>Обсудить сайт</a><a class="btn o" href="#raboty">Смотреть работы</a></div>
   </div>
-  <div>
-    <p>Салоны, кофейни, автосервисы, мастерские. Сайт с ценами, онлайн-записью и картой, который удобно открыть с телефона.</p>
-    <div class="cta"><a class="btn" href="https://t.me/qwaqwatg">Обсудить сайт</a><a class="btn o" href="#raboty">Смотреть работы</a></div>
+  <div class="collage" aria-label="Демо-сайты на телефонах">
+    <div class="blob"></div>
+    <div class="ph a"><img src="img/m-bakery.jpg" alt="Сайт пекарни на телефоне" width="390" height="845"></div>
+    <div class="ph b"><img src="img/m-salon.jpg" alt="Сайт салона красоты на телефоне" width="390" height="845"></div>
+    <div class="ph c"><img src="img/m-phone-repair.jpg" alt="Сайт сервиса ремонта телефонов на телефоне" width="390" height="845"></div>
+    <span class="stk s1">онлайн-запись</span>
+    <span class="stk s2">калькулятор цены</span>
+    <span class="stk s3">заказ в 2 касания</span>
   </div>
 </div></header>
 
-<main>
-<section id="raboty" style="padding-bottom:clamp(44px,6vw,88px)"><div class="wrap">
-  <div class="grid" id="grid"><a class="w" href="siren/index.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>siren.by</span></div><img src="img/siren.jpg" alt="Главный экран сайта: Студия красоты «Сирень»" loading="lazy" width="1088" height="680"></div><div class="meta"><h3>Студия красоты «Сирень»</h3><span>Салон красоты · Минск</span></div><ul class="tags"><li>Прайс по услугам</li><li>Онлайн-запись</li><li>Мастера</li><li>Схема проезда</li></ul><span class="open">Открыть сайт →</span></a><a class="w" href="korica/index.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>korica.by</span></div><img src="img/korica.jpg" alt="Главный экран сайта: Кофейня «Корица»" loading="lazy" width="1088" height="680"></div><div class="meta"><h3>Кофейня «Корица»</h3><span>Кофейня и пекарня · Гродно</span></div><ul class="tags"><li>Меню с вкладками</li><li>Заказ навынос с корзиной</li><li>Часы работы</li></ul><span class="open">Открыть сайт →</span></a><a class="w" href="garage/index.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>garage17.by</span></div><img src="img/garage.jpg" alt="Главный экран сайта: Автосервис «Гараж 17»" loading="lazy" width="1088" height="680"></div><div class="meta"><h3>Автосервис «Гараж 17»</h3><span>Автосервис · Брест</span></div><ul class="tags"><li>Калькулятор стоимости</li><li>Запись в бокс</li><li>Гарантии</li></ul><span class="open">Открыть сайт →</span></a><a class="w" href="pixel/index.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>pixel-service.by</span></div><img src="img/pixel.jpg" alt="Главный экран сайта: Сервис «Пиксель»" loading="lazy" width="1088" height="680"></div><div class="meta"><h3>Сервис «Пиксель»</h3><span>Ремонт телефонов · Витебск</span></div><ul class="tags"><li>Подбор цены по модели</li><li>Статус ремонта</li><li>Таблица цен</li></ul><span class="open">Открыть сайт →</span></a></div>
-  <p style="color:var(--mut);font-size:14px;margin:24px 0 0">Это демонстрационные проекты для вымышленных компаний. Покажут, как может выглядеть сайт для вашего бизнеса. Нажмите на любой, чтобы открыть и попробовать.</p>
+<div class="mq" aria-hidden="true"><div class="tr" id="mq"><div><span>салоны красоты</span><b>✦</b><span>кофейни</span><b>✦</b><span>автосервисы</span><b>✦</b><span>ремонт телефонов</span><b>✦</b><span>груминг</span><b>✦</b><span>ателье</span><b>✦</b><span>пекарни</span><b>✦</b><span>барбершопы</span><b>✦</b><span>цветочные</span><b>✦</b><span>шиномонтажи</span><b>✦</b></div><div><span>салоны красоты</span><b>✦</b><span>кофейни</span><b>✦</b><span>автосервисы</span><b>✦</b><span>ремонт телефонов</span><b>✦</b><span>груминг</span><b>✦</b><span>ателье</span><b>✦</b><span>пекарни</span><b>✦</b><span>барбершопы</span><b>✦</b><span>цветочные</span><b>✦</b><span>шиномонтажи</span><b>✦</b></div></div></div>
+
+<section class="band about" id="obo-mne"><div class="wrap">
+  <div class="txt">
+    <h2>Немного о себе</h2>
+    <p>Я делаю сайты для небольших компаний, у которых пока есть только страница на картах и номер телефона. Чаще всего это салоны, кофейни, автосервисы и мастерские.</p>
+    <p>Мне нравится, когда сайт не просто красивый, а помогает работать: показывает цены, сам принимает заявки и избавляет вас от десятка одинаковых звонков «а сколько стоит».</p>
+    <p>Каждый проект начинаю с экрана телефона, потому что именно с него вас ищут клиенты. Пишу код сам, без конструкторов, поэтому сайт быстрый и делает ровно то, что нужно вашему бизнесу.</p>
+  </div>
+  <div class="stats">
+    <div class="st y"><b>4</b><span>ниши уже в портфолио, скоро будет больше</span></div>
+    <div class="st k"><b>0</b><span>конструкторов и готовых шаблонов, всё с нуля</span></div>
+    <div class="st r"><b>390px</b><span>с этой ширины экрана я начинаю каждый макет</span></div>
+    <div class="st"><b>1:1</b><span>общаемся напрямую, без менеджеров и посредников</span></div>
+  </div>
 </div></section>
 
-<section class="band inc"><div class="wrap">
-  <div><h2>Что получает ваш бизнес</h2><p>Сайт под ключ: от текста и структуры до публикации и подключения домена.</p></div>
-  <ul class="list">
-    <li><b>Удобно на телефоне</b><span>Большинство клиентов ищут вас со смартфона, поэтому каждый экран собран сначала под него.</span></li>
-    <li><b>Онлайн-запись и заявки</b><span>Заявка приходит вам в Telegram или на почту сразу после отправки.</span></li>
-    <li><b>Цены и услуги понятно</b><span>Прайс, калькулятор или меню, чтобы клиент сам понял стоимость.</span></li>
-    <li><b>Находят в поиске и на картах</b><span>Базовая настройка для Яндекса и Google, адрес на карте, кнопки звонка и мессенджеров.</span></li>
-    <li><b>Быстро грузится</b><span>Лёгкий сайт без лишнего, открывается за секунду даже на мобильном интернете.</span></li>
-    <li><b>Правки после запуска</b><span>Помогаю менять цены, фото и тексты, когда это нужно.</span></li>
-  </ul>
+<section class="band" id="raboty" style="padding-top:0"><div class="wrap">
+  <div class="whead"><h2>Мои работы</h2><p>Это демо-проекты для придуманных компаний. Каждый можно открыть и потыкать: формы, калькуляторы и корзины работают.</p></div>
+  <div class="cats" role="tablist" id="cats"><button role="tab" aria-selected="true" data-c="one">Одностраничные сайты<small>4</small></button><button role="tab" aria-selected="false" data-c="multi" disabled="">Многостраничные сайты<small>скоро</small></button><button role="tab" aria-selected="false" data-c="shop" disabled="">Интернет-магазины<small>скоро</small></button><button role="tab" aria-selected="false" data-c="land" disabled="">Лендинги под рекламу<small>скоро</small></button></div>
+  <div id="panel"><div class="works"><article class="wk" style="--c:#4b2a6b;--fg:#fff"><a class="shots" href="salon/index.html" aria-label="Открыть сайт: Студия «Чёлка и Ко»"><div class="win"><div class="bar"><i></i><i></i><i></i><span>chelka.demo</span></div><img src="img/salon.jpg" alt="Главный экран сайта: Студия «Чёлка и Ко»" width="1088" height="680"></div><div class="mini"><img src="img/m-salon.jpg" alt="" width="390" height="845"></div></a><div class="info"><span class="k">Салон красоты</span><h3>Студия «Чёлка и Ко»</h3><p>Прайс по услугам, мастера и запись онлайн. В форме видно свободное время на выбранный день, а занятые окна зачёркнуты.</p><ul><li>Выбор свободного времени</li><li>Прайс</li><li>Мастера</li><li>Схема проезда</li></ul><a class="btn" href="salon/index.html">Открыть сайт</a></div></article><article class="wk" style="--c:#ffcf4a;--fg:#2b170d"><a class="shots" href="bakery/index.html" aria-label="Открыть сайт: Пекарня «Пышка и Чашка»"><div class="win"><div class="bar"><i></i><i></i><i></i><span>pyshka.demo</span></div><img src="img/bakery.jpg" alt="Главный экран сайта: Пекарня «Пышка и Чашка»" width="1088" height="680"></div><div class="mini"><img src="img/m-bakery.jpg" alt="" width="390" height="845"></div></a><div class="info"><span class="k">Кофейня и пекарня</span><h3>Пекарня «Пышка и Чашка»</h3><p>Меню с вкладками и корзина для заказа навынос. Плюс карта лояльности: каждый шестой кофе в корзине становится бесплатным.</p><ul><li>Корзина</li><li>Карта «6-й кофе в подарок»</li><li>Часы работы</li></ul><a class="btn" href="bakery/index.html">Открыть сайт</a></div></article><article class="wk" style="--c:#1d2125;--fg:#fff"><a class="shots" href="autoservice/index.html" aria-label="Открыть сайт: Автосервис «Подкапотье»"><div class="win"><div class="bar"><i></i><i></i><i></i><span>podkapotye.demo</span></div><img src="img/autoservice.jpg" alt="Главный экран сайта: Автосервис «Подкапотье»" width="1088" height="680"></div><div class="mini"><img src="img/m-autoservice.jpg" alt="" width="390" height="845"></div></a><div class="info"><span class="k">Автосервис</span><h3>Автосервис «Подкапотье»</h3><p>Калькулятор работ собирает предварительный заказ-наряд, а тахометр показывает, насколько тяжёлым выходит чек.</p><ul><li>Калькулятор стоимости</li><li>Тахометр чека</li><li>Запись в бокс</li></ul><a class="btn" href="autoservice/index.html">Открыть сайт</a></div></article><article class="wk" style="--c:#1f3cff;--fg:#fff"><a class="shots" href="phone-repair/index.html" aria-label="Открыть сайт: Сервис «Трещинки.нет»"><div class="win"><div class="bar"><i></i><i></i><i></i><span>treshchinki.demo</span></div><img src="img/phone-repair.jpg" alt="Главный экран сайта: Сервис «Трещинки.нет»" width="1088" height="680"></div><div class="mini"><img src="img/m-phone-repair.jpg" alt="" width="390" height="845"></div></a><div class="info"><span class="k">Ремонт телефонов</span><h3>Сервис «Трещинки.нет»</h3><p>Цена ремонта подбирается по марке и модели. Статус заказа можно проверить по номеру, а батарейка показывает, насколько ремонт готов.</p><ul><li>Подбор цены</li><li>Статус ремонта</li><li>Таблица цен</li></ul><a class="btn" href="phone-repair/index.html">Открыть сайт</a></div></article></div><div class="soon" style="margin-top:28px"><div><b>Скоро здесь появятся новые разделы</b><br>Многостраничные сайты, интернет-магазины и лендинги под рекламу.</div><a class="btn o tg" href="https://t.me/qwaqwatg">Хотите стать первым?</a></div></div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <h2>Как работаем</h2>
+<section class="band give"><div class="wrap">
+  <div><h2>Что вы получите</h2><p class="sub">Сайт под ключ: от структуры и текстов до публикации на вашем домене.</p></div>
+  <ul class="gl" id="gl"><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="12" y="4" width="20" height="36" rx="5" fill="#ffd23f"></rect><rect x="16" y="9" width="12" height="20" rx="2" fill="#121212"></rect><circle cx="22" cy="34" r="2" fill="#121212"></circle></svg><div><b>Удобно с телефона</b><span>Каждый экран сначала собираю под смартфон, потом под компьютер.</span></div></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="8" width="32" height="28" rx="6" fill="#ff5a36"></rect><path d="M13 22l6 6 12-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><b>Заявки сразу вам</b><span>Запись и заказы приходят в Telegram, ничего не теряется.</span></div></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="32" height="32" rx="8" fill="#fff"></rect><path d="M13 16h18M13 23h12M13 30h15" stroke="#121212" stroke-width="3.5" stroke-linecap="round"></path></svg><div><b>Понятные цены</b><span>Прайс, меню или калькулятор: клиент сам видит стоимость.</span></div></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="20" r="14" fill="#1fb85a"></circle><path d="M22 34l-6-6h12z" fill="#1fb85a"></path><circle cx="22" cy="20" r="5" fill="#fff"></circle></svg><div><b>Вас найдут</b><span>Адрес на карте, кнопки звонка и мессенджеров, настройка для поиска.</span></div></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M26 4L10 26h11l-3 14 16-22H23z" fill="#ffd23f"></path></svg><div><b>Быстро открывается</b><span>Никаких тяжёлых конструкторов, сайт летает даже на мобильном интернете.</span></div></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="none" stroke="#fff" stroke-width="4"></circle><path d="M22 12v10l7 5" stroke="#ff5a36" stroke-width="4" fill="none" stroke-linecap="round"></path></svg><div><b>Не бросаю после запуска</b><span>Нужно поменять цены или добавить услугу? Пишете мне, я правлю.</span></div></li></ul>
+</div></section>
+
+<section class="band" id="kak"><div class="wrap">
+  <h2>Как я работаю</h2>
   <ol class="steps">
-    <li><b>Созвон 15 минут</b><span>Узнаю о бизнесе, клиентах и что должно быть на сайте.</span></li>
-    <li><b>Макет главной</b><span>Показываю, как будет выглядеть сайт, до начала разработки.</span></li>
-    <li><b>Разработка</b><span>Собираю все страницы, подключаю формы, карту и аналитику.</span></li>
-    <li><b>Запуск</b><span>Публикую на вашем домене и показываю, как получать заявки.</span></li>
+    <li><b>Знакомимся</b><span>Созваниваемся или переписываемся в Telegram. Рассказываете о бизнесе, я задаю вопросы.</span><em>15 минут</em></li>
+    <li><b>Показываю идею</b><span>Делаю главный экран, чтобы вы увидели стиль сайта до того, как я возьмусь за всё остальное.</span><em>первый макет</em></li>
+    <li><b>Собираю сайт</b><span>Верстаю все блоки, подключаю заявки в Telegram, карту и кнопки звонка.</span><em>вы видите прогресс</em></li>
+    <li><b>Запускаем</b><span>Публикую сайт на вашем домене и показываю, где смотреть заявки. Если что-то поменялось, правлю.</span><em>сайт работает</em></li>
   </ol>
 </div></section>
 
-<section class="band contact" id="kontakty"><div class="wrap">
-  <div><h2>Расскажите о своём бизнесе, а я предложу, каким может быть сайт</h2><p style="color:var(--mut);font-size:18px">Отвечу в течение дня. Первая консультация и набросок структуры бесплатно.</p></div>
-  <div class="cbox" id="cbox"><div><span>Telegram</span><b><a href="https://t.me/qwaqwatg">@qwaqwatg</a></b></div><div><span>Телефон</span><b><a href="tel:+375257419434">+375 (25) 741-94-34</a></b></div><a class="btn" href="https://t.me/qwaqwatg">Написать в Telegram</a></div>
+<section class="band faq" id="voprosy" style="padding-top:0"><div class="wrap">
+  <h2>Частые вопросы</h2>
+  <div>
+    <details open=""><summary>Сколько стоит сайт?</summary><p>Зависит от того, что на нём нужно: просто визитка с ценами или запись, калькулятор и корзина. Напишите, что у вас за бизнес, и я назову цену и срок.</p></details>
+    <details><summary>У меня нет текстов и фотографий</summary><p>Это нормально. Тексты помогу написать по вашим ответам на вопросы, а вместо фото можно сделать аккуратные иллюстрации, как в моих работах выше.</p></details>
+    <details><summary>Что нужно от меня?</summary><p>Рассказать о бизнесе, прислать цены и контакты, посмотреть макет и сказать, что нравится. Остальное я беру на себя.</p></details>
+    <details><summary>А если потом захочу что-то поменять?</summary><p>Цены, тексты и фото можно менять и после запуска. Пишете мне, я вношу правки.</p></details>
+    <details><summary>Будет ли сайт нормально работать на телефоне?</summary><p>Да, телефон для меня главный экран. Каждый сайт из портфолио можно открыть со смартфона прямо сейчас и проверить.</p></details>
+  </div>
 </div></section>
-</main>
-<footer><div class="wrap">© 2026 Илья. Сайты для малого бизнеса.</div></footer>
+
+<section class="band end" id="kontakty"><div class="wrap">
+  <div><h2>Давайте сделаем вам сайт, которым не стыдно поделиться</h2><p>Напишите пару слов о своём бизнесе, а я предложу, каким может быть ваш сайт. Это ни к чему не обязывает.</p></div>
+  <div class="card">
+    <div class="row"><span>Telegram</span><b><a href="https://t.me/qwaqwatg">@qwaqwatg</a></b></div>
+    <div class="row"><span>Телефон</span><b><a href="tel:+375257419434">+375 (25) 741-94-34</a></b></div>
+    <a class="btn t tg" href="https://t.me/qwaqwatg">Написать в Telegram</a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Илья. Сайты для малого бизнеса</span><span>Сделано вручную, без конструкторов</span></div></footer>
 
 <script>
 {
-/* Контакты: впишите свои данные сюда */
-const contact=[['Telegram','@qwaqwatg','https://t.me/qwaqwatg'],['Телефон','+375 (25) 741-94-34','tel:+375257419434']];
-const works=[
- ['siren','Студия красоты «Сирень»','Салон красоты · Минск','siren.by',['Прайс по услугам','Онлайн-запись','Мастера','Схема проезда']],
- ['korica','Кофейня «Корица»','Кофейня и пекарня · Гродно','korica.by',['Меню с вкладками','Заказ навынос с корзиной','Часы работы']],
- ['garage','Автосервис «Гараж 17»','Автосервис · Брест','garage17.by',['Калькулятор стоимости','Запись в бокс','Гарантии']],
- ['pixel','Сервис «Пиксель»','Ремонт телефонов · Витебск','pixel-service.by',['Подбор цены по модели','Статус ремонта','Таблица цен']]
-];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('grid').innerHTML=works.map(w=>`<a class="w" href="${w[0]}/index.html"><div class="win"><div class="bar"><i></i><i></i><i></i><span>${w[3]}</span></div><img src="img/${w[0]}.jpg" alt="Главный экран сайта: ${esc(w[1])}" loading="lazy" width="1088" height="680"></div><div class="meta"><h3>${esc(w[1])}</h3><span>${esc(w[2])}</span></div><ul class="tags">${w[4].map(t=>`<li>${esc(t)}</li>`).join('')}</ul><span class="open">Открыть сайт →</span></a>`).join('');
-document.getElementById('cbox').innerHTML=contact.map(c=>`<div><span>${esc(c[0])}</span><b><a href="${esc(c[2])}">${esc(c[1])}</a></b></div>`).join('');document.getElementById('cbox').insertAdjacentHTML('beforeend','<a class="btn" href="https://t.me/qwaqwatg">Написать в Telegram</a>');
+/* Разделы портфолио. Новый тип сайтов: добавьте объект с works, и вкладка станет активной. */
+const cats=[
+ {id:'one',name:'Одностраничные сайты',works:[
+  {s:'salon',t:'Студия «Чёлка и Ко»',k:'Салон красоты',d:'chelka.demo',c:'#4b2a6b',fg:'#fff',p:'Прайс по услугам, мастера и запись онлайн. В форме видно свободное время на выбранный день, а занятые окна зачёркнуты.',f:['Выбор свободного времени','Прайс','Мастера','Схема проезда']},
+  {s:'bakery',t:'Пекарня «Пышка и Чашка»',k:'Кофейня и пекарня',d:'pyshka.demo',c:'#ffcf4a',fg:'#2b170d',p:'Меню с вкладками и корзина для заказа навынос. Плюс карта лояльности: каждый шестой кофе в корзине становится бесплатным.',f:['Корзина','Карта «6-й кофе в подарок»','Часы работы']},
+  {s:'autoservice',t:'Автосервис «Подкапотье»',k:'Автосервис',d:'podkapotye.demo',c:'#1d2125',fg:'#fff',p:'Калькулятор работ собирает предварительный заказ-наряд, а тахометр показывает, насколько тяжёлым выходит чек.',f:['Калькулятор стоимости','Тахометр чека','Запись в бокс']},
+  {s:'phone-repair',t:'Сервис «Трещинки.нет»',k:'Ремонт телефонов',d:'treshchinki.demo',c:'#1f3cff',fg:'#fff',p:'Цена ремонта подбирается по марке и модели. Статус заказа можно проверить по номеру, а батарейка показывает, насколько ремонт готов.',f:['Подбор цены','Статус ремонта','Таблица цен']}
+ ]},
+ {id:'multi',name:'Многостраничные сайты',works:[]},
+ {id:'shop',name:'Интернет-магазины',works:[]},
+ {id:'land',name:'Лендинги под рекламу',works:[]}
+];
+const cs=document.getElementById('cats'),pn=document.getElementById('panel');
+let cur='one';
+const draw=()=>{
+ cs.innerHTML=cats.map(c=>`<button role="tab" aria-selected="${c.id===cur}" data-c="${c.id}" ${c.works.length?'':'disabled'}>${esc(c.name)}<small>${c.works.length||'скоро'}</small></button>`).join('');
+ const c=cats.find(x=>x.id===cur);
+ pn.innerHTML='<div class="works">'+c.works.map(w=>`<article class="wk" style="--c:${w.c};--fg:${w.fg}"><a class="shots" href="${w.s}/index.html" aria-label="Открыть сайт: ${esc(w.t)}"><div class="win"><div class="bar"><i></i><i></i><i></i><span>${esc(w.d)}</span></div><img src="img/${w.s}.jpg" alt="Главный экран сайта: ${esc(w.t)}" width="1088" height="680"></div><div class="mini"><img src="img/m-${w.s}.jpg" alt="" width="390" height="845"></div></a><div class="info"><span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.p)}</p><ul>${w.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="${w.s}/index.html">Открыть сайт</a></div></article>`).join('')+'</div>'
+  +`<div class="soon" style="margin-top:28px"><div><b>Скоро здесь появятся новые разделы</b><br>Многостраничные сайты, интернет-магазины и лендинги под рекламу.</div><a class="btn o tg" href="https://t.me/qwaqwatg">Хотите стать первым?</a></div>`;
+};
+cs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cur=b.dataset.c;draw()});
+draw();
+const niches=['салоны красоты','кофейни','автосервисы','ремонт телефонов','груминг','ателье','пекарни','барбершопы','цветочные','шиномонтажи'];
+const half='<div>'+niches.map(n=>`<span>${n}</span><b>✦</b>`).join('')+'</div>';
+document.getElementById('mq').innerHTML=half+half;
+const ic=['<rect x="12" y="4" width="20" height="36" rx="5" fill="#ffd23f"/><rect x="16" y="9" width="12" height="20" rx="2" fill="#121212"/><circle cx="22" cy="34" r="2" fill="#121212"/>','<rect x="6" y="8" width="32" height="28" rx="6" fill="#ff5a36"/><path d="M13 22l6 6 12-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>','<rect x="6" y="6" width="32" height="32" rx="8" fill="#fff"/><path d="M13 16h18M13 23h12M13 30h15" stroke="#121212" stroke-width="3.5" stroke-linecap="round"/>','<circle cx="22" cy="20" r="14" fill="#1fb85a"/><path d="M22 34l-6-6h12z" fill="#1fb85a"/><circle cx="22" cy="20" r="5" fill="#fff"/>','<path d="M26 4L10 26h11l-3 14 16-22H23z" fill="#ffd23f"/>','<circle cx="22" cy="22" r="16" fill="none" stroke="#fff" stroke-width="4"/><path d="M22 12v10l7 5" stroke="#ff5a36" stroke-width="4" fill="none" stroke-linecap="round"/>'];
+const gl=[['Удобно с телефона','Каждый экран сначала собираю под смартфон, потом под компьютер.'],['Заявки сразу вам','Запись и заказы приходят в Telegram, ничего не теряется.'],['Понятные цены','Прайс, меню или калькулятор: клиент сам видит стоимость.'],['Вас найдут','Адрес на карте, кнопки звонка и мессенджеров, настройка для поиска.'],['Быстро открывается','Никаких тяжёлых конструкторов, сайт летает даже на мобильном интернете.'],['Не бросаю после запуска','Нужно поменять цены или добавить услугу? Пишете мне, я правлю.']];
+document.getElementById('gl').innerHTML=gl.map((g,i)=>`<li><svg viewBox="0 0 44 44" aria-hidden="true">${ic[i]}</svg><div><b>${g[0]}</b><span>${g[1]}</span></div></li>`).join('');
 }
 </script>
 
