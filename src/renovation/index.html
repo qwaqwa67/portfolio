@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>«Ровные стены»: ремонт квартир и домов</title>
+<meta name="description" content="Ремонтная компания «Ровные стены»: портфолио объектов с фильтрами по типу, комнатам, стилю и площади, сравнение до и после по каждой комнате, смета и сроки. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232d3a2e%22/%3E%3Cpath d=%22M7 25V9M14 25V7M21 25V11M7 25h18%22 stroke=%22%23e0b04f%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE спокойно и по-взрослому: сроки и сметы, без обещаний «ремонт мечты»; юмор про соседей с перфоратором
+   IDEA уровень и отвес: всё на сайте выровнено, жёлтая полоса как строительный уровень
+   COLOUR хвоя #2d3a2e, горчица #e0b04f, штукатурка #f2efe8, бетон #9a9890, кирпич #b4573c
+   TYPE Roboto Slab (заголовки) + Source Sans 3 (текст)
+   LAYOUT экран 1 с цифрами; объекты с фильтрами; карточка объекта с до/после; цены за м²; заявка на замер */
+:root{--cs-accent:#2d3a2e;--cs-ring:rgba(224,176,79,.4);--cs-border:1px solid #dcd6c9;--cs-radius:6px;--cs-icbg:#efe7d2;--cs-hl:#f6f2e7;--cs-shadow:0 20px 40px -16px rgba(45,58,46,.35),0 0 0 1px rgba(45,58,46,.08);color-scheme:light;
+  --pine:#2d3a2e;--pine-d:#1f2920;--mus:#e0b04f;--mus-d:#c4952f;--plas:#f2efe8;--ink:#1c211c;--mut:#646a62;--line:#dcd6c9}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--plas);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:1220px;margin:0 auto}
+.band{padding:clamp(56px,7vw,96px) max(5vw,16px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,38px)}
+.sh p{color:var(--mut);max-width:30em}
+.demo{background:var(--pine-d);color:#c9d1c2;font-size:13px;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:6px;background:var(--mus);color:var(--pine-d);font:700 16px/1 "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .15s;white-space:nowrap}
+.btn:hover{background:#ebc066}
+.btn:active{transform:scale(.98)}
+.btn.pine{background:var(--pine);color:#fff}
+.btn.pine:hover{background:#3b4b3c}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+/* навигация */
+nav{position:sticky;top:0;z-index:30;background:rgba(242,239,232,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max(5vw,16px);max-width:1320px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px/1 "Roboto Slab",serif;text-decoration:none}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{text-decoration:none;font-weight:600;font-size:16px;color:var(--mut)}
+.links a:hover{color:var(--pine)}
+.ncta{min-height:44px;padding:0 18px;font-size:15px}
+/* первый экран */
+.hero{background:var(--pine);color:#fff;padding:clamp(40px,6vw,84px) max(5vw,16px) 0;overflow:hidden}
+.hero .wrap:not(.lw){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(38px,5.2vw,68px)}
+.hero h1 span{background:linear-gradient(transparent 62%,rgba(224,176,79,.55) 62%)}
+.hero .lead{margin-top:20px;font-size:19px;color:#c9d1c2;max-width:28em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.level{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--mus);color:var(--pine-d);border-radius:10px 10px 0 0;position:relative}
+.level::before{content:"";position:absolute;left:50%;top:50%;width:64px;height:18px;margin:-9px 0 0 -32px;border-radius:9px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 2px rgba(31,41,32,.25)}
+.level::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#8bc34a;box-shadow:0 0 0 2px rgba(31,41,32,.3)}
+.level div{padding:20px 22px}
+.level div+div{border-left:1px solid rgba(31,41,32,.18)}
+.level b{display:block;font:700 30px/1.1 "Roboto Slab",serif}
+.level span{font-size:15px;font-weight:600}
+.hv{position:relative;align-self:stretch;display:flex;align-items:end}
+.hv svg{width:100%;height:auto;border-radius:12px 12px 0 0}
+/* объекты */
+.fb{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px 18px;align-items:end;margin-bottom:20px}
+.fg{display:grid;gap:6px}
+.fg>span{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-radius:6px;min-height:42px;padding:0 14px;font:600 15px "Source Sans 3",sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.chips button:hover{box-shadow:inset 0 0 0 1px var(--pine)}
+.chips button[aria-pressed=true]{background:var(--pine);color:#fff;box-shadow:none}
+.fb .sel{width:200px}
+.found{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-size:16px;color:var(--mut)}
+.found b{color:var(--ink)}
+.found button{border:0;background:none;color:var(--pine);font:600 15px "Source Sans 3",sans-serif;text-decoration:underline;cursor:pointer}
+.objs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ob{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,box-shadow .25s;text-align:left;border:0;padding:0;font:inherit;color:inherit}
+.ob:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 24px 40px -24px rgba(31,41,32,.5)}
+.ob .pic{position:relative;aspect-ratio:16/10;overflow:hidden}
+.ob .pic svg{width:100%;height:100%;position:absolute;inset:0;transition:opacity .4s}
+.ob .pic .b4{opacity:0}
+.ob:hover .pic .b4{opacity:1}
+.ob .pic em{position:absolute;left:10px;top:10px;font-style:normal;background:rgba(255,255,255,.92);border-radius:4px;padding:3px 8px;font-size:13px;font-weight:700}
+.ob .pic i{position:absolute;right:10px;bottom:10px;font-style:normal;background:var(--pine-d);color:#fff;border-radius:4px;padding:3px 8px;font-size:12px;font-weight:600;opacity:.85}
+.ob .bd{padding:16px 18px 18px;display:grid;gap:8px}
+.ob h3{font-size:19px}
+.ob .tags{display:flex;gap:6px;flex-wrap:wrap}
+.ob .tags span{font-size:13px;background:var(--plas);border-radius:4px;padding:2px 8px;font-weight:600;color:var(--mut)}
+.ob .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:1px dashed var(--line);padding-top:10px;margin-top:2px}
+.ob .kv b{display:block;font:700 17px "Roboto Slab",serif}
+.ob .kv small{font-size:12px;color:var(--mut)}
+.none{grid-column:1/-1;background:#fff;border-radius:10px;padding:40px;text-align:center;color:var(--mut)}
+.more{display:flex;justify-content:center;margin-top:24px}
+/* модалка объекта */
+.od{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.od .l{background:var(--pine-d);padding:16px;display:grid;gap:12px;align-content:center}
+.rooms{display:flex;gap:6px;flex-wrap:wrap}
+.rooms button{border:0;background:rgba(255,255,255,.08);color:#c9d1c2;border-radius:6px;padding:8px 12px;font:600 14px "Source Sans 3",sans-serif;cursor:pointer}
+.rooms button[aria-pressed=true]{background:var(--mus);color:var(--pine-d)}
+.cmp{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;user-select:none;touch-action:pan-y}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%}
+.cmp .af{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .hd{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:var(--mus);pointer-events:none}
+.cmp .hd::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--mus) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f2920' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lb{position:absolute;top:10px;padding:3px 9px;border-radius:4px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:700;pointer-events:none}
+.cmp .lb.a{left:10px}.cmp .lb.b{right:10px}
+.od .r{padding:26px 24px 24px;display:grid;gap:14px;align-content:start}
+.od h3{font-size:24px;padding-right:36px}
+.od .addr{color:var(--mut);font-size:15px;margin-top:-6px}
+.spec{display:grid;gap:0}
+.spec div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec div span:first-child{color:var(--mut)}
+.spec div span:last-child{font-weight:700;text-align:right}
+.bars{display:grid;gap:6px}
+.bars div{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.bars i{height:8px;border-radius:4px;background:var(--plas);overflow:hidden}
+.bars i b{display:block;height:100%;background:var(--pine)}
+.od .q{font-style:italic;color:var(--mut);font-size:15px;border-left:3px solid var(--mus);padding-left:12px}
+body .kit-modal.wide>div{width:min(1040px,100%)}
+body .kit-modal>div{border-radius:10px}
+/* цены */
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pr{background:#fff;border-radius:10px;padding:26px;box-shadow:0 0 0 1px var(--line);display:grid;gap:12px;align-content:start;position:relative}
+.pr.hit{box-shadow:0 0 0 2px var(--pine)}
+.pr.hit::before{content:"чаще всего";position:absolute;top:-12px;left:22px;background:var(--mus);color:var(--pine-d);font-size:12px;font-weight:700;padding:3px 9px;border-radius:4px}
+.pr .p{font:700 36px/1 "Roboto Slab",serif}
+.pr .p small{font:600 15px "Source Sans 3",sans-serif;color:var(--mut)}
+.pr ul{margin:0;padding:0 0 0 18px;color:var(--mut);font-size:15px;display:grid;gap:4px}
+.pr .t{font-size:14px;font-weight:700;color:var(--pine)}
+/* замер */
+.zam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.zam form{background:#fff;border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;gap:12px;box-shadow:0 30px 60px -40px rgba(31,41,32,.6)}
+.zam input{height:52px;border:1px solid var(--line);border-radius:6px;padding:0 14px;font:17px "Source Sans 3",sans-serif;width:100%}
+.zam input:focus{outline:0;border-color:var(--pine)}
+.zam .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zam ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.zam li{display:flex;gap:12px;align-items:start;font-size:17px}
+.zam li b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--mus);color:var(--pine-d);display:grid;place-items:center;font:700 15px "Roboto Slab",serif}
+footer{background:var(--pine-d);color:#a9b3a2;padding:28px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--mus);text-decoration:none}
+@media(max-width:1000px){.objs{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-template-columns:1fr 1fr}.fb .sel{width:100%}}
+@media(max-width:900px){.links{display:none}.hero .wrap:not(.lw),.zam{grid-template-columns:minmax(0,1fr)}.prices{grid-template-columns:minmax(0,1fr)}.level{grid-template-columns:repeat(2,minmax(0,1fr))}.level div:nth-child(3){border-left:0}.level div:nth-child(n+3){border-top:1px solid rgba(31,41,32,.18)}.level::before,.level::after{display:none}.od{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ncta{display:none}.cta{flex-direction:column}.objs{grid-template-columns:minmax(0,1fr)}.fb{grid-template-columns:minmax(0,1fr)}.level div{padding:14px}.level b{font-size:24px}.zam .row{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:90px 1fr auto}}
+@media(hover:none){.ob .pic i{display:none}}
+@media(max-width:900px){.rooms{padding-right:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. «Ровные стены» придуманы, а сосед с перфоратором по субботам в 9 утра существует в каждом доме. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2d3a2e"/><path d="M7 25V9M14 25V7M21 25V11M7 25h18" stroke="#e0b04f" stroke-width="3" stroke-linecap="round"/></svg>Ровные стены</a>
+  <div class="links"><a href="#obekty">Объекты</a><a href="#ceny">Цены</a><a href="#zamer">Замер</a></div>
+  <a class="btn pine ncta" href="#zamer">Вызвать прораба</a>
+</div></nav>
+<main>
+
+<header class="hero" id="top"><div class="wrap">
+  <div style="padding-bottom:clamp(8px,2vw,24px)">
+    <h1>Ремонт со сметой, <span>которая не растёт</span> по ходу работ</h1>
+    <p class="lead">Фиксируем цену в договоре, работаем по графику и каждую пятницу присылаем фотоотчёт. Посмотрите 140 сданных объектов: у каждого есть «до» и «после».</p>
+    <div class="cta"><a class="btn" href="#obekty">Смотреть объекты</a><a class="btn ghost" href="#zamer">Бесплатный замер</a></div>
+  </div>
+  <div class="hv" id="hv"></div>
+</div>
+<div class="wrap lw"><div class="level"><div><b>140</b><span>сданных объектов</span></div><div><b>0 р.</b><span>доплат сверх сметы</span></div><div><b>3 года</b><span>гарантии на работы</span></div><div><b>11</b><span>своих бригад, без субподряда</span></div></div></div>
+</header>
+
+<section class="band" id="obekty"><div class="wrap">
+  <div class="sh"><h2>Объекты</h2><p>Откройте объект: там смета, сроки и сравнение «до» и «после» по каждой комнате.</p></div>
+  <div class="fb">
+    <div class="fg"><span>Тип</span><div class="chips" id="fType"></div></div>
+    <div class="fg"><span>Комнат</span><div class="chips" id="fRooms"></div></div>
+    <div class="fg"><span>Стиль</span><div class="sel"><select id="fStyle" data-cs aria-label="Стиль"><option value="all">Любой стиль</option><option value="scandi">Скандинавский</option><option value="loft">Лофт</option><option value="classic">Неоклассика</option><option value="mini">Минимализм</option></select></div></div>
+    <div class="fg"><span>Площадь</span><div class="sel"><select id="fArea" data-cs aria-label="Площадь"><option value="all">Любая</option><option value="s">до 50 м²</option><option value="m">50–90 м²</option><option value="l">больше 90 м²</option></select></div></div>
+  </div>
+  <div class="found" id="found"></div>
+  <div class="objs" id="objs"></div>
+  <div class="more"><button class="btn pine" type="button" id="more">Показать ещё</button></div>
+</div></section>
+
+<section class="band" id="ceny" style="background:#e8e3d7"><div class="wrap">
+  <div class="sh"><h2>Цены за м²</h2><p>Цена работ без материалов. Материалы закупаем по чекам, без наценки, или вы покупаете сами.</p></div>
+  <div class="prices">
+    <div class="pr"><h3>Косметический</h3><p class="p">от 45 р. <small>/ м²</small></p><ul><li>покраска и обои</li><li>замена напольного покрытия</li><li>новые розетки и выключатели</li></ul><p class="t">от 3 недель</p></div>
+    <div class="pr hit"><h3>Капитальный</h3><p class="p">от 110 р. <small>/ м²</small></p><ul><li>электрика и сантехника с нуля</li><li>выравнивание стен и стяжка</li><li>плитка, двери, потолки</li></ul><p class="t">от 2 месяцев</p></div>
+    <div class="pr"><h3>Под ключ с дизайном</h3><p class="p">от 160 р. <small>/ м²</small></p><ul><li>дизайн-проект и визуализации</li><li>комплектация мебелью</li><li>авторский надзор</li></ul><p class="t">от 3 месяцев</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="zamer"><div class="wrap zam">
+  <div><h2>Вызвать прораба на замер</h2><p style="color:var(--mut);margin-top:14px">Приедет прораб, который потом будет вести объект. Замер бесплатный, смету пришлём за 3 дня.</p>
+    <ul><li><b>1</b>Обмерим квартиру и обсудим, что хотите</li><li><b>2</b>Пришлём смету по позициям и график работ</li><li><b>3</b>Зафиксируем цену и сроки в договоре</li></ul></div>
+  <form id="zf" novalidate>
+    <div class="row"><input type="text" placeholder="Имя" required data-err="Как к вам обращаться?" aria-label="Имя"><input type="tel" placeholder="Телефон" required data-err="Перезвоню в течение часа" aria-label="Телефон"></div>
+    <input type="text" placeholder="Адрес объекта" aria-label="Адрес объекта">
+    <div class="row"><select data-cs aria-label="Тип ремонта" id="zT"><option>Капитальный ремонт</option><option>Косметический ремонт</option><option>Под ключ с дизайном</option><option>Пока не знаю</option></select><input type="text" inputmode="numeric" placeholder="Площадь, м²" aria-label="Площадь, м²"></div>
+    <button class="btn pine" type="submit">Записаться на замер</button>
+    <small style="color:var(--mut);font-size:14px">Перезвоню в течение часа в рабочее время, пн–сб 9–19.</small>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 «Ровные стены». Минск и Минский район. Перфоратор только с 9 до 19.</span><a href="tel:+375296001122">+375 29 600-11-22</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const num=n=>Math.round(n).toLocaleString('ru-RU');
+/* интерьер в SVG: комната (кухня, гостиная, спальня, ванная) до и после, в выбранном стиле */
+const ST={scandi:{n:'Скандинавский',wall:'#f4f1ea',acc:'#cfd8d2',floor:'#d9b98c',fur:'#e9e4da',dark:'#5a6b5e',wood:'#c99a63'},loft:{n:'Лофт',wall:'#b4573c',acc:'#3a3a38',floor:'#7a5a3e',fur:'#4a4a48',dark:'#2a2a28',wood:'#8a5a34'},classic:{n:'Неоклассика',wall:'#ece2d0',acc:'#d8c7a8',floor:'#a57c52',fur:'#f5efe3',dark:'#6b5a45',wood:'#b08a5a'},mini:{n:'Минимализм',wall:'#e6e6e3',acc:'#bdbdb8',floor:'#cfc8bd',fur:'#fafafa',dark:'#3d3d3b',wood:'#a89a86'}};
+const room=(kind,style,after)=>{const s=ST[style];let g='';
+ if(!after){g+=`<rect width="640" height="400" fill="#a9a69d"/><path d="M0 300h640v100H0z" fill="#8c887e"/><g fill="#9d9a90">${Array.from({length:7},(_,i)=>`<rect x="${i*95+10}" y="${40+(i%2)*30}" width="${50+i%3*20}" height="${18+i%2*10}" rx="4" opacity=".6"/>`).join('')}</g>
+  <path d="M120 60q40 30 10 80t40 70M420 40v90q0 20 20 20h60" stroke="#3a3a3a" stroke-width="3" fill="none"/><path d="M500 150h10v12h-10z" fill="#c33"/>
+  <rect x="${kind==='bath'?440:250}" y="110" width="140" height="160" fill="#7f7c73"/><path d="M${kind==='bath'?440:250} 110l140 160M${kind==='bath'?580:390} 110l-140 160" stroke="#6b685f" stroke-width="3"/>
+  <g><path d="M80 300l20-46h46l20 46z" fill="#e0b04f"/><rect x="96" y="246" width="54" height="10" rx="3" fill="#c4952f"/></g><rect x="460" y="282" width="120" height="18" fill="#c9c5ba"/><rect x="470" y="266" width="100" height="18" fill="#bdb9ae"/>
+  <path d="M300 0v40" stroke="#333" stroke-width="2"/><circle cx="300" cy="46" r="8" fill="#f4e7b5"/>`;return g}
+ const wallFill=style==='loft'?'url(#brick)':s.wall;
+ g+=`<defs><pattern id="brick" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#b4573c"/><path d="M0 19.5h40M20 0v10M0 10h40M40 10v10M0 10v10" stroke="#8e432e" stroke-width="1.5"/></pattern><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ee"/><stop offset="1" stop-color="#f3f7f2"/></linearGradient></defs>`;
+ g+=`<rect width="640" height="400" fill="${wallFill}"/><rect y="300" width="640" height="100" fill="${s.floor}"/>`;
+ g+=style==='classic'?`<g fill="none" stroke="${s.acc}" stroke-width="3"><rect x="40" y="60" width="150" height="200"/><rect x="450" y="60" width="150" height="200"/></g><rect y="292" width="640" height="10" fill="#fff"/>`:style==='mini'?'':`<rect y="294" width="640" height="6" fill="${s.dark}" opacity=".5"/>`;
+ g+=Array.from({length:8},(_,i)=>`<path d="M${i*80} 300v100" stroke="rgba(0,0,0,.08)" stroke-width="2"/>`).join('');
+ const win=`<rect x="250" y="70" width="140" height="170" fill="url(#win)"/><path d="M320 70v170M250 155h140" stroke="${style==='loft'?'#222':'#fff'}" stroke-width="6"/><rect x="246" y="66" width="148" height="178" fill="none" stroke="${style==='loft'?'#222':'#fff'}" stroke-width="6"/>`;
+ if(kind==='living'){g+=win+`<rect x="70" y="232" width="250" height="70" rx="14" fill="${s.fur}"/><rect x="80" y="200" width="110" height="50" rx="12" fill="${s.fur}" stroke="rgba(0,0,0,.06)"/><rect x="200" y="200" width="110" height="50" rx="12" fill="${s.fur}" stroke="rgba(0,0,0,.06)"/><rect x="96" y="206" width="40" height="34" rx="8" fill="${s.acc}"/><rect x="360" y="262" width="120" height="12" rx="4" fill="${s.wood}"/><path d="M372 274v28M468 274v28" stroke="${s.wood}" stroke-width="6"/><path d="M540 300v-150" stroke="${s.dark}" stroke-width="4"/><path d="M520 150h40l-10-30h-20z" fill="${s.dark}"/><circle cx="560" cy="270" r="26" fill="#6f8f5f"/><rect x="548" y="280" width="24" height="22" fill="${s.wood}"/>`}
+ if(kind==='kitchen'){g+=`<rect x="0" y="190" width="640" height="110" fill="${s.dark}"/><rect x="0" y="188" width="640" height="10" fill="${s.wood}"/>${Array.from({length:6},(_,i)=>`<rect x="${10+i*105}" y="206" width="95" height="88" rx="4" fill="${s.dark}" stroke="rgba(255,255,255,.12)"/><rect x="${50+i*105}" y="214" width="16" height="4" rx="2" fill="#ccc"/>`).join('')}<rect x="0" y="40" width="640" height="80" fill="${s.fur}"/>${Array.from({length:6},(_,i)=>`<rect x="${10+i*105}" y="46" width="95" height="68" fill="${s.fur}" stroke="rgba(0,0,0,.08)"/>`).join('')}<rect x="0" y="120" width="640" height="68" fill="${style==='loft'?'#ddd':'#fff'}" opacity=".8"/><path d="M0 154h640" stroke="rgba(0,0,0,.05)"/><rect x="300" y="176" width="60" height="12" fill="#8a8f94"/><path d="M330 176v-30h20" stroke="#8a8f94" stroke-width="5" fill="none"/><circle cx="120" cy="170" r="14" fill="#6f8f5f"/>`}
+ if(kind==='bed'){g+=win.replace('250','420').replace('320 70v170','490 70v170').replace('250 155h140','420 155h140').replace('246','416')+`<rect x="60" y="150" width="300" height="70" rx="10" fill="${s.wood}"/><rect x="50" y="210" width="320" height="80" rx="10" fill="${s.fur}"/><rect x="50" y="232" width="320" height="58" rx="8" fill="${s.acc}"/><rect x="80" y="190" width="90" height="34" rx="10" fill="#fff"/><rect x="240" y="190" width="90" height="34" rx="10" fill="#fff"/><rect x="380" y="240" width="50" height="50" rx="4" fill="${s.wood}"/><circle cx="405" cy="226" r="12" fill="#ffe2a8"/>`}
+ if(kind==='bath'){g+=`<rect width="640" height="300" fill="${style==='loft'?'#4a4a48':style==='classic'?'#efe6d6':'#e3e7e6'}"/>${Array.from({length:16},(_,i)=>`<path d="M${i*40} 0v300" stroke="rgba(0,0,0,.06)"/>`).join('')}${Array.from({length:8},(_,i)=>`<path d="M0 ${i*40}h640" stroke="rgba(0,0,0,.06)"/>`).join('')}<rect x="40" y="200" width="300" height="100" rx="14" fill="#fff" stroke="rgba(0,0,0,.08)"/><path d="M300 200v-80h-30" stroke="#a7acb0" stroke-width="5" fill="none"/><rect x="420" y="210" width="150" height="70" rx="6" fill="${s.wood}"/><ellipse cx="495" cy="208" rx="50" ry="10" fill="#fff"/><rect x="440" y="70" width="110" height="120" rx="55" fill="#dde8ee" stroke="#c9b48a" stroke-width="5"/><circle cx="600" cy="120" r="14" fill="#6f8f5f"/>`}
+ g+=`<path d="M300 0v30" stroke="${s.dark}" stroke-width="2"/><ellipse cx="300" cy="36" rx="34" ry="10" fill="${s.dark}"/><ellipse cx="300" cy="44" rx="40" ry="10" fill="#ffe2a8" opacity=".35"/>`;
+ return g};
+const svgR=(k,st,a,cls='')=>`<svg class="${cls}" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${room(k,st,a)}</svg>`;
+$('#hv').innerHTML=svgR('living','scandi',true);
+/* объекты: название, тип, комнат, стиль, м², дней, смета р., район, год, помещения, отзыв */
+const RM={living:'Гостиная',kitchen:'Кухня',bed:'Спальня',bath:'Ванная'};
+const O=[['Двушка у Каменной Горки','flat',2,'scandi',54,62,7300,'Фрунзенский район','2025',['living','kitchen','bed','bath'],'Сдали на 3 дня раньше графика. Соседи даже не жаловались.'],
+ ['Лофт для двоих на Октябрьской','flat',1,'loft',41,48,6400,'Октябрьская улица','2025',['living','kitchen','bath'],'Кирпич оставили настоящий, только почистили и покрыли лаком.'],
+ ['Дом в Ждановичах','house',5,'classic',186,140,33500,'Минский район','2024',['living','kitchen','bed','bath'],'Отдельная бригада на каждый этаж, общий прораб и общий чат.'],
+ ['Трёшка в Уручье','flat',3,'mini',78,84,10900,'Первомайский район','2025',['living','kitchen','bed','bath'],'Сделали скрытые двери и плинтус в цвет стены.'],
+ ['Офис IT-команды','office',4,'loft',120,56,13200,'ул. Сурганова','2024',['living','kitchen','bath'],'Работали ночами, чтобы команда не уходила с офиса.'],
+ ['Однушка под сдачу','flat',1,'mini',36,31,2900,'Шабаны','2025',['living','kitchen','bath'],'Бюджетно, но так, чтобы жильцы ничего не сломали за 5 лет.'],
+ ['Квартира в сталинке','flat',3,'classic',92,110,17900,'пр. Независимости','2024',['living','kitchen','bed','bath'],'Восстановили лепнину и старый паркет «ёлочкой».'],
+ ['Двушка в Новой Боровой','flat',2,'mini',62,58,8100,'Новая Боровая','2025',['living','kitchen','bed','bath'],'Ремонт в новостройке с черновой отделкой.'],
+ ['Таунхаус в Колодищах','house',4,'scandi',140,96,23800,'Колодищи','2025',['living','kitchen','bed','bath'],'Тёплые полы на обоих этажах и кухня-гостиная.'],
+ ['Стоматология на первом этаже','office',3,'mini',88,44,12300,'Лошица','2024',['living','bath'],'Отдельные требования СЭС к стенам и вентиляции, всё приняли с первого раза.'],
+ ['Трёшка для семьи с детьми','flat',3,'scandi',84,79,11300,'Масюковщина','2024',['living','kitchen','bed','bath'],'Моющиеся краски и пробковый пол в детской.'],
+ ['Кухня-гостиная в Лошице','flat',2,'loft',58,52,8600,'Лошица','2025',['living','kitchen','bed'],'Снесли перегородку с согласованием в БТИ.']];
+const TY={all:'Все',flat:'Квартиры',house:'Дома',office:'Офисы'};
+let fT='all',fR='all',shown=6;
+$('#fType').innerHTML=Object.entries(TY).map(([k,v],i)=>`<button type="button" aria-pressed="${!i}" data-v="${k}">${v}</button>`).join('');
+$('#fRooms').innerHTML=[['all','Любое'],['1','1'],['2','2'],['3','3'],['4','4+']].map(([k,v],i)=>`<button type="button" aria-pressed="${!i}" data-v="${k}">${v}</button>`).join('');
+const match=o=>{const st=$('#fStyle').value,ar=$('#fArea').value;return (fT==='all'||o[1]===fT)&&(fR==='all'||(fR==='4'?o[2]>=4:o[2]===+fR))&&(st==='all'||o[3]===st)&&(ar==='all'||(ar==='s'?o[4]<50:ar==='m'?o[4]>=50&&o[4]<=90:o[4]>90))};
+const draw=()=>{const l=O.map((o,i)=>[o,i]).filter(([o])=>match(o));const any=fT!=='all'||fR!=='all'||$('#fStyle').value!=='all'||$('#fArea').value!=='all';
+ $('#found').innerHTML=`<span>Найдено <b>${l.length} ${pl(l.length,['объект','объекта','объектов'])}</b>${l.length?`, в среднем ${num(l.reduce((s,[o])=>s+o[6]/o[4],0)/l.length)} р. за м²`:''}</span>${any?'<button type="button" id="reset">Сбросить фильтры</button>':''}`;
+ $('#objs').innerHTML=l.length?l.slice(0,shown).map(([o,i])=>`<button class="ob" type="button" data-i="${i}"><div class="pic">${svgR(o[9][0],o[3],true)}${svgR(o[9][0],o[3],false,'b4')}<em>${ST[o[3]].n}</em><i>наведите: до</i></div><div class="bd"><h3>${o[0]}</h3><div class="tags"><span>${{flat:'Квартира',house:'Дом',office:'Офис'}[o[1]]}</span><span>${o[2]} ${pl(o[2],['комната','комнаты','комнат'])}</span><span>${o[8]}</span></div><div class="kv"><div><b>${o[4]} м²</b><small>площадь</small></div><div><b>${o[5]} дн.</b><small>срок</small></div><div><b>${num(o[6])} р.</b><small>работы</small></div></div></div></button>`).join(''):'<p class="none">Таких объектов пока нет. Попробуйте убрать один из фильтров.</p>';
+ $('#more').hidden=l.length<=shown;$('#more').textContent=`Показать ещё ${Math.min(6,l.length-shown)}`};
+const chip=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));shown=6;draw()});
+chip('#fType',v=>fT=v);chip('#fRooms',v=>fR=v);
+$('#fStyle').addEventListener('change',()=>{shown=6;draw()});$('#fArea').addEventListener('change',()=>{shown=6;draw()});
+$('#more').addEventListener('click',()=>{shown+=6;draw()});
+$('#found').addEventListener('click',e=>{if(e.target.id!=='reset')return;fT=fR='all';$$('#fType button,#fRooms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='all'));['#fStyle','#fArea'].forEach(s=>{$(s).value='all';$(s).dispatchEvent(new Event('change'))});draw()});
+/* карточка объекта */
+$('#objs').addEventListener('click',e=>{const b=e.target.closest('.ob');if(!b||!window.kit)return;const o=O[+b.dataset.i];let rk=o[9][0];
+ const st=[['Черновые работы',.38],['Инженерия',.22],['Чистовая отделка',.3],['Уборка и сдача',.1]];
+ const m=kit.modal(`<div class="od"><div class="l"><div class="rooms" id="rms">${o[9].map((k,i)=>`<button type="button" aria-pressed="${!i}" data-r="${k}">${RM[k]}</button>`).join('')}</div><div class="cmp" id="cmp"><div id="cb"></div><span class="hd"></span><span class="lb a">До</span><span class="lb b">После</span><input type="range" min="0" max="100" value="50" aria-label="Сравнение до и после"></div></div>
+  <div class="r"><h3>${o[0]}</h3><p class="addr">${o[7]}, ${o[8]}</p><div class="spec"><div><span>Площадь</span><span>${o[4]} м², ${o[2]} ${pl(o[2],['комната','комнаты','комнат'])}</span></div><div><span>Стиль</span><span>${ST[o[3]].n}</span></div><div><span>Срок по договору</span><span>${o[5]} ${pl(o[5],['день','дня','дней'])}</span></div><div><span>Стоимость работ</span><span>${num(o[6])} р.</span></div><div><span>За м²</span><span>${num(o[6]/o[4])} р.</span></div></div>
+  <div class="bars">${st.map(([n,k])=>`<div><span>${n}</span><i><b style="width:${k*100/.38}%"></b></i><span>${Math.round(o[5]*k)} дн.</span></div>`).join('')}</div><p class="q">«${o[10]}»</p><a class="btn pine" href="#zamer" id="odGo">Хочу так же</a></div></div>`,'wide');
+ const cmp=m.querySelector('#cmp'),drawC=()=>{m.querySelector('#cb').innerHTML=svgR(rk,o[3],false)+svgR(rk,o[3],true,'af')};drawC();
+ cmp.querySelector('input').addEventListener('input',e=>cmp.style.setProperty('--x',e.target.value+'%'));
+ m.querySelector('#rms').addEventListener('click',e=>{const x=e.target.closest('[data-r]');if(!x)return;rk=x.dataset.r;m.querySelectorAll('#rms button').forEach(y=>y.setAttribute('aria-pressed',y===x));drawC()});
+ m.querySelector('#odGo').addEventListener('click',()=>{m.close();const t=$('#zT');t.value=o[6]/o[4]>160?'Под ключ с дизайном':'Капитальный ремонт';t.dispatchEvent(new Event('change'));$('#zf input[inputmode]').value=o[4]})});
+draw();
+$('#zf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(e.target))return;kit.toast('Заявка принята','Прораб перезвонит в течение часа и договорится о времени замера');e.target.reset()});
+}
+</script>
+</body>
+</html>

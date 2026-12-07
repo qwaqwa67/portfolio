@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Юристы «Статья и точка»</title>
+<meta name="description" content="Юридическая компания «Статья и точка»: виды дел с ценами, пошаговая форма, которая помогает описать ситуацию, проверяет сроки и говорит, какие документы взять на встречу. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%23141a2e%22/%3E%3Ctext x=%2214%22 y=%2224%22 font-family=%22Georgia%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23b8a07a%22%3E§%3C/text%3E%3Ccircle cx=%2224%22 cy=%2222%22 r=%222.4%22 fill=%22%23b8a07a%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE сдержанно и понятно, без канцелярита; одна шутка про точку, остальное серьёзно
+   IDEA параграф и точка: каждый шаг формы как пункт договора, в конце точка
+   COLOUR чернила #141a2e, латунь #b8a07a, бумага #f6f4ef, сургуч #9e3b32 для сроков, зелёный #2f7a55 для «успеваете»
+   TYPE Spectral (заголовки) + IBM Plex Sans (текст)
+   LAYOUT экран 1; виды дел; пошаговая форма с итогом; юристы; контакты */
+:root{--cs-accent:#141a2e;--cs-ring:rgba(184,160,122,.4);--cs-border:1px solid #ddd7cb;--cs-radius:4px;--cs-icbg:#efe9dc;--cs-hl:#f6f4ef;--cs-shadow:0 20px 40px -16px rgba(20,26,46,.35),0 0 0 1px rgba(20,26,46,.08);color-scheme:light;
+  --nv:#141a2e;--nv-2:#1f2742;--br:#b8a07a;--br-d:#9a8359;--paper:#f6f4ef;--wax:#9e3b32;--ok:#2f7a55;--ink:#151822;--mut:#626777;--line:#ddd7cb}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,50px)}
+h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,7vw,100px) max(5vw,16px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,40px)}
+.sh p{color:var(--mut);max-width:30em}
+.demo{background:#0b0f1c;color:#b7bccb;font-size:13px;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:3px;background:var(--nv);color:#fff;font:600 15px/1 "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s;white-space:nowrap}
+.btn:hover{background:var(--nv-2)}
+.btn.br{background:var(--br);color:var(--nv)}
+.btn.br:hover{background:#c9b38f}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn.line:hover{background:rgba(255,255,255,.06)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+/* навигация */
+nav{position:sticky;top:0;z-index:30;background:rgba(20,26,46,.97);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max(5vw,16px);max-width:1300px}
+.logo{display:flex;align-items:baseline;gap:2px;font:600 22px/1 Spectral,serif;text-decoration:none}
+.logo b{color:var(--br);font-size:30px;line-height:0}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{text-decoration:none;font-size:15px;color:#b7bccb}
+.links a:hover{color:#fff}
+.ntel{font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+/* первый экран */
+.hero{background:var(--nv);color:#fff;padding:clamp(48px,7vw,100px) max(5vw,16px);position:relative;overflow:hidden}
+.hero::after{content:"§";position:absolute;right:-2%;top:50%;transform:translateY(-50%);font:600 clamp(280px,40vw,560px)/1 Spectral,serif;color:rgba(184,160,122,.08);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.hero h1{font-size:clamp(40px,5.6vw,74px);font-weight:500}
+.hero h1 b{color:var(--br);font-weight:600}
+.hero .lead{margin-top:22px;font-size:18px;color:#c3c7d4;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.facts{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.15)}
+.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.facts b{font:600 34px/1 Spectral,serif;color:var(--br)}
+.facts span{color:#c3c7d4;text-align:right}
+/* виды дел */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.case{background:#fff;padding:26px;display:grid;gap:12px;align-content:start;text-align:left;border:0;font:inherit;color:inherit;cursor:pointer;transition:background .2s}
+.case:hover{background:#fbfaf6}
+.case .ic{width:46px;height:46px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--nv)}
+.case ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:var(--mut)}
+.case li::before{content:"§ ";color:var(--br)}
+.case .ft{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.case .ft b{font-weight:600}
+.case .ft span{color:var(--br-d);font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+/* мастер */
+.wz{display:grid;grid-template-columns:260px minmax(0,1fr);background:#fff;border:1px solid var(--line)}
+.steps{background:var(--nv);color:#b7bccb;padding:26px 22px;display:grid;gap:4px;align-content:start;counter-reset:st}
+.steps li{list-style:none;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;padding:10px 0;font-size:15px}
+.steps li::before{counter-increment:st;content:counter(st);width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-weight:600;font-size:14px}
+.steps li.on{color:#fff}
+.steps li.on::before{background:var(--br);border-color:var(--br);color:var(--nv)}
+.steps li.done{color:#dfe2ea}
+.steps li.done::before{content:"✓";background:rgba(184,160,122,.2);border-color:var(--br);color:var(--br)}
+.steps ol{margin:0;padding:0}
+.steps .sum{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:14px;display:grid;gap:6px}
+.steps .sum b{color:#fff;font-weight:500}
+.pane{padding:clamp(20px,3vw,36px);display:grid;gap:20px;align-content:start;min-height:520px}
+.pane h3{font-size:28px}
+.pane .hint{color:var(--mut);margin-top:-12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:grid;gap:2px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:3px;font-weight:500;transition:border-color .2s,background .2s,box-shadow .2s}
+.opts span small{font-weight:400;color:var(--mut);font-size:14px}
+.opts input:checked+span{border-color:var(--nv);box-shadow:inset 0 0 0 1px var(--nv);background:#f7f6f1}
+.opts input:focus-visible+span{outline:2px solid var(--br);outline-offset:2px}
+.fld{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
+.amt output{font:600 28px Spectral,serif;color:var(--nv)}
+.amt input{width:100%;accent-color:var(--nv)}
+.alert{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 16px;border-radius:3px;font-size:15px;align-items:start}
+.alert svg{margin-top:2px}
+.alert.wax{background:#f7e9e6;color:#6d241d}
+.alert.ok{background:#e6f1ea;color:#1f553a}
+.alert b{display:block}
+.docs{display:grid;gap:6px}
+.docs label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:3px;cursor:pointer;font-size:15px}
+.docs input{width:18px;height:18px;accent-color:var(--nv)}
+textarea,.pane input[type=text],.pane input[type=tel]{width:100%;border:1px solid var(--line);border-radius:3px;padding:12px 14px;font:16px "IBM Plex Sans",sans-serif;color:var(--ink);background:#fff}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,.pane input:focus{outline:0;border-color:var(--nv)}
+.pane input[type=text],.pane input[type=tel]{height:52px}
+.cnt{font-size:13px;color:var(--mut);text-align:right;margin-top:-14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+.done-c{display:grid;gap:18px}
+.done-c .no{font:600 15px "IBM Plex Sans",sans-serif;color:var(--br-d);letter-spacing:.04em}
+.done-c h3{font-size:34px}
+.done-c h3 b{color:var(--br)}
+.law{display:flex;gap:14px;align-items:center;padding:14px;background:var(--paper);border-radius:3px}
+.law svg{width:60px;height:60px;flex:none}
+.law b{display:block}
+.law small{color:var(--mut)}
+.bring{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.bring li{display:flex;gap:10px;font-size:15px}
+.bring li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border:1.5px solid var(--nv);border-radius:2px}
+.bring li.have{color:var(--mut);text-decoration:line-through}
+.bring li.have::before{background:var(--nv)}
+/* юристы */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lw{background:#fff;border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr}
+.lw .ph{background:linear-gradient(#e9e4d8,#d9d1bf);aspect-ratio:4/3;display:grid;place-items:end center;overflow:hidden}
+.lw .ph svg{width:62%}
+.lw .bd{padding:20px;display:grid;gap:8px;align-content:start}
+.lw .bd small{color:var(--br-d);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.lw .bd p{color:var(--mut);font-size:15px}
+.lw .kv{display:flex;gap:18px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.lw .kv b{display:block;font:600 24px Spectral,serif}
+.lw .kv span{font-size:13px;color:var(--mut)}
+/* контакты */
+.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ct div{border-top:2px solid var(--nv);padding-top:14px;display:grid;gap:4px}
+.ct b{font:600 20px Spectral,serif}
+.ct span,.ct a{color:var(--mut);text-decoration:none}
+footer{background:#0b0f1c;color:#9aa0b3;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--br);text-decoration:none}
+@media(max-width:960px){.links{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.wz{grid-template-columns:minmax(0,1fr)}.steps{padding:16px}.steps ol{display:flex;gap:6px}.steps li{grid-template-columns:32px;font-size:0;padding:0}.steps li.on{font-size:14px;grid-template-columns:32px auto}.steps .sum{display:none}.team{grid-template-columns:minmax(0,1fr)}.lw{grid-template-columns:200px 1fr;grid-template-rows:auto}.lw .ph{aspect-ratio:auto}.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ntel{display:none}.cta{flex-direction:column}.cases{grid-template-columns:minmax(0,1fr)}.opts,.opts.c3,.row2{grid-template-columns:minmax(0,1fr)}.pane{min-height:0}.lw{grid-template-columns:minmax(0,1fr)}.lw .ph{aspect-ratio:16/9}.lw .ph svg{width:40%}.facts b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. «Статья и точка» придуманы, юридической помощи тут нет, а вот форма работает по-настоящему. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Статья и точка<b>.</b></a>
+  <div class="links"><a href="#dela">Виды дел</a><a href="#forma">Описать ситуацию</a><a href="#yuristy">Юристы</a><a href="#kontakty">Контакты</a></div>
+  <a class="ntel" href="tel:+375173001010">+375 17 300-10-10</a>
+</div></nav>
+<main>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Разберём ваше дело <b>по пунктам</b> и поставим точку</h1>
+    <p class="lead">Опишите ситуацию в форме из четырёх шагов: она подскажет, не истекает ли срок, и какие документы взять на встречу. Первые 20 минут консультации бесплатно.</p>
+    <div class="cta"><a class="btn br" href="#forma">Описать ситуацию</a><a class="btn line" href="#dela">Виды дел и цены</a></div>
+  </div>
+  <div class="facts"><div><b>16 лет</b><span>практики в судах Беларуси</span></div><div><b>1 900+</b><span>дел, из них 82% в пользу клиента</span></div><div><b>24 часа</b><span>на ответ по любому обращению</span></div></div>
+</div></header>
+
+<section class="band" id="dela"><div class="wrap">
+  <div class="sh"><h2>Виды дел</h2><p>Нажмите на направление, и форма ниже откроется сразу с ним.</p></div>
+  <div class="cases" id="cases"></div>
+</div></section>
+
+<section class="band" id="forma" style="background:#ebe7dd"><div class="wrap">
+  <div class="sh"><h2>Опишите ситуацию</h2><p>Четыре коротких шага. Юрист получит описание до звонка и не будет задавать одни и те же вопросы.</p></div>
+  <div class="wz">
+    <aside class="steps"><ol id="stl"><li>Вид дела</li><li>Подробности</li><li>Документы</li><li>Контакты</li></ol><div class="sum" id="ssum"></div></aside>
+    <div class="pane" id="pane" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" id="yuristy"><div class="wrap">
+  <div class="sh"><h2>Юристы</h2><p>Каждое дело ведёт один юрист от первой встречи до решения суда.</p></div>
+  <div class="team" id="team"></div>
+</div></section>
+
+<section class="band" id="kontakty" style="padding-top:0"><div class="wrap">
+  <div class="ct">
+    <div><b>Офис</b><span>Минск, ул. Процессуальная, 7, офис 12</span><span>пн–пт 9–19, сб по записи</span></div>
+    <div><b>Телефон</b><a href="tel:+375173001010">+375 17 300-10-10</a><span>отвечаем в рабочее время</span></div>
+    <div><b>Почта</b><a href="mailto:hello@statya.demo">hello@statya.demo</a><span>ответ в течение 24 часов</span></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 «Статья и точка». Демо-сайт: юридические услуги не оказываются.</span><a href="#forma">Описать ситуацию</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const IC={fam:'<path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 2-5 5-5s5 2 5 5M11 20c0-3 2-5 5-5s5 2 5 5"/>',home:'<path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/>',work:'<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',debt:'<path d="M4 6h16v12H4zM4 10h16M8 15h3"/>',auto:'<path d="M5 16l1.5-5h11l1.5 5M4 16h16v3H4zM7 19v1M17 19v1"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/>',biz:'<path d="M4 20V8l8-4 8 4v12M9 20v-5h6v5M8 11h2M14 11h2"/>'};
+/* виды дел: ключ, название, примеры, цена, подвиды, срок обжалования в днях (0 = нет жёсткого), документы, юрист */
+const C=[['fam','Семейные дела',['Развод и раздел имущества','Алименты','Место жительства ребёнка'],'от 150 р.',[['div','Развод','через суд или ЗАГС'],['ali','Алименты','назначить или изменить'],['prop','Раздел имущества','квартира, машина, вклады'],['kid','Где будет жить ребёнок','и порядок общения']],0,['Паспорт','Свидетельство о браке','Свидетельства о рождении детей','Документы на имущество'],0],
+ ['home','Жильё и недвижимость',['Залив квартиры соседями','Споры с застройщиком','Наследство на квартиру'],'от 180 р.',[['flood','Залили соседи','оценка ущерба и иск'],['dev','Застройщик','просрочка, недоделки'],['inh','Наследство','оформить или оспорить'],['evict','Выселение или вселение','в том числе бывших родственников']],0,['Паспорт','Техпаспорт или выписка из ЕГР','Договор купли-продажи или долевого строительства','Акт о заливе от ЖЭС'],1],
+ ['work','Трудовые споры',['Незаконное увольнение','Невыплата зарплаты','Выговор и лишение премии'],'от 120 р.',[['fire','Уволили','считаю, что незаконно'],['pay','Не платят зарплату','или платят «в конверте»'],['disc','Выговор, лишили премии','дисциплинарное взыскание'],['inj','Травма на работе','компенсация и выплаты']],30,['Паспорт','Трудовой договор или контракт','Приказ об увольнении или взыскании','Трудовая книжка','Расчётные листки'],2],
+ ['debt','Долги и расписки',['Взыскать долг по расписке','Банк требует долг','Защита от коллекторов'],'от 100 р.',[['owe','Мне должны','по расписке или договору'],['iowe','Я должен','хочу договориться или защититься'],['bank','Банк или коллекторы','требуют деньги'],['guar','Я поручитель','а заёмщик не платит']],1095,['Паспорт','Расписка или договор займа','Переписка о долге','Банковские выписки'],1],
+ ['auto','ДТП и автомобили',['Страховая не платит','Лишение прав','Купил машину с проблемой'],'от 130 р.',[['dtp','ДТП','спор о виновнике или ущербе'],['ins','Страховая','занижает выплату или отказывает'],['lic','Лишение прав','или крупный штраф'],['buy','Купил авто','скрытые дефекты, обман']],15,['Паспорт','Водительское удостоверение','Схема ДТП или постановление','Полис страхования','Фото повреждений'],2],
+ ['biz','Бизнес',['Регистрация ИП и ООО','Договоры и претензии','Сопровождение проверок'],'от 200 р.',[['reg','Регистрация','ИП или ООО под ключ'],['ctr','Договор','составить или проверить'],['chk','Проверка','налоговая или другие органы'],['cp','Спор с контрагентом','не платит или нарушил договор']],0,['Свидетельство о регистрации','Устав','Договор с контрагентом','Акты и счета','Переписка'],0]];
+const L=[['Ирина Параграфова','Семейные дела и бизнес','Ведёт дела спокойно, даже когда стороны в зале уже не спокойны.',16,640,'#6b4a3a'],['Павел Апелляционов','Жильё, наследство, долги','Знает, как найти выписку, которую «потеряли» три раза.',11,480,'#3d3027'],['Ольга Кассацина','Трудовые споры и ДТП','Бывший юрист страховой: знает, где они экономят на выплатах.',9,390,'#a0703c']];
+const av=(hair,fem)=>`<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M30 180q6-54 70-60 64 6 70 60z" fill="#141a2e"/><path d="M84 120l16 26 16-26z" fill="#fff"/><path d="M96 124h8l-2 30h-4z" fill="#b8a07a"/><rect x="88" y="98" width="24" height="26" rx="8" fill="#e6b896"/><ellipse cx="100" cy="72" rx="34" ry="40" fill="#efc4a2"/>${fem?`<path d="M64 76q-6-52 36-54 42 2 36 54-6-30-36-32-30 2-36 32z" fill="${hair}"/><path d="M64 70q-8 40 6 60l8-50zM136 70q8 40-6 60l-8-50z" fill="${hair}"/>`:`<path d="M66 66q0-40 34-40t34 40q-8-22-34-22t-34 22z" fill="${hair}"/>`}<circle cx="86" cy="76" r="3.4" fill="#141a2e"/><circle cx="114" cy="76" r="3.4" fill="#141a2e"/><path d="M90 96q10 7 20 0" stroke="#a0604a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M76 66h18M106 66h18" stroke="${hair}" stroke-width="3" stroke-linecap="round"/></svg>`;
+$('#cases').innerHTML=C.map((c,i)=>`<button class="case" type="button" data-c="${i}"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[c[0]]}</svg></span><h3>${c[1]}</h3><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="ft"><b>${c[3]}</b><span>Описать ситуацию →</span></div></button>`).join('');
+$('#team').innerHTML=L.map((l,i)=>`<article class="lw"><div class="ph">${av(l[5],i!==1)}</div><div class="bd"><small>${l[1]}</small><h3>${l[0]}</h3><p>${l[2]}</p><div class="kv"><div><b>${l[3]} лет</b><span>практики</span></div><div><b>${l[4]}</b><span>дел</span></div></div></div></article>`).join('');
+/* пошаговая форма */
+const W={step:1,c:null,sub:null,when:'m1',amt:3000,docs:new Set(),txt:'',name:'',tel:'',how:'call'};
+const WHEN=[['d7','Меньше недели назад',5],['m1','В течение месяца',25],['m6','1–6 месяцев назад',120],['y3','Больше полугода',400],['old','Больше 3 лет',1200]];
+const dl=()=>{const c=C[W.c];if(!c||!c[5])return null;const w=WHEN.find(x=>x[0]===W.when);const left=c[5]-w[2];return {lim:c[5],left}};
+const term=n=>n>=365?Math.round(n/365)+' '+pl(Math.round(n/365),['год','года','лет']):n+' '+pl(n,['день','дня','дней']);
+const sumSide=()=>{const c=C[W.c];$('#ssum').innerHTML=c?`<span>Вид: <b>${c[1]}</b></span>${W.sub!=null?`<span>Ситуация: <b>${c[4][W.sub][1]}</b></span>`:''}${W.step>2?`<span>Документов: <b>${W.docs.size} из ${c[6].length}</b></span>`:''}`:'<span>Выберите вид дела</span>'};
+const head=()=>{$$('#stl li').forEach((li,i)=>{li.className=i+1<W.step?'done':i+1===W.step?'on':''});sumSide()};
+const nav=(next,ok=true)=>`<div class="nav2">${W.step>1?'<button class="btn line" type="button" data-back>Назад</button>':'<span></span>'}<button class="btn" type="button" data-next${ok?'':' disabled'}>${next}</button></div>`;
+const render=()=>{const p=$('#pane'),c=C[W.c];head();
+ if(W.step===1){p.innerHTML=`<h3>С чем нужна помощь?</h3><div class="opts">${C.map((x,i)=>`<label><input type="radio" name="c" value="${i}"${W.c===i?' checked':''}><span>${x[1]}<small>${x[2].slice(0,2).join(', ').toLowerCase()}</small></span></label>`).join('')}</div>${nav('Дальше',W.c!=null)}`}
+ if(W.step===2){const d=dl();const debt=c[0]==='debt'||(c[0]==='home'&&['flood','dev'].includes(c[4][W.sub]&&c[4][W.sub][0]));
+  p.innerHTML=`<h3>${c[1]}: что случилось?</h3><div class="opts">${c[4].map((s,i)=>`<label><input type="radio" name="sub" value="${i}"${W.sub===i?' checked':''}><span>${s[1]}<small>${s[2]}</small></span></label>`).join('')}</div>
+  <label class="fld">Когда это произошло?<select id="when" data-cs>${WHEN.map(w=>`<option value="${w[0]}"${w[0]===W.when?' selected':''}>${w[1]}</option>`).join('')}</select></label>
+  ${debt?`<div class="fld amt">Сумма спора <output id="amtO">${W.amt.toLocaleString('ru-RU')} р.</output><input type="range" id="amt" min="100" max="50000" step="100" value="${W.amt}" aria-label="Сумма спора"></div>`:''}
+  <div id="dla">${d?(d.left<0?`<div class="alert wax"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16v1"/></svg><span><b>Срок, скорее всего, уже прошёл</b>Для таких дел он ${term(d.lim)}. Иногда его можно восстановить, если причина уважительная. Отметим это для юриста.</span></div>`:d.left<=10?`<div class="alert wax"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Срочно: осталось около ${term(Math.max(1,d.left))}</b>Срок для обращения в суд по таким делам ${term(d.lim)}. Позвоним в первую очередь.</span></div>`:`<div class="alert ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg><span><b>Сроки в порядке</b>На обращение в суд есть ${term(d.lim)}, осталось примерно ${term(d.left)}.</span></div>`):''}</div>
+  ${nav('Дальше',W.sub!=null)}`;
+  window.csEnhance&&csEnhance(p)}
+ if(W.step===3){p.innerHTML=`<h3>Какие документы уже есть?</h3><p class="hint">Отметьте то, что на руках. Остальное подскажу, где взять.</p><div class="docs">${c[6].map((d,i)=>`<label><input type="checkbox" value="${i}"${W.docs.has(i)?' checked':''}>${d}</label>`).join('')}</div><label class="fld">Опишите ситуацию своими словами<textarea id="txt" maxlength="600" placeholder="Например: в марте уволили по статье за прогул, хотя я был на больничном">${esc(W.txt)}</textarea></label><p class="cnt" id="cnt">${W.txt.length} / 600</p>${nav('Дальше')}`}
+ if(W.step===4){p.innerHTML=`<h3>Как с вами связаться?</h3><form id="cf" novalidate style="display:grid;gap:14px"><div class="row2"><input type="text" id="nm" placeholder="Имя" required data-err="Как к вам обращаться?" aria-label="Имя" value="${esc(W.name)}"><input type="tel" id="tl" placeholder="Телефон" required data-err="Нужен номер для связи" aria-label="Телефон" value="${esc(W.tel)}"></div><div class="opts c3">${[['call','Звонок'],['tg','Telegram'],['viber','Viber']].map(([k,v])=>`<label><input type="radio" name="how" value="${k}"${W.how===k?' checked':''}><span>${v}</span></label>`).join('')}</div><p style="font-size:14px;color:var(--mut)">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Всё, что вы рассказали, остаётся между вами и юристом.</p><div class="nav2"><button class="btn line" type="button" data-back>Назад</button><button class="btn br" type="submit">Отправить юристу</button></div></form>`;window.kit&&kit.init()}
+ if(W.step===5){const d=dl(),l=L[c[7]],no='СТ-'+String(Date.now()).slice(-5),miss=c[6].filter((x,i)=>!W.docs.has(i));$$('#stl li').forEach(li=>li.className='done');
+  p.innerHTML=`<div class="done-c"><span class="no">Обращение ${no}</span><h3>Принято<b>.</b> Ставим точку вместе</h3><div class="law">${av(l[5],c[7]!==1)}<span><b>${l[0]}</b><small>${l[1]}. ${W.how==='call'?'Позвонит':'Напишет в '+(W.how==='tg'?'Telegram':'Viber')} ${d&&d.left<=10?'в течение часа: дело срочное':'сегодня до 19:00'}.</small></span></div>
+  <div><h3 style="font-size:20px;margin-bottom:10px">Что взять на встречу</h3><ul class="bring">${c[6].map((x,i)=>`<li class="${W.docs.has(i)?'have':''}">${x}</li>`).join('')}</ul>${miss.length?`<p style="font-size:14px;color:var(--mut);margin-top:10px">Не хватает ${miss.length} ${pl(miss.length,['документа','документов','документов'])}. Юрист подскажет, где их получить, иногда можно запросить через суд.</p>`:''}</div>
+  <div class="alert ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg><span><b>Первые 20 минут бесплатно</b>Дальше по направлению «${c[1]}» ${c[3]}, точную цену назовём до начала работы.</span></div>
+  <button class="btn line" type="button" id="again">Новое обращение</button></div>`;$('#ssum').innerHTML='<span>Обращение отправлено</span>'}
+};
+const pane=$('#pane');
+pane.addEventListener('change',e=>{const t=e.target;if(t.name==='c'){W.c=+t.value;W.sub=null;W.docs.clear();render()}else if(t.name==='sub'){W.sub=+t.value;render()}else if(t.id==='when'){W.when=t.value;render()}else if(t.type==='checkbox'){t.checked?W.docs.add(+t.value):W.docs.delete(+t.value);sumSide()}else if(t.name==='how')W.how=t.value});
+pane.addEventListener('input',e=>{const t=e.target;if(t.id==='amt'){W.amt=+t.value;$('#amtO').textContent=W.amt.toLocaleString('ru-RU')+' р.'}if(t.id==='txt'){W.txt=t.value;$('#cnt').textContent=W.txt.length+' / 600'}if(t.id==='nm')W.name=t.value;if(t.id==='tl')W.tel=t.value});
+pane.addEventListener('click',e=>{if(e.target.closest('[data-next]')){W.step++;render();scrollTop()}if(e.target.closest('[data-back]')){W.step--;render()}if(e.target.id==='again'){Object.assign(W,{step:1,c:null,sub:null,when:'m1',txt:''});W.docs.clear();render()}});
+pane.addEventListener('submit',e=>{e.preventDefault();if(window.kit&&!kit.check(e.target))return;W.step=5;render();scrollTop();window.kit&&kit.toast('Обращение отправлено','Юрист свяжется с вами в рабочее время')});
+const scrollTop=()=>{const r=$('#forma .wz').getBoundingClientRect();if(r.top<0)$('#forma .wz').scrollIntoView({behavior:'smooth'})};
+$('#cases').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;W.c=+b.dataset.c;W.sub=null;W.docs.clear();W.step=2;render();$('#forma').scrollIntoView({behavior:'smooth'})});
+render();
+}
+</script>
+</body>
+</html>
