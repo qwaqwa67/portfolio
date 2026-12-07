@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-build",
+  "private": true,
+  "description": "Сборка портфолио: node build.cjs (в .build), node build.cjs --deploy (ещё и в корень репозитория)",
+  "scripts": {
+    "build": "node build.cjs",
+    "deploy": "node build.cjs --deploy"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "html-minifier-terser": "^7.2.0"
+  }
+}
