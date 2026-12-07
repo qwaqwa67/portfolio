@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стоматология «Тридцать два»</title>
+<meta name="description" content="Стоматология «Тридцать два»: онлайн-запись к врачу нужной специализации, цены на лечение, гигиену и имплантацию, анкета пациента до приёма. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230e5e6f%22/%3E%3Cpath d=%22M10 9c2-1.5 4-1 6 0 2-1 4-1.5 6 0 2 1.6 1.6 5 .6 7.5L21 23c-.4 1.4-2.2 1.4-2.4 0L17.6 19c-.3-1-1.9-1-2.2 0L14.4 23c-.2 1.4-2 1.4-2.4 0l-1.6-6.5C9.4 14 8 10.6 10 9z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE спокойно и по-доброму, без страшилок; лёгкий юмор в мелочах
+   IDEA чистый кабинет: много белого, мятный свет, мягкие скругления, всё под рукой
+   COLOUR морская волна #0e5e6f, мята #5fc4c9, светлая мята #e8f5f4, коралл #ff7d5c для акцентов
+   TYPE Geologica (заголовки) + Rubik (текст)
+   LAYOUT экран 1: заголовок и ближайшее окно слева, иллюстрация справа; дальше прайс, врачи, запись, анкета */
+:root{--cs-accent:#0e5e6f;--cs-ring:rgba(95,196,201,.35);--cs-border:1px solid #cfe3e2;--cs-radius:14px;--cs-icbg:#e8f5f4;--cs-hl:#f0f9f8;--cs-shadow:0 22px 44px -16px rgba(8,52,62,.35),0 0 0 1px rgba(14,94,111,.1);color-scheme:light;
+  --sea:#0e5e6f;--sea-2:#08414d;--mint:#5fc4c9;--pale:#e8f5f4;--coral:#ff7d5c;--ink:#10262b;--mut:#5a7177;--line:#d8e8e7;--bg:#f6fbfb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Geologica,system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.sh p{color:var(--mut);max-width:30em}
+.demo{background:var(--sea-2);color:#cdeceb;font-size:13px;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;border:0;background:var(--sea);color:#fff;font:500 16px/1 Rubik,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{background:var(--sea-2);box-shadow:0 12px 24px -12px rgba(8,65,77,.6)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--sea);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--sea);background:#fff}
+.btn.coral{background:var(--coral)}
+.btn.coral:hover{background:#ec6643}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+/* навигация */
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max(5vw,16px);max-width:1300px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px/1 Geologica,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--sea);display:grid;place-items:center}
+.logo small{display:block;font:500 11px Rubik,sans-serif;color:var(--mut);letter-spacing:.02em;margin-top:3px}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;font-size:15px;color:var(--mut);transition:color .2s}
+.links a:hover{color:var(--sea)}
+nav .tel{font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* первый экран */
+.hero{background:linear-gradient(180deg,var(--bg),#fff);padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(48px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,68px)}
+.hero h1 span{color:var(--mint)}
+.hero .lead{margin-top:20px;font-size:18px;color:var(--mut);max-width:32em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.near{margin-top:28px;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 16px 30px -24px rgba(8,65,77,.5);max-width:460px}
+.near .pulse{position:relative;width:12px;height:12px;border-radius:50%;background:#2fbf71;flex:none}
+.near .pulse::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #2fbf71;opacity:.4;animation:pl 1.8s ease-out infinite}
+@keyframes pl{from{transform:scale(.5);opacity:.6}to{transform:scale(1.4);opacity:0}}
+.near b{display:block;font-weight:600}
+.near span{font-size:14px;color:var(--mut)}
+.near button{margin-left:auto;border:0;background:var(--pale);color:var(--sea);font:500 14px Rubik,sans-serif;padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.near button:hover{background:#d5eeec}
+.facts{display:flex;gap:clamp(20px,4vw,44px);list-style:none;margin:32px 0 0;padding:0;flex-wrap:wrap}
+.facts b{display:block;font:600 24px/1.1 Geologica,sans-serif;color:var(--sea)}
+.facts span{font-size:14px;color:var(--mut)}
+.scene{width:100%;height:auto}
+.scene .blink{animation:bl 4s infinite}
+@keyframes bl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+/* прайс */
+.pr{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.ptabs{display:grid;gap:6px;position:sticky;top:96px}
+.ptabs button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:0;background:transparent;padding:14px 16px;border-radius:12px;font:500 16px Rubik,sans-serif;color:var(--mut);cursor:pointer;transition:background .2s,color .2s}
+.ptabs button i{font-style:normal;font-size:12px;background:var(--pale);color:var(--sea);border-radius:99px;padding:2px 8px}
+.ptabs button:hover{background:var(--bg);color:var(--ink)}
+.ptabs button[aria-selected=true]{background:var(--sea);color:#fff}
+.ptabs button[aria-selected=true] i{background:rgba(255,255,255,.18);color:#fff}
+.pbox{background:var(--bg);border-radius:22px;padding:clamp(18px,3vw,32px)}
+.psearch{position:relative;margin-bottom:12px}
+.psearch input{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:0 16px 0 46px;font:16px Rubik,sans-serif;color:var(--ink)}
+.psearch input:focus{outline:0;border-color:var(--mint);box-shadow:0 0 0 4px rgba(95,196,201,.2)}
+.psearch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line)}
+.plist li:last-child{border-bottom:0}
+.plist small{grid-column:1;color:var(--mut);font-size:13px}
+.plist b{grid-row:1/3;grid-column:2;font:600 18px Geologica,sans-serif;white-space:nowrap;color:var(--sea)}
+.plist mark{background:#fff0a8;color:inherit;border-radius:3px}
+.pempty{padding:24px 4px;color:var(--mut)}
+.pnote{margin-top:14px;font-size:14px;color:var(--mut)}
+/* врачи */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chips button{border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:500 14px Rubik,sans-serif;padding:10px 16px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.chips button:hover{box-shadow:inset 0 0 0 1px var(--mint)}
+.chips button[aria-pressed=true]{background:var(--sea);color:#fff;box-shadow:none}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.doc{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
+.doc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line),0 24px 40px -26px rgba(8,65,77,.5)}
+.doc[hidden]{display:none}
+.doc svg{width:100%;height:auto;aspect-ratio:16/11;background:var(--pale)}
+.doc .db{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.doc .sp{font-size:13px;font-weight:500;color:var(--sea);background:var(--pale);border-radius:99px;padding:3px 10px;align-self:flex-start}
+.doc h3{margin-top:4px}
+.doc p{font-size:14px;color:var(--mut)}
+.doc .nx{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:6px}
+.doc .nx::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fbf71}
+.doc .btn{margin-top:auto;min-height:44px;font-size:15px;align-self:stretch;margin-top:14px}
+/* запись */
+.book{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.bform{background:#fff;border-radius:24px;box-shadow:0 0 0 1px var(--line);padding:clamp(20px,3vw,36px);display:grid;gap:22px}
+.step{display:grid;gap:10px}
+.step>b{display:flex;align-items:center;gap:10px;font:600 16px Geologica,sans-serif}
+.step>b i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--pale);color:var(--sea);display:grid;place-items:center;font-size:13px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+input[type=text],input[type=tel],select{height:52px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:0 14px;font:16px Rubik,sans-serif;color:var(--ink);width:100%}
+input:focus,select:focus{outline:0;border-color:var(--mint);box-shadow:0 0 0 4px rgba(95,196,201,.2)}
+input[aria-invalid=true]{border-color:#e0533a}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days label,.slots label{position:relative;display:block;cursor:pointer}
+.days input,.slots input,.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.days span{display:grid;justify-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:1px solid var(--line);color:var(--ink);transition:border-color .2s,background .2s}
+.days span small{font-size:12px;color:var(--mut);text-transform:uppercase}
+.days span b{font:600 18px Geologica,sans-serif}
+.days span em{font-style:normal;font-size:11px;color:var(--mut)}
+.days input:checked+span{background:var(--sea);border-color:var(--sea);color:#fff}
+.days input:checked+span small,.days input:checked+span em{color:#cdeceb}
+.days input:disabled+span{opacity:.4;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px}
+.slots span{display:block;text-align:center;padding:11px 6px;border-radius:12px;border:1px solid var(--line);font-weight:500;transition:border-color .2s,background .2s}
+.slots label:hover span{border-color:var(--mint)}
+.slots input:checked+span{background:var(--sea);border-color:var(--sea);color:#fff}
+.slots input:disabled+span{text-decoration:line-through;color:#a8babd;background:var(--bg);border-style:dashed;cursor:default}
+.days input:focus-visible+span,.slots input:focus-visible+span,.seg input:focus-visible+span{outline:3px solid var(--mint);outline-offset:2px}
+.hint{font-size:13px;color:var(--mut)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{position:relative;cursor:pointer}
+.seg span{display:block;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:14px;color:var(--ink);transition:background .2s,border-color .2s}
+.seg input:checked+span{background:var(--pale);border-color:var(--sea);color:var(--sea);font-weight:500}
+.sum{position:sticky;top:96px;background:var(--sea);color:#fff;border-radius:24px;padding:clamp(22px,3vw,32px);display:grid;gap:16px;overflow:hidden}
+.sum::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(95,196,201,.25)}
+.sum h3{position:relative;font-size:22px}
+.sum dl{position:relative;margin:0;display:grid;gap:0}
+.sum dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+.sum dt{color:#a9d9da}
+.sum dd{margin:0;text-align:right;font-weight:500}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;font:600 26px Geologica,sans-serif}
+.sum .tot small{font:400 14px Rubik,sans-serif;color:#a9d9da}
+.sum .btn{background:#fff;color:var(--sea);width:100%}
+.sum .btn:hover{background:var(--pale)}
+.sum p{font-size:13px;color:#a9d9da;position:relative}
+/* анкета */
+.anketa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
+.anketa .why{display:grid;gap:14px}
+.anketa .why p{color:var(--mut)}
+.anketa .why ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.anketa .why li{display:flex;gap:10px;align-items:flex-start}
+.anketa .why li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;margin-top:1px;background:var(--pale) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e5e6f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center/14px no-repeat}
+.qcard{background:var(--bg);border-radius:24px;padding:clamp(20px,3vw,36px);display:grid;gap:20px}
+.qbar{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.qbar div{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.qbar i{display:block;height:100%;width:33%;background:var(--sea);border-radius:99px;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.qs{display:none;gap:16px}
+.qs.on{display:grid;animation:qin .35s ease both}
+@keyframes qin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.qs h3{font-size:22px}
+.yn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+.yn .seg span{padding:8px 14px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.checks label{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:15px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--sea);flex:none}
+.fear{display:grid;gap:8px}
+.fear input{width:100%;accent-color:var(--sea)}
+.fear .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.fear output{font:600 18px Geologica,sans-serif;color:var(--sea)}
+.fnote{font-size:14px;background:#fff;border-radius:12px;padding:12px 14px;border-left:3px solid var(--coral)}
+.qnav{display:flex;justify-content:space-between;gap:10px}
+.qdone{display:none;text-align:center;justify-items:center;gap:12px;padding:20px 0}
+.qdone.on{display:grid}
+.qdone .ok{width:64px;height:64px;border-radius:50%;background:var(--sea);display:grid;place-items:center}
+.qdone p{color:var(--mut);max-width:28em}
+/* контакты */
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:stretch}
+.cinfo{display:grid;gap:18px;align-content:start}
+.cinfo dl{margin:0;display:grid;gap:14px}
+.cinfo dt{font-size:13px;color:var(--mut)}
+.cinfo dd{margin:2px 0 0;font-weight:500;font-size:17px}
+.hours{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:15px}
+.hours li{display:flex;justify-content:space-between;padding:6px 10px;border-radius:8px}
+.hours li.now{background:var(--pale);color:var(--sea);font-weight:500}
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px}
+.open::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,#2fbf71)}
+.map{border-radius:24px;overflow:hidden;min-height:320px;background:var(--pale)}
+.map svg{width:100%;height:100%;object-fit:cover}
+footer{background:var(--sea-2);color:#a9d9da;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff;text-decoration:none}
+@media(max-width:1000px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}.book,.anketa{grid-template-columns:minmax(0,1fr)}.sum{position:relative;top:0}}
+@media(max-width:900px){.links{display:none}.hero .wrap,.cg{grid-template-columns:minmax(0,1fr)}.scene{max-width:480px;margin:0 auto}.pr{grid-template-columns:minmax(0,1fr)}.ptabs{position:static;display:flex;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px)}.ptabs button{white-space:nowrap;flex:none}.map{min-height:0;aspect-ratio:16/11}}
+@media(max-width:600px){.docs,.row,.checks{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.near{flex-wrap:wrap}.near button{margin-left:26px}.cta .btn{flex:1}nav .tel{display:none}.yn{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Клиника «Тридцать два» придумана, но чистить зубы дважды в день всё равно стоит. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4.5c2-1.4 4-1 6 0 2-1 4-1.4 6 0 2.2 1.6 1.8 5.2.7 8L17.4 20c-.4 1.5-2.4 1.5-2.7 0l-1.2-4.4c-.4-1.1-2.1-1.1-2.5 0L9.8 20c-.3 1.5-2.3 1.5-2.7 0L5.3 12.5C4.2 9.7 3.8 6.1 6 4.5z" fill="#fff"/></svg></i><span>Тридцать два<small>стоматология</small></span></a>
+  <div class="links"><a href="#ceny">Цены</a><a href="#vrachi">Врачи</a><a href="#zapis">Запись</a><a href="#anketa">Анкета</a><a href="#kontakty">Контакты</a></div>
+  <a class="tel" href="tel:+375170003232">+375 (17) 000-32-32</a>
+  <a class="btn" href="#zapis">Записаться</a>
+</div></nav>
+<main>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Лечим зубы так, что улыбаться хочется <span>без повода</span></h1>
+    <p class="lead">Терапия, гигиена, имплантация и брекеты в одной клинике. Сначала план лечения с ценой, потом лечение.</p>
+    <div class="cta"><a class="btn" href="#zapis">Записаться онлайн</a><a class="btn ghost" href="#ceny">Цены на лечение</a></div>
+    <div class="near" id="near"><span class="pulse"></span><div><b id="nearT">Ближайшее окно</b><span id="nearD">ищу свободное время…</span></div><button type="button" id="nearB">Занять</button></div>
+    <ul class="facts"><li><b>8:00–21:00</b><span>без выходных</span></li><li><b>7 врачей</b><span>6 специализаций</span></li><li><b>0%</b><span>рассрочка на 6 месяцев</span></li></ul>
+  </div>
+  <svg class="scene" viewBox="0 0 520 460" role="img" aria-label="Иллюстрация: улыбающийся зуб с зубной щёткой">
+    <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9efee"/></linearGradient></defs>
+    <circle cx="270" cy="230" r="200" fill="#e8f5f4"/>
+    <circle cx="420" cy="90" r="34" fill="#5fc4c9" opacity=".35"/><circle cx="110" cy="360" r="22" fill="#ff7d5c" opacity=".3"/>
+    <g transform="translate(150 70)">
+      <path d="M40 30c30-22 60-16 90 0 30-16 60-22 90 0 34 24 28 80 10 122l-30 128c-6 24-36 24-42 0l-18-70c-6-18-32-18-38 0l-18 70c-6 24-36 24-42 0L12 152C-6 110-14 54 40 30z" fill="url(#tg)" stroke="#0e5e6f" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M58 52c18-10 36-10 50 0" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <g class="blink" style="transform-origin:130px 112px"><ellipse cx="100" cy="112" rx="9" ry="12" fill="#10262b"/><ellipse cx="160" cy="112" rx="9" ry="12" fill="#10262b"/><circle cx="103" cy="107" r="3" fill="#fff"/><circle cx="163" cy="107" r="3" fill="#fff"/></g>
+      <ellipse cx="78" cy="140" rx="12" ry="7" fill="#ffb3a1" opacity=".7"/><ellipse cx="182" cy="140" rx="12" ry="7" fill="#ffb3a1" opacity=".7"/>
+      <path d="M104 146q26 24 52 0" stroke="#10262b" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+    <g transform="translate(372 196) rotate(28)">
+      <rect x="-10" y="0" width="20" height="190" rx="10" fill="#ff7d5c"/><rect x="-4" y="10" width="6" height="150" rx="3" fill="#ffa58e"/>
+      <rect x="-14" y="-62" width="28" height="64" rx="8" fill="#0e5e6f"/>
+      <g fill="#5fc4c9"><rect x="-12" y="-96" width="6" height="36" rx="3"/><rect x="-3" y="-100" width="6" height="40" rx="3"/><rect x="6" y="-96" width="6" height="36" rx="3"/></g>
+    </g>
+    <g fill="#5fc4c9"><path d="M96 120l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M440 300l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>
+  </svg>
+</div></header>
+
+<section class="band" id="ceny"><div class="wrap">
+  <div class="sh"><h2>Цены на лечение</h2><p>Консультация и план лечения бесплатно при записи на первичный приём. Цены в белорусских рублях.</p></div>
+  <div class="pr">
+    <div class="ptabs" role="tablist" aria-label="Разделы прайса" id="ptabs"></div>
+    <div class="pbox">
+      <div class="psearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="pq" placeholder="Найти услугу: пломба, чистка, имплант…" aria-label="Поиск по прайсу"></div>
+      <ul class="plist" id="plist" aria-live="polite"></ul>
+      <p class="pnote">Точную стоимость врач называет после осмотра и фиксирует в плане лечения. Без сюрпризов в чеке.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="vrachi" style="background:var(--bg)"><div class="wrap">
+  <div class="sh"><h2>Врачи</h2><p>Выберите специализацию: у каждого врача видно ближайшее свободное время.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Фильтр по специализации"></div>
+  <div class="docs" id="docs"></div>
+</div></section>
+
+<section class="band" id="zapis"><div class="wrap">
+  <div class="sh"><h2>Запись на приём</h2><p>Пять шагов, около минуты. Администратор перезвонит только если вы попросите.</p></div>
+  <div class="book">
+    <form class="bform" id="bf" novalidate>
+      <div class="step"><b><i>1</i>Что беспокоит</b>
+        <div class="row"><label for="sp">Направление<select id="sp" data-cs></select></label><label for="dc">Врач<select id="dc" data-cs></select></label></div>
+      </div>
+      <div class="step"><b><i>2</i>День</b><div class="days" id="days"></div></div>
+      <div class="step"><b><i>3</i>Время</b><div class="slots" id="slots"></div><span class="hint" id="shint"></span></div>
+      <div class="step"><b><i>4</i>Приём</b>
+        <div class="seg" id="vt"><label><input type="radio" name="vt" value="first" checked><span>Первичный, с планом лечения</span></label><label><input type="radio" name="vt" value="repeat"><span>Повторный</span></label><label><input type="radio" name="vt" value="pain"><span>Острая боль</span></label></div>
+      </div>
+      <div class="step"><b><i>5</i>Контакты</b>
+        <div class="row"><label for="nm">Имя<input type="text" id="nm" autocomplete="given-name" required data-err="Как к вам обращаться?"></label><label for="ph">Телефон<input type="tel" id="ph" autocomplete="tel" required data-err="Нужен номер для подтверждения"></label></div>
+        <div class="seg"><label><input type="radio" name="rm" value="Viber" checked><span>Напомнить в Viber</span></label><label><input type="radio" name="rm" value="Telegram"><span>в Telegram</span></label><label><input type="radio" name="rm" value="SMS"><span>по SMS</span></label></div>
+      </div>
+    </form>
+    <aside class="sum" aria-live="polite">
+      <h3>Ваша запись</h3>
+      <dl><div><dt>Направление</dt><dd id="sSp">—</dd></div><div><dt>Врач</dt><dd id="sDc">—</dd></div><div><dt>Когда</dt><dd id="sWh">—</dd></div><div><dt>Приём</dt><dd id="sVt">—</dd></div></dl>
+      <div class="tot"><small>Стоимость приёма</small><span id="sPr">0 р.</span></div>
+      <button class="btn" type="submit" form="bf">Подтвердить запись</button>
+      <p>Напоминание придёт за сутки и за 2 часа до приёма. Отменить можно ответом на сообщение.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="anketa" style="background:var(--bg)"><div class="wrap anketa">
+  <div class="why">
+    <h2>Анкета до&nbsp;приёма</h2>
+    <p>Три коротких шага дома вместо планшета с ручкой в холле. Врач заранее увидит важное.</p>
+    <ul><li>Подберём безопасную анестезию</li><li>Учтём лекарства и хронические болезни</li><li>Если страшно, предложим спокойный формат лечения</li></ul>
+  </div>
+  <form class="qcard" id="qf" novalidate>
+    <div class="qbar"><span id="qn">Шаг 1 из 3</span><div><i id="qi"></i></div></div>
+    <div class="qs on" data-q="1"><h3>Здоровье</h3>
+      <div class="yn">Была аллергия на анестезию или лекарства?<div class="seg"><label><input type="radio" name="al" value="Нет" checked><span>Нет</span></label><label><input type="radio" name="al" value="Да"><span>Да</span></label><label><input type="radio" name="al" value="Не знаю"><span>Не знаю</span></label></div></div>
+      <div class="yn">Принимаете лекарства постоянно?<div class="seg"><label><input type="radio" name="md" value="Нет" checked><span>Нет</span></label><label><input type="radio" name="md" value="Да"><span>Да</span></label></div></div>
+      <div class="yn">Беременность или кормление грудью?<div class="seg"><label><input type="radio" name="pg" value="Нет" checked><span>Нет</span></label><label><input type="radio" name="pg" value="Да"><span>Да</span></label></div></div>
+    </div>
+    <div class="qs" data-q="2"><h3>Что есть из этого</h3>
+      <div class="checks" id="chr"><label><input type="checkbox" value="Давление"> Давление</label><label><input type="checkbox" value="Сахарный диабет"> Сахарный диабет</label><label><input type="checkbox" value="Сердце"> Болезни сердца</label><label><input type="checkbox" value="Астма"> Астма</label><label><input type="checkbox" value="Щитовидная железа"> Щитовидная железа</label><label><input type="checkbox" value="Ничего"> Ничего из этого</label></div>
+    </div>
+    <div class="qs" data-q="3"><h3>Насколько страшно у стоматолога</h3>
+      <div class="fear"><div class="lbl"><span>Спокойно</span><output id="fo">2 из 5</output><span>Очень страшно</span></div><input type="range" id="fr" min="1" max="5" value="2" aria-label="Уровень страха от 1 до 5"></div>
+      <p class="fnote" id="fn"></p>
+    </div>
+    <div class="qdone" id="qd"><span class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h3>Анкета готова</h3><p id="qsum"></p><button class="btn ghost" type="button" id="qr">Заполнить заново</button></div>
+    <div class="qnav" id="qnav"><button class="btn ghost" type="button" id="qb" disabled>Назад</button><button class="btn" type="button" id="qx">Дальше</button></div>
+  </form>
+</div></section>
+
+<section class="band" id="kontakty"><div class="wrap">
+  <div class="sh"><h2>Как нас найти</h2><span class="open" id="open">Открыто</span></div>
+  <div class="cg">
+    <div class="cinfo">
+      <dl><div><dt>Адрес</dt><dd>Минск, ул. Эмалевая, 32<br><small style="color:var(--mut);font-weight:400">5 минут от метро «Пломбировая»</small></dd></div><div><dt>Телефон</dt><dd><a href="tel:+375170003232" style="text-decoration:none">+375 (17) 000-32-32</a></dd></div></dl>
+      <ul class="hours" id="hours"></ul>
+    </div>
+    <div class="map"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема проезда к клинике">
+      <rect width="640" height="400" fill="#e8f5f4"/>
+      <g fill="#d3ebea"><rect x="30" y="30" width="150" height="110" rx="12"/><rect x="220" y="30" width="180" height="110" rx="12"/><rect x="440" y="30" width="170" height="110" rx="12"/><rect x="30" y="190" width="150" height="180" rx="12"/><rect x="440" y="190" width="170" height="180" rx="12"/></g>
+      <rect x="220" y="190" width="180" height="180" rx="12" fill="#c4e6e4"/>
+      <g stroke="#fff" stroke-width="22"><path d="M0 165h640M200 0v400M420 0v400"/></g>
+      <path d="M90 400V320q0-10 10-10h80q20 0 20-20V165h80" stroke="#ff7d5c" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>
+      <circle cx="90" cy="380" r="16" fill="#0e5e6f"/><text x="90" y="386" font-family="Rubik,sans-serif" font-size="16" font-weight="600" fill="#fff" text-anchor="middle">М</text>
+      <g transform="translate(310 250)"><circle r="40" fill="#5fc4c9" opacity=".3"/><path d="M0 22c-14-16-22-26-22-38a22 22 0 0 1 44 0c0 12-8 22-22 38z" fill="#0e5e6f"/><circle cy="-16" r="8" fill="#fff"/></g>
+      <text x="310" y="320" font-family="Geologica,sans-serif" font-size="15" font-weight="600" fill="#08414d" text-anchor="middle">Тридцать два</text>
+    </svg></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Стоматология «Тридцать два». Лицензия придумана вместе с клиникой.</span><a href="#zapis">Записаться на приём</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* прайс */
+const P=[
+ ['Терапия','tooth',[['Консультация и план лечения','бесплатно при первичном приёме',0],['Лечение кариеса, пломба','светоотверждаемая',95],['Лечение пульпита, 1 канал','с микроскопом',160],['Повторное лечение канала','распломбировка',190],['Реставрация зуба','художественная',140]]],
+ ['Гигиена','spark',[['Профессиональная чистка','ультразвук + Air Flow + полировка',110],['Отбеливание','кабинетное, 1 визит',390],['Фторирование','все зубы',35],['Капы для отбеливания','2 шт.',120]]],
+ ['Хирургия','tool',[['Удаление зуба','простое',70],['Удаление зуба мудрости','сложное',180],['Имплант','установка, Корея',1150],['Имплант','установка, Швейцария',1890],['Синус-лифтинг','закрытый',650]]],
+ ['Ортопедия','crown',[['Коронка металлокерамика','',420],['Коронка цирконий','',780],['Винир керамический','',890],['Съёмный протез','',950]]],
+ ['Ортодонтия','brace',[['Консультация ортодонта','с расчётом',40],['Брекеты металлические','одна челюсть',1100],['Брекеты керамические','одна челюсть',1500],['Элайнеры','курс, от',3900]]],
+ ['Детская','kid',[['Адаптационный визит','знакомство без лечения',30],['Лечение молочного зуба','',60],['Герметизация фиссур','1 зуб',40],['Серебрение','1 зуб',15]]]
+];
+const sp=n=>n.toLocaleString('ru-RU');
+const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+let pt=0;const ptabs=$('#ptabs'),plist=$('#plist'),pq=$('#pq');
+ptabs.innerHTML=P.map((p,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-i="${i}">${p[0]}<i>${p[2].length}</i></button>`).join('');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hl=(s,q)=>{s=esc(s);if(!q)return s;const i=s.toLowerCase().indexOf(q);return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+q.length)+'</mark>'+s.slice(i+q.length)};
+const drawP=()=>{const q=pq.value.trim().toLowerCase();let rows=q?P.flatMap(p=>p[2].map(r=>[...r,p[0]])).filter(r=>(r[0]+' '+r[1]).toLowerCase().includes(q)):P[pt][2];
+  ptabs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',!q&&i===pt));
+  plist.innerHTML=rows.length?rows.map(r=>`<li><span>${hl(r[0],q)}</span>${r[1]||r[3]?`<small>${esc(r[1])}${q&&r[3]?(r[1]?' · ':'')+r[3]:''}</small>`:''}<b>${r[2]?(r[0]==='Элайнеры'?'от ':'')+sp(r[2])+' р.':'0 р.'}</b></li>`).join(''):`<li class="pempty">Ничего не нашлось. Напишите, что нужно, и администратор подскажет цену.</li>`};
+ptabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pt=+b.dataset.i;pq.value='';drawP()});
+pq.addEventListener('input',drawP);drawP();
+/* врачи: один массив для карточек и формы записи */
+const SP=[['Терапевт','Лечение кариеса и каналов',45],['Гигиенист','Чистка и отбеливание',110],['Хирург','Удаление и имплантация',50],['Ортопед','Коронки и протезы',50],['Ортодонт','Брекеты и элайнеры',40],['Детский врач','Зубы до 14 лет',30]];
+const D=[
+ ['Ирина Пломбирова','Терапевт',14,'Лечит каналы под микроскопом, знает о кариесе всё и немного больше.','#5fc4c9',0],
+ ['Павел Эмалевич','Терапевт',8,'Делает реставрации, после которых не отличить, где был скол.','#9ad3cf',1],
+ ['Мария Белоснежко','Гигиенист',6,'Чистка без боли и лекций о том, как вы неправильно чистите зубы.','#ffc2b3',2],
+ ['Сергей Удалов','Хирург',17,'Ставит импланты и удаляет восьмёрки быстрее, чем вы успеете испугаться.','#8fb8c4',3],
+ ['Олег Коронкин','Ортопед',12,'Цирконий, виниры и протезы. Подбирает цвет при дневном свете.','#b9c7e6',0],
+ ['Анна Брекетова','Ортодонт',10,'Ровняет зубы брекетами и элайнерами, показывает результат заранее.','#f5d38a',2],
+ ['Дмитрий Зубарев','Детский врач',9,'Находит общий язык с детьми, которые не хотели идти к врачу.','#c3e5a5',1]
+];
+/* портреты: задний слой волос, лицо, передний слой (чёлка или пробор) */
+const HB=['','','M64 64q0-44 36-44t36 44v58H64z','M100 8a13 13 0 1 1 0 26 13 13 0 0 1 0-26z'];
+const HF=['M68 60q0-38 32-38t32 38q-8-18-32-18t-32 18z','M67 64q-2-42 35-42 31 0 30 38-12-16-28-18-18 8-37 22z','M68 58q2-36 32-36t32 36q-12-16-32-16t-32 16z','M70 58q0-34 30-34t30 34q-10-14-30-14t-30 14z'];
+const avatar=d=>`<svg viewBox="0 0 200 138" aria-hidden="true"><rect width="200" height="138" fill="#e8f5f4"/><circle cx="160" cy="30" r="40" fill="${d[4]}" opacity=".45"/>${HB[d[5]]?`<path d="${HB[d[5]]}" fill="#33413f"/>`:''}<path d="M40 138q0-46 60-50 60 4 60 50z" fill="#fff"/><path d="M86 90l14 22 14-22" fill="#d8eceb"/><rect x="89" y="80" width="22" height="16" fill="#e9bfa6"/><ellipse cx="100" cy="62" rx="31" ry="34" fill="#f1cbb5"/><path d="${HF[d[5]]}" fill="#33413f"/><circle cx="89" cy="64" r="2.8" fill="#10262b"/><circle cx="111" cy="64" r="2.8" fill="#10262b"/><path d="M92 78q8 6 16 0" stroke="#b5655a" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="60" y="114" width="20" height="4" rx="2" fill="${d[4]}"/></svg>`;
+/* свободные окна: детерминированно «заняты» часть слотов */
+const T=['8:00','9:00','10:00','11:00','12:30','13:30','14:30','15:30','16:30','17:30','18:30','19:30'];
+const DAYS=[];const dn=['вс','пн','вт','ср','чт','пт','сб'],mn=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+for(let i=0;i<14;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);DAYS.push(d)}
+const busy=(di,dy,ti)=>{let x=(di+3)*7919+(DAYS[dy].getDate()+1)*104729+(ti+1)*1299709;x=(x^(x>>>7))*2654435761>>>0;return x%5<2};
+const past=(dy,ti)=>{if(dy)return false;const [h,m]=T[ti].split(':').map(Number),n=new Date();return h*60+m<=n.getHours()*60+n.getMinutes()+30};
+const off=(di,dy)=>DAYS[dy].getDay()===0&&di%2===1;/* по воскресеньям работает половина врачей */
+const taken=new Set();/* слоты, занятые в этой вкладке */
+const free=(di,dy,ti)=>!off(di,dy)&&!past(dy,ti)&&!busy(di,dy,ti)&&!taken.has(di+'-'+dy+'-'+ti);
+const nearest=list=>{for(let dy=0;dy<DAYS.length;dy++)for(let ti=0;ti<T.length;ti++)for(const di of list)if(free(di,dy,ti))return {di,dy,ti};return null};
+const when=(dy,ti)=>(dy===0?'сегодня':dy===1?'завтра':dn[DAYS[dy].getDay()]+', '+DAYS[dy].getDate()+' '+mn[DAYS[dy].getMonth()])+' в '+T[ti];
+/* карточки врачей и фильтр */
+const docs=$('#docs'),chips=$('#chips');
+docs.innerHTML=D.map((d,i)=>{const n=nearest([i]);return `<article class="doc" data-sp="${d[1]}">${avatar(d)}<div class="db"><span class="sp">${d[1]}</span><h3>${d[0]}</h3><p>${d[3]}</p><span class="nx">Стаж ${d[2]} лет · свободно ${n?when(n.dy,n.ti):'по записи'}</span><button class="btn ghost" type="button" data-doc="${i}">Записаться к врачу</button></div></article>`}).join('');
+chips.innerHTML=['Все',...SP.map(s=>s[0])].map((s,i)=>`<button type="button" aria-pressed="${i===0}" data-f="${s}">${s}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));docs.querySelectorAll('.doc').forEach(c=>c.hidden=b.dataset.f!=='Все'&&c.dataset.sp!==b.dataset.f)});
+/* форма записи */
+const spS=$('#sp'),dcS=$('#dc'),daysB=$('#days'),slots=$('#slots'),bf=$('#bf');
+spS.innerHTML=SP.map(s=>`<option value="${s[0]}" data-ic="letter:${s[0][0]}">${s[0]}</option>`).join('');
+const cand=()=>{const v=dcS.value;return v==='any'?D.map((d,i)=>i).filter(i=>D[i][1]===spS.value):[+v]};
+const fillDocs=keep=>{const list=D.map((d,i)=>[d,i]).filter(x=>x[0][1]===spS.value);dcS.innerHTML=(list.length>1?'<option value="any">Любой врач</option>':'')+list.map(([d,i])=>`<option value="${i}">${d[0]}</option>`).join('');if(keep!=null)dcS.value=String(keep)};
+let selDay=0;
+const drawDays=()=>{const c=cand();daysB.innerHTML=DAYS.slice(0,7).map((d,i)=>{const n=T.filter((t,ti)=>c.some(di=>free(di,i,ti))).length;return `<label><input type="radio" name="dy" value="${i}" ${n?'':'disabled'}><span><small>${i===0?'сег':i===1?'зав':dn[d.getDay()]}</small><b>${d.getDate()}</b><em>${n?n+' '+pl(n,['окно','окна','окон']):'нет мест'}</em></span></label>`}).join('');
+  const inputs=[...daysB.querySelectorAll('input')];if(!inputs[selDay]||inputs[selDay].disabled)selDay=inputs.findIndex(x=>!x.disabled);if(selDay>=0)inputs[selDay].checked=true};
+const drawSlots=keep=>{const c=cand();slots.innerHTML=T.map((t,ti)=>{const ok=selDay>=0&&c.some(di=>free(di,selDay,ti));return `<label><input type="radio" name="tm" value="${ti}" ${ok?'':'disabled'} ${keep===ti&&ok?'checked':''}><span>${t}</span></label>`}).join('');
+  if(!slots.querySelector('input:checked')){const f=slots.querySelector('input:not(:disabled)');if(f)f.checked=true}
+  const n=slots.querySelectorAll('input:not(:disabled)').length;$('#shint').textContent=n?`Свободно ${n} из ${T.length}. Зачёркнутое время уже занято.`:'На этот день мест нет, выберите другой.';sum()};
+const who=()=>{const ti=+(slots.querySelector('input:checked')||{}).value;if(isNaN(ti))return null;const c=cand().filter(di=>free(di,selDay,ti));return c.length?c[0]:null};
+const VT={first:['Первичный',1],repeat:['Повторный',1],pain:['Острая боль',1]};
+const sum=()=>{const s=SP.find(x=>x[0]===spS.value),ti=(slots.querySelector('input:checked')||{}).value,di=who(),vt=bf.querySelector('[name=vt]:checked').value;
+  $('#sSp').textContent=s[0];$('#sDc').textContent=di==null?'—':D[di][0];$('#sWh').textContent=ti==null||selDay<0?'—':when(selDay,+ti);$('#sVt').textContent=VT[vt][0];
+  $('#sPr').textContent=vt==='first'?'бесплатно':sp(s[2])+' р.'};
+let quiet=false;/* программная смена значений: только обновить вид списков */
+spS.addEventListener('change',()=>{if(quiet)return;fillDocs();drawDays();drawSlots()});
+dcS.addEventListener('change',()=>{if(quiet)return;drawDays();drawSlots()});
+daysB.addEventListener('change',e=>{selDay=+e.target.value;drawSlots()});
+slots.addEventListener('change',sum);bf.addEventListener('change',e=>{if(e.target.name==='vt')sum()});
+const pick=(di,dy,ti)=>{spS.value=D[di][1];fillDocs(di);selDay=dy;drawDays();if(dy!=null){const r=daysB.querySelector(`input[value="${dy}"]`);if(r&&!r.disabled){r.checked=true;selDay=dy}}drawSlots(ti);
+  quiet=true;[spS,dcS].forEach(s=>s.dispatchEvent(new Event('change')));quiet=false;$('#zapis').scrollIntoView({behavior:'smooth'})};
+docs.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(!b)return;const di=+b.dataset.doc,n=nearest([di]);pick(di,n?n.dy:0,n?n.ti:null)});
+fillDocs();drawDays();drawSlots();
+/* ближайшее окно на первом экране */
+const nAll=nearest(D.map((d,i)=>i));
+if(nAll){$('#nearT').textContent='Свободно '+when(nAll.dy,nAll.ti);$('#nearD').textContent=D[nAll.di][1]+' · '+D[nAll.di][0];$('#nearB').addEventListener('click',()=>pick(nAll.di,nAll.dy,nAll.ti))}else $('#near').hidden=true;
+bf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(bf))return;const di=who();if(di==null){kit.toast('Выберите время','Свободное время отмечено без зачёркивания');return}
+  const ti=+slots.querySelector('input:checked').value,nm=$('#nm').value.trim(),rm=bf.querySelector('[name=rm]:checked').value;
+  kit.modal(`<h3 style="font:600 24px Geologica,sans-serif;margin:0 0 10px">${esc(nm)}, вы записаны</h3><p style="margin:0 0 14px;color:#5a7177">${D[di][1]} ${D[di][0]}, ${when(selDay,ti)}. Напоминание придёт в ${rm}.</p><p style="margin:0;padding:12px 14px;border-radius:12px;background:#e8f5f4;font-size:14px">Заполните <a href="#anketa" onclick="this.closest('.kit-modal').close()" style="color:#0e5e6f;font-weight:600">анкету до приёма</a>, чтобы врач подготовился заранее.</p>`);
+  /* слот занят: убираем его из доступных */
+  taken.add(di+'-'+selDay+'-'+ti);bf.reset();fillDocs();drawDays();drawSlots()});
+/* анкета */
+const qf=$('#qf'),qs=$$('.qs'),qb=$('#qb'),qx=$('#qx');let q=1;
+const FN=['Всё спокойно, работаем в обычном режиме.','Немного волнуетесь: врач будет рассказывать, что делает, и останавливаться по вашему знаку.','Волнение есть: заложим больше времени на приём и начнём с аппликационной анестезии.','Страшно: предложим седацию закисью азота, вы будете в сознании, но расслаблены.','Очень страшно: лечение во сне под наблюдением анестезиолога, за один визит.'];
+const fr=$('#fr'),drawF=()=>{$('#fo').textContent=fr.value+' из 5';$('#fn').textContent=FN[fr.value-1]};fr.addEventListener('input',drawF);drawF();
+const showQ=()=>{qs.forEach(s=>s.classList.toggle('on',+s.dataset.q===q));$('#qn').textContent=q<4?`Шаг ${q} из 3`:'Готово';$('#qi').style.width=Math.min(q,3)/3*100+'%';qb.disabled=q===1;qx.textContent=q===3?'Готово':'Дальше';$('#qd').classList.toggle('on',q===4);$('#qnav').hidden=q===4};
+$('#chr').addEventListener('change',e=>{const all=$$('#chr input');if(e.target.value==='Ничего'&&e.target.checked)all.forEach(c=>{if(c!==e.target)c.checked=false});else if(e.target.checked)all.find(c=>c.value==='Ничего').checked=false});
+qb.addEventListener('click',()=>{if(q>1){q--;showQ()}});
+qx.addEventListener('click',()=>{if(q<3){q++;showQ();return}
+  const g=n=>qf.querySelector(`[name=${n}]:checked`).value,ch=$$('#chr input:checked').map(c=>c.value);
+  const flags=[g('al')!=='Нет'&&'аллергия: '+g('al').toLowerCase(),g('md')==='Да'&&'постоянные лекарства',g('pg')==='Да'&&'беременность или ГВ',...ch.filter(c=>c!=='Ничего')].filter(Boolean);
+  $('#qsum').textContent=(flags.length?'Врач учтёт: '+flags.join(', ')+'. ':'Противопоказаний не отмечено. ')+'Уровень волнения '+fr.value+' из 5. Анкета прикрепится к вашей записи.';q=4;showQ();kit&&kit.toast&&kit.toast('Анкета сохранена','Врач увидит её до приёма')});
+$('#qr').addEventListener('click',()=>{qf.reset();drawF();q=1;showQ()});showQ();
+/* часы работы и «открыто сейчас» */
+const H=[['Понедельник','8:00–21:00'],['Вторник','8:00–21:00'],['Среда','8:00–21:00'],['Четверг','8:00–21:00'],['Пятница','8:00–21:00'],['Суббота','9:00–18:00'],['Воскресенье','10:00–16:00']];
+const now=new Date(),wd=(now.getDay()+6)%7;
+$('#hours').innerHTML=H.map((h,i)=>`<li class="${i===wd?'now':''}"><span>${h[0]}</span><span>${h[1]}</span></li>`).join('');
+const [o,c]=H[wd][1].split('–').map(x=>{const [h,m]=x.split(':');return +h*60+ +m}),mm=now.getHours()*60+now.getMinutes(),op=$('#open');
+if(mm>=o&&mm<c){op.textContent='Открыто до '+H[wd][1].split('–')[1]}else{op.textContent='Сейчас закрыто, онлайн-запись работает';op.style.setProperty('--c','#ff7d5c')}
+}
+</script>
+</body>
+</html>
