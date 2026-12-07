@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Студия «Чёлка и Ко»</title>
+<meta name="description" content="Студия красоты «Чёлка и Ко»: онлайн-запись к мастеру, цены на стрижки, окрашивание и маникюр. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%230d1016%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2217%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-family=%22Georgia%22%3EИ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, тихо и элегантно
+   IDEA флакон и открытка студии: сиреневая ветка, мягкий свет, ровная типографика
+   PICTURE иллюстрация: зеркало в арке, ветка сирени, флаконы на полке
+   COLOUR глубокая сирень #4b2a6b, светлая сирень #efe6f7, акцент роза #e2738c, белый
+   TYPE Prata + Manrope
+   LAYOUT экран 1: заголовок и запись слева, сцена справа на всю высоту; телефон: заголовок, сцена, кнопки */
+:root{--cs-accent:#4b2a6b;--cs-ring:rgba(226,115,140,.3);--cs-border:1px solid #cdb9e0;--cs-radius:14px;--cs-icbg:#efe6f7;--cs-hl:#f4edfa;--cs-shadow:0 22px 44px -16px rgba(47,24,70,.4),0 0 0 1px rgba(75,42,107,.1);color-scheme:light;--deep:#4b2a6b;--deeper:#2f1846;--pale:#efe6f7;--rose:#e2738c;--ink:#24152f;--mut:#6c5a7c;--line:#dccdea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Prata,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:22px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.demo{background:var(--deeper);color:#e9dcf5;font-size:13px;text-align:center;padding:7px 16px}
+.demo a{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Prata,serif;font-size:24px;text-decoration:none;color:var(--deep);display:flex;align-items:center;gap:10px}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mut);font-weight:500}
+.links a:hover{color:var(--deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--deeper)}
+.btn.ghost{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.hero{background:var(--pale)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(32px,5vw,72px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(40px,5.6vw,72px);color:var(--deeper)}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:30em;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:32px;flex-wrap:wrap;margin:40px 0 48px;padding:0;list-style:none}
+.facts b{display:block;font-family:Prata,serif;font-size:28px;font-weight:400;color:var(--deep)}
+.facts span{font-size:14px;color:var(--mut)}
+.scene{align-self:end}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:40px}
+.card{border:1px solid var(--line);border-radius:22px;padding:28px}
+.card h3{color:var(--deep);margin-bottom:6px}
+.card p{color:var(--mut);margin:0 0 16px}
+.price{list-style:none;margin:0;padding:0}
+.price li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px dashed var(--line)}
+.price li span:first-child{flex:1}
+.price li b{white-space:nowrap;font-weight:700}
+.note{font-size:13px;color:var(--mut);margin-top:20px}
+.team{background:var(--deep);color:#fff}
+.team h2{color:#fff}
+.team .sub{color:#d9c6ec;max-width:36em}
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-top:40px}
+.ppl figure{margin:0}
+.ppl svg{border-radius:200px 200px 18px 18px;width:100%;height:auto;background:#5d3a80}
+.ppl figcaption{margin-top:14px}
+.ppl figcaption b{display:block;font-size:18px}
+.ppl figcaption span{color:#d9c6ec;font-size:14px}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.steps{list-style:none;padding:0;margin:28px 0 0;counter-reset:s}
+.steps li{position:relative;padding:0 0 22px 60px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--pale);color:var(--deep);font-family:Prata,serif;font-size:20px;display:grid;place-items:center}
+.steps b{display:block}
+.steps span{color:var(--mut)}
+form{background:var(--pale);border-radius:26px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select{font:inherit;font-size:16px;min-height:48px;border:1px solid #cdb9e0;border-radius:14px;padding:0 14px;background:#fff;color:var(--ink);width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.slots{border:0;padding:0;margin:0}
+.slots legend{font-weight:500;font-size:15px;margin-bottom:8px}
+.sl{display:flex;flex-wrap:wrap;gap:8px}
+.sl label{position:relative}
+.sl input{position:absolute;opacity:0;width:1px;height:1px}
+.sl span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid #cdb9e0;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.sl input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.sl input:disabled+span{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.sl input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+.hint{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.ok{display:none;background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line)}
+.ok.on{display:block}
+.contacts{background:var(--pale)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.cinfo dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 24px;margin:28px 0 0}
+.cinfo dt{color:var(--mut)}
+.cinfo dd{margin:0;font-weight:500}
+.map{border-radius:26px;overflow:hidden;min-height:300px;background:#fff}
+.map svg{width:100%;height:100%}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.flt button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.flt button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+.ppl figure{transition:opacity .3s,transform .3s}
+.ppl figure[hidden]{display:none}
+.ppl .bk{margin-top:12px;min-height:40px;padding:0 18px;font-size:14px;background:#fff;color:var(--deep)}
+.ppl .bk:hover{background:var(--pale)}
+.ppl .rt{display:flex;align-items:center;gap:6px;font-size:14px;color:#d9c6ec;margin-top:6px}
+.ppl .rt b{display:inline;font-size:14px;color:#fff}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.cmp{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3;background:var(--pale);user-select:none;touch-action:pan-y}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%}
+.cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp .ln::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(47,24,70,.3);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b2a6b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");background-size:22px;background-repeat:no-repeat;background-position:center}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .tg{position:absolute;top:16px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.9);font-size:13px;font-weight:700;color:var(--deep)}
+.cmp .tg.l{left:16px}.cmp .tg.r{right:16px}
+.works{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.works button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;color:var(--deep);cursor:pointer}
+.works button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.gift{background:var(--pale)}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.gform{display:grid;gap:18px;margin-top:26px;background:none;padding:0;border-radius:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:block;position:relative;font-weight:700}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;border:1px solid #cdb9e0;cursor:pointer}
+.chips input:checked+span{background:var(--deep);color:#fff;border-color:var(--deep)}
+.chips input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+.sw{width:44px;height:44px;padding:0!important;border-radius:50%!important;justify-content:center}
+.sw::after{content:"";width:30px;height:30px;border-radius:50%;background:var(--c)}
+.chips input:checked+.sw{background:#fff;box-shadow:0 0 0 2px var(--deep)}
+.card-g{position:relative;aspect-ratio:1.6;border-radius:22px;padding:clamp(20px,3vw,32px);color:#fff;background:var(--gc,#4b2a6b);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -30px rgba(47,24,70,.6);transition:background .4s}
+.card-g::before{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.12)}
+.card-g::after{content:"";position:absolute;right:40px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.card-g .top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;font-family:Prata,serif;font-size:20px}
+.card-g .sum{position:relative;z-index:1;font-family:Prata,serif;font-size:clamp(40px,5vw,60px);line-height:1}
+.card-g .to{position:relative;z-index:1;font-size:15px;opacity:.9}
+.card-g small{font-size:12px;opacity:.75;letter-spacing:.08em;text-transform:uppercase;font-family:Manrope,sans-serif}
+footer{background:var(--deeper);color:#cdb9e0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px)}
+@media(max-width:860px){.ba,.gg{grid-template-columns:minmax(0,1fr)}.hero .wrap,.how,.cgrid{grid-template-columns:minmax(0,1fr)}.links{display:none}.scene{max-width:520px;margin:0 auto;width:100%}}
+@media(max-width:600px){.ppl{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ppl figcaption b{font-size:16px}.ppl .bk{padding:0 12px;font-size:13px;width:100%}.ppl .rt{font-size:12px}}
+@media(max-width:500px){.row{grid-template-columns:minmax(0,1fr)}.facts{gap:20px}}
+@media(prefers-reduced-motion:no-preference){.petal{animation:fall 9s linear infinite}@keyframes fall{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(-40px,520px) rotate(220deg)}}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Студия «Чёлка и Ко» придумана для портфолио, все совпадения случайны. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26"><g fill="#7d4fa8"><circle cx="13" cy="6" r="4"/><circle cx="7" cy="11" r="4"/><circle cx="19" cy="11" r="4"/><circle cx="13" cy="15" r="4"/></g><path d="M13 17v8" stroke="#4b2a6b" stroke-width="2"/></svg>Чёлка и&nbsp;Ко</a>
+  <div class="links"><a href="#uslugi">Услуги и цены</a><a href="#mastera">Мастера</a><a href="#raboty">Работы</a><a href="#podarok">Сертификаты</a><a href="#zapis">Запись</a><a href="#kontakty">Контакты</a></div>
+  <a class="btn" href="#zapis">Записаться</a>
+</div></nav>
+<main>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Студия красоты, где зеркало всегда в&nbsp;хорошем настроении</h1>
+    <p class="lead">Стрижки, окрашивание, маникюр и уход за лицом. Работаем на профессиональной косметике, инструменты стерилизуем в сухожаре при вас.</p>
+    <div class="cta"><a class="btn" href="#zapis">Записаться онлайн</a><a class="btn ghost" href="#uslugi">Смотреть цены</a></div>
+    <ul class="facts">
+      <li><b>9:00–21:00</b><span>каждый день</span></li>
+      <li><b>6 мастеров</b><span>стаж от 5 лет</span></li>
+      <li><b>1 кот</b><span>администратор на полставки</span></li>
+    </ul>
+  </div>
+  <svg class="scene" viewBox="0 0 560 520" role="img" aria-label="Иллюстрация: зеркало в арке, ветка сирени и флаконы">
+    <defs>
+      <linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d8c7ea"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4d5f2"/><stop offset="1" stop-color="#d3bfe8"/></linearGradient>
+      <g id="fl"><circle r="9" fill="#a678cf"/><circle r="5" fill="#c9a6ea"/><circle r="2" fill="#fff" opacity=".8"/></g>
+      <g id="fl2"><circle r="8" fill="#7d4fa8"/><circle r="4" fill="#a678cf"/></g>
+    </defs>
+    <path d="M60 520V170a170 170 0 0 1 340 0v350z" fill="url(#wall)"/>
+    <path d="M100 470V190a130 130 0 0 1 260 0v280z" fill="#b99bd8"/>
+    <path d="M112 470V192a118 118 0 0 1 236 0v278z" fill="url(#mir)"/>
+    <path d="M140 200a90 90 0 0 1 60-80" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".9"/>
+    <path d="M150 260l60-60M160 300l90-90" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+    <rect x="0" y="456" width="560" height="64" fill="#4b2a6b"/>
+    <rect x="0" y="448" width="560" height="12" fill="#6b4592"/>
+    <ellipse cx="430" cy="452" rx="70" ry="8" fill="#2f1846" opacity=".35"/>
+    <g transform="translate(380 330)">
+      <rect x="0" y="40" width="44" height="82" rx="10" fill="#e2738c"/><rect x="4" y="44" width="10" height="70" rx="5" fill="#f4a3b5"/>
+      <rect x="12" y="18" width="20" height="24" rx="4" fill="#2f1846"/>
+      <rect x="54" y="66" width="40" height="56" rx="18" fill="#fff"/><rect x="60" y="72" width="8" height="40" rx="4" fill="#efe6f7"/>
+      <rect x="64" y="50" width="20" height="18" rx="4" fill="#a678cf"/>
+      <rect x="104" y="80" width="30" height="42" rx="6" fill="#7d4fa8"/><rect x="108" y="84" width="6" height="32" rx="3" fill="#a678cf"/>
+    </g>
+    <g>
+      <path d="M470 456c-10-90-40-170-110-250" stroke="#4b2a6b" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M440 380c30-20 60-10 76 6-28 14-56 12-76-6zM405 300c-26-20-58-18-74-4 26 16 54 18 74 4z" fill="#6a8f4e"/>
+      <path d="M440 380c30-20 60-10 76 6" stroke="#4e6e38" stroke-width="2" fill="none"/>
+    </g>
+    <g id="cluster">
+      <use href="#fl" x="360" y="200"/><use href="#fl2" x="376" y="190"/><use href="#fl" x="350" y="182"/><use href="#fl" x="370" y="172"/><use href="#fl2" x="356" y="160"/><use href="#fl" x="380" y="154"/><use href="#fl" x="364" y="142"/><use href="#fl2" x="384" y="134"/><use href="#fl" x="372" y="122"/><use href="#fl" x="390" y="112"/><use href="#fl2" x="378" y="100"/><use href="#fl" x="394" y="90"/><use href="#fl" x="342" y="208"/><use href="#fl2" x="390" y="178"/><use href="#fl" x="396" y="158"/><use href="#fl" x="404" y="132"/>
+    </g>
+    <g fill="#c9a6ea"><circle class="petal" cx="330" cy="120" r="5"/><circle class="petal" cx="250" cy="60" r="4" style="animation-delay:-3s"/><circle class="petal" cx="480" cy="90" r="4" style="animation-delay:-6s"/></g>
+  </svg>
+</div></header>
+
+<section class="band" id="uslugi"><div class="wrap">
+  <h2>Услуги и цены</h2>
+  <div class="svc" id="svc"></div>
+  <p class="note">Цены в белорусских рублях. Точную стоимость окрашивания мастер назовёт после консультации, она бесплатная.</p>
+</div></section>
+
+<section class="band team" id="mastera"><div class="wrap">
+  <h2>Мастера</h2>
+  <p class="sub">Каждый мастер ведёт клиента от консультации до домашнего ухода. Можно выбрать мастера при записи или доверить выбор администратору.</p>
+  <div class="flt" id="flt" role="group" aria-label="Направление"><button type="button" aria-pressed="true" data-c="">Все</button><button type="button" aria-pressed="false" data-c="h">Волосы</button><button type="button" aria-pressed="false" data-c="n">Ногти</button><button type="button" aria-pressed="false" data-c="f">Лицо и брови</button></div>
+  <div class="ppl" id="ppl"></div>
+</div></section>
+
+<section class="band" id="raboty"><div class="wrap ba">
+  <div class="cmp" id="cmp" style="--x:50%">
+    <svg viewBox="0 0 400 300" aria-hidden="true" id="bef"></svg>
+    <svg viewBox="0 0 400 300" aria-hidden="true" class="after" id="aft"></svg>
+    <span class="tg l">До</span><span class="tg r">После</span>
+    <span class="ln"></span>
+    <input type="range" min="0" max="100" value="50" id="rng" aria-label="Сравнение до и после">
+  </div>
+  <div>
+    <h2>До и после</h2>
+    <p style="color:var(--mut);margin-top:16px">Потяните ползунок, чтобы сравнить. Работы мастеров студии, снятые при одинаковом свете, без фильтров и ретуши.</p>
+    <div class="works" id="wk" role="group" aria-label="Работа"><button type="button" aria-pressed="true" data-w="0">Окрашивание</button><button type="button" aria-pressed="false" data-w="1">Стрижка каре</button><button type="button" aria-pressed="false" data-w="2">Маникюр</button></div>
+  </div>
+</div></section>
+
+<section class="band gift" id="podarok"><div class="wrap gg">
+  <div>
+    <h2>Подарочный сертификат</h2>
+    <p style="color:var(--mut);margin-top:16px">Соберите сертификат: выберите сумму и оформление. Электронный придёт в мессенджер сразу, бумажный в конверте можно забрать в студии.</p>
+    <form class="gform" id="gf" novalidate>
+      <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:500;margin-bottom:8px">Сумма</legend><div class="chips" id="gsum"></div></fieldset>
+      <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:500;margin-bottom:8px">Оформление</legend><div class="chips" id="gcol"></div></fieldset>
+      <div class="row">
+        <label for="gto">Кому<input id="gto" placeholder="Имя получателя" maxlength="24"></label>
+        <label for="gph">Ваш телефон<input id="gph" type="tel" required placeholder="+375 (00) 000-00-00"></label>
+      </div>
+      <button class="btn" type="submit">Оформить сертификат</button>
+    </form>
+  </div>
+  <div class="card-g" id="gcard"><div class="top"><span>Чёлка и Ко</span><small>сертификат</small></div><div><div class="sum" id="gs">100 р.</div><div class="to" id="gt">Для самого красивого человека</div></div><small id="gn">№ CK-0000 · действует 6 месяцев</small></div>
+</div></section>
+
+<section class="band" id="zapis"><div class="wrap how">
+  <div>
+    <h2>Запись за минуту</h2>
+    <ol class="steps">
+      <li><b>Выберите услугу и время</b><span>Форма покажет ближайшие свободные окна.</span></li>
+      <li><b>Получите подтверждение</b><span>Администратор перезвонит в течение 15 минут в рабочее время.</span></li>
+      <li><b>Напоминание за день</b><span>Пришлём сообщение в Viber или Telegram, как вам удобнее.</span></li>
+    </ol>
+  </div>
+  <form id="f" novalidate>
+    <label for="nm">Имя<input id="nm" required autocomplete="name" placeholder="Анна"></label>
+    <label for="ph">Телефон<input id="ph" required type="tel" autocomplete="tel" placeholder="+375 (00) 000-00-00"></label>
+    <div class="row">
+      <label for="sv">Услуга<select id="sv" data-cs></select></label>
+      <label for="dt">День<select id="dt" data-cs data-ic="calendar"></select></label>
+    </div>
+    <label for="ms">Мастер<select id="ms" data-cs></select></label>
+    <fieldset class="slots"><legend>Свободное время</legend><div class="sl" id="sl"></div><p class="hint" id="slh"></p></fieldset>
+    <button class="btn" type="submit">Отправить заявку</button>
+    <div class="ok" id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<section class="band contacts" id="kontakty"><div class="wrap cgrid">
+  <div class="cinfo">
+    <h2>Как нас найти</h2>
+    <dl>
+      <dt>Адрес</dt><dd>г. Красиво, ул. Зеркальная, 1. Вход со двора, где цветёт сирень</dd>
+      <dt>Телефон</dt><dd>+375 (00) 000-00-01</dd>
+      <dt>Часы</dt><dd>Ежедневно 9:00–21:00</dd>
+      <dt>Соцсети</dt><dd>@chelka_demo (не ищите, нас придумали)</dd>
+    </dl>
+  </div>
+  <div class="map"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема проезда">
+    <rect width="600" height="340" fill="#f6f1fb"/>
+    <path d="M-10 230C120 210 240 250 360 220S560 160 620 170" stroke="#bcd7ee" stroke-width="34" fill="none"/>
+    <g stroke="#fff" stroke-width="18"><path d="M0 110H600M180 0V340M420 0V340"/></g>
+    <g fill="#e6dcf0"><rect x="30" y="20" width="120" height="70" rx="8"/><rect x="210" y="20" width="180" height="70" rx="8"/><rect x="450" y="20" width="130" height="70" rx="8"/><rect x="210" y="130" width="80" height="60" rx="8"/><rect x="450" y="130" width="130" height="50" rx="8"/></g>
+    <rect x="300" y="130" width="90" height="60" rx="8" fill="#4b2a6b"/>
+    <circle cx="345" cy="160" r="10" fill="#e2738c"/>
+    <text x="345" y="214" text-anchor="middle" font-size="15" font-family="Manrope" fill="#2f1846" font-weight="700">Чёлка и Ко</text>
+    <circle cx="180" cy="110" r="14" fill="#2f6fd0"/><text x="180" y="115" text-anchor="middle" font-size="14" fill="#fff" font-family="Manrope" font-weight="700">А</text>
+    <path d="M196 116q60 14 100 24" stroke="#4b2a6b" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+  </svg></div>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Студия «Чёлка и Ко», г. Красиво</span><span>Демо-проект для портфолио</span></div></footer>
+
+<script>
+{
+const svc=[
+  {t:'Волосы',d:'Стрижки, укладки и окрашивание любой сложности.',p:[['Женская стрижка','от 45 р.'],['Мужская стрижка','30 р.'],['Окрашивание в один тон','от 90 р.'],['Сложное окрашивание','от 180 р.'],['Укладка','от 35 р.']]},
+  {t:'Ногти',d:'Маникюр и педикюр с покрытием, держится до 3 недель.',p:[['Маникюр с покрытием','50 р.'],['Маникюр без покрытия','30 р.'],['Педикюр с покрытием','70 р.'],['Наращивание','от 85 р.']]},
+  {t:'Лицо и брови',d:'Уход, чистки и архитектура бровей.',p:[['Уходовая процедура','от 70 р.'],['Комбинированная чистка','85 р.'],['Коррекция и окрашивание бровей','35 р.'],['Ламинирование ресниц','60 р.']]}
+];
+/* мастера: единый источник для раздела «Мастера» и формы записи */
+const ppl=[
+ ['Ольга','Колорист, 12 лет','#e2738c',0,'h','4,9',212,['Женская стрижка','Окрашивание в один тон','Сложное окрашивание','Укладка']],
+ ['Мария','Стилист по стрижкам, 8 лет','#c9a6ea',1,'h','5,0',184,['Женская стрижка','Мужская стрижка','Укладка']],
+ ['Дарья','Мастер маникюра, 6 лет','#f4c7a0',2,'n','4,9',256,['Маникюр с покрытием','Маникюр без покрытия','Наращивание']],
+ ['Елена','Косметолог, 10 лет','#a678cf',3,'f','4,8',143,['Уходовая процедура','Комбинированная чистка']],
+ ['Анна','Мастер маникюра и педикюра, 5 лет','#f4a3b5',1,'n','4,9',97,['Маникюр с покрытием','Маникюр без покрытия','Педикюр с покрытием']],
+ ['Вера','Бровист и лешмейкер, 7 лет','#7d4fa8',0,'f','5,0',165,['Коррекция и окрашивание бровей','Ламинирование ресниц','Уходовая процедура']]
+];
+document.getElementById('svc').innerHTML=svc.map(s=>`<article class="card"><h3>${s.t}</h3><p>${s.d}</p><ul class="price">${s.p.map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}</ul></article>`).join('');
+const hair=['M60 120q0-70 60-72t60 72v90H60z','M66 110q6-62 54-62t54 62q-20-20-54-18t-54 18z','M60 130q0-82 60-82t60 82l10 80H50z','M70 112q0-64 50-64 46 0 52 56-30-10-60 10-26-4-42-2z'];
+document.getElementById('ppl').innerHTML=ppl.map(p=>`<figure data-c="${p[4]}"><svg viewBox="0 0 240 280" aria-hidden="true"><rect width="240" height="280" fill="#5d3a80"/><circle cx="190" cy="60" r="40" fill="#6d4794"/><path d="${hair[p[3]]}" fill="#2f1846"/><ellipse cx="120" cy="120" rx="40" ry="48" fill="#f1cbb5"/><path d="M80 116q40-56 82-6-10-40-42-42-34 0-40 48z" fill="#2f1846"/><rect x="106" y="160" width="28" height="30" fill="#e4b49b"/><path d="M40 280q0-90 80-96 80 6 80 96z" fill="${p[2]}"/><circle cx="104" cy="124" r="3" fill="#2f1846"/><circle cx="136" cy="124" r="3" fill="#2f1846"/><path d="M110 146q10 7 20 0" stroke="#b5655a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><figcaption><b>${p[0]}</b><span>${p[1]}</span><span class="rt"><b>★ ${p[5]}</b>· ${p[6]} отзывов</span><button type="button" class="btn bk" data-m="${p[0]}">Записаться к мастеру</button></figcaption></figure>`).join('');
+const sv=document.getElementById('sv');
+const svIc={'Волосы':'scissors','Ногти':'nail','Лицо и брови':'face'};
+sv.innerHTML=svc.flatMap(s=>s.p.map(r=>`<option data-ic="${/бров|ресниц/i.test(r[0])?'brow':svIc[s.t]}">${r[0]}</option>`)).join('');
+const dt=document.getElementById('dt'),days=['вс','пн','вт','ср','чт','пт','сб'];
+const opts=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);opts.push(`<option>${i===0?'Сегодня':i===1?'Завтра':days[d.getDay()]+', '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')}</option>`)}
+dt.innerHTML=opts.join('');
+const sl=document.getElementById('sl'),times=['9:00','10:30','12:00','13:30','15:00','16:30','18:00','19:30'];
+const doers=s=>ppl.filter(p=>p[7].includes(s));
+const busy=(mi,d,t)=>{let x=(mi+1)*7919+(d+1)*104729+(t+1)*1299709;x=(x^(x>>>7))*2654435761>>>0;return x%3===0};
+const drawSlots=()=>{const msel=document.getElementById('ms'),mv=msel?msel.value:'Любой мастер';const cand=(mv&&mv!=='Любой мастер'?ppl.filter(p=>p[0]===mv):doers(sv.value)).map(p=>ppl.indexOf(p));let free=0;const prev=(sl.querySelector('input:checked')||{}).value;
+  sl.innerHTML=times.map((t,i)=>{const b=!cand.length||cand.every(mi=>busy(mi,dt.selectedIndex,i));if(!b)free++;return `<label><input type="radio" name="tm" value="${t}" ${b?'disabled':''}><span>${t}</span></label>`}).join('');
+  const keep=prev&&sl.querySelector(`input[value="${prev}"]:not(:disabled)`),first=keep||sl.querySelector('input:not(:disabled)');if(first)first.checked=true;
+  const who=mv&&mv!=='Любой мастер'?` у мастера ${mv}`:'';document.getElementById('slh').textContent=free===0?`На этот день${who} всё занято, выберите другой.`:`Свободно ${free} ${free===1?'окно':free<5?'окна':'окон'} из ${times.length}${who}.`};
+dt.addEventListener('change',drawSlots);drawSlots();
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(f))return;const n=document.getElementById('nm').value.trim();const tm=(sl.querySelector('input:checked')||{}).value||'';kit.toast(n+', вы записаны',`${sv.value}, ${dt.value.toLowerCase()}${tm?', '+tm:''}${ms.value!=='Любой мастер'?', мастер '+ms.value:''}. Это демо: заявка никуда не отправлена.`,6000);f.reset();drawSlots();ms.csRefresh&&ms.csRefresh()});
+/* мастера: фильтр и запись к мастеру */
+const ms=document.getElementById('ms');
+const cat={'h':'Волосы','n':'Ногти','f':'Лицо и брови'};
+const fillMs=()=>{const cur=ms.value;ms.innerHTML='<option>Любой мастер</option>'+doers(sv.value).map(p=>`<option data-ic="letter:${p[0][0]}">${p[0]}</option>`).join('');ms.value=[...ms.options].some(o=>o.value===cur)?cur:'Любой мастер';drawSlots()};
+ms.addEventListener('change',drawSlots);
+sv.addEventListener('change',fillMs);fillMs();
+document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#flt button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('#ppl figure').forEach(fg=>fg.hidden=!!b.dataset.c&&!fg.dataset.c.includes(b.dataset.c))});
+document.getElementById('ppl').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const p=ppl.find(x=>x[0]===b.dataset.m);sv.value=p[7][0];sv.dispatchEvent(new Event('change'));ms.value=p[0];ms.dispatchEvent(new Event('change'));document.getElementById('zapis').scrollIntoView({behavior:'smooth'});kit&&kit.toast('Мастер выбран',p[0]+': выберите день и время',2600)});
+/* до и после */
+/* реалистичные векторные иллюстрации для слайдера «до и после» */
+const ILL=(()=>{
+const g=(p,id,stops,x2='1',y2='0')=>`<linearGradient id="${p}${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}"${s[2]!=null?` stop-opacity="${s[2]}"`:''}/>`).join('')}</linearGradient>`;
+const rg=(p,id,stops,cx='50%',cy='45%',r='60%')=>`<radialGradient id="${p}${id}" cx="${cx}" cy="${cy}" r="${r}">${stops.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}"${s[2]!=null?` stop-opacity="${s[2]}"`:''}/>`).join('')}</radialGradient>`;
+/* ---------- портрет ---------- */
+function portrait(p,o){
+  const hc=o.hair; /* [тёмный, средний, светлый] */
+  let d=`<defs>${rg(p,'bg',[[0,'#fbf7fd'],[1,'#eadff3']],'50%','30%','80%')}
+  ${rg(p,'face',[[0,'#f8d9c4'],[.6,'#efc3a6'],[1,'#d99d80']],'46%','40%','62%')}
+  ${g(p,'neck',[[0,'#c98b6f'],[.5,'#e9b597'],[1,'#c98b6f']])}
+  ${g(p,'hair',[[0,hc[0]],[.45,hc[1]],[1,hc[2]]],'0','1')}
+  ${g(p,'hair2',[[0,hc[1]],[1,hc[0]]],'1','1')}
+  ${g(p,'top',[[0,o.top[0]],[1,o.top[1]]],'0','1')}
+  ${g(p,'lip',[[0,'#d27c7c'],[1,'#b45a62']],'0','1')}
+  ${rg(p,'shine',[[0,'#fff',.55],[1,'#fff',0]],'50%','50%','50%')}
+  <filter id="${p}soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter></defs>
+  <rect width="400" height="300" fill="url(#${p}bg)"/>`;
+  /* волосы сзади */
+  d+=o.bob?`<path d="M140 120C138 60 166 40 200 40s62 20 60 80c2 30 8 52 16 68-22 12-50 14-76 12-26 2-54 0-76-12 8-16 14-38 16-68z" fill="url(#${p}hair)"/>`
+           :`<path d="M138 122C134 58 164 38 200 38s66 20 62 84c2 50 10 110 20 178H118c10-68 18-128 20-178z" fill="url(#${p}hair)"/>`;
+  /* пряди и блики */
+  const str=o.bob?[[170,70,150,186],[188,64,166,190],[214,66,236,190],[232,76,252,186],[200,62,200,100]]:[[168,72,140,290],[186,64,150,300],[214,66,250,300],[232,76,262,290],[200,62,204,104]];
+  d+=str.map((s,i)=>`<path d="M${s[0]} ${s[1]}C${(s[0]+s[2])/2+(i%2?6:-6)} ${(s[1]+s[3])/2} ${s[2]} ${s[3]-30} ${s[2]} ${s[3]}" fill="none" stroke="${i%2?hc[2]:hc[0]}" stroke-opacity="${o.frizz?.35:.5}" stroke-width="${i%2?1.6:1.2}"/>`).join('');
+  /* шея и плечи */
+  d+=`<path d="M184 170h32l4 46c-12 8-28 8-40 0z" fill="url(#${p}neck)"/>
+  <path d="M182 196c-6 6-18 8-18 8 6 6 18 10 36 10s30-4 36-10c0 0-12-2-18-8" fill="#c48669" opacity=".35"/>
+  <path d="M70 300c6-54 46-84 104-92 8 8 18 12 26 12s18-4 26-12c58 8 98 38 104 92z" fill="url(#${p}top)"/>
+  <path d="M174 208c8 10 18 14 26 14s18-4 26-14" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>`;
+  /* уши и лицо */
+  d+=`<ellipse cx="158" cy="140" rx="7" ry="12" fill="#e2a98b"/><ellipse cx="242" cy="140" rx="7" ry="12" fill="#e2a98b"/>
+  <path d="M200 84c26 0 42 22 42 54 0 30-18 52-42 52s-42-22-42-52c0-32 16-54 42-54z" fill="url(#${p}face)"/>
+  <ellipse cx="178" cy="156" rx="10" ry="6" fill="#ec8f8f" opacity=".22" filter="url(#${p}soft)"/><ellipse cx="222" cy="156" rx="10" ry="6" fill="#ec8f8f" opacity=".22" filter="url(#${p}soft)"/>`;
+  /* глаза, брови, нос, губы */
+  for(const s of[-1,1]){const x=200+s*17;
+    d+=`<path d="M${x-8} 138q8-7 16 0q-8 5-16 0z" fill="#fff"/><circle cx="${x+s*.5}" cy="137.6" r="3.6" fill="#5b3b28"/><circle cx="${x+s*.5}" cy="137.6" r="1.7" fill="#1d120c"/><circle cx="${x-1}" cy="136.4" r=".9" fill="#fff"/>
+    <path d="M${x-9} 137.5q9-9 18 0" fill="none" stroke="#2a1a12" stroke-width="1.6" stroke-linecap="round"/><path d="M${x+s*8} 136l${s*3}-2" stroke="#2a1a12" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M${x-9} 127q9-${s>0?5:5} 18-1" fill="none" stroke="${hc[0]}" stroke-width="2.6" stroke-linecap="round"/>`}
+  d+=`<path d="M199 142q-3 12-5 16q4 3 9 1" fill="none" stroke="#c38368" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+  <path d="M188 167q6-4 12-2q6-2 12 2q-6 2-12 1q-6 1-12-1z" fill="url(#${p}lip)"/><path d="M188 167q12 9 24 0q-12 3-24 0z" fill="#c26770"/><path d="M196 170q4 1 8 0" stroke="#fff" stroke-opacity=".5" stroke-width="1" stroke-linecap="round"/>`;
+  /* волосы спереди */
+  if(o.bob){
+    d+=`<path d="M158 132c-2-46 16-70 46-70 30 0 44 22 42 64-6-20-16-34-34-40-18 10-38 24-54 46z" fill="url(#${p}hair2)"/>
+    <path d="M158 128c-6 28-8 50-14 62 12 4 22 4 30 0-6-14-10-36-16-62zM246 126c4 28 8 50 14 64-12 4-22 4-30 0 6-16 12-38 16-64z" fill="url(#${p}hair)"/>`;
+  }else{
+    d+=`<path d="M156 136c-4-50 16-76 48-76 30 0 46 26 42 70-6-24-18-40-36-46-20 12-38 28-54 52z" fill="url(#${p}hair2)"/>
+    <path d="M156 130c-8 40-10 100-22 170h30c-6-60-4-120-8-170zM246 126c8 40 12 104 24 174h-30c4-62 2-124 6-174z" fill="url(#${p}hair)"/>`;
+  }
+  if(o.shine)d+=`<ellipse cx="${o.bob?214:212}" cy="${o.bob?82:84}" rx="26" ry="9" fill="url(#${p}shine)" transform="rotate(-18 214 84)"/><path d="M${o.bob?150:146} ${o.bob?160:180}q6 -40 18 -70" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if(o.frizz)d+=Array.from({length:14},(_,i)=>{const x=(i%2?236:140)+((i*7)%26),y=o.bob?60+((i*23)%40):60+((i*53)%210);return `<path d="M${x} ${y}q${i%2?6:-6} -4 ${i%2?10:-10} -2" fill="none" stroke="${hc[2]}" stroke-opacity=".55" stroke-width="1"/>`}).join('');
+  if(o.roots)d+=`<path d="M164 78c10-14 24-20 38-20 14 0 28 6 36 18-12-6-24-8-36-8-14 0-26 4-38 10z" fill="${o.roots}" opacity=".9"/>`;
+  if(o.ends)d+=`<path d="M136 290l-4 10M146 292l-2 8M252 292l4 8M262 290l6 10M156 296l-3 4M244 296l3 4" stroke="${hc[2]}" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>`;
+  return d;
+}
+/* ---------- рука ---------- */
+function finger(p,x,y,a,L,w,st,col){
+  const tw=w*.44,r=w*.46;
+  let s=`<g transform="translate(${x} ${y}) rotate(${a})">
+  <path d="M${-w/2} 8C${-w/2} -${L*.4} ${-tw} -${L*.7} ${-tw} ${-L+r}A${tw} ${r} 0 0 1 ${tw} ${-L+r}C${tw} -${L*.7} ${w/2} -${L*.4} ${w/2} 8z" fill="url(#${p}fx)"/>
+  <path d="M${-w*.22} ${-L*.36}q${w*.22} -3 ${w*.44} 0M${-w*.2} ${-L*.33}q${w*.2} -2 ${w*.4} 0" fill="none" stroke="#b9775c" stroke-opacity=".45" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M${-w*.16} ${-L*.64}q${w*.16} -2 ${w*.32} 0" fill="none" stroke="#b9775c" stroke-opacity=".4" stroke-width=".8" stroke-linecap="round"/>
+  <path d="M${-tw*.7} ${-L*.5}q${tw*.5} -${L*.2} ${tw*.2} -${L*.36}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>`;
+  const nw=w*.66,nh=L*.27,y1=-L+nh;
+  if(st==='a'){
+    const y0=-L-3.5;
+    s+=`<path d="M0 ${y0}C${nw*.42} ${y0+nh*.15} ${nw*.52} ${y0+nh*.55} ${nw*.5} ${y1-3}Q${nw*.45} ${y1+1.5} 0 ${y1+1.5}Q${-nw*.45} ${y1+1.5} ${-nw*.5} ${y1-3}C${-nw*.52} ${y0+nh*.55} ${-nw*.42} ${y0+nh*.15} 0 ${y0}z" fill="url(#${p}pol${col})"/>
+    <path d="M${-nw*.22} ${y0+nh*.3}q-2 ${nh*.3} 0 ${nh*.55}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M${-nw*.5} ${y1-2}Q0 ${y1+5} ${nw*.5} ${y1-2}" fill="none" stroke="#f9d9c6" stroke-width="1.2" stroke-opacity=".9"/>`;
+  }else{
+    const y0=-L+w*.2;
+    s+=`<path d="M0 ${y0}C${nw*.45} ${y0} ${nw*.5} ${y0+nh*.4} ${nw*.48} ${y1-3}Q${nw*.4} ${y1+1} 0 ${y1+1}Q${-nw*.4} ${y1+1} ${-nw*.48} ${y1-3}C${-nw*.5} ${y0+nh*.4} ${-nw*.45} ${y0} 0 ${y0}z" fill="url(#${p}nat)"/>
+    <path d="M${-nw*.44} ${y0+2.5}q${nw*.2} -2.5 ${nw*.3} 0.5q${nw*.2} -2 ${nw*.3} -.5q${nw*.2} -1.5 ${nw*.28} 1" fill="none" stroke="#fbf4ee" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M${-nw*.55} ${y1-4}q${nw*.1} 5 ${nw*.25} 6M${-nw*.2} ${y1+2.5}l${nw*.12} -1.5M${nw*.08} ${y1+2.6}l${nw*.14} -2M${nw*.38} ${y1+1}q${nw*.12} -2 ${nw*.18} -5" fill="none" stroke="#c4705c" stroke-width="1.1" stroke-linecap="round" stroke-opacity=".85"/>
+    <ellipse cx="0" cy="${y1+3}" rx="${nw*.55}" ry="3" fill="#e08c7a" opacity=".28"/>`;
+  }
+  return s+'</g>';
+}
+function hand(p,st){
+  const pol=[['#7a3f8f','#4b2a6b','#2f1846'],['#f08aa0','#e2738c','#b04563']];
+  let d=`<defs>${rg(p,'bg',[[0,'#fbf7fd'],[1,'#eadff3']],'50%','35%','80%')}
+  ${g(p,'fx',[[0,'#d29a7d'],[.35,'#f1c8ad'],[.55,'#f6d4bc'],[1,'#d59c80']])}
+  ${g(p,'hb',[[0,'#d79f83'],[.4,'#f3cbb1'],[.7,'#efc2a6'],[1,'#cf9174']])}
+  ${g(p,'nat',[[0,'#f4cfc3'],[1,'#e3aa9a']],'0','1')}
+  ${pol.map((c,i)=>g(p,'pol'+i,[[0,c[0]],[.55,c[1]],[1,c[2]]],'.3','1')).join('')}
+  ${g(p,'cuff',[[0,'#e9dcf4'],[1,'#cdb6e2']],'0','1')}
+  <filter id="${p}sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2f1846" flood-opacity=".18"/></filter></defs>
+  <rect width="400" height="300" fill="url(#${p}bg)"/>
+  <ellipse cx="205" cy="282" rx="110" ry="12" fill="#2f1846" opacity=".08"/><g filter="url(#${p}sh)">`;
+  /* большой палец, затем пальцы от мизинца к указательному, затем кисть */
+  d+=finger(p,170,222,-52,64,30,st,1);
+  const F=[[251,160,15,72,20,1],[229,146,5,94,23.5,0],[205,140,-2,102,25,0],[181,146,-10,92,24.5,0]];
+  d+=F.map(f=>finger(p,f[0],f[1],f[2],f[3],f[4],st,f[5])).join('');
+  d+=`<path d="M156 270C152 238 156 206 167 166c10-20 28-28 44-28 22 0 38 8 50 24 4 28 0 58-6 82-3 10-4 18-4 26z" fill="url(#${p}hb)"/>
+  <g fill="#fff" opacity=".22"><ellipse cx="181" cy="160" rx="8" ry="5"/><ellipse cx="205" cy="153" rx="8" ry="5"/><ellipse cx="229" cy="158" rx="7" ry="5"/><ellipse cx="250" cy="168" rx="6" ry="4"/></g>
+  <path d="M186 172q4 40 2 70M208 166q2 40 0 76M228 172q-2 36-4 68" fill="none" stroke="#c08367" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+  <path d="M168 226q-8 18-10 40" fill="none" stroke="#c08367" stroke-opacity=".3" stroke-width="1.5"/>
+  <path d="M148 254h116l3 46H144z" fill="url(#${p}cuff)"/><path d="M148 254h116" stroke="#b79bd0" stroke-width="2"/></g>`;
+  if(st==='a')d+=`<g fill="#fff"><path d="M300 90l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".8"/><path d="M118 120l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".7"/></g>`;
+  return d;
+}
+return{
+  hairB:p=>portrait(p,{hair:['#4a3020','#6b4a33','#7e5a40'],top:['#cdb8e0','#b79bd0'],roots:null,frizz:true,ends:true}),
+  hairA:p=>portrait(p,{hair:['#5a3a24','#b0814e','#e8c48a'],top:['#e892a6','#d0708a'],shine:true}),
+  bobB:p=>portrait(p,{hair:['#2c1b12','#3d271a','#55382a'],top:['#cdb8e0','#b79bd0'],frizz:true,ends:true}),
+  bobA:p=>portrait(p,{hair:['#24160e','#3d271a','#6b4a36'],top:['#5d3a80','#3f2360'],bob:true,shine:true}),
+  handB:p=>hand(p,'b'),handA:p=>hand(p,'a')
+};
+})();
+
+const W=[['hairB','hairA'],['bobB','bobA'],['handB','handA']].map(([b,a])=>({b:ILL[b]('b'+b),a:ILL[a]('a'+a)}));
+const cmp=document.getElementById('cmp'),rng=document.getElementById('rng');
+const showW=i=>{document.getElementById('bef').innerHTML=W[i].b;document.getElementById('aft').innerHTML=W[i].a};
+rng.addEventListener('input',()=>cmp.style.setProperty('--x',rng.value+'%'));
+document.getElementById('wk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#wk button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));showW(+b.dataset.w);rng.value=50;cmp.style.setProperty('--x','50%')});
+showW(0);
+/* сертификат */
+const sums=[50,100,150,200,300],cols=[['#4b2a6b','Сирень'],['#e2738c','Роза'],['#2f1846','Ночь'],['#b08a5a','Золото']];
+document.getElementById('gsum').innerHTML=sums.map((v,i)=>`<label><input type="radio" name="gs" value="${v}" ${i===1?'checked':''}><span>${v} р.</span></label>`).join('');
+document.getElementById('gcol').innerHTML=cols.map((c,i)=>`<label title="${c[1]}"><input type="radio" name="gc" value="${c[0]}" ${i===0?'checked':''} aria-label="${c[1]}"><span class="sw" style="--c:${c[0]}"></span></label>`).join('');
+const gf=document.getElementById('gf'),gcard=document.getElementById('gcard');
+const gup=()=>{const v=gf.querySelector('[name=gs]:checked').value,c=gf.querySelector('[name=gc]:checked').value,to=document.getElementById('gto').value.trim();document.getElementById('gs').textContent=v+' р.';document.getElementById('gt').textContent=to?'Для '+to:'Для самого красивого человека';gcard.style.setProperty('--gc',c)};
+gf.addEventListener('input',gup);gf.addEventListener('change',gup);gup();
+gf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(gf))return;const n='CK-'+(1000+Math.floor(Math.random()*8999));document.getElementById('gn').textContent='№ '+n+' · действует 6 месяцев';kit.toast('Сертификат '+n+' оформлен','Администратор пришлёт ссылку на оплату. Это демо, оплата не нужна.',6000)});
+}
+</script>
+</body>
+</html>
