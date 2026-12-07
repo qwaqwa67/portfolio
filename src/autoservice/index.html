@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автосервис «Подкапотье»</title>
+<meta name="description" content="Автосервис «Подкапотье»: калькулятор ремонта, запись в бокс и расчёт ТО. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%230d1016%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2217%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-family=%22Georgia%22%3EИ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, честно и по делу
+   IDEA табличка над боксом и заказ-наряд мастера
+   PICTURE бокс с машиной на подъёмнике, инструмент на стене, номер 17 на воротах
+   COLOUR графит #1d2125, белый, сигнальный красный #e2262b, сталь #c9d0d6
+   TYPE Russo One + Exo 2
+   LAYOUT экран 1: графитовая полоса, заголовок и калькулятор-приманка слева, бокс справа; телефон стопкой */
+:root{--cs-accent:#e2262b;--cs-ring:rgba(226,38,43,.25);--cs-border:0;--cs-radius:8px;--cs-icbg:#f1f3f5;--cs-icink:#1d2125;--cs-hl:#f1f3f5;--cs-onaccent:#fff;--cs-shadow:0 24px 48px -14px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.08);color-scheme:light;--g:#1d2125;--g2:#2b3137;--red:#e2262b;--st:#c9d0d6;--pale:#f1f3f5;--mut:#5b646d;--line:#dde2e6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--g);font:16px/1.6 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Russo One",system-ui,sans-serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,44px)}
+h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.demo{background:#000;color:#c9d0d6;font-size:13px;text-align:center;padding:7px 16px}
+.demo a{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;border-bottom:4px solid var(--red)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Russo One",sans-serif;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{font-style:normal;background:var(--red);padding:2px 8px;border-radius:4px}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--st);font-weight:500}
+.links a:hover{color:#fff}
+.tel{font-weight:700;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;background:var(--red);color:#fff;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer}
+.btn:hover{background:#c41b20}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #fff}
+:focus-visible{outline:3px solid #ffb02e;outline-offset:2px}
+.hero{background:var(--g);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.hero h1{font-size:clamp(36px,5vw,62px)}
+.hero p{font-size:18px;color:var(--st);margin:18px 0 26px;max-width:32em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;padding:0;list-style:none}
+.badges li{background:var(--g2);border-radius:8px;padding:8px 14px;font-size:15px}
+.bay{width:100%;height:auto;border-radius:14px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:36px}
+.s{border:2px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.s svg{width:44px;height:44px}
+.s p{margin:0;color:var(--mut);flex:1}
+.s b{font-size:18px;white-space:nowrap}
+.calc{background:var(--pale)}
+.cwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:700;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label,.chk label{cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#fff;border:2px solid var(--line);font-weight:500}
+.seg input:checked+span{border-color:var(--g);background:var(--g);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #ffb02e}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+.chk label{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:8px;padding:10px 14px;min-height:48px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.chk label span{flex:1}
+.chk label b{white-space:nowrap;color:var(--mut);font-weight:500}
+.order{background:#fff;border-radius:14px;border-top:8px solid var(--red);padding:24px;position:sticky;top:90px;box-shadow:0 1px 0 var(--line)}
+.order h3{margin-bottom:8px}
+.order ul{list-style:none;padding:0;margin:0 0 12px}
+.order li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.order li b{white-space:nowrap}
+.gauge{display:flex;align-items:center;gap:12px;margin:4px 0 6px}
+.gauge svg{width:120px;height:auto;flex:none}
+.gauge span{font-size:14px;color:var(--mut)}
+#ndl{transition:transform .5s}
+.big{font-family:"Russo One",sans-serif;font-size:clamp(34px,4vw,46px);color:var(--red);white-space:nowrap}
+.meta{color:var(--mut);font-size:14px;margin:4px 0 16px}
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
+.why ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.why li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.why li svg{width:52px;height:52px}
+.why li b{display:block;font-size:18px}
+.why li span{color:var(--mut)}
+.cal{display:grid;gap:10px}
+.cal .lb{font-weight:500}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days button{display:grid;gap:0;justify-items:center;padding:8px 0;border-radius:8px;border:1px solid #3d454d;background:transparent;color:#fff;font:inherit;cursor:pointer;line-height:1.2}
+.days button small{font-size:12px;color:var(--st);text-transform:uppercase}
+.days button b{font-size:18px}
+.days button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.days button[aria-pressed=true] small{color:#fff}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.slots button{min-height:40px;border-radius:8px;border:1px solid #3d454d;background:transparent;color:#fff;font:inherit;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.slots button[aria-pressed=true]{background:#fff;color:var(--g);border-color:#fff}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.cal .pick{font-size:14px;color:var(--st)}
+.cal .pick b{color:#fff}
+.bj{font-size:14px;color:var(--st);background:#22282e;border-radius:8px;padding:10px 12px}
+.bj b{color:#fff}
+.to{background:var(--pale)}
+.to .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.tof{--cs-border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff;color:var(--g);border:1px solid var(--line);margin-top:22px}
+.tof label{font-size:14px;color:var(--mut)}
+.tof input{border:1px solid var(--line)!important;font-variant-numeric:tabular-nums}
+.tof .cs{grid-column:auto}
+.tores{background:var(--g);color:#fff;border-radius:14px;padding:clamp(22px,3vw,34px);display:grid;gap:14px}
+.tores .big{font-family:inherit;font-size:clamp(36px,4vw,52px);font-weight:800;line-height:1}
+.tores .bar{height:12px;border-radius:6px;background:#3d454d;overflow:hidden}
+.tores .bar i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,#2fbf71,#f2c94c 70%,var(--red));transition:width .5s}
+.tores p{margin:0;color:var(--st)}
+.tores ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tores li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #3d454d;padding-bottom:8px;font-size:15px}
+.tores li span{color:var(--st)}
+.book{background:var(--g);color:#fff}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.book p{color:var(--st)}
+.book dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin:24px 0 0}
+.book dt{color:var(--st)}
+.book dd{margin:0;font-weight:700}
+form{display:grid;gap:14px;background:var(--g2);border-radius:14px;padding:clamp(20px,3vw,32px)}
+form label{display:grid;gap:6px;font-weight:500}
+input[type=text],input[type=tel],select{font:inherit;font-size:16px;min-height:48px;border-radius:8px;border:0;padding:0 14px;width:100%}
+.ok{color:#ffd27a;min-height:1.2em;margin:0}
+footer{background:#000;color:var(--st);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px max(5vw,16px)}
+@media(max-width:900px){.to .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap,.cwrap,.why .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}.order{position:static}.links{display:none}}
+@media(max-width:480px){.tof{grid-template-columns:minmax(0,1fr)}.days button b{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.lamp{animation:blink 2.4s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Автосервис «Подкапотье» придуман для портфолио, но цену всё равно называет заранее. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Подкапотье <i>СТО</i></a>
+  <div class="links"><a href="#uslugi">Услуги</a><a href="#kalkulyator">Калькулятор</a><a href="#to">Расчёт ТО</a><a href="#zapis">Запись</a></div>
+  <span class="tel">+375 (00) 000-00-17</span>
+</div></nav>
+<main>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Ремонт авто без сюрпризов в&nbsp;чеке и&nbsp;стуков под&nbsp;капотом</h1>
+    <p>Называем цену до начала работ и согласовываем каждую доплату по телефону. Старые запчасти возвращаем вам в пакете.</p>
+    <div class="cta"><a class="btn" href="#kalkulyator">Рассчитать стоимость</a><a class="btn ghost" href="#zapis">Записаться в бокс</a></div>
+    <ul class="badges"><li>4 подъёмника</li><li>Гарантия 12 месяцев</li><li>Диагностика за 30 минут</li></ul>
+  </div>
+  <svg class="bay" viewBox="0 0 640 440" role="img" aria-label="Иллюстрация: машина на подъёмнике в боксе автосервиса">
+    <defs>
+      <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a424a"/><stop offset="1" stop-color="#2b3137"/></linearGradient>
+      <linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a4f"/><stop offset="1" stop-color="#b5161b"/></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe3f3"/><stop offset="1" stop-color="#7d97ad"/></linearGradient>
+      <g id="wh"><circle r="34" fill="#111"/><circle r="20" fill="#9aa4ad"/><circle r="8" fill="#5b646d"/><g stroke="#5b646d" stroke-width="4"><path d="M0-18v36M-18 0h36"/></g></g>
+    </defs>
+    <rect width="640" height="440" fill="url(#wl)"/>
+    <g fill="#e2262b"><path d="M0 0h640v40H0z"/></g>
+    <g fill="#1d2125"><path d="M0 28l20-28h28L20 40H0zm60 12L88 0h28L88 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40z" opacity=".35"/></g>
+    <text x="560" y="130" font-family="Russo One" font-size="72" fill="#3f474f" text-anchor="middle">П</text>
+    <circle class="lamp" cx="100" cy="72" r="10" fill="#ffb02e"/>
+    <g transform="translate(40 96)">
+      <rect width="150" height="110" rx="6" fill="#1d2125"/>
+      <g fill="#c9d0d6"><rect x="16" y="14" width="10" height="60" rx="4"/><rect x="36" y="14" width="10" height="70" rx="4"/><rect x="56" y="14" width="10" height="50" rx="4"/><rect x="78" y="14" width="56" height="12" rx="6"/><circle cx="96" cy="58" r="18" fill="none" stroke="#c9d0d6" stroke-width="8"/></g>
+      <rect x="16" y="90" width="118" height="10" rx="3" fill="#e2262b"/>
+    </g>
+    <rect x="0" y="380" width="640" height="60" fill="#14171a"/>
+    <rect x="0" y="376" width="640" height="6" fill="#ffb02e"/>
+    <g fill="#5b646d"><rect x="120" y="200" width="22" height="180"/><rect x="498" y="200" width="22" height="180"/></g>
+    <g fill="#c9d0d6"><rect x="116" y="196" width="30" height="10"/><rect x="494" y="196" width="30" height="10"/></g>
+    <rect x="120" y="280" width="400" height="12" rx="3" fill="#9aa4ad"/>
+    <ellipse cx="320" cy="388" rx="230" ry="10" fill="#000" opacity=".4"/>
+    <g transform="translate(110 150)">
+      <path d="M20 120q-14 0-14-16v-26q0-14 14-18l70-16 64-46q12-8 28-8h150q18 0 30 12l46 46 30 6q22 4 22 24v26q0 16-16 16z" fill="url(#car)"/>
+      <path d="M180 22h66v44H118zM262 22h46q10 0 18 8l34 36H262z" fill="url(#gl)"/>
+      <path d="M190 30l-30 30M286 30l-24 26" stroke="#fff" stroke-width="5" opacity=".6"/>
+      <path d="M20 78h400" stroke="#ff8a8d" stroke-width="3" opacity=".7"/>
+      <rect x="400" y="80" width="24" height="10" rx="4" fill="#ffd27a"/>
+      <rect x="8" y="80" width="18" height="10" rx="4" fill="#ff8a8d"/>
+      <use href="#wh" x="96" y="124"/><use href="#wh" x="330" y="124"/>
+    </g>
+    <g transform="translate(560 300)"><rect x="-26" y="0" width="52" height="80" rx="6" fill="#e2262b"/><rect x="-20" y="8" width="40" height="22" rx="3" fill="#1d2125"/><rect x="-26" y="70" width="52" height="10" fill="#b5161b"/></g>
+  </svg>
+</div></header>
+
+<section class="band" id="uslugi"><div class="wrap">
+  <h2>Что делаем</h2>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band calc" id="kalkulyator"><div class="wrap">
+  <h2>Калькулятор стоимости</h2>
+  <p style="color:var(--mut);max-width:40em">Отметьте работы и получите предварительный заказ-наряд. Цены за работу, запчасти считаются отдельно или привозите свои.</p>
+  <div class="cwrap">
+    <form id="cf" style="background:none;padding:0;color:inherit">
+      <fieldset><legend>Класс автомобиля</legend><div class="seg" id="cls"></div></fieldset>
+      <fieldset><legend>Работы</legend><div class="chk" id="jobs"></div></fieldset>
+    </form>
+    <aside class="order" aria-live="polite">
+      <h3>Заказ-наряд</h3>
+      <ul id="ol"></ul>
+      <div class="gauge"><svg viewBox="0 0 200 112" role="img" aria-label="Шкала суммы заказа"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#dde2e6" stroke-width="14"/><path d="M155 43a80 80 0 0 1 25 57" fill="none" stroke="#e2262b" stroke-width="14"/><g stroke="#1d2125" stroke-width="2"><path d="M20 100h10M100 20v10M170 100h10M43 43l7 7M157 43l-7 7"/></g><g id="ndl" transform="rotate(-90 100 100)"><path d="M97 100L100 28l3 72z" fill="#e2262b"/></g><circle cx="100" cy="100" r="9" fill="#1d2125"/></svg><span id="gz">Тахометр чека</span></div>
+      <div class="big" id="tot">0 р.</div>
+      <div class="meta" id="tm"></div>
+      <a class="btn" href="#zapis" id="tobook" style="width:100%">Записаться с этим набором</a>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band why"><div class="wrap">
+  <h2>Почему к нам возвращаются</h2>
+  <ol id="why"></ol>
+</div></section>
+
+<section class="band to" id="to"><div class="wrap">
+  <div>
+    <h2>Когда следующее ТО</h2>
+    <p style="color:var(--mut);max-width:36em">Введите пробег, и калькулятор покажет, сколько осталось до замены масла и примерно в какой месяц стоит записаться.</p>
+    <form class="tof" id="tof" novalidate>
+      <label for="km">Пробег сейчас, км<input type="text" id="km" inputmode="numeric" value="148 300"></label>
+      <label for="kml">Пробег на прошлом ТО, км<input type="text" id="kml" inputmode="numeric" value="139 800"></label>
+      <label for="ivl">Интервал замены масла<select id="ivl" data-cs data-ic="wrench"><option value="7500">7 500 км, тяжёлые условия</option><option value="10000" selected>10 000 км</option><option value="15000">15 000 км, по регламенту</option></select></label>
+      <label for="mon">Пробег в месяц<select id="mon" data-cs data-ic="clock"><option value="800">до 1 000 км</option><option value="1500" selected>около 1 500 км</option><option value="2500">около 2 500 км</option><option value="4000">больше 3 000 км</option></select></label>
+    </form>
+  </div>
+  <div class="tores" aria-live="polite">
+    <p>До замены масла</p>
+    <div class="big" id="tol">0 км</div>
+    <div class="bar"><i id="tobar"></i></div>
+    <ul id="toli"></ul>
+    <a class="btn" href="#zapis" id="tobk" style="width:100%">Записаться на ТО</a>
+  </div>
+</div></section>
+
+<section class="band book" id="zapis"><div class="wrap">
+  <div>
+    <h2>Запись в бокс</h2>
+    <p>Выберите свободное время на подъёмнике и оставьте номер. Мастер-приёмщик перезвонит, уточнит симптомы и подтвердит запись. Воскресенье выходной.</p>
+    <dl>
+      <dt>Адрес</dt><dd>г. Моторск, ул. Поршневая, 4 такта</dd>
+      <dt>Телефон</dt><dd>+375 (00) 000-00-17</dd>
+      <dt>Часы</dt><dd>Пн–Сб 8:00–20:00</dd>
+    </dl>
+  </div>
+  <form id="bf" novalidate>
+    <div class="bj" id="bj">Работы: <b>плановое ТО</b>. Отметьте работы в калькуляторе, и они появятся здесь.</div>
+    <div class="cal" role="group" aria-labelledby="calh">
+      <span class="lb" id="calh">Дата и время</span>
+      <div class="days" id="days"></div>
+      <div class="slots" id="slots"></div>
+      <span class="pick" id="pick"></span>
+    </div>
+    <label for="bn">Имя<input type="text" id="bn" required autocomplete="name" placeholder="Сергей"></label>
+    <label for="bp">Телефон<input type="tel" id="bp" required autocomplete="tel" placeholder="+375 (00) 000-00-00"></label>
+    <label for="bc">Машина<input type="text" id="bc" placeholder="VW Passat B6, 2008"></label>
+    <label for="bw">Что беспокоит<select id="bw" data-cs><option data-ic="wrench">Плановое ТО</option><option data-ic="noise">Стук или шум</option><option data-ic="lamp">Горит лампа на панели</option><option data-ic="tire">Шиномонтаж</option><option data-ic="dots">Другое</option></select></label>
+    <button class="btn" type="submit">Записаться</button>
+  </form>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Автосервис «Подкапотье», г. Моторск</span><span>Демо-проект для портфолио</span></div></footer>
+
+<script>
+{
+const ic={
+ oil:'<path d="M6 30h26l8-10h6v18H6z" fill="#e2262b"/><path d="M14 30v-8h10v8" fill="#1d2125"/><path d="M40 28q4 8 0 12-4-4 0-12z" fill="#1d2125"/>',
+ diag:'<rect x="4" y="8" width="40" height="28" rx="4" fill="#1d2125"/><path d="M8 26l8-8 6 6 8-12 6 6" stroke="#e2262b" stroke-width="3" fill="none"/><rect x="18" y="38" width="12" height="4" fill="#1d2125"/>',
+ brake:'<circle cx="24" cy="24" r="18" fill="#1d2125"/><circle cx="24" cy="24" r="8" fill="#c9d0d6"/><path d="M8 14a18 18 0 0 1 14-10" stroke="#e2262b" stroke-width="6" fill="none"/>',
+ tire:'<circle cx="24" cy="24" r="19" fill="#1d2125"/><circle cx="24" cy="24" r="10" fill="#c9d0d6"/><circle cx="24" cy="24" r="3" fill="#e2262b"/>',
+ susp:'<path d="M24 4v6M14 10h20M16 14h16M14 18h20M16 22h16M14 26h20M16 30h16M24 30v12" stroke="#1d2125" stroke-width="3"/><rect x="18" y="38" width="12" height="6" fill="#e2262b"/>',
+ ac:'<path d="M24 4v40M7 14l34 20M41 14L7 34" stroke="#1d2125" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="6" fill="#e2262b"/>'
+};
+const svc=[['oil','Замена масла и фильтров','Масло ваше или наше, сброс сервисного интервала.','от 25 р.'],['diag','Компьютерная диагностика','Читаем ошибки, объясняем, что срочно, а что подождёт.','40 р.'],['brake','Тормозная система','Колодки, диски, суппорты, замена жидкости.','от 35 р.'],['tire','Шиномонтаж','Сезонная переобувка, балансировка, хранение колёс.','от 40 р.'],['susp','Ходовая часть','Сход-развал, рычаги, амортизаторы, ступицы.','от 30 р.'],['ac','Кондиционер','Заправка, поиск утечки, чистка испарителя.','от 60 р.']];
+document.getElementById('svc').innerHTML=svc.map(s=>`<article class="s"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p><b>${s[3]}</b></article>`).join('');
+const cls=[['Легковой',1],['Кроссовер',1.2],['Внедорожник',1.4],['Микроавтобус',1.5]];
+const jobs=[['Замена масла и фильтра',25,0.5,1],['Компьютерная диагностика',40,0.5,1],['Замена передних колодок',35,0.7,0],['Замена тормозной жидкости',30,0.6,0],['Шиномонтаж, 4 колеса',40,0.8,1],['Сход-развал',45,0.8,0],['Заправка кондиционера',60,0.7,0],['Замена ремня ГРМ',140,3,0]];
+document.getElementById('cls').innerHTML=cls.map((c,i)=>`<label><input type="radio" name="cl" value="${i}" ${i===1?'checked':''}><span>${c[0]}</span></label>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<label><input type="checkbox" value="${i}" ${j[3]?'checked':''}><span>${j[0]}</span><b>от ${j[1]} р.</b></label>`).join('');
+const cf=document.getElementById('cf');
+const calc=()=>{const k=cls[+cf.querySelector('[name=cl]:checked').value][1];const sel=[...cf.querySelectorAll('#jobs input:checked')].map(x=>jobs[+x.value]);const ol=document.getElementById('ol');
+ ol.innerHTML=sel.length?sel.map(j=>`<li><span>${j[0]}</span><b>${Math.round(j[1]*k)} р.</b></li>`).join(''):'<li><span>Отметьте хотя бы одну работу</span></li>';
+ const t=sel.reduce((s,j)=>s+Math.round(j[1]*k),0),h=sel.reduce((s,j)=>s+j[2],0);
+ const disc=sel.length>=3?Math.round(t*.1):0;
+ document.getElementById('tot').textContent=(t-disc)+' р.';
+ const fr=Math.min((t-disc)/400,1);document.getElementById('ndl').setAttribute('transform',`rotate(${Math.round(-90+180*fr)} 100 100)`);document.getElementById('gz').textContent=fr>=.8?'Красная зона. Может, начнём с диагностики?':fr>=.4?'Едем уверенно':'Холостой ход, чек лёгкий';
+ document.getElementById('tm').textContent=sel.length?`Около ${h.toFixed(1).replace('.',',')} ч в боксе`+(disc?` · скидка 10% за 3 работы и больше: −${disc} р.`:''):'';};
+cf.addEventListener('change',calc);calc();
+const bj=document.getElementById('bj');
+const setJobs=()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')].map(x=>jobs[+x.value][0]);bj.innerHTML=sel.length?`Работы из калькулятора: <b>${sel.join(', ').toLowerCase()}</b> · ${document.getElementById('tot').textContent}`:'Работы: <b>плановое ТО</b>. Отметьте работы в калькуляторе, и они появятся здесь.'};
+document.getElementById('tobook').addEventListener('click',()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')];document.getElementById('bw').value=sel.length&&jobs[+sel[0].value][0].includes('Шиномонтаж')?'Шиномонтаж':'Плановое ТО';document.getElementById('bw').dispatchEvent(new Event('change'));setJobs()});
+cf.addEventListener('change',setJobs);setJobs();
+/* календарь записи */
+const days=document.getElementById('days'),slots=document.getElementById('slots'),pick=document.getElementById('pick'),wd=['вс','пн','вт','ср','чт','пт','сб'],mn=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const dl=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+let di=dl.findIndex(d=>d.getDay()!==0),tm='';
+const hrs=['8:00','9:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+const drawDays=()=>{days.innerHTML=dl.map((d,i)=>`<button type="button" aria-pressed="${i===di}" ${d.getDay()===0?'disabled':''} aria-label="${d.getDate()} ${mn[d.getMonth()]}"><small>${i===0?'сег':wd[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join('')};
+const drawSlots=()=>{const now=new Date();let seed=dl[di].getDate()*31+7;slots.innerHTML=hrs.map(h=>{seed=seed*16807%2147483647;const past=di===0&&parseInt(h)<=now.getHours();const busy=past||seed%3===0;return `<button type="button" data-t="${h}" aria-pressed="${h===tm}" ${busy?'disabled':''}>${h}</button>`}).join('');
+  if(!slots.querySelector(`[data-t="${tm}"]:not(:disabled)`)){const f=slots.querySelector('button:not(:disabled)');tm=f?f.dataset.t:'';if(f)f.setAttribute('aria-pressed','true')}
+  const free=slots.querySelectorAll('button:not(:disabled)').length;pick.innerHTML=tm?`Выбрано: <b>${dl[di].getDate()} ${mn[dl[di].getMonth()]}, ${tm}</b> · свободно ${free} из ${hrs.length}`:'На этот день мест нет, выберите другой.'};
+days.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;di=[...days.children].indexOf(b);drawDays();drawSlots()});
+slots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tm=b.dataset.t;slots.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawSlots()});
+if(dl[0].getHours&&new Date().getHours()>=19&&di===0)di=dl.findIndex((d,i)=>i>0&&d.getDay()!==0);
+drawDays();drawSlots();
+/* расчёт ТО */
+const tof=document.getElementById('tof'),num=v=>+String(v).replace(/\D/g,'')||0,sp=n=>n.toLocaleString('ru-RU');
+const calcTo=()=>{const km=num(document.getElementById('km').value),last=num(document.getElementById('kml').value),iv=+document.getElementById('ivl').value,mon=+document.getElementById('mon').value;
+  const used=Math.max(0,km-last),left=iv-used,p=Math.min(100,Math.round(used/iv*100));
+  document.getElementById('tol').textContent=left>0?sp(left)+' км':'пора на ТО';
+  document.getElementById('tobar').style.setProperty('--p',p+'%');
+  const months=left>0?left/mon:0,d=new Date();d.setDate(d.getDate()+Math.round(months*30.4));
+  const ml=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  document.getElementById('toli').innerHTML=`<li><span>Пройдено с прошлого ТО</span><b>${sp(used)} км</b></li><li><span>Следующее ТО на пробеге</span><b>${sp(last+iv)} км</b></li><li><span>Примерно</span><b>${left>0?ml[d.getMonth()]+' '+d.getFullYear():'в ближайшие дни'}</b></li><li><span>Ориентир по цене</span><b>от ${Math.round(25*cls[+cf.querySelector('[name=cl]:checked').value][1])} р. за работу</b></li>`};
+['km','kml'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',()=>{const n=num(el.value);el.value=n?sp(n):'';calcTo()})});
+tof.addEventListener('change',calcTo);cf.addEventListener('change',calcTo);calcTo();
+document.getElementById('tobk').addEventListener('click',()=>{const bw=document.getElementById('bw');bw.value='Плановое ТО';bw.dispatchEvent(new Event('change'))});
+const why=[['Цена до начала работ','Если по ходу нашли что-то ещё, звоним и спрашиваем. Без вашего «да» не делаем.'],['Видео из бокса','Снимаем на телефон изношенные детали и присылаем в Viber.'],['Гарантия 12 месяцев','На работы и на запчасти, купленные у нас.'],['Зона ожидания','Кофе, Wi-Fi и окно в бокс, чтобы видеть свою машину.']];
+document.getElementById('why').innerHTML=why.map((w,i)=>`<li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="${i%2?'#1d2125':'#e2262b'}"/><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${w[0]}</b><span>${w[1]}</span></div></li>`).join('');
+const bf=document.getElementById('bf');
+bf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(bf))return;if(!tm){kit.toast('Выберите время','На выбранный день нет свободных мест.');return}const n=document.getElementById('bn').value.trim();kit.toast(`${n}, вы записаны`,`${dl[di].getDate()} ${mn[dl[di].getMonth()]} в ${tm}, ${document.getElementById('bw').value.toLowerCase()}. Это демо, заявка никуда не отправлена.`,6000);bf.reset();setJobs();drawSlots()});
+}
+</script>
+</body>
+</html>
