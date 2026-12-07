@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Салон плитки «Шов в шов»</title>
+<meta name="description" content="Салон плитки «Шов в шов»: калькулятор плитки из размеров комнаты в упаковки, скидка от объёма, остатки по трём складам и бронь. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%233d4448%22/%3E%3Cg fill=%22%23c8a27a%22%3E%3Crect x=%225%22 y=%225%22 width=%229.5%22 height=%229.5%22/%3E%3Crect x=%2217.5%22 y=%225%22 width=%229.5%22 height=%229.5%22/%3E%3Crect x=%225%22 y=%2217.5%22 width=%229.5%22 height=%229.5%22/%3E%3C/g%3E%3Crect x=%2217.5%22 y=%2217.5%22 width=%229.5%22 height=%229.5%22 fill=%22%23f4f1ec%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE точно и по делу, как прораб, который любит свою работу; юмор только в мелочах
+   IDEA сетка швов: всё на сайте лежит ровно, как плитка у хорошего мастера
+   COLOUR графит #3d4448, песок #c8a27a, известь #f4f1ec, шалфей #5d7f74 для «в наличии», кирпич #b5523b для «не хватает»
+   TYPE Commissioner (всё) + IBM Plex Mono (цифры, размеры)
+   LAYOUT экран 1 с плиткой; коллекции с фильтрами; калькулятор с раскладкой; остатки по складам; адреса */
+:root{--cs-accent:#3d4448;--cs-ring:rgba(200,162,122,.35);--cs-border:1px solid #d9d2c7;--cs-radius:2px;--cs-icbg:#efe8dc;--cs-hl:#f4f1ec;--cs-shadow:0 20px 40px -16px rgba(35,40,43,.35),0 0 0 1px rgba(35,40,43,.1);color-scheme:light;
+  --gr:#3d4448;--gr-d:#23282b;--sand:#c8a27a;--sand-d:#a9845c;--lime:#f4f1ec;--sage:#5d7f74;--brick:#b5523b;--ink:#1f2326;--mut:#6c7378;--line:#d9d2c7;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--lime);color:var(--ink);font:16px/1.6 Commissioner,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,48px);font-weight:500}
+h3{font-size:19px}
+p{margin:0}
+.mono{font-family:var(--mono);letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,100px) max(5vw,16px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,40px);padding-bottom:20px;border-bottom:1px solid var(--line)}
+.sh p{color:var(--mut);max-width:30em}
+.demo{background:var(--gr-d);color:#cfc6b8;font-size:13px;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:2px;background:var(--gr);color:#fff;font:600 15px/1 Commissioner,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s;white-space:nowrap}
+.btn:hover{background:var(--gr-d)}
+.btn.sand{background:var(--sand);color:var(--gr-d)}
+.btn.sand:hover{background:#d4b28e}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gr)}
+.btn.line:hover{background:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--sand-d);outline-offset:3px}
+/* навигация */
+nav{position:sticky;top:0;z-index:30;background:rgba(244,241,236,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max(5vw,16px);max-width:1340px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.02em}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.ntel{font-family:var(--mono);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+/* первый экран */
+.hero{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,76px);font-weight:500;letter-spacing:-.04em}
+.hero h1 span{color:var(--sand-d)}
+.hero .lead{margin-top:22px;font-size:18px;color:var(--mut);max-width:28em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line)}
+.facts div{padding:16px 16px 0 0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.facts b{display:block;font:500 26px var(--mono);letter-spacing:-.04em}
+.facts span{font-size:13px;color:var(--mut)}
+.hwall{position:relative;aspect-ratio:1;background:var(--gr)}
+.hwall svg{width:100%;height:100%}
+.hwall .tag{position:absolute;left:16px;bottom:16px;background:#fff;padding:10px 14px;font-size:13px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.hwall .tag b{display:block;font-size:15px}
+.hwall .tag span{font-family:var(--mono);color:var(--mut)}
+/* коллекции */
+.fbar{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);border-radius:2px;padding:9px 14px;font:500 14px Commissioner,sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.chips button:hover{box-shadow:inset 0 0 0 1px var(--gr)}
+.chips button[aria-pressed=true]{background:var(--gr);color:#fff;box-shadow:none}
+.fbar .sel{margin-left:auto;width:220px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.tile{background:var(--lime);padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;transition:background .2s}
+.tile:hover{background:#fff}
+.tile .sw{aspect-ratio:1;overflow:hidden;position:relative}
+.tile .sw svg{width:100%;height:100%;transition:transform .5s}
+.tile:hover .sw svg{transform:scale(1.06)}
+.tile .sw span{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);font:500 12px var(--mono);padding:3px 7px}
+.tile h3{font-size:17px;font-weight:600}
+.tile small{color:var(--mut);font-size:13px;display:block}
+.tile .st{font-size:13px;display:flex;align-items:center;gap:6px}
+.tile .st i{width:8px;height:8px;border-radius:50%;background:var(--sage)}
+.tile .st.low i{background:var(--sand-d)}
+.tile .pr{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:8px}
+.tile .pr b{font:500 20px var(--mono);letter-spacing:-.04em}
+.tile .pr b small{display:inline;font-size:12px}
+.tile .go{border:0;background:var(--gr);color:#fff;padding:9px 12px;font:600 13px Commissioner,sans-serif;cursor:pointer;border-radius:2px;white-space:nowrap}
+.tile .go:hover{background:var(--sand);color:var(--gr-d)}
+.none{grid-column:1/-1;background:var(--lime);padding:40px;text-align:center;color:var(--mut)}
+/* калькулятор */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;background:#fff;border:1px solid var(--line)}
+.cin{padding:clamp(20px,3vw,34px);display:grid;gap:18px;align-content:start;border-right:1px solid var(--line)}
+.cin label,.fld{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.mode{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gr)}
+.mode button{border:0;background:transparent;padding:12px;font:600 14px Commissioner,sans-serif;color:var(--ink);cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--gr);color:#fff}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.num{display:flex;align-items:center;border:1px solid var(--line);height:50px;background:var(--lime);transition:border-color .2s}
+.num:focus-within{border-color:var(--gr)}
+.num input{border:0;background:transparent;width:100%;height:100%;padding:0 4px 0 12px;font:500 18px var(--mono);color:var(--ink);-moz-appearance:textfield}
+.num input:focus{outline:0}
+.num input::-webkit-inner-spin-button{display:none}
+.num span{padding-right:12px;color:var(--mut);font-size:14px;font-weight:500}
+.lay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lay label{position:relative;cursor:pointer}
+.lay input{position:absolute;opacity:0}
+.lay span{display:grid;gap:6px;justify-items:center;padding:10px 6px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);text-align:center;transition:border-color .2s,background .2s}
+.lay span small{font:500 12px var(--mono);color:var(--mut)}
+.lay svg{width:44px;height:44px}
+.lay input:checked+span{border-color:var(--gr);background:var(--lime);box-shadow:inset 0 0 0 1px var(--gr)}
+.lay input:focus-visible+span{outline:2px solid var(--sand-d);outline-offset:2px}
+.cin label.chk{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--gr)}
+.cout{display:grid;grid-template-rows:auto 1fr}
+.prev{position:relative;background:#e9e4dc;padding:24px 24px 38px;display:grid;place-items:center;min-height:300px;border-bottom:1px solid var(--line)}
+.prev svg{width:100%;max-height:340px}
+.prev .lg{position:absolute;right:14px;bottom:10px;font:500 12px var(--mono);color:var(--mut)}
+.res{padding:clamp(20px,3vw,30px);display:grid;gap:18px;align-content:start}
+.rnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+.rnums div{padding:14px}
+.rnums div+div{border-left:1px solid var(--line)}
+.rnums b{display:block;font:500 clamp(22px,2.4vw,30px) var(--mono);letter-spacing:-.05em;line-height:1.1}
+.rnums span{font-size:12px;color:var(--mut)}
+.bill{display:grid;gap:6px;font-size:15px}
+.bill div{display:flex;justify-content:space-between;gap:10px}
+.bill div span:last-child{font-family:var(--mono);white-space:nowrap}
+.bill .disc{color:var(--sage);font-weight:600}
+.bill .tot{border-top:1px solid var(--ink);padding-top:10px;margin-top:4px;font-size:20px;font-weight:600}
+.tier{display:grid;gap:8px}
+.tier .bar{position:relative;height:8px;background:var(--lime)}
+.tier .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--sand);transition:width .4s}
+.tier .bar b{position:absolute;top:-4px;width:2px;height:16px;background:var(--gr)}
+.tier .marks{position:relative;height:30px;line-height:1.3;text-align:center;font:500 11px var(--mono);color:var(--mut)}
+.tier .marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tier p{font-size:14px;color:var(--mut)}
+.tier p b{color:var(--ink)}
+/* склады */
+.stock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.wh{background:#fff;padding:22px;display:grid;gap:12px;align-content:start;position:relative}
+.wh h3{font-size:18px}
+.wh .ad{font-size:14px;color:var(--mut)}
+.wh .q{display:flex;align-items:baseline;gap:8px}
+.wh .q b{font:500 34px var(--mono);letter-spacing:-.05em;line-height:1}
+.wh .q span{color:var(--mut);font-size:14px}
+.wh .meter{height:6px;background:var(--lime)}
+.wh .meter i{display:block;height:100%;background:var(--sage);transition:width .4s}
+.wh.short .meter i{background:var(--brick)}
+.wh .s{font-size:14px;font-weight:600;color:var(--sage)}
+.wh.short .s{color:var(--brick)}
+.wh .when{font-size:13px;color:var(--mut)}
+.wh .btn{min-height:44px;font-size:14px}
+.wh.best::before{content:"весь заказ здесь";position:absolute;right:16px;top:-1px;background:var(--sand);color:var(--gr-d);font-size:11px;font-weight:700;padding:3px 8px;text-transform:uppercase;letter-spacing:.04em}
+.combo{margin-top:14px;padding:14px 18px;background:#efe8dc;font-size:15px;display:none}
+.combo.on{display:block}
+/* адреса */
+.addr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.addr div{border-top:2px solid var(--gr);padding-top:16px;display:grid;gap:6px}
+.addr b{font-size:18px}
+.addr span{color:var(--mut);font-size:15px}
+.addr a{font-family:var(--mono);font-size:15px;text-decoration:none}
+/* бронь */
+.bk{padding:30px 26px 26px;display:grid;gap:14px}
+.bk h3{font-size:22px;padding-right:40px}
+.bk .sm{background:var(--lime);padding:14px;font-size:14px;display:grid;gap:4px}
+.bk .sm div{display:flex;justify-content:space-between;gap:10px}
+.bk .sm div span:last-child{font-family:var(--mono)}
+.bk form{display:grid;gap:10px}
+.bk input{height:50px;border:1px solid var(--line);padding:0 14px;font:16px Commissioner,sans-serif;width:100%;border-radius:2px}
+.bk input:focus{outline:0;border-color:var(--gr)}
+body .kit-modal>div{border-radius:2px}
+footer{background:var(--gr-d);color:#b9b2a7;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--sand);text-decoration:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.cin{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:900px){.links{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hwall{max-width:520px;width:100%;margin:0 auto}.stock,.addr{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fbar .sel{margin-left:0}}
+@media(max-width:600px){.ntel{display:none}.cta{flex-direction:column}.facts b{font-size:20px}.tile{padding:10px}.tile .pr{flex-direction:column;align-items:stretch}.tile h3{font-size:15px}.dims{grid-template-columns:repeat(2,minmax(0,1fr))}.rnums b{font-size:20px}.rnums div{padding:10px}.prev{min-height:220px;padding:16px}.fbar .sel{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Салон «Шов в шов» придуман, а лишние полупустые упаковки плитки на балконе бывают у всех. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#3d4448"/><g fill="#c8a27a"><rect x="5" y="5" width="9.5" height="9.5"/><rect x="17.5" y="5" width="9.5" height="9.5"/><rect x="5" y="17.5" width="9.5" height="9.5"/></g><rect x="17.5" y="17.5" width="9.5" height="9.5" fill="#f4f1ec"/></svg>Шов в шов</a>
+  <div class="links"><a href="#kollekcii">Коллекции</a><a href="#raschet">Калькулятор</a><a href="#ostatki">Остатки</a><a href="#salony">Салоны</a></div>
+  <a class="ntel" href="tel:+375296667788">+375 29 666-77-88</a>
+</div></nav>
+<main>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Посчитаем плитку <span>до упаковки</span>, а не до «ну примерно»</h1>
+    <p class="lead">Введите размеры комнаты, и калькулятор покажет раскладку, сколько упаковок брать с запасом и на каком складе они лежат прямо сейчас.</p>
+    <div class="cta"><a class="btn" href="#raschet">Рассчитать плитку</a><a class="btn line" href="#kollekcii">Смотреть коллекции</a></div>
+    <div class="facts"><div><b>12</b><span>коллекций в салоне</span></div><div><b>−15%</b><span>от 100 м² в заказе</span></div><div><b>3</b><span>склада, бронь на 3 дня</span></div></div>
+  </div>
+  <div class="hwall" id="hwall"><div class="tag"><b>Зеллиж «Мох» и «Бабушкин ковёр»</b><span>10×10 · 20×20 · от 49 р./м²</span></div></div>
+</div></header>
+
+<section class="band" id="kollekcii" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2>Коллекции</h2><p>Остатки обновляются каждый час. Нажмите «Рассчитать», и плитка подставится в калькулятор.</p></div>
+  <div class="fbar"><div class="chips" id="rooms"></div><div class="sel"><select id="sort" data-cs aria-label="Сортировка"><option value="pop">Сначала популярные</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option><option value="big">Крупный формат</option></select></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="raschet" style="background:#ebe6de"><div class="wrap">
+  <div class="sh"><h2>Калькулятор плитки</h2><p>Считаю площадь, запас на подрезку, упаковки, клей и затирку. Скидка от объёма применяется сама.</p></div>
+  <div class="calc">
+    <div class="cin">
+      <label for="tsel">Плитка<select id="tsel" data-cs></select></label>
+      <div class="fld">Что облицовываем<div class="mode" id="mode"><button type="button" aria-pressed="true" data-m="floor">Пол</button><button type="button" aria-pressed="false" data-m="wall">Стены</button></div></div>
+      <div class="dims">
+        <label>Длина<span class="num"><input type="number" id="dL" value="3.2" min="0.5" max="30" step="0.1" inputmode="decimal"><span>м</span></span></label>
+        <label>Ширина<span class="num"><input type="number" id="dW" value="2.4" min="0.5" max="30" step="0.1" inputmode="decimal"><span>м</span></span></label>
+        <label id="hBox" hidden>Высота<span class="num"><input type="number" id="dH" value="2.5" min="1" max="6" step="0.1" inputmode="decimal"><span>м</span></span></label>
+      </div>
+      <div class="fld">Раскладка<div class="lay" id="lay">
+        <label><input type="radio" name="lay" value="straight" checked><span><svg viewBox="0 0 44 44"><g fill="#c8a27a" stroke="#fff" stroke-width="2"><rect x="0" y="0" width="22" height="22"/><rect x="22" y="0" width="22" height="22"/><rect x="0" y="22" width="22" height="22"/><rect x="22" y="22" width="22" height="22"/></g></svg>Прямая<small>+5%</small></span></label>
+        <label><input type="radio" name="lay" value="offset"><span><svg viewBox="0 0 44 44"><g fill="#c8a27a" stroke="#fff" stroke-width="2"><rect x="-11" y="0" width="22" height="15"/><rect x="11" y="0" width="22" height="15"/><rect x="33" y="0" width="22" height="15"/><rect x="0" y="15" width="22" height="15"/><rect x="22" y="15" width="22" height="15"/><rect x="-11" y="30" width="22" height="15"/><rect x="11" y="30" width="22" height="15"/><rect x="33" y="30" width="22" height="15"/></g></svg>Со смещением<small>+8%</small></span></label>
+        <label><input type="radio" name="lay" value="diag"><span><svg viewBox="0 0 44 44"><g fill="#c8a27a" stroke="#fff" stroke-width="2" transform="rotate(45 22 22)"><rect x="-4" y="-4" width="17" height="17"/><rect x="13" y="-4" width="17" height="17"/><rect x="30" y="-4" width="17" height="17"/><rect x="-4" y="13" width="17" height="17"/><rect x="13" y="13" width="17" height="17"/><rect x="30" y="13" width="17" height="17"/><rect x="-4" y="30" width="17" height="17"/><rect x="13" y="30" width="17" height="17"/><rect x="30" y="30" width="17" height="17"/></g></svg>По диагонали<small>+15%</small></span></label>
+      </div></div>
+      <label class="chk" id="doorBox" hidden><input type="checkbox" id="door" checked>Вычесть дверной проём 0,8 × 2 м</label>
+      <label class="chk"><input type="checkbox" id="mix" checked>Добавить клей и затирку</label>
+    </div>
+    <div class="cout">
+      <div class="prev" id="prev" aria-hidden="true"></div>
+      <div class="res" aria-live="polite">
+        <div class="rnums"><div><b id="rA">0</b><span>м² с запасом</span></div><div><b id="rP">0</b><span id="rPs">упаковок</span></div><div><b id="rN">0</b><span>плиток</span></div></div>
+        <div class="bill" id="bill"></div>
+        <div class="tier" id="tier"></div>
+        <a class="btn" href="#ostatki" id="toStock">Проверить остатки на складах</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="ostatki"><div class="wrap">
+  <div class="sh"><h2>Остатки по складам</h2><p id="stH">Показываю, где лежит нужное количество. Забронирую на 3 дня без предоплаты.</p></div>
+  <div class="stock" id="stock"></div>
+  <p class="combo" id="combo"></p>
+</div></section>
+
+<section class="band" id="salony" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2>Салоны и склады</h2><p>В каждом салоне раскладываем образцы на полу, чтобы посмотреть плитку при дневном свете.</p></div>
+  <div class="addr">
+    <div><b>Минск, Уручье</b><span>ул. Глазурная, 12 · салон и склад</span><span>пн–сб 9–20, вс 10–18</span><a href="tel:+375296667788">+375 29 666-77-88</a></div>
+    <div><b>Минск, Шабаны</b><span>пер. Затирочный, 3 · склад-магазин</span><span>пн–пт 8–19, сб 9–15</span><a href="tel:+375296667789">+375 29 666-77-89</a></div>
+    <div><b>Гродно</b><span>ул. Кафельная, 40 · салон и склад</span><span>пн–сб 10–19</span><a href="tel:+375296667790">+375 29 666-77-90</a></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 «Шов в шов». Швы ровные, цены честные, остатки настоящие (почти).</span><a href="#raschet">Калькулятор плитки</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const fx=(n,d=2)=>(Math.round(n*10**d)/10**d).toLocaleString('ru-RU',{maximumFractionDigits:d});
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' р.';
+/* псевдослучайные числа с зерном: плитка выглядит одинаково при каждом заходе */
+const rng=a=>()=>{a=a+0x6d2b79f5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* плитка: id, название, фактура, цвета, ширина и высота в см, м² в упаковке, цена за м², помещения, остатки упаковок [Уручье, Шабаны, Гродно], популярность */
+const T=[
+ ['car','Каррара тихая','marble',['#f2f0ec','#9ea3a8'],60,120,1.44,72,['bath','floor','kitchen'],[46,12,8],9],
+ ['oak','Дуб, который не скрипит','wood',['#b98a5e','#8a6240'],20,120,1.2,58,['floor','kitchen'],[64,40,0],8],
+ ['bet','Бетон по любви','stone',['#9a9b97','#7e7f7b'],60,60,1.44,39,['floor','facade','kitchen'],[120,85,60],7],
+ ['ter','Терраццо «Крошка»','terrazzo',['#ece6dc','#c8a27a','#5d7f74','#3d4448'],60,60,1.08,64,['floor','bath','kitchen'],[18,0,9],6],
+ ['zel','Зеллиж «Мох»','glaze',['#5d7f74','#4c6b61','#6e9286'],10,10,0.5,96,['bath','kitchen'],[14,6,0],8],
+ ['cem','Цементная «Бабушкин ковёр»','cement',['#ece6dc','#3d4448','#b5523b'],20,20,1,49,['floor','bath'],[30,22,11],7],
+ ['grf','Графит матовый','stone',['#45494c','#393c3f'],30,60,1.44,34,['bath','floor','facade'],[90,64,48],8],
+ ['bor','Кабанчик «Белая ночь»','glaze',['#f7f6f2','#e8e6df','#efede7'],7.5,15,0.5,29,['bath','kitchen'],[150,40,72],9],
+ ['nef','Неро марквина','marble',['#1f2224','#d9d5cc'],60,120,1.44,88,['bath','floor'],[10,4,0],5],
+ ['clk','Клинкер «Кирпичик»','wood',['#a5533d','#8a412f'],6,24,0.6,41,['facade','kitchen'],[80,0,52],6],
+ ['sky','Терраццо «Морская галька»','terrazzo',['#dfe6e6','#5d7f74','#3d4448','#c8a27a'],40,40,0.96,55,['bath','floor'],[22,16,4],5],
+ ['sand','Песчаник','stone',['#d8c4a6','#c7b192'],30,60,1.26,31,['facade','floor'],[200,140,90],7]];
+const RM={all:'Все',bath:'Ванная',kitchen:'Фартук',floor:'Пол',facade:'Фасад'};
+const WH=[['Уручье','Минск, ул. Глазурная, 12','заберите сегодня до 20:00'],['Шабаны','Минск, пер. Затирочный, 3','заберите сегодня до 19:00'],['Гродно','ул. Кафельная, 40','доставка по Минску послезавтра']];
+const byId=id=>T.find(t=>t[0]===id);
+/* одна плитка в SVG: фактура зависит от типа */
+const face=(t,x,y,w,h,r)=>{const [,, k,c]=t;let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${k==='glaze'?c[Math.floor(r()*c.length)]:c[0]}"/>`;
+ if(k==='marble'){const sw=Math.max(w,h)/160;for(let i=0;i<2;i++){const a=x+r()*w,b=y+r()*h;s+=`<path d="M${a} ${y}Q${a+(r()-.5)*w} ${b} ${x+r()*w} ${y+h}" stroke="${c[1]}" stroke-width="${sw*(.5+r()*1.5)}" fill="none" opacity="${.25+r()*.25}"/>`}}
+ if(k==='wood'){const n=Math.max(2,Math.round(w/4));for(let i=1;i<n;i++)s+=`<path d="M${x+i*w/n+(r()-.5)*2} ${y}q${(r()-.5)*4} ${h/2} 0 ${h}" stroke="${c[1]}" stroke-width=".6" fill="none" opacity=".6"/>`}
+ if(k==='stone'){for(let i=0;i<w*h/70;i++)s+=`<circle cx="${x+r()*w}" cy="${y+r()*h}" r="${.3+r()*.6}" fill="${c[1]}" opacity=".5"/>`}
+ if(k==='terrazzo'){for(let i=0;i<w*h/45;i++)s+=`<circle cx="${x+r()*w}" cy="${y+r()*h}" r="${.6+r()*1.6}" fill="${c[1+Math.floor(r()*(c.length-1))]}"/>`}
+ if(k==='glaze')s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#fff" stroke-width="${Math.min(w,h)*.06}" opacity=".18"/>`;
+ if(k==='cement'){const m=x+w/2,n=y+h/2,q=Math.min(w,h);s+=`<circle cx="${m}" cy="${n}" r="${q*.32}" fill="none" stroke="${c[1]}" stroke-width="${q*.08}"/><path d="M${m} ${y}L${x+w} ${n}L${m} ${y+h}L${x} ${n}z" fill="none" stroke="${c[2]}" stroke-width="${q*.05}"/><g fill="${c[1]}"><circle cx="${x}" cy="${y}" r="${q*.16}"/><circle cx="${x+w}" cy="${y}" r="${q*.16}"/><circle cx="${x}" cy="${y+h}" r="${q*.16}"/><circle cx="${x+w}" cy="${y+h}" r="${q*.16}"/></g>`}
+ return s.replace(/\d+\.\d{2,}/g,m=>(+m).toFixed(1))};
+/* образец 100×100: укладка плиток в масштабе, шов светлый */
+const swatch=(t,n=100,seed=7)=>{const r=rng(seed+t[0].length*31),sc=t[4]>=60?.9:t[4]>=20?1.6:3.2,w=t[4]*sc,h=t[5]*sc,j=t[4]<20?1.2:1;let s='';const off=t[2]==='wood'||t[4]!==t[5];
+ for(let yy=0,row=0;yy<n;yy+=h+j,row++){const dx=off&&row%2?-w/2:0;for(let xx=dx;xx<n;xx+=w+j)s+=face(t,xx,yy,w,h,r)}
+ return `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="${n}" height="${n}" fill="#e6e1d8"/>${s}</svg>`};
+$('#hwall').insertAdjacentHTML('afterbegin',(()=>{const z=byId('zel'),c=byId('cem'),r=rng(3);let s='';for(let y=0;y<136;y+=17)for(let x=0;x<200;x+=17)s+=face(z,x,y,16.2,16.2,r);s+='<rect y="135" width="200" height="4" fill="#ece6dc"/>';for(let y=139;y<200;y+=31)for(let x=0;x<200;x+=31)s+=face(c,x,y,30.2,30.2,r);return `<svg viewBox="0 0 200 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#e6e1d8"/>${s}</svg>`})());
+/* коллекции */
+let room='all';
+$('#rooms').innerHTML=Object.entries(RM).map(([k,v],i)=>`<button type="button" aria-pressed="${!i}" data-r="${k}">${v}</button>`).join('');
+const sum=t=>t[9].reduce((a,b)=>a+b,0);
+const drawGrid=()=>{const so=$('#sort').value;let l=T.filter(t=>room==='all'||t[8].includes(room));
+ l.sort(so==='cheap'?(a,b)=>a[7]-b[7]:so==='exp'?(a,b)=>b[7]-a[7]:so==='big'?(a,b)=>b[4]*b[5]-a[4]*a[5]:(a,b)=>b[10]-a[10]);
+ $('#grid').innerHTML=l.length?l.map(t=>{const s=sum(t),m2=Math.round(s*t[6]);return `<article class="tile"><div class="sw">${swatch(t)}<span>${t[4]}×${t[5]}</span></div><h3>${esc(t[1])}</h3><small>${t[8].map(k=>RM[k]).join(' · ')}</small><span class="st${m2<60?' low':''}"><i></i>${m2} м² на складах</span><div class="pr"><b>${t[7]} <small>р./м²</small></b><button class="go" type="button" data-t="${t[0]}">Рассчитать</button></div></article>`}).join(''):'<p class="none">В этой категории пока пусто</p>'};
+$('#rooms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;room=b.dataset.r;$$('#rooms button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGrid()});
+$('#sort').addEventListener('change',drawGrid);
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tsel.value=b.dataset.t;tsel.dispatchEvent(new Event('change'));$('#raschet').scrollIntoView({behavior:'smooth'})});
+drawGrid();
+/* калькулятор */
+const tsel=$('#tsel');tsel.innerHTML=T.map(t=>`<option value="${t[0]}">${esc(t[1])}, ${t[4]}×${t[5]} · ${t[7]} р./м²</option>`).join('');
+let mode='floor';const RES={straight:.05,offset:.08,diag:.15};
+const TIERS=[[20,5],[50,10],[100,15]];
+const val=id=>Math.max(+$(id).min,Math.min(+$(id).max,parseFloat(String($(id).value).replace(',','.'))||0));
+let C={};
+const calc=()=>{const t=byId(tsel.value),L=val('#dL'),W=val('#dW'),H=val('#dH'),lay=$('[name=lay]:checked').value;
+ let area=mode==='floor'?L*W:2*(L+W)*H-($('#door').checked?1.6:0);area=Math.max(.5,area);
+ const need=area*(1+RES[lay]),packs=Math.ceil(need/t[6]-1e-9),m2=packs*t[6],per=Math.round(t[6]/(t[4]*t[5]/1e4)),pcs=packs*per;
+ const tr=[...TIERS].reverse().find(x=>m2>=x[0]),disc=tr?tr[1]:0,base=m2*t[7],dsum=base*disc/100;
+ /* клей ~5 кг/м² (мешок 25 кг), затирка по формуле (a+b)/(a·b)·ширина шва·толщина·1,6 (пакет 2 кг) */
+ const glue=Math.ceil(area*5/25),gr=Math.ceil((t[4]*10+t[5]*10)/(t[4]*10*t[5]*10)*2*9*1.6*area/2),mix=$('#mix').checked;
+ C={t,L,W,H,lay,area,packs,m2,pcs,per,disc,base,dsum,glue,gr,mix,total:base-dsum+(mix?glue*19+gr*12:0)};
+ $('#rA').textContent=fx(m2);$('#rP').textContent=packs;$('#rPs').textContent=pl(packs,['упаковка','упаковки','упаковок']);$('#rN').textContent=pcs;
+ $('#bill').innerHTML=`<div><span>Площадь ${mode==='floor'?'пола':'стен'}</span><span>${fx(area)} м²</span></div><div><span>Запас на подрезку ${Math.round(RES[lay]*100)}%</span><span>${fx(need)} м²</span></div><div><span>Плитка: ${packs} × ${fx(t[6])} м² × ${t[7]} р.</span><span>${rub(base)}</span></div>${disc?`<div class="disc"><span>Скидка от объёма ${disc}%</span><span>−${rub(dsum)}</span></div>`:''}${mix?`<div><span>Клей, ${glue} ${pl(glue,['мешок','мешка','мешков'])} по 25 кг</span><span>${rub(glue*19)}</span></div><div><span>Затирка, ${gr} ${pl(gr,['пакет','пакета','пакетов'])} по 2 кг</span><span>${rub(gr*12)}</span></div>`:''}<div class="tot"><span>Итого</span><span>${rub(C.total)}</span></div>`;
+ const nx=TIERS.find(x=>m2<x[0]),mx=120,pos=v=>Math.min(100,v/mx*100);
+ $('#tier').innerHTML=`<div class="bar"><i style="width:${pos(m2)}%"></i>${TIERS.map(x=>`<b style="left:${pos(x[0])}%"></b>`).join('')}</div><div class="marks">${TIERS.map(x=>`<span style="left:${pos(x[0])}%">−${x[1]}%<br>от ${x[0]} м²</span>`).join('')}</div><p>${nx?`До скидки ${nx[1]}% не хватает <b>${fx(nx[0]-m2,1)} м²</b>${tr?`, сейчас ${disc}%`:''}. Можно взять плитку и в соседнюю комнату.`:`<b>Максимальная скидка 15%</b> уже в расчёте.`}</p>`;
+ drawPrev();drawStock()};
+/* превью раскладки: комната в сантиметрах, плитка через SVG-pattern */
+const drawPrev=()=>{const {t,L,W,H,lay}=C,rw=L*100,rh=(mode==='floor'?W:H)*100,j=Math.max(rw,rh)/320,tw=t[4],th=t[5],r=rng(11);
+ let cell='',pw=tw,ph=th;
+ if(lay==='offset'){ph=th*2;cell=face(t,0,0,tw-j,th-j,r)+face(t,-tw/2,th,tw-j,th-j,r)+face(t,tw/2,th,tw-j,th-j,r)}else cell=face(t,0,0,tw-j,th-j,r);
+ const door=mode==='wall'&&$('#door').checked?`<rect x="${Math.min(rw-90,30)}" y="${rh-200}" width="80" height="200" fill="#e9e4dc" stroke="#3d4448" stroke-width="${j*1.5}"/>`:'';
+ const fs=Math.max(rw,rh)/22;
+ $('#prev').innerHTML=`<span class="lg">${mode==='floor'?'пол':'одна стена'} · плитка ${tw}×${th} см · шов 2 мм</span><svg viewBox="${-fs*1.6} ${-fs*1.6} ${rw+fs*2.2} ${rh+fs*2.2}"><defs><pattern id="pt" width="${pw}" height="${ph}" patternUnits="userSpaceOnUse"${lay==='diag'?' patternTransform="rotate(45)"':''}><rect width="${pw}" height="${ph}" fill="#fbfaf7"/>${cell}</pattern></defs><rect width="${rw}" height="${rh}" fill="url(#pt)"/>${door}<rect width="${rw}" height="${rh}" fill="none" stroke="#3d4448" stroke-width="${j*2}"/><g font-family="IBM Plex Mono,monospace" font-size="${fs}" fill="#3d4448" text-anchor="middle"><text x="${rw/2}" y="${-fs*.5}">${fx(L)} м</text><text transform="translate(${-fs*.5} ${rh/2}) rotate(-90)">${fx(mode==='floor'?W:H)} м</text></g></svg>`};
+/* остатки по складам для текущего расчёта */
+const drawStock=()=>{const {t,packs}=C;const st=t[9],mx=Math.max(packs,...st);const ok=st.map(q=>q>=packs);const best=ok.indexOf(true);
+ $('#stH').textContent=`«${t[1]}», нужно ${packs} ${pl(packs,['упаковка','упаковки','упаковок'])}. Бронь на 3 дня без предоплаты.`;
+ $('#stock').innerHTML=WH.map((w,i)=>{const q=st[i],o=ok[i];return `<div class="wh${o?'':' short'}${i===best?' best':''}"><h3>${w[0]}</h3><span class="ad">${w[1]}</span><div class="q"><b>${q}</b><span>${pl(q,['упаковка','упаковки','упаковок'])} · ${fx(q*t[6],1)} м²</span></div><div class="meter"><i style="width:${Math.round(q/mx*100)}%"></i></div><span class="s">${q===0?'Нет в наличии':o?'Хватает на весь заказ':'Не хватает '+(packs-q)+' '+pl(packs-q,['упаковки','упаковок','упаковок'])}</span><span class="when">${o?w[2]:q?'привезём недостающее с другого склада за 2 дня':'поставка через 2 недели'}</span><button class="btn${o?'':' line'}" type="button" data-w="${i}"${q?'':' disabled'}>${q===0?'Нет на складе':o?'Забронировать '+packs+' уп.':'Забронировать '+q+' уп.'}</button></div>`}).join('');
+ const all=st.reduce((a,b)=>a+b,0),cb=$('#combo');
+ if(best<0&&all>=packs){const s=st.map((q,i)=>[q,i]).sort((a,b)=>b[0]-a[0]);let left=packs;const parts=[];for(const [q,i] of s){if(left<=0)break;const g=Math.min(q,left);parts.push(`${g} уп. в ${WH[i][0]==='Гродно'?'Гродно':'«'+WH[i][0]+'»'}`);left-=g}cb.innerHTML=`Целиком нигде нет, но можно собрать: <b>${parts.join(' + ')}</b>. Одна партия, оттенок совпадает.`;cb.classList.add('on')}
+ else if(all<packs){cb.innerHTML=`На всех складах ${all} уп., а нужно ${packs}. Оформлю предзаказ: поставка через 2 недели.`;cb.classList.add('on')}else cb.classList.remove('on')};
+$('#stock').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||!window.kit)return;const i=+b.dataset.w,q=Math.min(C.packs,C.t[9][i]),m2=q*C.t[6],pr=m2*C.t[7]*(1-C.disc/100);
+ const m=kit.modal(`<div class="bk"><h3>Бронь на складе «${WH[i][0]}»</h3><div class="sm"><div><span>${esc(C.t[1])}</span><span>${C.t[4]}×${C.t[5]}</span></div><div><span>${q} ${pl(q,['упаковка','упаковки','упаковок'])}</span><span>${fx(m2)} м²</span></div><div><span>Сумма${C.disc?' со скидкой '+C.disc+'%':''}</span><span>${rub(pr)}</span></div></div><form novalidate><input type="text" placeholder="Имя" required data-err="Как к вам обращаться?" aria-label="Имя"><input type="tel" placeholder="Телефон" required data-err="Позвоню, когда соберём заказ" aria-label="Телефон"><button class="btn" type="submit">Забронировать на 3 дня</button></form></div>`);
+ kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;t9(i,q);m.close();kit.toast('Плитка забронирована',`${q} уп. ждут вас на складе «${WH[i][0]}» 3 дня`)})});
+const t9=(i,q)=>{C.t[9][i]-=q;calc();drawGrid()};
+/* события */
+tsel.addEventListener('change',calc);
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$$('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#hBox').hidden=$('#doorBox').hidden=mode==='floor';calc()});
+['#dL','#dW','#dH'].forEach(id=>$(id).addEventListener('input',calc));
+$('#lay').addEventListener('change',calc);$('#door').addEventListener('change',calc);$('#mix').addEventListener('change',calc);
+calc();
+}
+</script>
+</body>
+</html>
