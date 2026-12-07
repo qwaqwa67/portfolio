@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Курсы «Без двоек»: подготовка к ЦЭ и ЦТ</title>
+<meta name="description" content="Курсы «Без двоек»: квиз подбирает программу и прогноз балла, тарифы с пересчётом за месяц и за курс, группы со счётчиком свободных мест. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%233b2bd1%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22%23ffb84d%22%3E10%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE бодро, как любимый учитель: подбадривает, шутит про двойки, но цифры точные
+   IDEA тетрадь в клетку и красная ручка, только вместо двоек десятки
+   COLOUR индиго #3b2bd1, янтарь #ffb84d, мел #f6f5ff, красная ручка #e8473c для «осталось мало мест»
+   TYPE Ubuntu (заголовки) + Fira Sans (текст)
+   LAYOUT экран 1 с счётчиком мест; квиз с прогнозом балла; тарифы; группы и места; запись */
+:root{--cs-accent:#3b2bd1;--cs-ring:rgba(59,43,209,.25);--cs-border:1.5px solid #dcd8f5;--cs-radius:14px;--cs-icbg:#ecebff;--cs-hl:#f1f0ff;--cs-shadow:0 20px 40px -16px rgba(32,22,120,.35),0 0 0 1px rgba(32,22,120,.08);color-scheme:light;
+  --ind:#3b2bd1;--ind-d:#2a1ea3;--amb:#ffb84d;--chalk:#f6f5ff;--red:#e8473c;--ok:#1f9d6b;--ink:#17153a;--mut:#615e85;--line:#dcd8f5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--chalk);color:var(--ink);font:16px/1.6 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Ubuntu,system-ui,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,46px)}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,7vw,96px) max(5vw,16px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,40px)}
+.sh p{color:var(--mut);max-width:30em}
+.demo{background:#120d4a;color:#c9c4ff;font-size:13px;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:16px;background:var(--ind);color:#fff;font:700 16px/1 Ubuntu,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .15s;white-space:nowrap}
+.btn:hover{background:var(--ind-d)}
+.btn:active{transform:scale(.98)}
+.btn.amb{background:var(--amb);color:var(--ink)}
+.btn.amb:hover{background:#ffc66e}
+.btn.ghost{background:#fff;color:var(--ind);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--ind)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+/* навигация */
+nav{position:sticky;top:0;z-index:30;background:rgba(246,245,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max(5vw,16px);max-width:1280px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px/1 Ubuntu,sans-serif;text-decoration:none}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}
+.links a:hover{color:var(--ind)}
+.nseat{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:12px;background:#fff1ef;color:var(--red);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.nseat em{font-style:normal}
+.nseat i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* первый экран: тетрадь в клетку */
+.hero{padding:clamp(40px,6vw,80px) max(5vw,16px);background-image:linear-gradient(#e4e1fb 1px,transparent 1px),linear-gradient(90deg,#e4e1fb 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,4.6vw,58px)}
+.hero h1 s{text-decoration:none;position:relative;display:inline-block;color:var(--mut)}
+.hero h1 s::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:.12em;background:var(--red);border-radius:4px;transform:rotate(-6deg)}
+.hero h1 b{color:var(--ind)}
+.hero .lead{margin-top:20px;font-size:18px;color:var(--mut);max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.seats{background:#fff;border-radius:26px;padding:clamp(20px,3vw,30px);box-shadow:0 30px 60px -30px rgba(32,22,120,.45),0 0 0 1.5px var(--line);display:grid;gap:16px;position:relative}
+.seats::before{content:"";position:absolute;top:-14px;right:30px;width:70px;height:28px;background:var(--amb);opacity:.85;transform:rotate(4deg);border-radius:3px}
+.seats h3{font-size:18px}
+.seats .big{display:flex;align-items:baseline;gap:10px}
+.seats .big b{font:700 64px/1 Ubuntu,sans-serif;color:var(--red)}
+.seats .big span{color:var(--mut);font-size:15px}
+.dots{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px}
+.dots i{aspect-ratio:1;border-radius:8px;background:var(--ind);transition:background .3s}
+.dots i.free{background:#fff;box-shadow:inset 0 0 0 2px var(--ind)}
+.timer{display:flex;gap:8px}
+.timer div{flex:1;background:var(--chalk);border-radius:14px;padding:10px 4px;text-align:center}
+.timer b{display:block;font:700 26px/1.1 Ubuntu,sans-serif}
+.timer small{font-size:12px;color:var(--mut)}
+.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:34px}
+.res3 div{border-left:3px solid var(--amb);padding-left:12px}
+.res3 b{display:block;font:700 28px Ubuntu,sans-serif;color:var(--ind)}
+.res3 span{font-size:14px;color:var(--mut)}
+/* квиз */
+.qz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.qc{background:#fff;border-radius:26px;box-shadow:0 0 0 1.5px var(--line);padding:clamp(20px,3vw,32px);display:grid;gap:18px;align-content:start}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mut);font-weight:500}
+.qbar{height:8px;border-radius:99px;background:var(--chalk);overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--ind);border-radius:99px;transition:width .35s}
+.qs{display:none;gap:14px}
+.qs.on{display:grid;animation:qin .35s ease both}
+@keyframes qin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ch label{position:relative;cursor:pointer}
+.ch input{position:absolute;opacity:0}
+.ch span{display:grid;gap:2px;padding:14px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;transition:box-shadow .2s,background .2s;height:100%}
+.ch span small{font-weight:400;color:var(--mut);font-size:13px}
+.ch input:checked+span{box-shadow:inset 0 0 0 2.5px var(--ind);background:#f1f0ff}
+.ch input:focus-visible+span{outline:3px solid var(--amb);outline-offset:2px}
+.grade{display:grid;gap:10px}
+.grade .g{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.grade .g button{border:0;aspect-ratio:1;border-radius:12px;background:var(--chalk);font:700 16px Ubuntu,sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.grade .g button[aria-pressed=true]{background:var(--ind);color:#fff}
+.grade .g button.low{color:var(--red)}
+.grade .g button.low[aria-pressed=true]{background:var(--red);color:#fff}
+.grade p{font-size:14px;color:var(--mut)}
+.qnav{display:flex;justify-content:space-between;gap:10px}
+.rc{background:var(--ind);color:#fff;border-radius:26px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;align-content:start;position:relative;overflow:hidden}
+.rc::after{content:"10";position:absolute;right:-10px;bottom:-60px;font:700 220px/1 Ubuntu,sans-serif;color:rgba(255,255,255,.06);pointer-events:none}
+.rc .hint{color:#c9c4ff;font-size:15px}
+.rc h3{font-size:26px}
+.rc .chart{background:rgba(255,255,255,.08);border-radius:18px;padding:12px}
+.rc .chart svg{width:100%;height:auto}
+.rc .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rc .kv div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+.rc .kv b{display:block;font:700 22px Ubuntu,sans-serif;color:var(--amb)}
+.rc .kv span{font-size:12px;color:#c9c4ff}
+.rc .acts{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.rc .acts .btn{flex:1}
+.rc .empty{display:grid;place-items:center;text-align:center;min-height:320px;gap:12px;color:#c9c4ff}
+.rc .empty b{font:700 22px Ubuntu,sans-serif;color:#fff}
+/* тарифы */
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-bottom:22px}
+.tog{display:inline-flex;background:#fff;border-radius:14px;padding:4px;box-shadow:0 0 0 1.5px var(--line)}
+.tog button{border:0;background:transparent;border-radius:10px;padding:10px 16px;font:600 14px "Fira Sans",sans-serif;color:var(--ink);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ind);color:#fff}
+.tog button em{font-style:normal;color:var(--ok);font-weight:700}
+.tog button[aria-pressed=true] em{color:var(--amb)}
+.subj{display:flex;align-items:center;gap:12px;font-weight:500}
+.stp{display:flex;align-items:center;gap:4px;background:#fff;border-radius:12px;padding:4px;box-shadow:0 0 0 1.5px var(--line)}
+.stp button{width:34px;height:34px;border:0;border-radius:9px;background:transparent;font:700 18px Ubuntu,sans-serif;color:var(--ind);cursor:pointer}
+.stp button:hover{background:var(--chalk)}
+.stp button:disabled{opacity:.3;cursor:default}
+.stp output{min-width:22px;text-align:center;font-weight:700}
+.tars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.tar{background:#fff;border-radius:26px;box-shadow:0 0 0 1.5px var(--line);padding:26px;display:flex;flex-direction:column;gap:14px;position:relative;transition:box-shadow .25s,transform .25s}
+.tar.rec{box-shadow:0 0 0 3px var(--ind),0 30px 50px -30px rgba(32,22,120,.6);transform:translateY(-6px)}
+.tar .flag{position:absolute;top:-13px;left:24px;background:var(--amb);color:var(--ink);font-size:12px;font-weight:700;padding:4px 10px;border-radius:9px;display:none}
+.tar.rec .flag{display:block}
+.tar h3{font-size:22px}
+.tar .who{color:var(--mut);font-size:14px;margin-top:-8px}
+.tar .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tar .pr b{font:700 40px/1 Ubuntu,sans-serif}
+.tar .pr span{color:var(--mut)}
+.tar .pr s{color:var(--mut);font-size:15px}
+.tar .per{font-size:14px;color:var(--ok);font-weight:600;margin-top:-6px}
+.tar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.tar li{display:flex;gap:10px;align-items:start}
+.tar li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:6px;background:#ecebff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b2bd1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.tar li.no{color:var(--mut)}
+.tar li.no::before{background:#f3f2f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a29fc0' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/11px no-repeat}
+.tar .btn{margin-top:auto}
+/* группы */
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gr{background:#fff;border-radius:22px;box-shadow:0 0 0 1.5px var(--line);padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center}
+.gr h3{font-size:18px}
+.gr .m{font-size:14px;color:var(--mut)}
+.gr .bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
+.gr .bar i{height:10px;border-radius:4px;background:var(--ind)}
+.gr .bar i.f{background:var(--chalk);box-shadow:inset 0 0 0 1.5px var(--line)}
+.gr .st{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+.gr .st .left{color:var(--ok)}
+.gr.hot .st .left{color:var(--red)}
+.gr.full .st .left{color:var(--mut)}
+.gr .btn{min-height:44px;font-size:14px;padding:0 18px}
+.gfil{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.gfil button{border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:12px;padding:9px 14px;font:600 14px "Fira Sans",sans-serif;color:var(--ink);cursor:pointer}
+.gfil button[aria-pressed=true]{background:var(--ind);color:#fff;box-shadow:none}
+/* запись */
+.sg{padding:30px 26px 26px;display:grid;gap:14px}
+.sg h3{font-size:22px;padding-right:40px}
+.sg .sm{background:var(--chalk);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mut)}
+.sg .sm b{color:var(--ink)}
+.sg form{display:grid;gap:10px}
+.sg input{height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:16px "Fira Sans",sans-serif;width:100%}
+.sg input:focus{outline:0;border-color:var(--ind)}
+footer{background:#120d4a;color:#a6a1d8;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--amb);text-decoration:none}
+@media(max-width:960px){.links{display:none}.hero .wrap,.qz{grid-template-columns:minmax(0,1fr)}.tars{grid-template-columns:minmax(0,1fr)}.tar.rec{transform:none}.groups{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nseat em{display:none}.cta{flex-direction:column}.ch.c3{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.grade .g{grid-template-columns:repeat(5,minmax(0,1fr))}.res3 b{font-size:22px}.seats .big b{font-size:52px}.timer b{font-size:22px}.tbar{flex-direction:column;align-items:stretch}.tog{justify-content:stretch}.tog button{flex:1}.gr{grid-template-columns:minmax(0,1fr)}.rc .kv b{font-size:18px}.rc .acts{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Курсы «Без двоек» придуманы, а вот страх перед ЦТ вполне настоящий. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3b2bd1"/><text x="16" y="22.5" font-family="Ubuntu,Arial" font-weight="700" font-size="17" text-anchor="middle" fill="#ffb84d">10</text></svg>Без двоек</a>
+  <div class="links"><a href="#kviz">Подбор программы</a><a href="#tarify">Тарифы</a><a href="#gruppy">Группы</a></div>
+  <a class="nseat" href="#gruppy"><i></i><span id="navSeats">Осталось 5 мест</span></a>
+</div></nav>
+<main>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Готовим к ЦЭ и ЦТ так, что <s>двойка</s> <b>десятка</b> становится привычкой</h1>
+    <p class="lead">Группы до 8 человек, пробные тесты каждый месяц и прогресс, который видно родителям в цифрах. Первое занятие бесплатно.</p>
+    <div class="cta"><a class="btn" href="#kviz">Подобрать программу за минуту</a><a class="btn ghost" href="#tarify">Тарифы</a></div>
+    <div class="res3"><div><b>+27</b><span>баллов ЦТ в среднем за год</span></div><div><b>81</b><span>средний балл выпускников</span></div><div><b>8</b><span>учеников в группе, не больше</span></div></div>
+  </div>
+  <aside class="seats" aria-live="polite">
+    <h3>Набор в январские группы</h3>
+    <div class="big"><b id="hSeats">5</b><span id="hSeatsT">мест осталось из 48</span></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <p style="font-size:14px;color:var(--mut)">До старта занятий:</p>
+    <div class="timer" id="timer"><div><b>0</b><small>дней</small></div><div><b>0</b><small>часов</small></div><div><b>0</b><small>минут</small></div><div><b>0</b><small>секунд</small></div></div>
+    <a class="btn amb" href="#gruppy">Выбрать группу</a>
+  </aside>
+</div></header>
+
+<section class="band" id="kviz"><div class="wrap">
+  <div class="sh"><h2>Подбор программы</h2><p>5 вопросов, и я покажу программу, число занятий и прогноз оценки по месяцам.</p></div>
+  <div class="qz">
+    <form class="qc" id="qf" onsubmit="return false">
+      <div class="qtop"><span id="qn">Вопрос 1 из 5</span><span id="qp">0%</span></div>
+      <div class="qbar"><i id="qb" style="width:0"></i></div>
+      <div class="qs on" data-q="1"><h3>В каком классе ученик?</h3><div class="ch">
+        <label><input type="radio" name="cl" value="7"><span>5–8 класс<small>подтянуть школьную программу</small></span></label>
+        <label><input type="radio" name="cl" value="9"><span>9 класс<small>впереди ЦЭ</small></span></label>
+        <label><input type="radio" name="cl" value="10"><span>10 класс<small>время начинать спокойно</small></span></label>
+        <label><input type="radio" name="cl" value="11" checked><span>11 класс<small>ЦЭ и ЦТ в этом году</small></span></label></div></div>
+      <div class="qs" data-q="2"><h3>Какой предмет?</h3><div class="ch c3">
+        <label><input type="radio" name="sb" value="math" checked><span>Математика</span></label><label><input type="radio" name="sb" value="phys"><span>Физика</span></label><label><input type="radio" name="sb" value="rus"><span>Русский язык</span></label>
+        <label><input type="radio" name="sb" value="bel"><span>Белорусский язык</span></label><label><input type="radio" name="sb" value="eng"><span>Английский</span></label><label><input type="radio" name="sb" value="chem"><span>Химия</span></label></div></div>
+      <div class="qs" data-q="3"><h3>Какая сейчас оценка за четверть?</h3><div class="grade"><div class="g" id="gr"></div><p id="grT"></p></div></div>
+      <div class="qs" data-q="4"><h3>Какая цель?</h3><div class="ch">
+        <label><input type="radio" name="gl" value="school"><span>Уверенно в школе<small>без троек в четверти</small></span></label>
+        <label><input type="radio" name="gl" value="exam" checked><span>Сдать на высокий балл<small>ЦЭ или ЦТ от 70</small></span></label>
+        <label><input type="radio" name="gl" value="budget"><span>Поступить на бюджет<small>нужны баллы выше проходного</small></span></label>
+        <label><input type="radio" name="gl" value="olymp"><span>Олимпиада<small>задачи выше программы</small></span></label></div></div>
+      <div class="qs" data-q="5"><h3>Как удобнее заниматься?</h3><div class="ch c3">
+        <label><input type="radio" name="fm" value="online"><span>Онлайн в группе<small>из дома, с записью урока</small></span></label>
+        <label><input type="radio" name="fm" value="group" checked><span>Очно в группе<small>Минск, у метро Немига</small></span></label>
+        <label><input type="radio" name="fm" value="solo"><span>Индивидуально<small>свой темп и расписание</small></span></label></div></div>
+      <div class="qnav"><button class="btn ghost" type="button" id="qBack" disabled>Назад</button><button class="btn" type="button" id="qNext">Дальше</button></div>
+    </form>
+    <div class="rc" id="rc" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" id="tarify" style="background:#ecebff"><div class="wrap">
+  <div class="sh"><h2>Тарифы</h2><p>Занятие 90 минут, два раза в неделю. Оплата помесячно или за весь курс со скидкой.</p></div>
+  <div class="tbar"><div class="tog" id="tog"><button type="button" aria-pressed="true" data-p="m">Помесячно</button><button type="button" aria-pressed="false" data-p="c">За курс <em>−15%</em></button></div><div class="subj">Предметов<span class="stp"><button type="button" id="sM" aria-label="Меньше предметов">−</button><output id="sO">1</output><button type="button" id="sP" aria-label="Больше предметов">+</button></span><small style="color:var(--mut)" id="sH">второй и третий −20%</small></div></div>
+  <div class="tars" id="tars"></div>
+</div></section>
+
+<section class="band" id="gruppy"><div class="wrap">
+  <div class="sh"><h2>Группы и свободные места</h2><p>Места обновляются сразу после записи. Если группа заполнена, запишу в лист ожидания.</p></div>
+  <div class="gfil" id="gfil"></div>
+  <div class="groups" id="groups"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Курсы «Без двоек». Минск, ул. Отличная, 10. Двойки не принимаются.</span><a href="tel:+375257770010">+375 25 777-00-10</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const SB={math:'Математика',phys:'Физика',rus:'Русский язык',bel:'Белорусский язык',eng:'Английский',chem:'Химия'};
+/* группы: id, предмет, класс, дни и время, формат, всего мест, занято */
+const G0=[['m11a','math','11 класс','вт, чт 18:00','очно',8,7],['m11b','math','11 класс','пн, ср 16:30','онлайн',8,5],['m9','math','9 класс','сб 10:00, 12:00','очно',8,8],['p11','phys','11 класс','пн, пт 18:00','очно',8,6],['r11','rus','11 класс','ср, сб 11:00','онлайн',8,7],['b11','bel','10–11 класс','вт 17:00, сб 14:00','очно',8,4],['e10','eng','10–11 класс','пн, чт 19:00','онлайн',8,8],['c11','chem','11 класс','вт, пт 16:00','очно',8,6]];
+const LS='bezdvoek-groups';let G;try{G=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!Array.isArray(G)||G.length!==G0.length)G=G0.map(g=>g.slice());
+const saveG=()=>{try{localStorage.setItem(LS,JSON.stringify(G))}catch(e){}};
+const free=()=>G.reduce((s,g)=>s+Math.max(0,g[5]-g[6]),0),cap=()=>G.reduce((s,g)=>s+g[5],0);
+const drawSeats=()=>{const f=free(),c=cap();$('#hSeats').textContent=f;$('#hSeatsT').textContent=`${pl(f,['место','места','мест'])} осталось из ${c}`;$('#navSeats').innerHTML=`<em>Осталось </em>${f} ${pl(f,['место','места','мест'])}`;
+ $('#dots').innerHTML=Array.from({length:c},(_,i)=>`<i class="${i>=c-f?'free':''}"></i>`).join('')};
+/* таймер до старта: ближайший понедельник после 10 января или через 3 недели */
+const start=(()=>{const d=new Date();const s=new Date(d.getFullYear()+(d.getMonth()>=1?1:0),0,12,18,0,0);if(s-d<0||s-d>1000*3600*24*120){s.setTime(d.getTime()+1000*3600*24*21);s.setHours(18,0,0,0)}return s})();
+const tick=()=>{let t=Math.max(0,start-new Date());const v=[Math.floor(t/864e5),Math.floor(t/36e5)%24,Math.floor(t/6e4)%60,Math.floor(t/1e3)%60],L=[['день','дня','дней'],['час','часа','часов'],['минута','минуты','минут'],['секунда','секунды','секунд']];$$('#timer div').forEach((d,i)=>{d.firstChild.textContent=v[i];d.lastChild.textContent=pl(v[i],L[i])})};
+tick();setInterval(tick,1000);
+/* квиз */
+let q=1,grade=6;const QN=5;
+$('#gr').innerHTML=Array.from({length:10},(_,i)=>`<button type="button" data-g="${i+1}" class="${i<3?'low':''}" aria-pressed="${i+1===grade}">${i+1}</button>`).join('');
+const gT=g=>g<=3?'Честно, это поправимо. Начнём с пробелов в базе.':g<=5?'Есть база, но много пробелов. Закроем их за первые 2 месяца.':g<=7?'Хорошая база. Дальше работаем на высокий балл.':'Отлично! Будем решать задачи сложнее школьных.';
+$('#grT').textContent=gT(grade);
+$('#gr').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;grade=+b.dataset.g;$$('#gr button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#grT').textContent=gT(grade);if(q>QN)drawRc()});
+const A=()=>{const v=n=>$(`#qf [name=${n}]:checked`).value;return {cl:+v('cl'),sb:v('sb'),gl:v('gl'),fm:v('fm'),g:grade}};
+let recT='group';
+const drawRc=()=>{const rc=$('#rc');if(q<=QN){rc.innerHTML=`<div class="empty"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="14" width="84" height="96" rx="10" fill="rgba(255,255,255,.12)"/><path d="M34 40h52M34 56h52M34 72h30" stroke="#c9c4ff" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="84" r="20" fill="#ffb84d"/><text x="84" y="92" text-anchor="middle" font-family="Ubuntu,sans-serif" font-weight="700" font-size="22" fill="#17153a">10</text></svg><b>Здесь будет ваша программа</b><span>Осталось ${QN-q+1} ${pl(QN-q+1,['вопрос','вопроса','вопросов'])}</span></div>`;return}
+ const a=A(),months=a.cl>=11?5:a.cl>=9?7:8,target=Math.min(10,Math.max(a.g+2,a.gl==='school'?7:a.gl==='olymp'?10:9)),lessons=months*8+(a.fm==='solo'?0:0);
+ const pts=Array.from({length:months+1},(_,i)=>a.g+(target-a.g)*(1-Math.pow(1-i/months,1.7)));
+ const ct=a.cl>=11?Math.round(40+a.g*3.5)+'→'+Math.min(98,Math.round(48+target*4.6)):null;
+ recT=a.fm==='solo'?'solo':a.fm==='online'?'online':'group';
+ const mN=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],m0=start.getMonth();
+ const W=320,H=150,x=i=>20+i*(W-40)/months,y=v=>H-20-(v-1)*(H-40)/9;
+ const path=pts.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+ const prog={math:'«Алгебра без паники» и геометрия',phys:'«Физика на пальцах»: механика → электричество',rus:'«Запятые на своих местах»',bel:'«Мова без памылак»',eng:'«Grammar, но весело»',chem:'«Реакции без взрывов»'}[a.sb];
+ rc.innerHTML=`<p class="hint">${SB[a.sb]}, ${a.cl<9?'5–8 класс':a.cl+' класс'}, ${a.fm==='solo'?'индивидуально':a.fm==='online'?'онлайн':'очно в группе'}</p><h3>${prog}</h3>
+  <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Прогноз оценки: с ${a.g} до ${target} за ${months} месяцев"><g stroke="rgba(255,255,255,.1)">${[2,4,6,8,10].map(v=>`<path d="M20 ${y(v)}H${W-20}"/>`).join('')}</g><g fill="#c9c4ff" font-size="10" font-family="Fira Sans,sans-serif">${[2,4,6,8,10].map(v=>`<text x="4" y="${y(v)+3}">${v}</text>`).join('')}${pts.map((v,i)=>`<text x="${x(i)}" y="${H-4}" text-anchor="middle">${mN[(m0+i)%12]}</text>`).join('')}</g><path d="${path}L${x(months)} ${H-20}L20 ${H-20}z" fill="rgba(255,184,77,.18)"/><path d="${path}" fill="none" stroke="#ffb84d" stroke-width="3.5" stroke-linecap="round"/><circle cx="${x(0)}" cy="${y(pts[0])}" r="6" fill="#e8473c"/><circle cx="${x(months)}" cy="${y(target)}" r="7" fill="#ffb84d" stroke="#fff" stroke-width="2"/><text x="${x(months)-10}" y="${y(target)-12}" fill="#fff" font-size="13" font-weight="700" text-anchor="end" font-family="Ubuntu,sans-serif">${target}</text></svg></div>
+  <div class="kv"><div><b>${a.g} → ${target}</b><span>оценка за ${months} мес.</span></div><div><b>${lessons}</b><span>занятий по 90 минут</span></div><div><b>${ct||months*2}</b><span>${ct?'баллов ЦТ, прогноз':'пробных теста'}</span></div></div>
+  <div class="acts"><button class="btn amb" type="button" id="rcGo">Бесплатное пробное</button><a class="btn ghost" href="#tarify" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)">Тариф для меня</a></div>`;
+ $('#rcGo').onclick=()=>{filt=a.sb;drawFil();drawGroups();$('#gruppy').scrollIntoView({behavior:'smooth'})};drawTars()};
+const showQ=()=>{$$('.qs').forEach(s=>s.classList.toggle('on',+s.dataset.q===Math.min(q,QN)));const pr=Math.round((Math.min(q,QN+1)-1)/QN*100);$('#qb').style.width=pr+'%';$('#qp').textContent=pr+'%';$('#qn').textContent=q>QN?'Готово':`Вопрос ${q} из ${QN}`;$('#qBack').disabled=q===1;$('#qNext').textContent=q>=QN?'Показать программу':'Дальше';$('#qNext').hidden=q>QN;drawRc()};
+$('#qNext').addEventListener('click',()=>{q++;showQ();if(q>QN&&innerWidth<960)$('#rc').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#qBack').addEventListener('click',()=>{q=Math.max(1,Math.min(q,QN)-1);showQ()});
+$('#qf').addEventListener('change',()=>{if(q>QN)drawRc()});
+/* тарифы */
+const T=[['online','Онлайн-группа','из дома, урок в записи',45,['8 занятий в месяц','Запись каждого урока','Пробный тест раз в месяц','Чат с преподавателем'],['Тетради и распечатки']],['group','Очная группа','Минск, 5 минут от метро',60,['8 занятий в месяц','Группа до 8 человек','Пробный тест раз в месяц','Тетради и распечатки','Отчёт родителям'],[]],['solo','Индивидуально','свой темп и расписание',24,['Время под ваш график','План под пробелы ученика','Пробный тест раз в месяц','Отчёт после каждого урока'],[]]];
+let per='m',subs=1;
+const drawTars=()=>{const months=5;$('#tars').innerHTML=T.map(t=>{const solo=t[0]==='solo',base=solo?t[3]*8:t[3];const k=1+(subs-1)*.8;const m=base*k,course=m*months*.85;const val=per==='m'?m:course;
+ return `<article class="tar${t[0]===recT?' rec':''}"><span class="flag">Подходит по ответам</span><h3>${t[1]}</h3><p class="who">${t[2]}</p><div class="pr"><b>${Math.round(val)} р.</b><span>${per==='m'?'в месяц':'за 5 месяцев'}</span>${per==='c'?`<s>${Math.round(m*months)} р.</s>`:''}</div><p class="per">${(val/(per==='m'?8:40)/subs).toFixed(2).replace('.',',')} р. за занятие${subs>1?' по предмету':''}</p><ul>${t[4].map(x=>`<li>${x}</li>`).join('')}${t[5].map(x=>`<li class="no">${x}</li>`).join('')}</ul><button class="btn${t[0]===recT?'':' ghost'}" type="button" data-t="${t[0]}">Записаться</button></article>`}).join('')};
+$('#tog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;$$('#tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTars()});
+const drawSubs=()=>{$('#sO').textContent=subs;$('#sM').disabled=subs<=1;$('#sP').disabled=subs>=3;drawTars()};
+$('#sM').onclick=()=>{subs--;drawSubs()};$('#sP').onclick=()=>{subs++;drawSubs()};
+$('#tars').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=T.find(x=>x[0]===b.dataset.t);signup(null,t[1])});
+/* группы */
+let filt='all';
+const drawFil=()=>{$('#gfil').innerHTML=[['all','Все']].concat(Object.entries(SB)).map(([k,v])=>`<button type="button" aria-pressed="${k===filt}" data-f="${k}">${v}</button>`).join('')};
+const drawGroups=()=>{$('#groups').innerHTML=G.filter(g=>filt==='all'||g[1]===filt).map(g=>{const l=g[5]-g[6],cls=l<=0?'full':l<=2?'hot':'';return `<article class="gr ${cls}"><div><h3>${SB[g[1]]}, ${g[2]}</h3><p class="m">${g[3]} · ${g[4]}</p></div><button class="btn${l<=0?' ghost':''}" type="button" data-g="${g[0]}">${l<=0?'В лист ожидания':'Записаться'}</button><div class="bar" style="--n:${g[5]}">${Array.from({length:g[5]},(_,i)=>`<i class="${i>=g[6]?'f':''}"></i>`).join('')}</div><div class="st"><span class="left">${l<=0?'Мест нет':l===1?'Последнее место!':'Свободно '+l+' '+pl(l,['место','места','мест'])}</span><span style="color:var(--mut);font-weight:500">${g[6]} из ${g[5]}</span></div></article>`}).join('')||'<p style="color:var(--mut)">По этому предмету набор пока закрыт.</p>'};
+$('#gfil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;drawFil();drawGroups()});
+$('#groups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;signup(G.find(g=>g[0]===b.dataset.g))});
+function signup(g,tar){if(!window.kit)return;const full=g&&g[5]-g[6]<=0;
+ const m=kit.modal(`<div class="sg"><h3>${full?'Лист ожидания':'Бесплатное пробное занятие'}</h3><div class="sm">${g?`<b>${SB[g[1]]}, ${g[2]}</b><br>${g[3]} · ${g[4]}${full?'<br>Напишу, как только освободится место':''}`:`Тариф <b>${esc(tar)}</b>. Подберу группу по расписанию и позвоню.`}</div><form novalidate><input type="text" placeholder="Имя ученика" required data-err="Как зовут ученика?" aria-label="Имя ученика"><input type="tel" placeholder="Телефон родителя" required data-err="Нужен номер, чтобы подтвердить" aria-label="Телефон родителя"><button class="btn" type="submit">${full?'Встать в очередь':'Записаться'}</button></form></div>`);
+ kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;const n=e.target.querySelector('input').value.trim();if(g&&!full){g[6]++;saveG();drawGroups();drawSeats()}m.close();kit.toast(full?'Вы в листе ожидания':'Записали на пробное',full?'Сообщу, когда освободится место':`${esc(n)}, ждём на первом занятии${g?': '+g[3].split(',')[0]:''}`)})}
+drawSeats();drawFil();drawGroups();showQ();drawTars();
+}
+</script>
+</body>
+</html>

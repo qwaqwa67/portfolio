@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Натяжные потолки «Ровно над головой»</title>
+<meta name="description" content="Натяжные потолки «Ровно над головой»: калькулятор цены по размерам каждой комнаты, план потолка со светильниками, бесплатный замер с выбором времени. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231c2b4a%22/%3E%3Cpath d=%22M5 10h22%22 stroke=%22%237fb3ff%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2211%22 cy=%2218%22 r=%222.5%22 fill=%22%23ffd56b%22/%3E%3Ccircle cx=%2221%22 cy=%2218%22 r=%222.5%22 fill=%22%23ffd56b%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Days+One&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE уверенно и просто: цена сразу, без «звоните, расскажем»; юмор про соседей сверху
+   IDEA план потолка: сайт рисует ваш потолок со светильниками, пока вы вводите размеры
+   COLOUR ночной синий #1c2b4a, небесный #7fb3ff, тёплый свет #ffd56b, фон #f3f6fb
+   TYPE Days One (заголовки) + Onest (текст)
+   LAYOUT экран 1 с комнатой и оффером; калькулятор по комнатам с планом; до/после; замер; гарантии */
+:root{--cs-accent:#1c2b4a;--cs-ring:rgba(127,179,255,.4);--cs-border:1px solid #d6dfec;--cs-radius:12px;--cs-icbg:#e6eefb;--cs-hl:#eef4fd;--cs-shadow:0 20px 40px -16px rgba(28,43,74,.35),0 0 0 1px rgba(28,43,74,.08);color-scheme:light;
+  --navy:#1c2b4a;--navy-d:#121d33;--sky:#7fb3ff;--sky-d:#4f8fe8;--lamp:#ffd56b;--bg:#f3f6fb;--ink:#141b2b;--mut:#5f6b80;--line:#d6dfec}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Days One",system-ui,sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font-size:19px}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,7vw,96px) max(5vw,16px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,40px)}
+.sh p{color:var(--mut);max-width:30em}
+.demo{background:var(--navy-d);color:#b9c8e4;font-size:13px;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:14px;background:var(--sky);color:var(--navy-d);font:700 16px/1 Onest,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .15s;white-space:nowrap}
+.btn:hover{background:#9cc5ff}
+.btn:active{transform:scale(.98)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:#263a62}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+:focus-visible{outline:3px solid var(--sky-d);outline-offset:3px}
+/* навигация */
+nav{position:sticky;top:0;z-index:30;background:rgba(28,43,74,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max(5vw,16px);max-width:1300px}
+.logo{display:flex;align-items:center;gap:10px;font:400 17px/1 "Days One",sans-serif;text-decoration:none}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{text-decoration:none;font-weight:500;font-size:15px;color:#b9c8e4;transition:color .2s}
+.links a:hover{color:#fff}
+.ncall{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;background:var(--sky);color:var(--navy-d);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+/* первый экран */
+.hero{background:radial-gradient(1000px 500px at 75% 0%,#2c4573 0%,var(--navy) 60%);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(48px,6vw,88px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,64px)}
+.hero h1 span{color:var(--sky)}
+.hero .lead{margin-top:20px;font-size:18px;color:#c3d0e8;max-width:28em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.offer{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.offer div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;font-size:14px;color:#c3d0e8}
+.offer b{display:block;font:400 20px "Days One",sans-serif;color:#fff}
+.room{position:relative}
+.room svg{width:100%;height:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.35))}
+.room .lamp{animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.75}to{opacity:1}}
+.room .badge{position:absolute;right:4%;bottom:8%;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);font-size:13px}
+.room .badge b{display:block;font:400 22px "Days One",sans-serif;color:var(--navy)}
+/* калькулятор */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.card{background:#fff;border-radius:22px;box-shadow:0 1px 0 var(--line),0 20px 40px -30px rgba(28,43,74,.4);padding:clamp(18px,2.6vw,28px)}
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.rtabs button{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--bg);border-radius:12px;padding:9px 14px;font:600 14px Onest,sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.rtabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.rtabs button small{font-weight:500;opacity:.7}
+.rtabs .add{background:transparent;color:var(--sky-d);border:1.5px dashed #b6c7e2}
+.ed{display:grid;gap:16px}
+.ed .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ed label,.fl{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.ed input[type=text]{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:500 16px Onest,sans-serif;color:var(--ink);width:100%}
+.ed input[type=text]:focus{outline:0;border-color:var(--sky-d)}
+.del{height:48px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:0 16px;font:600 14px Onest,sans-serif;color:#c2453a;cursor:pointer;width:100%}
+.del:hover{border-color:#c2453a}
+.del:disabled{color:var(--mut);cursor:default}
+.rng{display:grid;gap:4px}
+.rng .t{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--mut)}
+.rng output{font:400 20px "Days One",sans-serif;color:var(--navy)}
+.rng input{width:100%;accent-color:var(--navy);height:26px}
+.types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.types label{position:relative;cursor:pointer}
+.types input{position:absolute;opacity:0}
+.types span{display:grid;justify-items:center;gap:6px;padding:10px 4px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:12px;font-weight:600;color:var(--ink);text-align:center;line-height:1.25;transition:box-shadow .2s,background .2s}
+.types span i{width:38px;height:38px;border-radius:50%;display:block}
+.types span small{color:var(--mut);font-weight:500}
+.types input:checked+span{box-shadow:inset 0 0 0 2px var(--navy);background:var(--bg)}
+.types input:focus-visible+span{outline:3px solid var(--sky-d);outline-offset:2px}
+.opts{display:grid;gap:8px}
+.opt,.ed label.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:14px;background:var(--bg)}
+.opt b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.opt small{color:var(--mut);font-size:13px}
+.stp{display:flex;align-items:center;gap:4px;background:#fff;border-radius:12px;padding:4px;box-shadow:0 0 0 1px var(--line)}
+.stp button{width:34px;height:34px;border:0;border-radius:9px;background:transparent;font:700 18px Onest,sans-serif;color:var(--navy);cursor:pointer}
+.stp button:hover{background:var(--bg)}
+.stp button:disabled{opacity:.3;cursor:default}
+.stp output{min-width:24px;text-align:center;font-weight:700}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:99px;background:#c5d1e3;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.sw input:checked+i{background:var(--navy)}
+.sw input:checked+i::after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:3px solid var(--sky-d);outline-offset:2px}
+.plan{position:sticky;top:88px;display:grid;gap:16px}
+.pv{background:var(--navy);border-radius:22px;padding:20px;color:#c3d0e8;position:relative;overflow:hidden}
+.pv svg{width:100%;height:auto;max-height:330px}
+.pv .cap{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:10px}
+.pv .cap b{color:#fff}
+.sum{display:grid;gap:8px}
+.sum .ln{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.sum .ln span:last-child{font-weight:600;white-space:nowrap}
+.sum .ln.dis{color:#1f8a5b;font-weight:600}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-top:12px;margin-top:4px;border-top:1.5px solid var(--ink)}
+.sum .tot b{font:400 clamp(28px,3vw,36px) "Days One",sans-serif;color:var(--navy)}
+.sum .note{font-size:13px;color:var(--mut)}
+.sum .btn{margin-top:6px}
+/* до и после */
+.ba{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:center}
+.cmp{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:#000;user-select:none;touch-action:pan-y}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%}
+.cmp .af{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .hd{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.cmp .hd::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c2b4a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lb{position:absolute;top:14px;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:600;pointer-events:none}
+.cmp .lb.l{left:14px}.cmp .lb.r{right:14px}
+.cases{display:grid;gap:10px}
+.cases button{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;text-align:left;border:0;background:#fff;border-radius:18px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s}
+.cases button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--navy)}
+.cases button i{grid-row:1/3;width:46px;height:46px;border-radius:12px;display:block}
+.cases b{font-size:16px}
+.cases small{color:var(--mut);font-size:13px}
+/* замер */
+.zm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days button{border:0;background:var(--bg);border-radius:14px;padding:10px 2px;font:600 13px/1.25 Onest,sans-serif;color:var(--ink);cursor:pointer;display:grid;gap:2px;justify-items:center}
+.days button b{font:400 20px "Days One",sans-serif}
+.days button small{font-size:11px;color:var(--mut);font-weight:500}
+.days button[aria-pressed=true]{background:var(--navy);color:#fff}
+.days button[aria-pressed=true] small{color:#b9c8e4}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.wins button{border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:14px;padding:12px;font:600 15px Onest,sans-serif;color:var(--ink);cursor:pointer;text-align:left;display:grid;gap:2px}
+.wins button small{font-size:12px;color:var(--mut);font-weight:500}
+.wins button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--navy);background:var(--bg)}
+.wins button:disabled{opacity:.45;cursor:default;text-decoration:line-through}
+.zf{display:grid;gap:12px}
+.zf input{height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:16px Onest,sans-serif;width:100%}
+.zf input:focus{outline:0;border-color:var(--sky-d)}
+.zf .pick{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:15px}
+.zf .pick b{color:var(--navy)}
+.who{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:12px}
+.who svg{width:52px;height:52px;flex:none}
+.who b{display:block}
+.who small{color:var(--mut);font-size:13px}
+/* гарантии */
+.gar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gar div{background:#fff;border-radius:20px;padding:20px;display:grid;gap:8px;align-content:start}
+.gar b{font:400 30px "Days One",sans-serif;color:var(--navy)}
+.gar span{color:var(--mut);font-size:15px}
+footer{background:var(--navy-d);color:#93a3c2;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--sky);text-decoration:none}
+@media(max-width:960px){.links{display:none}.hero .wrap,.calc,.ba,.zm{grid-template-columns:minmax(0,1fr)}.plan{position:static}.gar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ncall span{display:none}.cta{flex-direction:column}.types{grid-template-columns:repeat(3,minmax(0,1fr))}.ed .row{grid-template-columns:minmax(0,1fr)}.ed .fl>span[aria-hidden]{display:none}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.gar{grid-template-columns:minmax(0,1fr)}.room .badge{position:static;margin-top:-10px;display:inline-block}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. «Ровно над головой» придуманы, а соседи сверху, которые однажды зальют, к сожалению, реальны. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7fb3ff" opacity=".18"/><path d="M5 10h22" stroke="#7fb3ff" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="18" r="2.5" fill="#ffd56b"/><circle cx="21" cy="18" r="2.5" fill="#ffd56b"/></svg>Ровно над головой</a>
+  <div class="links"><a href="#raschet">Расчёт цены</a><a href="#raboty">До и после</a><a href="#zamer">Замер</a></div>
+  <a class="ncall" href="tel:+375445550011"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+375 44 555-00-11</span></a>
+</div></nav>
+<main>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Натяжной потолок <span>за один день</span> и без пыли</h1>
+    <p class="lead">Введите размеры комнат, и цена появится сразу, вместе с планом светильников. Замерщик приедет бесплатно и зафиксирует её в договоре.</p>
+    <div class="cta"><a class="btn" href="#raschet">Рассчитать цену</a><a class="btn ghost" href="#zamer">Бесплатный замер</a></div>
+    <div class="offer"><div><b>от 18 р./м²</b>матовый под ключ</div><div><b>15 лет</b>гарантия на полотно</div><div><b>3 часа</b>монтаж комнаты</div></div>
+  </div>
+  <div class="room">
+    <svg viewBox="0 0 560 420" role="img" aria-label="Иллюстрация: комната с глянцевым натяжным потолком и светильниками">
+      <defs><linearGradient id="hc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f1ff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe0fb"/></linearGradient>
+        <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8edf5"/><stop offset="1" stop-color="#d4dcea"/></linearGradient>
+        <radialGradient id="hl"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffd56b" stop-opacity="0"/></radialGradient></defs>
+      <path d="M40 40h480l-80 90H120z" fill="url(#hc)"/>
+      <path d="M40 40l80 90v190l-80 80z" fill="#c9d3e3"/><path d="M520 40l-80 90v190l80 80z" fill="#c9d3e3"/>
+      <path d="M120 130h320v190H120z" fill="url(#hw)"/>
+      <path d="M40 400l80-80h320l80 80z" fill="#b48b62"/><path d="M40 400l80-80h320l80 80z" fill="url(#hc)" opacity=".08"/>
+      <path d="M60 50h440" stroke="#fff" stroke-width="6" opacity=".9" stroke-linecap="round"/><path d="M140 62l200 50" stroke="#fff" stroke-width="10" opacity=".35" stroke-linecap="round"/>
+      <g class="lamp"><circle cx="170" cy="80" r="30" fill="url(#hl)"/><circle cx="280" cy="90" r="30" fill="url(#hl)"/><circle cx="390" cy="80" r="30" fill="url(#hl)"/><circle cx="215" cy="112" r="24" fill="url(#hl)"/><circle cx="345" cy="112" r="24" fill="url(#hl)"/></g>
+      <g fill="#fff8de" stroke="#e5c56d" stroke-width="2"><circle cx="170" cy="80" r="6"/><circle cx="280" cy="90" r="6"/><circle cx="390" cy="80" r="6"/><circle cx="215" cy="112" r="5"/><circle cx="345" cy="112" r="5"/></g>
+      <rect x="250" y="170" width="120" height="110" rx="4" fill="#9cc2f5"/><path d="M310 170v110M250 225h120" stroke="#fff" stroke-width="5"/>
+      <rect x="150" y="260" width="140" height="44" rx="12" fill="#1c2b4a"/><rect x="160" y="236" width="50" height="32" rx="10" fill="#7fb3ff"/><rect x="216" y="236" width="50" height="32" rx="10" fill="#4f8fe8"/>
+      <path d="M400 300v-60M386 240h28" stroke="#5f6b80" stroke-width="4" stroke-linecap="round"/><ellipse cx="400" cy="232" rx="20" ry="10" fill="#ffd56b"/>
+    </svg>
+    <div class="badge"><b>−10%</b>на потолки в 3 и больше комнатах</div>
+  </div>
+</div></header>
+
+<section class="band" id="raschet"><div class="wrap">
+  <div class="sh"><h2>Расчёт цены по комнатам</h2><p>Добавьте все комнаты: от трёх включается скидка 10%. План потолка перерисовывается сразу.</p></div>
+  <div class="calc">
+    <div class="card">
+      <div class="rtabs" id="rtabs"></div>
+      <div class="ed" id="ed">
+        <div class="row"><label>Название<input type="text" id="rName" maxlength="20"></label><div class="fl"><span aria-hidden="true">&nbsp;</span><span><button type="button" id="rDel" class="del">Удалить комнату</button></span></div></div>
+        <div class="row"><div class="rng"><div class="t"><span>Длина</span><output id="oL">5 м</output></div><input type="range" id="rL" min="1.5" max="12" step="0.1" aria-label="Длина комнаты, м"></div><div class="rng"><div class="t"><span>Ширина</span><output id="oW">4 м</output></div><input type="range" id="rW" min="1.2" max="10" step="0.1" aria-label="Ширина комнаты, м"></div></div>
+        <div class="fl">Полотно<div class="types" id="types"></div></div>
+        <div class="opts">
+          <div class="opt"><span><b>Точечные светильники</b><small>9 р. за штуку с установкой</small></span><span class="stp"><button type="button" data-o="lights" data-d="-1" aria-label="Меньше светильников">−</button><output id="oLi">0</output><button type="button" data-o="lights" data-d="1" aria-label="Больше светильников">+</button></span></div>
+          <div class="opt"><span><b>Обход труб</b><small>6 р. за каждую</small></span><span class="stp"><button type="button" data-o="pipes" data-d="-1" aria-label="Меньше труб">−</button><output id="oPi">0</output><button type="button" data-o="pipes" data-d="1" aria-label="Больше труб">+</button></span></div>
+          <label class="opt"><span><b>Крепление под люстру</b><small>15 р.</small></span><span class="sw"><input type="checkbox" id="xCh"><i></i></span></label>
+          <label class="opt"><span><b>Скрытый карниз для штор</b><small>28 р./м вдоль длинной стены</small></span><span class="sw"><input type="checkbox" id="xCo"><i></i></span></label>
+          <label class="opt"><span><b>Парящий профиль с подсветкой</b><small>22 р./м по периметру</small></span><span class="sw"><input type="checkbox" id="xGl"><i></i></span></label>
+        </div>
+      </div>
+    </div>
+    <div class="plan">
+      <div class="pv"><div class="cap"><span id="pvT">Гостиная</span><b id="pvA">20 м²</b></div><div id="pv"></div></div>
+      <div class="card sum" id="sum" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="raboty" style="background:#e6edf8"><div class="wrap">
+  <div class="sh"><h2>До и после</h2><p>Потяните ползунок. Монтаж каждой комнаты занял меньше дня, мебель не выносили.</p></div>
+  <div class="ba">
+    <div class="cmp" id="cmp"><svg id="bf" viewBox="0 0 800 500" aria-hidden="true"></svg><svg id="af" class="af" viewBox="0 0 800 500" aria-hidden="true"></svg><span class="hd"></span><span class="lb l">До</span><span class="lb r">После</span><input type="range" min="0" max="100" value="50" aria-label="Сравнение до и после"></div>
+    <div class="cases" id="cases"></div>
+  </div>
+</div></section>
+
+<section class="band" id="zamer"><div class="wrap">
+  <div class="sh"><h2>Бесплатный замер</h2><p>Замерщик привезёт образцы полотен и каталог светильников. Цена из расчёта сохранится.</p></div>
+  <div class="zm">
+    <div class="card"><h3 style="margin-bottom:14px">Когда удобно?</h3><div class="days" id="days"></div><div class="wins" id="wins"></div></div>
+    <form class="card zf" id="zf" novalidate>
+      <div class="who"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#e6eefb"/><circle cx="26" cy="22" r="10" fill="#e8b48f"/><path d="M16 20q0-12 10-12t10 12q-3-5-10-5t-10 5z" fill="#5a3b26"/><path d="M8 48q4-14 18-14t18 14" fill="#1c2b4a"/></svg><span><b>Замерщик Олег</b><small>измерил 2 400 потолков, ни разу не уронил рулетку на кота</small></span></div>
+      <div class="pick" id="pick">Выберите день и время слева</div>
+      <input type="text" placeholder="Имя" required data-err="Как к вам обращаться?" aria-label="Имя">
+      <input type="tel" placeholder="Телефон" required data-err="Позвоню за час до приезда" aria-label="Телефон">
+      <input type="text" placeholder="Адрес" required data-err="Куда приехать?" aria-label="Адрес">
+      <button class="btn navy" type="submit">Записаться на замер</button>
+    </form>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><div class="gar">
+  <div><b>15 лет</b><span>гарантия на полотно и 3 года на монтаж</span></div>
+  <div><b>100 л</b><span>воды выдержит потолок, если соседи сверху забудут кран</span></div>
+  <div><b>0 р.</b><span>предоплаты: оплата после монтажа</span></div>
+  <div><b>1 день</b><span>на квартиру, мебель накрываем плёнкой</span></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 «Ровно над головой». Минск и область.</span><a href="tel:+375445550011">+375 44 555-00-11</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const fx=n=>(Math.round(n*10)/10).toLocaleString('ru-RU');
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' р.';
+/* полотна: ключ, название, цена за м², цвет на плане */
+const TY=[['mat','Матовый',18,'#f4f6fa'],['sat','Сатиновый',20,'#fbf6ec'],['gl','Глянцевый',23,'#e9f2ff'],['tex','Тканевый',35,'#f1ede4'],['star','Звёздное небо',55,'#0f1a33']];
+const ty=k=>TY.find(t=>t[0]===k);
+$('#types').innerHTML=TY.map(t=>`<label><input type="radio" name="ty" value="${t[0]}"><span><i style="background:${t[0]==='gl'?'linear-gradient(135deg,#cfe0fb,#fff 50%,#cfe0fb)':t[0]==='star'?'radial-gradient(circle at 30% 30%,#fff 1px,transparent 2px),radial-gradient(circle at 70% 60%,#fff 1px,transparent 2px),#0f1a33':t[3]};box-shadow:inset 0 0 0 1px #d6dfec"></i>${t[1]}<small>${t[2]} р./м²</small></span></label>`).join('');
+let R=[{n:'Гостиная',L:5,W:4,t:'gl',lights:8,pipes:1,ch:true,co:true,gl:false},{n:'Спальня',L:4,W:3.2,t:'sat',lights:4,pipes:0,ch:true,co:false,gl:false}],cur=0;
+const cost=r=>{const a=r.L*r.W,p=2*(r.L+r.W);return {a,p,base:a*ty(r.t)[2],extra:r.lights*9+r.pipes*6+(r.ch?15:0)+(r.co?Math.max(r.L,r.W)*28:0)+(r.gl?p*22:0)}};
+const drawTabs=()=>{$('#rtabs').innerHTML=R.map((r,i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}">${esc(r.n||'Комната')} <small>${fx(r.L*r.W)} м²</small></button>`).join('')+(R.length<6?'<button type="button" class="add" data-add="1">+ комната</button>':'')};
+const fillEd=()=>{const r=R[cur];$('#rName').value=r.n;$('#rL').value=r.L;$('#rW').value=r.W;$(`[name=ty][value=${r.t}]`).checked=true;$('#xCh').checked=r.ch;$('#xCo').checked=r.co;$('#xGl').checked=r.gl;$('#rDel').disabled=R.length<2};
+/* план потолка сверху: полотно, светильники сеткой, люстра в центре, карниз и парящая подсветка */
+const drawPlan=()=>{const r=R[cur],c=cost(r),S=300/Math.max(r.L,r.W*1.25),w=r.L*S,h=r.W*S,x0=(340-w)/2,y0=(260-h)/2,T=ty(r.t);let g='';
+ g+=`<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe0fb"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#cfe0fb"/></linearGradient><radialGradient id="lg"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffd56b" stop-opacity="0"/></radialGradient></defs>`;
+ if(r.gl)g+=`<rect x="${x0-6}" y="${y0-6}" width="${w+12}" height="${h+12}" rx="4" fill="none" stroke="#7fb3ff" stroke-width="5" opacity=".9" style="filter:drop-shadow(0 0 8px #7fb3ff)"/>`;
+ g+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="2" fill="${r.t==='gl'?'url(#gg)':T[3]}"/>`;
+ if(r.t==='star'){let s=7;const rn=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<Math.round(w*h/180);i++)g+=`<circle cx="${(x0+rn()*w).toFixed(1)}" cy="${(y0+rn()*h).toFixed(1)}" r="${(.5+rn()*1.2).toFixed(1)}" fill="#fff" opacity="${(.4+rn()*.6).toFixed(2)}"/>`}
+ if(r.co){const vert=r.W>r.L;g+=vert?`<rect x="${x0+w-8}" y="${y0}" width="8" height="${h}" fill="#1c2b4a" opacity=".35"/>`:`<rect x="${x0}" y="${y0}" width="${w}" height="8" fill="#1c2b4a" opacity=".35"/>`}
+ const n=r.lights;if(n){const cols=Math.max(1,Math.round(Math.sqrt(n*w/h))),rows=Math.ceil(n/cols);let k=0;for(let j=0;j<rows;j++){const inRow=Math.min(cols,n-k);for(let i=0;i<inRow;i++,k++){const cx=x0+w*(i+.5)/inRow,cy=y0+h*(j+.5)/rows;g+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="16" fill="url(#lg)"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="#fff8de" stroke="#e5c56d" stroke-width="1.5"/>`}}}
+ if(r.ch)g+=`<g transform="translate(${x0+w/2} ${y0+h/2})"><circle r="14" fill="none" stroke="#1c2b4a" stroke-width="2" opacity=".6"/><circle r="5" fill="#1c2b4a" opacity=".6"/></g>`;
+ for(let i=0;i<r.pipes;i++)g+=`<circle cx="${x0+14+i*14}" cy="${y0+h-14}" r="5" fill="#9aa7bc" stroke="#5f6b80" stroke-width="1.5"/>`;
+ g+=`<g fill="#b9c8e4" font-family="Onest,sans-serif" font-size="12" text-anchor="middle"><text x="${x0+w/2}" y="${y0-12}">${fx(r.L)} м</text><text transform="translate(${x0-12} ${y0+h/2}) rotate(-90)">${fx(r.W)} м</text></g>`;
+ $('#pv').innerHTML=`<svg viewBox="0 0 340 260" aria-hidden="true">${g}</svg>`;$('#pvT').textContent=(r.n||'Комната')+' · '+T[1].toLowerCase();$('#pvA').textContent=fx(c.a)+' м²'};
+const drawSum=()=>{let tb=0,te=0;const rows=R.map(r=>{const c=cost(r);tb+=c.base;te+=c.extra;return `<div class="ln"><span>${esc(r.n||'Комната')}, ${fx(c.a)} м², ${ty(r.t)[1].toLowerCase()}</span><span>${rub(c.base+c.extra)}</span></div>`}).join('');
+ const d=R.length>=3?(tb+te)*.1:0,tot=tb+te-d;
+ $('#sum').innerHTML=`${rows}${d?`<div class="ln dis"><span>Скидка за ${R.length} ${pl(R.length,['комнату','комнаты','комнат'])}</span><span>−${rub(d)}</span></div>`:`<div class="ln" style="color:var(--mut)"><span>Добавьте ещё ${3-R.length} ${pl(3-R.length,['комнату','комнаты','комнат'])}, и будет скидка 10%</span><span></span></div>`}<div class="tot"><span>Итого под ключ</span><b>${rub(tot)}</b></div><p class="note">В цену входят полотно, профиль, монтаж и уборка. Замерщик проверит углы и зафиксирует цену в договоре.</p><a class="btn navy" href="#zamer" id="toZ">Записаться на замер с этой ценой</a>`;
+ $('#oLi').textContent=R[cur].lights;$('#oPi').textContent=R[cur].pipes;$$('[data-o]').forEach(b=>{if(+b.dataset.d<0)b.disabled=R[cur][b.dataset.o]<=0});$('#oL').textContent=fx(R[cur].L)+' м';$('#oW').textContent=fx(R[cur].W)+' м';window.__tot=tot};
+const all=()=>{drawTabs();drawPlan();drawSum()};
+$('#rtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add){R.push({n:['Кухня','Детская','Коридор','Кабинет','Ванная'][R.length-2]||'Комната',L:3.5,W:3,t:'mat',lights:4,pipes:0,ch:false,co:false,gl:false});cur=R.length-1}else cur=+b.dataset.i;fillEd();all()});
+$('#rDel').addEventListener('click',()=>{if(R.length<2)return;R.splice(cur,1);cur=Math.max(0,cur-1);fillEd();all()});
+$('#rName').addEventListener('input',e=>{R[cur].n=e.target.value;all()});
+$('#rL').addEventListener('input',e=>{R[cur].L=+e.target.value;all()});$('#rW').addEventListener('input',e=>{R[cur].W=+e.target.value;all()});
+$('#types').addEventListener('change',e=>{R[cur].t=e.target.value;all()});
+$('#xCh').addEventListener('change',e=>{R[cur].ch=e.target.checked;all()});$('#xCo').addEventListener('change',e=>{R[cur].co=e.target.checked;all()});$('#xGl').addEventListener('change',e=>{R[cur].gl=e.target.checked;all()});
+$('#ed').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;R[cur][k]=Math.max(0,Math.min(k==='lights'?30:6,R[cur][k]+ +b.dataset.d));all()});
+fillEd();all();
+/* до и после: три объекта, картинки рисуются SVG */
+const scene=(after,k)=>{const wall=['#e4dccf','#dfe6ee','#e9e1d6'][k],floor=['#a77b53','#8b8f96','#c49a6c'][k];let s=`<rect width="800" height="500" fill="${wall}"/><path d="M0 0h800l-120 130H120z" fill="${after?['#ffffff','#e9f2ff','#0f1a33'][k]:'#d9d4c8'}"/><path d="M0 0l120 130v240L0 500zM800 0l-120 130v240l120 130z" fill="${wall}" opacity=".8" style="mix-blend-mode:multiply"/><path d="M0 500l120-130h560l120 130z" fill="${floor}"/>`;
+ if(!after){s+=`<path d="M80 30l60 20 30 40M420 20l-30 40 20 30 40 10M600 40l40 30" stroke="#9a9283" stroke-width="3" fill="none"/><ellipse cx="300" cy="60" rx="70" ry="22" fill="#c7b48f" opacity=".6"/><ellipse cx="520" cy="80" rx="40" ry="14" fill="#c7b48f" opacity=".5"/><path d="M400 0v70" stroke="#555" stroke-width="2"/><circle cx="400" cy="78" r="10" fill="#f4e7b5"/>`}
+ else{if(k===2){let q=3;const rn=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<70;i++){const x=rn()*800,y=rn()*120;if(y<130-x*0.0&&x>y*0.9&&x<800-y*0.9)s+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1+rn()*1.6).toFixed(1)}" fill="#fff" opacity="${(.5+rn()*.5).toFixed(2)}"/>`}}
+  else{s+=`<path d="M40 14h720" stroke="#fff" stroke-width="8" opacity=".8" stroke-linecap="round"/>`;[[200,50],[400,60],[600,50],[300,95],[500,95]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="26" fill="#ffd56b" opacity=".35"/><circle cx="${x}" cy="${y}" r="7" fill="#fff8de"/>`)}
+  if(k===1)s+=`<path d="M0 0h800l-120 130H120z" fill="none" stroke="#7fb3ff" stroke-width="6" opacity=".8"/>`}
+ s+=[`<rect x="200" y="300" width="300" height="90" rx="20" fill="#3b4a66"/><rect x="220" y="260" width="120" height="60" rx="16" fill="#5a6c8f"/><rect x="350" y="260" width="120" height="60" rx="16" fill="#5a6c8f"/>`,`<rect x="160" y="250" width="200" height="140" fill="#fff"/><rect x="170" y="230" width="180" height="24" fill="#c9d3e3"/><rect x="420" y="200" width="200" height="190" fill="#e3e8ef"/><rect x="440" y="160" width="40" height="40" fill="#7fb3ff"/>`,`<rect x="230" y="290" width="340" height="100" rx="14" fill="#f2efe8"/><rect x="230" y="270" width="340" height="40" rx="14" fill="#9cc2f5"/><rect x="250" y="250" width="90" height="40" rx="12" fill="#fff"/><rect x="460" y="250" width="90" height="40" rx="12" fill="#fff"/>`][k];
+ return s};
+const CS=[['Гостиная 24 м²','глянец, 10 светильников, 1 день','#e9f2ff'],['Кухня 11 м²','матовый, парящий профиль','#7fb3ff'],['Детская 14 м²','звёздное небо, 4 часа','#0f1a33']];
+let ck=0;$('#cases').innerHTML=CS.map((c,i)=>`<button type="button" aria-pressed="${!i}" data-k="${i}"><i style="background:${c[2]};box-shadow:inset 0 0 0 1px #d6dfec"></i><b>${c[0]}</b><small>${c[1]}</small></button>`).join('');
+const drawBA=()=>{$('#bf').innerHTML=scene(false,ck);$('#af').innerHTML=scene(true,ck)};
+$('#cases').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;ck=+b.dataset.k;$$('#cases button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBA()});
+$('#cmp input').addEventListener('input',e=>$('#cmp').style.setProperty('--x',e.target.value+'%'));
+drawBA();
+/* замер: 7 дней, окна по 3 часа, часть занята */
+const dn=['вс','пн','вт','ср','чт','пт','сб'],mn=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const WN=[['9:00–12:00','утро'],['12:00–15:00','день'],['15:00–18:00','после обеда'],['18:00–21:00','вечер, после работы']];
+const D=[];for(let i=1;i<=7;i++){const d=new Date();d.setDate(d.getDate()+i);D.push(d)}
+const busy=(d,w)=>((d.getDate()*7+w*13)%5)===0||(d.getDay()===0&&w>1);
+let sd=0,sw=-1;
+const drawDays=()=>{$('#days').innerHTML=D.map((d,i)=>`<button type="button" aria-pressed="${i===sd}" data-d="${i}"><small>${i===0?'завтра':dn[d.getDay()]}</small><b>${d.getDate()}</b><small>${(n=>n+' '+pl(n,['окно','окна','окон']))(WN.filter((w,k)=>!busy(d,k)).length)}</small></button>`).join('');
+ $('#wins').innerHTML=WN.map((w,k)=>`<button type="button" data-w="${k}" aria-pressed="${k===sw}"${busy(D[sd],k)?' disabled':''}>${w[0]}<small>${busy(D[sd],k)?'занято':w[1]}</small></button>`).join('');
+ $('#pick').innerHTML=sw<0?'Выберите время слева':`Олег приедет <b>${D[sd].getDate()} ${mn[D[sd].getMonth()]} (${dn[D[sd].getDay()]}), ${WN[sw][0]}</b> и позвонит за час`};
+$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;sd=+b.dataset.d;if(sw>=0&&busy(D[sd],sw))sw=-1;drawDays()});
+$('#wins').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b.disabled)return;sw=+b.dataset.w;drawDays()});
+sw=WN.findIndex((w,k)=>!busy(D[0],k));drawDays();
+$('#zf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit)return;if(!kit.check(e.target))return;kit.toast('Замер назначен',`${D[sd].getDate()} ${mn[D[sd].getMonth()]}, ${WN[sw][0]}. Цена из расчёта: ${rub(window.__tot)}`);e.target.reset();drawDays()});
+}
+</script>
+</body>
+</html>

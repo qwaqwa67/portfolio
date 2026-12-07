@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Алина Вспышкина, свадебный фотограф</title>
+<meta name="description" content="Свадебный фотограф Алина Вспышкина: галерея по жанрам с просмотром на весь экран, календарь свободных дат с ценой дня, бронь даты с расчётом пакета. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%2216%22 fill=%22%232a2522%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22none%22 stroke=%22%23e9d8c4%22 stroke-width=%222.5%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%222.5%22 fill=%22%23e9d8c4%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE тепло и спокойно, с лёгкой самоиронией фотографа; от первого лица Алины
+   IDEA плёнка и закат: тёмная рамка, тёплый свет, всё внимание на снимках
+   COLOUR эспрессо #2a2522, крем #e9d8c4, бумага #f7f2eb, золото заката #d39b5a, занято #b8aca0
+   TYPE Cormorant (заголовки) + Raleway (текст)
+   LAYOUT экран 1 со снимком; галерея по жанрам и лайтбокс; календарь дат; пакет и бронь */
+:root{--cs-accent:#2a2522;--cs-ring:rgba(211,155,90,.35);--cs-border:1px solid #e2d6c8;--cs-radius:4px;--cs-icbg:#f1e7da;--cs-hl:#f7f2eb;--cs-shadow:0 20px 40px -16px rgba(42,37,34,.35),0 0 0 1px rgba(42,37,34,.08);color-scheme:light;
+  --esp:#2a2522;--esp-2:#3a332f;--cream:#e9d8c4;--paper:#f7f2eb;--gold:#d39b5a;--gold-d:#b57d3e;--ink:#241f1c;--mut:#7a6f66;--line:#e2d6c8;--busy:#b8aca0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Raleway,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,60px)}
+h3{font-size:26px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,100px) max(5vw,16px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,40px)}
+.sh p{color:var(--mut);max-width:30em}
+.demo{background:#171412;color:#c9b8a4;font-size:13px;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:0;border-radius:2px;background:var(--esp);color:var(--cream);font:600 13px/1 Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
+.btn:hover{background:var(--gold-d);color:#fff}
+.btn.gold{background:var(--gold);color:var(--esp)}
+.btn.gold:hover{background:#e0ad70}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn.line:hover{background:rgba(255,255,255,.08)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* навигация */
+nav{position:sticky;top:0;z-index:30;background:rgba(42,37,34,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--cream)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max(5vw,16px);max-width:1340px}
+.logo{font:500 24px/1 Cormorant,serif;text-decoration:none;letter-spacing:.01em}
+.logo i{font-style:italic;color:var(--gold)}
+.links{display:flex;gap:28px;margin-left:auto}
+.links a{text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c9b8a4;transition:color .2s}
+.links a:hover{color:#fff}
+.nb{min-height:40px;padding:0 16px;font-size:12px}
+/* первый экран */
+.hero{background:var(--esp);color:var(--cream);padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(48px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,96px);line-height:.95}
+.hero h1 i{color:var(--gold)}
+.hero .lead{margin-top:24px;font-size:18px;color:#c9b8a4;max-width:26em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.near{margin-top:34px;display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid rgba(233,216,196,.18);font-size:14px;color:#c9b8a4}
+.near b{color:#fff;font-weight:600}
+.near i{width:10px;height:10px;border-radius:50%;background:#7fbf8a;flex:none;box-shadow:0 0 0 4px rgba(127,191,138,.2)}
+.film{position:relative;padding:14px 14px 40px;background:#171412;transform:rotate(1.5deg);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.film svg{width:100%;height:auto}
+.film span{position:absolute;bottom:12px;left:16px;right:16px;display:flex;justify-content:space-between;font:500 12px Raleway,sans-serif;letter-spacing:.12em;color:#d39b5a;text-transform:uppercase}
+/* галерея */
+.gtabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:24px}
+.gtabs button{border:0;background:transparent;padding:10px 16px;font:600 12px Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);cursor:pointer;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.gtabs button:hover{color:var(--ink)}
+.gtabs button[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
+.gtabs button small{font-weight:500;color:var(--gold-d);letter-spacing:0;margin-left:4px}
+.gal{columns:3 260px;column-gap:14px}
+.ph{break-inside:avoid;margin:0 0 14px;position:relative;cursor:zoom-in;overflow:hidden;background:var(--esp);display:block;width:100%;border:0;padding:0}
+.ph svg{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
+.ph:hover svg{transform:scale(1.04);filter:brightness(1.05)}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(23,20,18,.75));color:#fff;font:italic 500 20px Cormorant,serif;text-align:left;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.ph:hover span,.ph:focus-visible span{opacity:1;transform:none}
+/* лайтбокс */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(14,12,11,.97);display:grid;grid-template-rows:auto 1fr auto;opacity:0;pointer-events:none;transition:opacity .25s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb .top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#c9b8a4;font-size:13px;letter-spacing:.1em}
+.lb .stage{display:grid;place-items:center;padding:0 64px;min-height:0}
+.lb .stage svg{max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.lb .cap{padding:14px 18px 20px;text-align:center;color:var(--cream);font:italic 500 22px Cormorant,serif}
+.lb button{border:0;background:rgba(255,255,255,.08);color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.lb button:hover{background:rgba(255,255,255,.18)}
+.lb .pv,.lb .nx{position:absolute;top:50%;margin-top:-24px}
+.lb .pv{left:12px}.lb .nx{right:12px}
+/* календарь */
+.cal{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.cc{background:#fff;padding:clamp(18px,2.6vw,30px);box-shadow:0 0 0 1px var(--line)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.mh h3{font-size:30px;text-transform:capitalize}
+.mh button{width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.mh button:disabled{opacity:.3;cursor:default}
+.wd,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd span{text-align:center;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding-bottom:6px}
+.days button{aspect-ratio:1;border:0;background:var(--paper);font:500 16px Raleway,sans-serif;color:var(--ink);cursor:pointer;display:grid;place-items:center;align-content:center;gap:0;line-height:1.1;position:relative;transition:background .2s,color .2s}
+.days button small{font-size:10px;color:var(--gold-d);font-weight:600}
+.days button:hover:not(:disabled){background:var(--cream)}
+.days button.busy{background:transparent;color:var(--busy);text-decoration:line-through;cursor:default}
+.days button.hold{background:repeating-linear-gradient(135deg,#f3ebe1 0 6px,#fbf7f2 6px 12px);color:var(--mut)}
+.days button.hold small{color:var(--mut)}
+.days button.past{background:transparent;color:#d6ccc1;cursor:default}
+.days button.sel{background:var(--esp);color:var(--cream)}
+.days button.sel small{color:var(--gold)}
+.days i{visibility:hidden}
+.leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--mut)}
+.leg span{display:flex;align-items:center;gap:6px}
+.leg b{width:14px;height:14px;display:inline-block}
+.bk{position:sticky;top:84px;background:var(--esp);color:var(--cream);padding:clamp(20px,2.6vw,30px);display:grid;gap:16px}
+.bk h3{font-size:30px}
+.bk .dt{font-size:14px;color:#c9b8a4;margin-top:8px}
+.bk .dt b{color:#fff;font-weight:600}
+.pk{display:grid;gap:8px}
+.pk label{position:relative;cursor:pointer}
+.pk input{position:absolute;opacity:0}
+.pk span{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px;border:1px solid rgba(233,216,196,.2);transition:border-color .2s,background .2s}
+.pk span b{font-weight:600;color:#fff}
+.pk span em{font-style:normal;color:var(--gold);font-weight:600;grid-row:1/3;grid-column:2;align-self:center}
+.pk span small{color:#c9b8a4;font-size:13px}
+.pk input:checked+span{border-color:var(--gold);background:rgba(211,155,90,.1)}
+.pk input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.ex{display:grid;gap:6px}
+.ex label{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;cursor:pointer;padding:6px 0;border-bottom:1px dashed rgba(233,216,196,.18)}
+.ex label span{display:flex;gap:10px;align-items:center}
+.ex input{width:18px;height:18px;accent-color:var(--gold)}
+.ex em{font-style:normal;color:#c9b8a4;font-size:14px;white-space:nowrap}
+.tot{display:grid;gap:4px;padding-top:12px;border-top:1px solid rgba(233,216,196,.25)}
+.tot div{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c9b8a4}
+.tot .big{font:500 38px/1.1 Cormorant,serif;color:#fff}
+.tot .big span{font:600 12px Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#c9b8a4;align-self:center}
+.wknd{font-size:13px;color:var(--gold)}
+/* форма брони */
+.fm{padding:30px 26px 26px;display:grid;gap:14px}
+.fm h3{font-size:30px;padding-right:40px}
+.fm .sm{background:var(--paper);padding:12px 14px;font-size:14px;display:grid;gap:4px}
+.fm .sm div{display:flex;justify-content:space-between;gap:10px}
+.fm form{display:grid;gap:10px}
+.fm input{height:50px;border:1px solid var(--line);padding:0 14px;font:16px Raleway,sans-serif;width:100%;border-radius:2px}
+.fm input:focus{outline:0;border-color:var(--gold-d)}
+body .kit-modal>div{border-radius:2px}
+/* отзывы */
+.quote{max-width:860px;margin:0 auto;text-align:center;display:grid;gap:18px;justify-items:center}
+.quote p{font:italic 500 clamp(24px,3vw,36px)/1.3 Cormorant,serif}
+.quote span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+footer{background:#171412;color:#a8998b;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:960px){.links{display:none}.hero .wrap,.cal{grid-template-columns:minmax(0,1fr)}.film{max-width:560px;margin:0 auto;width:100%}.bk{position:static}}
+@media(max-width:600px){.nb{display:none}.cta{flex-direction:column}.gal{columns:2;column-gap:8px}.ph{margin-bottom:8px}.lb .stage{padding:0 8px}.lb .pv,.lb .nx{top:auto;bottom:14px;margin:0}.lb .cap{padding-bottom:76px}.days button{font-size:14px}.days button small{font-size:9px}.mh h3{font-size:24px}.gtabs button{padding:10px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Алина Вспышкина придумана, а моргнувший на общем фото дядя есть на каждой свадьбе. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Алина <i>Вспышкина</i></a>
+  <div class="links"><a href="#raboty">Работы</a><a href="#daty">Свободные даты</a><a href="#otzyv">Отзывы</a></div>
+  <a class="btn gold nb" href="#daty">Проверить дату</a>
+</div></nav>
+<main>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Снимаю свадьбы так, чтобы <i>хотелось</i> пересматривать</h1>
+    <p class="lead">Без постановочных пирамид и «а теперь все скажем сыр». Живые эмоции, тёплый свет и готовые фото через 3 недели.</p>
+    <div class="cta"><a class="btn gold" href="#daty">Свободна ли ваша дата?</a><a class="btn line" href="#raboty">Смотреть работы</a></div>
+    <p class="near"><i></i><span id="near">Ближайшая свободная суббота: …</span></p>
+  </div>
+  <div class="film" id="heroPh"><span><b>Кадр 24</b><b>Нарочь, август</b></span></div>
+</div></header>
+
+<section class="band" id="raboty"><div class="wrap">
+  <div class="sh"><h2>Работы</h2><p>Нажмите на снимок, чтобы открыть на весь экран. Листать можно стрелками или свайпом.</p></div>
+  <div class="gtabs" id="gtabs"></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="daty" style="background:#efe6da"><div class="wrap">
+  <div class="sh"><h2>Свободные даты</h2><p>В месяц беру не больше 6 свадеб, чтобы на каждую хватало сил и времени на обработку.</p></div>
+  <div class="cal">
+    <div class="cc">
+      <div class="mh"><button type="button" id="mPrev" aria-label="Предыдущий месяц"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><h3 id="mT"></h3><button type="button" id="mNext" aria-label="Следующий месяц"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      <div class="wd"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+      <div class="days" id="days"></div>
+      <div class="leg"><span><b style="background:var(--paper)"></b>свободно</span><span><b style="background:repeating-linear-gradient(135deg,#f3ebe1 0 3px,#fbf7f2 3px 6px)"></b>предварительная бронь</span><span><b style="background:#fff;box-shadow:inset 0 0 0 1px var(--busy)"></b>занято</span></div>
+    </div>
+    <aside class="bk" aria-live="polite">
+      <div><h3>Бронь даты</h3><p class="dt" id="dt">Выберите свободный день в календаре</p></div>
+      <div class="pk" id="pk"></div>
+      <div class="ex" id="ex"></div>
+      <div class="tot" id="tot"></div>
+      <button class="btn gold" type="button" id="go" disabled>Забронировать дату</button>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="otzyv"><div class="quote">
+  <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="none" stroke="#d39b5a"/><circle cx="24" cy="24" r="9" fill="none" stroke="#d39b5a" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="#d39b5a"/></svg>
+  <p>«Мы боялись фотографа больше, чем регистрации. Через десять минут забыли, что Алина вообще рядом, а потом плакали над фотографиями всей семьёй».</p>
+  <span>Катя и Денис, свадьба в Несвиже</span>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Алина Вспышкина. Минск, выезд по всей Беларуси.</span><a href="tel:+375291234455">+375 29 123-44-55</a></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+  <div class="top"><span id="lbN"></span><button type="button" id="lbX" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="stage" id="lbS"></div>
+  <p class="cap" id="lbC"></p>
+  <button class="pv" type="button" id="lbP" aria-label="Предыдущее фото"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="nx" type="button" id="lbN2" aria-label="Следующее фото"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' р.';
+const rng=a=>()=>{a=a+0x6d2b79f5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* «фотографии» рисуются SVG: небо, солнце, холмы или вода, силуэты людей, боке */
+const SKY={gold:['#f6c98a','#e7905a','#8a4b3a'],blush:['#f4d6cf','#d9a3a0','#6c5160'],blue:['#cfe0e8','#8fb0c0','#3d5566'],night:['#3a2f4a','#1d1a2a','#0c0b12'],forest:['#e9e2c8','#9fae84','#3b4a33'],sea:['#fbe3c4','#f0a77a','#4a6a80']};
+const person=(x,y,h,c,dress)=>{const f=v=>v.toFixed(1);let g=`<g fill="${c}"><circle cx="${f(x)}" cy="${f(y-h*.88)}" r="${f(h*.07)}"/>`;
+ if(dress)g+=`<path d="M${f(x-h*.055)} ${f(y-h*.79)}Q${f(x)} ${f(y-h*.82)} ${f(x+h*.055)} ${f(y-h*.79)}L${f(x+h*.035)} ${f(y-h*.55)}Q${f(x+h*.17)} ${f(y-h*.2)} ${f(x+h*.25)} ${f(y)}H${f(x-h*.25)}Q${f(x-h*.17)} ${f(y-h*.2)} ${f(x-h*.035)} ${f(y-h*.55)}z"/><path d="M${f(x+h*.02)} ${f(y-h*.93)}Q${f(x+h*.2)} ${f(y-h*.6)} ${f(x+h*.14)} ${f(y-h*.25)}L${f(x+h*.05)} ${f(y-h*.6)}z" opacity=".45"/>`;
+ else g+=`<path d="M${f(x-h*.1)} ${f(y-h*.77)}Q${f(x)} ${f(y-h*.83)} ${f(x+h*.1)} ${f(y-h*.77)}L${f(x+h*.085)} ${f(y-h*.42)}H${f(x+h*.06)}L${f(x+h*.055)} ${f(y)}H${f(x+h*.008)}L${f(x)} ${f(y-h*.36)}L${f(x-h*.008)} ${f(y)}H${f(x-h*.055)}L${f(x-h*.06)} ${f(y-h*.42)}H${f(x-h*.085)}z"/>`;
+ return g+'</g>'};
+const photo=(seed,kind,w,h,cap)=>{const r=rng(seed),sk=SKY[kind],id='p'+seed;let s=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset=".6" stop-color="${sk[1]}"/><stop offset="1" stop-color="${sk[2]}"/></linearGradient><radialGradient id="${id}s"><stop offset="0" stop-color="#fff6e0"/><stop offset=".4" stop-color="#ffe2b0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/>`;
+ const hz=h*(.55+r()*.15),sx=w*(.2+r()*.6);
+ if(kind!=='night')s+=`<circle cx="${sx}" cy="${hz-h*.06}" r="${w*.32}" fill="url(#${id}s)"/><circle cx="${sx}" cy="${hz-h*.06}" r="${w*.05}" fill="#fff4dc" opacity=".9"/>`;
+ else for(let i=0;i<40;i++)s+=`<circle cx="${(r()*w).toFixed(0)}" cy="${(r()*hz).toFixed(0)}" r="${(.6+r()*1.4).toFixed(1)}" fill="#fff" opacity="${(.3+r()*.7).toFixed(2)}"/>`;
+ if(kind==='sea')s+=`<rect y="${hz}" width="${w}" height="${h-hz}" fill="${sk[2]}" opacity=".85"/><path d="M${sx-w*.2} ${hz+8}h${w*.4}M${sx-w*.12} ${hz+20}h${w*.24}M${sx-w*.06} ${hz+34}h${w*.12}" stroke="#ffe9c8" stroke-width="3" opacity=".7"/>`;
+ else{s+=`<path d="M0 ${hz}Q${w*.25} ${hz-h*.08} ${w*.5} ${hz}T${w} ${hz-h*.03}V${h}H0z" fill="${sk[2]}" opacity=".55"/><path d="M0 ${hz+h*.08}Q${w*.4} ${hz-h*.02} ${w} ${hz+h*.1}V${h}H0z" fill="${sk[2]}"/>`}
+ if(kind==='forest')for(let i=0;i<9;i++){const tx=r()*w,th=h*(.15+r()*.2);s+=`<path d="M${tx} ${hz+h*.06-th}l${th*.22} ${th}h-${th*.44}z" fill="#2c3826" opacity=".9"/>`}
+ for(let i=0;i<14;i++)s+=`<circle cx="${(r()*w).toFixed(0)}" cy="${(r()*h*.7).toFixed(0)}" r="${(4+r()*18).toFixed(0)}" fill="#fff" opacity="${(.04+r()*.1).toFixed(2)}"/>`;
+ const ppl=cap[1],py=hz+h*(kind==='sea'?.12:.1),ps=h*(.3+r()*.12),dark='#1e1714';
+ if(ppl==='couple'){const cx=w*(.3+r()*.4);s+=person(cx-ps*.11,py,ps,dark,1)+person(cx+ps*.1,py,ps*1.08,dark,0)}
+ else if(ppl==='family'){const cx=w*(.3+r()*.4);s+=person(cx-ps*.24,py,ps,dark,1)+person(cx+ps*.24,py,ps*1.06,dark,0)+person(cx,py,ps*.55,dark,0)}
+ else if(ppl==='solo'){const cx=w*(.35+r()*.3);s+=person(cx,py,ps*1.1,dark,1)}
+ else if(ppl==='rings'){s+=`<g fill="none" stroke="#f3d79c" stroke-width="${w*.018}"><circle cx="${w*.45}" cy="${h*.55}" r="${w*.12}"/><circle cx="${w*.58}" cy="${h*.55}" r="${w*.12}"/></g><circle cx="${w*.45}" cy="${h*.43}" r="${w*.025}" fill="#fff"/>`}
+ s+=`<rect width="${w}" height="${h}" fill="#d39b5a" opacity=".06"/>`;
+ return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${cap[0]}">${s}</svg>`};
+/* снимки: жанр, подпись, тип людей, небо, размеры */
+const P=[['wed','Первый танец на закате','couple','gold',400,520],['love','Нарочь, шесть утра','couple','sea',400,300],['wed','Кольца, которые чуть не забыли','rings','blush',400,400],['fam','Семья Ковалёвых, поле за домом','family','forest',400,500],['wed','Несвиж, после дождя','couple','blue',400,560],['love','Звёзды над Браславом','couple','night',400,300],['port','Невеста ждёт','solo','blush',400,540],['fam','Воскресенье в саду','family','gold',400,320],['wed','Выход из ЗАГСа','couple','blush',400,320],['love','Весна в Ботаническом','couple','forest',400,520],['port','Лето, 19:42','solo','gold',400,420],['wed','Последний танец','couple','night',400,480]];
+const GN={all:'Все',wed:'Свадьбы',love:'Love story',fam:'Семейные',port:'Портреты'};
+let gk='all',list=[];
+$('#gtabs').innerHTML=Object.entries(GN).map(([k,v],i)=>`<button type="button" aria-pressed="${!i}" data-k="${k}">${v}<small>${k==='all'?P.length:P.filter(p=>p[0]===k).length}</small></button>`).join('');
+const drawGal=()=>{list=P.map((p,i)=>[p,i]).filter(([p])=>gk==='all'||p[0]===gk);$('#gal').innerHTML=list.map(([p,i],k)=>`<button class="ph" type="button" data-k="${k}">${photo(i+11,p[3],p[4],p[5],[p[1],p[2]])}<span>${p[1]}</span></button>`).join('')};
+$('#gtabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;gk=b.dataset.k;$$('#gtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGal()});
+drawGal();
+$('#heroPh').insertAdjacentHTML('afterbegin',photo(5,'gold',600,440,['Пара на закате у озера','couple']));
+/* лайтбокс */
+let li=0,lastF=null;const lb=$('#lb');
+const showLb=()=>{const [p,i]=list[li];$('#lbS').innerHTML=photo(i+11,p[3],p[4]*2,p[5]*2,[p[1],p[2]]);$('#lbC').textContent=p[1];$('#lbN').textContent=`${li+1} / ${list.length}`};
+const openLb=k=>{li=k;lastF=document.activeElement;showLb();lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#lbX').focus()};
+const closeLb=()=>{lb.classList.remove('on');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';lastF&&lastF.focus()};
+const step=d=>{li=(li+d+list.length)%list.length;showLb()};
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('.ph');if(b)openLb(+b.dataset.k)});
+$('#lbX').onclick=closeLb;$('#lbP').onclick=()=>step(-1);$('#lbN2').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbS')closeLb()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);if(e.key==='Tab'){const f=[$('#lbX'),$('#lbP'),$('#lbN2')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1);tx=null});
+/* календарь: занятость считается от даты, летом субботы почти все заняты; брони сохраняются */
+const MN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],DN=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const LS='vspyshkina-booked';let mine=[];try{mine=JSON.parse(localStorage.getItem(LS))||[]}catch(e){}
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const today=new Date();today.setHours(0,0,0,0);
+const status=d=>{if(d<=today)return 'past';if(mine.includes(key(d)))return 'busy';const wd=d.getDay(),m=d.getMonth(),h=(d.getDate()*31+m*17+d.getFullYear())%100,summer=m>=4&&m<=8;
+ if(wd===6)return h<(summer?78:35)?'busy':h<(summer?90:48)?'hold':'free';if(wd===5)return h<(summer?45:15)?'busy':h<(summer?55:22)?'hold':'free';if(wd===0)return h<(summer?30:10)?'busy':'free';return h<6?'busy':'free'};
+const dayPrice=d=>{const wd=d.getDay(),m=d.getMonth(),summer=m>=4&&m<=8;return (wd===6||wd===5?1:.8)*(summer?1.15:1)};
+let vm=new Date(today.getFullYear(),today.getMonth(),1),sel=null;
+const maxM=new Date(today.getFullYear(),today.getMonth()+12,1);
+const drawCal=()=>{$('#mT').textContent=MN[vm.getMonth()]+' '+vm.getFullYear();const first=(vm.getDay()+6)%7,n=new Date(vm.getFullYear(),vm.getMonth()+1,0).getDate();let s='';for(let i=0;i<first;i++)s+='<i></i>';
+ for(let d=1;d<=n;d++){const dt=new Date(vm.getFullYear(),vm.getMonth(),d),st=status(dt),isSel=sel&&key(sel)===key(dt);s+=`<button type="button" class="${st}${isSel?' sel':''}" data-d="${d}"${st==='busy'||st==='past'?' disabled':''} aria-label="${d} ${MG[dt.getMonth()]}, ${st==='busy'?'занято':st==='hold'?'предварительная бронь':st==='past'?'прошло':'свободно'}">${d}${st==='free'&&(dt.getDay()===6||dt.getDay()===5)?'<small>сб/пт</small>':st==='hold'?'<small>ждёт</small>':''}</button>`}
+ $('#days').innerHTML=s.replace(/<small>сб\/пт<\/small>/g,'<small>●</small>');$('#mPrev').disabled=vm<=new Date(today.getFullYear(),today.getMonth(),1);$('#mNext').disabled=vm>=maxM};
+$('#mPrev').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);drawCal()};$('#mNext').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);drawCal()};
+$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;sel=new Date(vm.getFullYear(),vm.getMonth(),+b.dataset.d);drawCal();drawBk()});
+/* пакеты и опции */
+const PK=[['short','Регистрация и прогулка','4 часа, 250+ фото',620],['half','Полдня','6 часов, сборы и банкет до торта, 400+ фото',890],['full','Весь день','10 часов, от сборов до последнего танца, 700+ фото',1290]];
+const EX=[['sec','Второй фотограф',260],['book','Фотокнига 30×30, 40 страниц',240],['teaser','Тизер 60 секунд из снимков',90],['fast','30 лучших фото через 3 дня',70]];
+$('#pk').innerHTML=PK.map((p,i)=>`<label><input type="radio" name="pk" value="${p[0]}"${i===1?' checked':''}><span><b>${p[1]}</b><em id="pk-${p[0]}"></em><small>${p[2]}</small></span></label>`).join('');
+$('#ex').innerHTML=EX.map(x=>`<label><span><input type="checkbox" value="${x[0]}">${x[1]}</span><em>+${x[2]} р.</em></label>`).join('');
+let total=0;
+const drawBk=()=>{const k=sel?dayPrice(sel):1,pk=PK.find(p=>p[0]===$('[name=pk]:checked').value),ex=EX.filter(x=>$(`#ex [value=${x[0]}]`).checked);
+ PK.forEach(p=>$('#pk-'+p[0]).textContent=rub(p[3]*k));
+ total=pk[3]*k+ex.reduce((s,x)=>s+x[2],0);const dep=Math.round(total*.3/10)*10;
+ if(sel){const st=status(sel),wd=sel.getDay();$('#dt').innerHTML=`<b>${sel.getDate()} ${MG[sel.getMonth()]}, ${DN[wd]}</b>${st==='hold'?'<br>На эту дату есть предварительная бронь. Если пара не подтвердит её за 3 дня, дата ваша, и я сразу напишу.':''}`}
+ $('#tot').innerHTML=`<div><span>${pk[1]}${ex.length?' + '+ex.length+' '+pl(ex.length,['опция','опции','опций']):''}</span><span></span></div><div class="big"><span>Итого</span>${rub(total)}</div><div><span>Предоплата, чтобы закрепить дату</span><span>${rub(dep)}</span></div>${sel?`<p class="wknd">${k<1?'Будний день: скидка 20%':k>1.1?'Летняя пятница или суббота: +15% к пакету':'Цена выходного дня'}</p>`:''}`;
+ const go=$('#go');go.disabled=!sel;go.textContent=sel&&status(sel)==='hold'?'Встать в очередь на дату':'Забронировать дату'};
+$('#pk').addEventListener('change',drawBk);$('#ex').addEventListener('change',drawBk);
+$('#go').addEventListener('click',()=>{if(!sel||!window.kit)return;const hold=status(sel)==='hold',pk=PK.find(p=>p[0]===$('[name=pk]:checked').value),dep=Math.round(total*.3/10)*10;
+ const m=kit.modal(`<div class="fm"><h3>${hold?'Очередь на':'Бронь'} ${sel.getDate()} ${MG[sel.getMonth()]}</h3><div class="sm"><div><span>${pk[1]}</span><span>${rub(total)}</span></div><div><span>Предоплата</span><span>${rub(dep)}</span></div></div><form novalidate><input type="text" placeholder="Ваши имена, например «Аня и Миша»" required data-err="Как вас зовут?" aria-label="Имена"><input type="tel" placeholder="Телефон" required data-err="Позвоню, чтобы познакомиться" aria-label="Телефон"><input type="text" placeholder="Где будет свадьба" aria-label="Место свадьбы"><button class="btn" type="submit">${hold?'Встать в очередь':'Забронировать'}</button></form></div>`);
+ kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;const d=sel;if(!hold){mine.push(key(d));try{localStorage.setItem(LS,JSON.stringify(mine))}catch(er){}}sel=null;drawCal();drawBk();m.close();$('#dt').textContent='Выберите свободный день в календаре';
+  kit.toast(hold?'Вы в очереди на дату':'Дата за вами',hold?'Напишу, как только дата освободится':`${d.getDate()} ${MG[d.getMonth()]} отмечено в календаре. Договор пришлю в Viber`);nearest()})});
+/* ближайшая свободная суббота для первого экрана */
+const nearest=()=>{const d=new Date(today);for(let i=1;i<400;i++){d.setDate(d.getDate()+1);if(d.getDay()===6&&status(d)==='free'){$('#near').innerHTML=`Ближайшая свободная суббота: <b>${d.getDate()} ${MG[d.getMonth()]}</b>`;return}}};
+nearest();drawCal();drawBk();
+}
+</script>
+</body>
+</html>
