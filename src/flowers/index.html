@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Цветочная «Стебелёк»</title>
+<meta name="description" content="Цветочная «Стебелёк»: букеты с доставкой к точному времени, конструктор букета, открытка с вашим текстом, корзина и оформление заказа. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%2216%22 fill=%22%232f4a32%22/%3E%3Ccircle cx=%2216%22 cy=%2213%22 r=%226%22 fill=%22%23f08aa6%22/%3E%3Cpath d=%22M16 19v8%22 stroke=%22%23a9d18e%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE тепло и по делу, как флорист, который помнит ваш повод
+   IDEA бумажный пакет с букетом: кремовая бумага, тёмная зелень стеблей, розовые акценты
+   COLOUR зелень #2f4a32, #1f3322, роза #f08aa6, малина #d94b74, крем #fbf7f1, песок #efe6d8
+   TYPE Playfair Display (заголовки, цены) + Nunito (текст)
+   LAYOUT экран 1: заголовок и таймер доставки слева, букет справа; каталог; конструктор на всю ширину */
+:root{--cs-accent:#2f4a32;--cs-ring:rgba(240,138,166,.35);--cs-border:1px solid #e3d8c6;--cs-radius:14px;--cs-icbg:#fbe6ec;--cs-hl:#fdf2f5;--cs-shadow:0 22px 44px -16px rgba(31,51,34,.35),0 0 0 1px rgba(47,74,50,.1);color-scheme:light;
+  --gr:#2f4a32;--gr-2:#1f3322;--rose:#f08aa6;--rasp:#d94b74;--cream:#fbf7f1;--sand:#efe6d8;--ink:#1f2a20;--mut:#6d7468;--line:#e6dccb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:21px}
+p{margin:0}
+.wrap{max-width:1220px;margin:0 auto}
+.band{padding:clamp(56px,7vw,100px) max(5vw,16px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,40px)}
+.sh p{color:var(--mut);max-width:30em}
+.demo{background:var(--gr-2);color:#d7e8cf;font-size:13px;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--gr);color:#fff;font:700 15px/1 Nunito,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{background:var(--gr-2);box-shadow:0 12px 24px -12px rgba(31,51,34,.6)}
+.btn:active{transform:scale(.98)}
+.btn.rose{background:var(--rasp)}
+.btn.rose:hover{background:#bf3961}
+.btn.ghost{background:transparent;color:var(--gr);box-shadow:inset 0 0 0 1.5px var(--gr)}
+.btn.ghost:hover{background:var(--gr);color:#fff}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+/* навигация */
+nav{position:sticky;top:0;z-index:30;background:rgba(251,247,241,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max(5vw,16px);max-width:1320px}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px/1 "Playfair Display",serif;text-decoration:none;color:var(--gr)}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mut);transition:color .2s}
+.links a:hover{color:var(--rasp)}
+.cartb{position:relative;display:inline-flex;align-items:center;gap:8px;border:0;background:var(--gr);color:#fff;border-radius:999px;height:44px;padding:0 16px 0 14px;font:700 14px Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+.cartb b{min-width:22px;height:22px;border-radius:99px;background:var(--rose);color:var(--gr-2);display:grid;place-items:center;font-size:12px;padding:0 6px}
+.cartb.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.12)}}
+/* первый экран */
+.hero{padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(40px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,5.8vw,76px)}
+.hero h1 span{color:var(--rasp)}
+.hero .lead{margin-top:20px;font-size:18px;color:var(--mut);max-width:31em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.timer{margin-top:28px;display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);max-width:470px}
+.timer .clock{font:700 28px/1 "Playfair Display",serif;color:var(--rasp);font-variant-numeric:tabular-nums}
+.timer span{font-size:14px;color:var(--mut)}
+.timer b{color:var(--ink)}
+.usp{display:flex;gap:10px 26px;flex-wrap:wrap;list-style:none;padding:0;margin:26px 0 0;font-size:14px;font-weight:600}
+.usp li{display:flex;align-items:center;gap:8px}
+.usp li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.hero-b{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff,var(--sand) 70%)}
+.hero-b svg{position:absolute;inset:6%}
+.tag{position:absolute;right:2%;bottom:14%;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 16px 30px -18px rgba(31,51,34,.5);font-size:13px;color:var(--mut)}
+.tag b{display:block;font:700 22px "Playfair Display",serif;color:var(--ink)}
+/* каталог */
+.cat-f{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:600 14px Nunito,sans-serif;padding:10px 16px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.chips button:hover{box-shadow:inset 0 0 0 1px var(--gr)}
+.chips button[aria-pressed=true]{background:var(--gr);color:#fff;box-shadow:none}
+.sort{width:240px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 24px 40px -26px rgba(31,51,34,.5)}
+.card[hidden]{display:none}
+.card .pic{position:relative;aspect-ratio:1;background:var(--sand);display:grid;place-items:center}
+.card .pic svg{width:86%;height:86%}
+.card .badge{position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;background:#fff;border-radius:99px;padding:4px 10px}
+.card .badge.hit{background:var(--rasp);color:#fff}
+.card .cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:19px}
+.card p{font-size:13px;color:var(--mut)}
+.sizes{display:flex;gap:4px;background:var(--cream);border-radius:12px;padding:4px;margin-top:auto}
+.sizes button{flex:1;border:0;background:transparent;border-radius:9px;padding:7px 0;font:700 13px Nunito,sans-serif;color:var(--mut);cursor:pointer}
+.sizes button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.buy b{font:700 22px "Playfair Display",serif}
+.buy .btn{min-height:42px;padding:0 16px;font-size:14px}
+/* конструктор */
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.stage{position:sticky;top:96px;background:#fff;border-radius:28px;box-shadow:0 0 0 1px var(--line);padding:24px;display:grid;gap:16px}
+.stage .pv{aspect-ratio:1;border-radius:22px;background:radial-gradient(circle at 50% 35%,#fff,var(--sand));display:grid;place-items:center}
+.stage .pv svg{width:88%;height:88%}
+.stage .info{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.stage .info small{display:block;color:var(--mut);font-size:13px}
+.stage .info b{font:700 34px/1 "Playfair Display",serif}
+.stage .warn{font-size:13px;color:var(--rasp);min-height:20px}
+.steps{display:grid;gap:14px}
+.blk{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:clamp(18px,2.4vw,26px);display:grid;gap:14px}
+.blk h3{display:flex;align-items:center;gap:10px;font-size:20px}
+.blk h3 i{font:700 13px Nunito,sans-serif;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--sand);display:grid;place-items:center}
+.fl{display:grid;gap:8px}
+.fl div{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px 8px 8px;border-radius:14px;background:var(--cream)}
+.fl svg{width:40px;height:40px}
+.fl b{display:block;font-size:15px}
+.fl small{color:var(--mut);font-size:13px}
+.stp{display:flex;align-items:center;gap:4px;background:#fff;border-radius:99px;padding:3px;box-shadow:0 0 0 1px var(--line)}
+.stp button{width:34px;height:34px;border:0;border-radius:50%;background:transparent;font:700 18px Nunito,sans-serif;color:var(--gr);cursor:pointer}
+.stp button:hover{background:var(--sand)}
+.stp button:disabled{opacity:.3;cursor:default;background:transparent}
+.stp output{min-width:24px;text-align:center;font-weight:700}
+.wraps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wraps label{position:relative;cursor:pointer}
+.wraps input,.slots input{position:absolute;opacity:0;width:1px;height:1px}
+.wraps span{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600;text-align:center;transition:box-shadow .2s,background .2s}
+.wraps span i{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.wraps span small{color:var(--mut);font-weight:400}
+.wraps input:checked+span{box-shadow:inset 0 0 0 2px var(--gr);background:var(--cream)}
+.wraps input:focus-visible+span,.slots input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+.card-row{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}
+textarea,input[type=text],input[type=tel]{width:100%;border-radius:14px;border:1px solid var(--line);background:#fff;padding:12px 14px;font:16px Nunito,sans-serif;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input[type=text],input[type=tel]{height:50px}
+textarea:focus,input:focus{outline:0;border-color:var(--gr);box-shadow:0 0 0 4px rgba(240,138,166,.25)}
+input[aria-invalid=true]{border-color:var(--rasp)}
+.cnt{font-size:12px;color:var(--mut);text-align:right;margin-top:4px}
+.pcard{aspect-ratio:3/2;border-radius:10px;background:#fff;box-shadow:0 10px 24px -14px rgba(31,51,34,.6),0 0 0 1px var(--line);padding:14px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-3deg);font:500 14px/1.35 "Playfair Display",serif;color:var(--gr-2);overflow:hidden;overflow-wrap:anywhere}
+.pcard::before{content:"";display:block;height:4px;width:40px;border-radius:2px;background:var(--rose)}
+.pcard em{font-style:normal;font-size:11px;color:var(--mut);font-family:Nunito,sans-serif;text-align:right}
+.tpl{display:flex;gap:6px;flex-wrap:wrap}
+.tpl button{border:0;background:var(--cream);border-radius:99px;padding:6px 12px;font:600 13px Nunito,sans-serif;cursor:pointer;color:var(--gr)}
+.tpl button:hover{background:var(--sand)}
+/* корзина */
+.drawer{position:fixed;inset:0;z-index:60;visibility:hidden}
+.drawer.on{visibility:visible}
+.drawer .bg{position:absolute;inset:0;background:rgba(20,30,20,.45);opacity:0;transition:opacity .3s}
+.drawer.on .bg{opacity:1}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--cream);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.7,.2,1);box-shadow:-20px 0 50px -20px rgba(0,0,0,.4)}
+.drawer.on .pn{transform:none}
+.pn header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.pn header h3{font-size:24px}
+.pn .x{width:40px;height:40px;border:0;border-radius:50%;background:#fff;cursor:pointer;font-size:22px;line-height:1;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.pn .body{flex:1;overflow:auto;padding:16px 20px;display:grid;gap:12px;align-content:start}
+.ci{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px;box-shadow:0 0 0 1px var(--line)}
+.ci .t{width:64px;height:64px;border-radius:12px;background:var(--sand);display:grid;place-items:center}
+.ci .t svg{width:56px;height:56px}
+.ci b{display:block;font-size:15px}
+.ci small{display:block;color:var(--mut);font-size:12px;line-height:1.4}
+.ci .r{display:grid;justify-items:end;gap:6px}
+.ci .r strong{font:700 17px "Playfair Display",serif;white-space:nowrap}
+.ci .rm{border:0;background:none;color:var(--mut);font:600 12px Nunito,sans-serif;cursor:pointer;padding:0}
+.ci .rm:hover{color:var(--rasp)}
+.cempty{text-align:center;color:var(--mut);padding:40px 10px;display:grid;gap:14px;justify-items:center}
+.dl{display:grid;gap:12px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 0 0 1px var(--line)}
+.dl h4{margin:0;font:700 17px "Playfair Display",serif}
+.dl label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.slots label{position:relative;cursor:pointer;display:block}
+.slots span{display:block;text-align:center;padding:9px 4px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:700;color:var(--ink)}
+.slots input:checked+span{background:var(--gr);color:#fff;box-shadow:none}
+.slots input:disabled+span{opacity:.35;text-decoration:line-through;cursor:default}
+.dl label.exact,.exact{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink)!important;cursor:pointer}
+.exact input{width:18px;height:18px;accent-color:var(--gr);flex:none}
+.pn footer{border-top:1px solid var(--line);padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;background:#fff}
+.pn footer .row{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.pn footer .tot{display:flex;justify-content:space-between;align-items:baseline;font:700 26px "Playfair Display",serif}
+.pn footer .tot small{font:600 14px Nunito,sans-serif;color:var(--mut)}
+/* доставка и контакты */
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.zone{background:#fff;border-radius:20px;padding:22px;box-shadow:0 0 0 1px var(--line);display:grid;gap:6px}
+.zone b{font:700 30px/1 "Playfair Display",serif;color:var(--gr)}
+.zone span{color:var(--mut);font-size:14px}
+footer.site{background:var(--gr-2);color:#c4d6bc;padding:30px max(5vw,16px);font-size:14px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer.site a{color:#fff;text-decoration:none}
+@media(max-width:1080px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.links{display:none}.hero .wrap,.builder{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-b{max-width:400px}.zones{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards{gap:10px}.card .cb{padding:12px}.card h3{font-size:16px}.card p{display:none}.buy{flex-direction:column;align-items:stretch}.buy b{font-size:19px}.wraps{grid-template-columns:repeat(2,minmax(0,1fr))}.card-row{grid-template-columns:minmax(0,1fr)}.pcard{max-width:260px}.cta .btn{flex:1}.cartb span{display:none}.sort{width:100%}.timer{flex-wrap:wrap;gap:6px 14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Цветочная «Стебелёк» придумана, но поводы дарить цветы настоящие. <a href="../index.html">Вернуться в портфолио</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="f-rose" viewBox="-20 -20 40 40"><circle r="16" fill="var(--c,#e94d6f)"/><path d="M-9 2a9 9 0 0 1 14-8M-4 6a6 6 0 0 1 8-9M2 9a10 10 0 0 0 9-10" stroke="rgba(0,0,0,.22)" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle r="4" fill="rgba(0,0,0,.18)"/></symbol>
+  <symbol id="f-peony" viewBox="-20 -20 40 40"><circle r="18" fill="#f6b8cb"/><circle r="12" cx="2" cy="-1" fill="#f39cb7"/><circle r="7" cx="-2" cy="2" fill="#ee86a6"/><path d="M-14 -2q6-10 14-8M4 12q8-2 10-10" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></symbol>
+  <symbol id="f-tulip" viewBox="-20 -20 40 40"><path d="M-12-4q0 16 12 18 12-2 12-18l-6 5-6-11-6 11z" fill="#ff8a3d"/><path d="M0-12l-5 10q5 6 10 0z" fill="#ffad6e"/></symbol>
+  <symbol id="f-daisy" viewBox="-20 -20 40 40"><g fill="#fff" stroke="#e8e2d4" stroke-width="1"><ellipse rx="5" ry="13" /><ellipse rx="5" ry="13" transform="rotate(45)"/><ellipse rx="5" ry="13" transform="rotate(90)"/><ellipse rx="5" ry="13" transform="rotate(135)"/></g><circle r="6" fill="#f5c33b"/></symbol>
+  <symbol id="f-hydr" viewBox="-20 -20 40 40"><g fill="#9db7ff"><circle cx="-8" cy="-6" r="7"/><circle cx="6" cy="-8" r="7"/><circle cx="9" cy="5" r="7"/><circle cx="-5" cy="8" r="7"/><circle cx="0" cy="0" r="7" fill="#b7caff"/></g><g fill="#fff" opacity=".7"><circle cx="-8" cy="-6" r="1.6"/><circle cx="6" cy="-8" r="1.6"/><circle cx="9" cy="5" r="1.6"/><circle cx="-5" cy="8" r="1.6"/></g></symbol>
+  <symbol id="f-euc" viewBox="-20 -20 40 40"><path d="M0 18V-18" stroke="#6f8f72" stroke-width="2"/><g fill="#9bb89a"><ellipse cx="-6" cy="-10" rx="6" ry="4.5"/><ellipse cx="6" cy="-3" rx="6" ry="4.5"/><ellipse cx="-6" cy="5" rx="6" ry="4.5"/><ellipse cx="6" cy="12" rx="6" ry="4.5"/></g></symbol>
+</svg>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32"><circle cx="16" cy="12" r="8" fill="#f08aa6"/><circle cx="16" cy="12" r="3.5" fill="#d94b74"/><path d="M16 20v10M16 25q-6-1-7-6 6 0 7 6z" stroke="#2f4a32" stroke-width="2" fill="#7fae74"/></svg>Стебелёк</a>
+  <div class="links"><a href="#katalog">Букеты</a><a href="#sobrat">Собрать свой</a><a href="#dostavka">Доставка</a></div>
+  <button class="cartb" type="button" id="cartB" aria-label="Открыть корзину"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Корзина</span><b id="cartN">0</b></button>
+</div></nav>
+<main>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Цветы к&nbsp;поводу и&nbsp;<span>к&nbsp;минуте</span></h1>
+    <p class="lead">Свежие букеты по Минску с доставкой к точному времени. Соберите свой букет, допишите открытку, а курьер позвонит получателю заранее.</p>
+    <div class="cta"><a class="btn rose" href="#katalog">Выбрать букет</a><a class="btn ghost" href="#sobrat">Собрать свой</a></div>
+    <div class="timer"><span class="clock" id="clk">--:--</span><span id="clkT">Считаю, успеем ли сегодня…</span></div>
+    <ul class="usp"><li>Фото букета перед отправкой</li><li>Стоят от 7 дней</li><li>Открытка бесплатно</li></ul>
+  </div>
+  <div class="hero-b"><svg viewBox="0 0 200 210" id="heroSvg" role="img" aria-label="Букет из пионов, роз и эвкалипта в крафтовой бумаге"></svg><div class="tag"><b>4,9 ★</b>1 280 отзывов</div></div>
+</div></header>
+
+<section class="band" id="katalog" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2>Букеты</h2><p>Каждый букет есть в трёх размерах. Цена меняется сразу, без звонка флористу.</p></div>
+  <div class="cat-f"><div class="chips" id="occ" role="group" aria-label="Повод"></div><div class="sort"><select id="sort" data-cs aria-label="Сортировка"><option value="pop">Сначала популярные</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option></select></div></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="sobrat" style="background:var(--sand)"><div class="wrap">
+  <div class="sh"><h2>Соберите свой букет</h2><p>Выберите цветы, упаковку и напишите открытку. Флорист соберёт ровно так, как на картинке.</p></div>
+  <div class="builder">
+    <div class="stage" aria-live="polite">
+      <div class="pv"><svg viewBox="0 0 200 210" id="pv" role="img" aria-label="Предпросмотр вашего букета"></svg></div>
+      <div class="info"><div><small id="pvN">0 цветов</small><b id="pvP">0 р.</b></div><button class="btn rose" type="button" id="toCart">В корзину</button></div>
+      <p class="warn" id="pvW"></p>
+    </div>
+    <div class="steps">
+      <div class="blk"><h3><i>1</i>Цветы</h3><div class="fl" id="fl"></div></div>
+      <div class="blk"><h3><i>2</i>Упаковка</h3><div class="wraps" id="wr"></div></div>
+      <div class="blk"><h3><i>3</i>Открытка</h3>
+        <div class="card-row"><div><textarea id="ct" maxlength="140" placeholder="Например: С днём рождения! Ты лучше всех цветов в этом букете." aria-label="Текст открытки"></textarea><div class="cnt"><span id="cc">0</span> / 140</div><div class="tpl" id="tpl"><button type="button">С днём рождения!</button><button type="button">Прости меня, пожалуйста</button><button type="button">Просто так. Люблю</button></div></div>
+          <div class="pcard" aria-hidden="true"><span id="pcT">Здесь появится ваш текст</span><em>Стебелёк</em></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="dostavka"><div class="wrap">
+  <div class="sh"><h2>Доставка</h2><p>Принимаем заказы с 8:00 до 22:00. Доставка к точному времени ±15 минут: +10 р.</p></div>
+  <div class="zones">
+    <div class="zone"><b>Бесплатно</b><span>по Минску при заказе от 150 р., иначе 12 р.</span></div>
+    <div class="zone"><b>За 2 часа</b><span>готовые букеты из каталога, если заказать до 20:00</span></div>
+    <div class="zone"><b>Самовывоз</b><span>Минск, ул. Тычинковая, 7. Скидка 5% на любой букет</span></div>
+  </div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap"><span>© 2026 Цветочная «Стебелёк». Флористы с пыльцой на рукавах.</span><a href="tel:+375440007070">+375 (44) 000-70-70</a></div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true"><div class="bg" data-close></div>
+  <section class="pn" role="dialog" aria-modal="true" aria-labelledby="dT">
+    <header><h3 id="dT">Корзина</h3><button class="x" type="button" data-close aria-label="Закрыть">×</button></header>
+    <div class="body" id="dBody"></div>
+    <footer id="dFoot"></footer>
+  </section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const sp=n=>Math.round(n).toLocaleString('ru-RU')+' р.';
+/* цветы: id, название, цена за штуку, символ, цвет */
+const F=[['rose','Роза','кустовая, Кения',6.5,'#e94d6f'],['peony','Пион','сезонный, Нидерланды',12,'#f39cb7'],['tulip','Тюльпан','Беларусь',4,'#ff8a3d'],['daisy','Ромашка','полевая',3,'#fff'],['hydr','Гортензия','крупная шапка',18,'#9db7ff'],['euc','Эвкалипт','зелень, ветка',5,'#9bb89a']];
+const W=[['kraft','Крафт','#c9a47a',0,'#b8915f'],['pink','Пудровая','#f6c9d6',8,'#e8a9bb'],['black','Чёрная матовая','#2b2b2b',10,'#111'],['box','Шляпная коробка','#2f4a32',25,'#1f3322']];
+/* рисуем букет: цветы куполом, снизу упаковка */
+const bouquet=(comp,wrap='kraft',small)=>{const w=W.find(x=>x[0]===wrap)||W[0];const list=[];comp.forEach(([id,n])=>{for(let i=0;i<n;i++)list.push(id)});
+  const total=list.length,shown=Math.min(total,41);
+  /* перемешиваем детерминированно, зелень уводим к краям */
+  const arr=list.slice(0,shown).map((id,i)=>[id,((i+1)*2654435761>>>0)%997]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  arr.sort((a,b)=>(a==='euc')-(b==='euc'));
+  const R=Math.min(62,10+Math.sqrt(shown)*8.6),cx=100,cy=90;let fl='';
+  const pts=arr.map((id,i)=>{const k=i+.5,r=R*Math.sqrt(k/shown),a=k*2.39996;return [id,cx+r*Math.cos(a),cy-Math.abs(r*Math.sin(a))*.78+r*.18,r]});
+  pts.sort((a,b)=>(b[0]==='euc')-(a[0]==='euc')||a[2]-b[2]);
+  const sz=shown<4?44:shown<10?38:shown<20?34:30;
+  for(const [id,x,y] of pts)fl+=`<use href="#f-${id}" x="${(x-sz/2).toFixed(1)}" y="${(y-sz/2).toFixed(1)}" width="${sz}" height="${sz}"/>`;
+  const stems=total?`<g stroke="#5f8a5a" stroke-width="3" stroke-linecap="round"><path d="M92 120L96 200M100 120v82M108 120l-4 80"/></g>`:'';
+  const wrapS=wrap==='box'?`<path d="M44 128h112l-8 66q-48 14-96 0z" fill="${w[2]}"/><ellipse cx="100" cy="128" rx="56" ry="10" fill="${w[4]}"/><rect x="44" y="150" width="112" height="10" fill="#f08aa6" opacity=".85"/>`
+    :`<path d="M28 96 L100 206 L172 96 Q100 126 28 96z" fill="${w[2]}"/><path d="M28 96 L100 206 L86 110z" fill="${w[4]}" opacity=".35"/><path d="M84 150q16 10 32 0l-6 10q-10 6-20 0z" fill="#f08aa6"/><path d="M100 156l-14 22M100 156l14 22" stroke="#f08aa6" stroke-width="4" stroke-linecap="round"/>`;
+  const empty=total?'':`<text x="100" y="80" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11" fill="#8a8f84">Добавьте цветы</text>`;
+  return (wrap==='box'?'':stems)+fl+wrapS+(wrap==='box'?'':'')+empty};
+/* каталог */
+const B=[
+ ['Утро в Вильнюсе',[['peony',5],['rose',6],['euc',4]],'pink',['bday','love'],'Хит',98],
+ ['Извиняшка',[['rose',15]],'black',['sorry','love'],'',92],
+ ['Мамин сад',[['hydr',2],['daisy',8],['euc',3]],'kraft',['mom','bday'],'',87],
+ ['Весенний шум',[['tulip',15],['euc',2]],'kraft',['just','mom'],'Новинка',83],
+ ['Шляпная классика',[['rose',11],['peony',4]],'box',['love','bday'],'Хит',95],
+ ['Ромашковое поле',[['daisy',17],['euc',2]],'kraft',['just'],'',74],
+ ['Пионовый вечер',[['peony',9]],'pink',['love','sorry'],'',90],
+ ['Небо в коробке',[['hydr',3],['rose',5],['euc',3]],'box',['mom','just'],'',80]];
+const OCC=[['all','Все'],['bday','День рождения'],['love','Любимой'],['mom','Маме'],['sorry','Извиниться'],['just','Просто так']];
+const SZ=[['S',.75],['M',1],['L',1.5]];
+const price=(comp,wrap)=>comp.reduce((s,[id,n])=>s+F.find(f=>f[0]===id)[3]*n,0)+(W.find(w=>w[0]===wrap)||W[0])[3]+12;/* 12 р. работа флориста */
+const sizeComp=(comp,k)=>comp.map(([id,n])=>[id,Math.max(1,Math.round(n*k))]);
+const cards=$('#cards');let occ='all';const bsize=B.map(()=>1);
+const drawCards=()=>{const order=$('#sort').value;const idx=B.map((b,i)=>i).filter(i=>occ==='all'||B[i][3].includes(occ));
+  idx.sort((a,b)=>order==='cheap'?price(B[a][1],B[a][2])-price(B[b][1],B[b][2]):order==='exp'?price(B[b][1],B[b][2])-price(B[a][1],B[a][2]):B[b][5]-B[a][5]);
+  cards.innerHTML=idx.map(i=>{const b=B[i],k=SZ[bsize[i]][1],c=sizeComp(b[1],k),n=c.reduce((s,x)=>s+x[1],0);
+    return `<article class="card"><div class="pic">${b[4]?`<span class="badge ${b[4]==='Хит'?'hit':''}">${b[4]}</span>`:''}<svg viewBox="0 0 200 210" role="img" aria-label="Букет «${b[0]}»">${bouquet(c,b[2])}</svg></div><div class="cb"><h3>${b[0]}</h3><p>${c.map(([id,m])=>F.find(f=>f[0]===id)[1].toLowerCase()+' '+m).join(', ')}</p><div class="sizes" role="group" aria-label="Размер">${SZ.map((s,j)=>`<button type="button" aria-pressed="${j===bsize[i]}" data-b="${i}" data-s="${j}">${s[0]}</button>`).join('')}</div><div class="buy"><b>${sp(price(c,b[2]))}</b><button class="btn" type="button" data-add="${i}">В корзину</button></div></div></article>`}).join('')};
+$('#occ').innerHTML=OCC.map((o,i)=>`<button type="button" aria-pressed="${i===0}" data-o="${o[0]}">${o[1]}</button>`).join('');
+$('#occ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;occ=b.dataset.o;$$('#occ button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCards()});
+$('#sort').addEventListener('change',drawCards);
+cards.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){bsize[+s.dataset.b]=+s.dataset.s;drawCards();cards.querySelector(`[data-b="${s.dataset.b}"][data-s="${s.dataset.s}"]`).focus();return}
+  const a=e.target.closest('[data-add]');if(!a)return;const i=+a.dataset.add,b=B[i],c=sizeComp(b[1],SZ[bsize[i]][1]);addCart({name:b[0],size:SZ[bsize[i]][0],comp:c,wrap:b[2],price:price(c,b[2]),ready:true})});
+drawCards();
+$('#heroSvg').innerHTML=bouquet(B[0][1],'kraft');
+/* конструктор */
+const mine=Object.fromEntries(F.map(f=>[f[0],0]));mine.peony=2;mine.rose=5;mine.euc=3;let wrap='kraft';
+$('#fl').innerHTML=F.map(f=>`<div><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#f-${f[0]}" x="-20" y="-20" width="40" height="40"/></svg><span><b>${f[1]}</b><small>${f[2]} · ${String(f[3]).replace('.',',')} р.</small></span><span class="stp"><button type="button" data-f="${f[0]}" data-d="-1" aria-label="Убрать: ${f[1]}">−</button><output id="o-${f[0]}">0</output><button type="button" data-f="${f[0]}" data-d="1" aria-label="Добавить: ${f[1]}">+</button></span></div>`).join('');
+$('#wr').innerHTML=W.map((w,i)=>`<label><input type="radio" name="wr" value="${w[0]}" ${i===0?'checked':''}><span><i style="--c:${w[2]}"></i>${w[1]}<small>${w[3]?'+'+w[3]+' р.':'бесплатно'}</small></span></label>`).join('');
+const comp=()=>F.map(f=>[f[0],mine[f[0]]]).filter(x=>x[1]>0);
+const drawPv=()=>{const c=comp(),n=c.reduce((s,x)=>s+x[1],0),flowers=c.filter(x=>x[0]!=='euc').reduce((s,x)=>s+x[1],0);
+  $('#pv').innerHTML=bouquet(c,wrap);$('#pvN').textContent=n+' '+pl(n,['стебель','стебля','стеблей']);$('#pvP').textContent=sp(n?price(c,wrap):0);
+  F.forEach(f=>{$('#o-'+f[0]).textContent=mine[f[0]];$(`[data-f="${f[0]}"][data-d="-1"]`).disabled=!mine[f[0]];$(`[data-f="${f[0]}"][data-d="1"]`).disabled=n>=51});
+  $('#pvW').textContent=!flowers?'Добавьте хотя бы один цветок, одной зелени мало.':flowers%2===0&&flowers<15?'Чётное число цветов: в Беларуси так дарят только в траурных случаях. Добавьте или уберите один.':n>=51?'Это максимум для одного букета. Для большего позвоните флористу.':'';
+  $('#toCart').disabled=!flowers};
+$('#fl').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;mine[b.dataset.f]=Math.max(0,mine[b.dataset.f]+ +b.dataset.d);drawPv()});
+$('#wr').addEventListener('change',e=>{wrap=e.target.value;drawPv()});
+const ct=$('#ct');const drawCard=()=>{$('#cc').textContent=ct.value.length;$('#pcT').textContent=ct.value.trim()||'Здесь появится ваш текст'};ct.addEventListener('input',drawCard);
+$('#tpl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ct.value=b.textContent;drawCard();ct.focus()});
+$('#toCart').addEventListener('click',()=>{const c=comp();addCart({name:'Свой букет',size:'',comp:c,wrap,price:price(c,wrap),ready:false,card:ct.value.trim()})});
+drawPv();
+/* корзина */
+const LS='stebelek-cart';let cart=[];try{cart=JSON.parse(localStorage.getItem(LS))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(cart))}catch(e){}};
+const drawer=$('#drawer'),dBody=$('#dBody'),dFoot=$('#dFoot');let lastF=null;
+const openD=()=>{lastF=document.activeElement;drawer.classList.add('on');drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';drawD();setTimeout(()=>drawer.querySelector('.x').focus(),50)};
+const closeD=()=>{drawer.classList.remove('on');drawer.setAttribute('aria-hidden','true');document.body.style.overflow='';lastF&&lastF.focus&&lastF.focus()};
+drawer.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeD()});addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('on'))closeD()});
+$('#cartB').addEventListener('click',openD);
+const badge=()=>{const n=cart.length;$('#cartN').textContent=n;const b=$('#cartB');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')};
+function addCart(it){cart.push(it);save();badge();window.kit&&kit.toast('Добавлено в корзину',it.name+(it.size?', размер '+it.size:'')+' · '+sp(it.price))}
+/* слоты доставки: окна по 2 часа, к точному времени +10 р. */
+const DAYS=[];for(let i=0;i<5;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);DAYS.push(d)}
+const dn=['вс','пн','вт','ср','чт','пт','сб'];
+const SL=['9–11','11–13','13–15','15–17','17–19','19–21','21–23'];
+const minH=()=>{const n=new Date();return n.getHours()+n.getMinutes()/60+(cart.some(i=>!i.ready)?3:2)};/* свой букет собирают дольше */
+const slotOk=(di,si)=>di>0||+SL[si].split('–')[0]>=minH();
+let step='cart',dv={day:0,slot:-1,exact:false,time:'12:00'};
+const sub=()=>cart.reduce((s,i)=>s+i.price,0);
+const delivery=()=>sub()>=150?0:12;
+const drawD=()=>{if(!cart.length){step='cart';dBody.innerHTML=`<div class="cempty"><svg width="90" height="90" viewBox="0 0 200 210" aria-hidden="true">${bouquet([],'kraft')}</svg><b>В корзине пока пусто</b><span>Выберите готовый букет или соберите свой.</span><button class="btn" type="button" data-close>К букетам</button></div>`;dFoot.innerHTML='';$('#dT').textContent='Корзина';return}
+  if(step==='cart'){$('#dT').textContent='Корзина';
+    dBody.innerHTML=cart.map((it,i)=>`<div class="ci"><span class="t"><svg viewBox="0 0 200 210" aria-hidden="true">${bouquet(it.comp,it.wrap)}</svg></span><span><b>${esc(it.name)}${it.size?' · '+it.size:''}</b><small>${it.comp.map(([id,n])=>F.find(f=>f[0]===id)[1].toLowerCase()+' '+n).join(', ')}</small>${it.card?`<small>Открытка: «${esc(it.card)}»</small>`:''}</span><span class="r"><strong>${sp(it.price)}</strong><button class="rm" type="button" data-rm="${i}">Удалить</button></span></div>`).join('')+(sub()<150?`<p style="font-size:13px;color:var(--mut);margin:4px 0 0">Добавьте ещё ${sp(150-sub())}, и доставка будет бесплатной.</p>`:'');
+    dFoot.innerHTML=`<div class="row"><span>Букеты</span><span>${sp(sub())}</span></div><div class="row"><span>Доставка</span><span>${delivery()?sp(delivery()):'бесплатно'}</span></div><div class="tot"><small>Итого</small>${sp(sub()+delivery())}</div><button class="btn rose" type="button" id="toDel">Оформить доставку</button>`;
+    $('#toDel').onclick=()=>{step='del';drawD()};return}
+  $('#dT').textContent='Доставка';
+  if(dv.slot<0||!slotOk(dv.day,dv.slot)){dv.slot=SL.findIndex((s,i)=>slotOk(dv.day,i));if(dv.slot<0){dv.day=1;dv.slot=0}}
+  dBody.innerHTML=`<form class="dl" id="df" novalidate><h4>Когда</h4><label>День<select id="dd" data-cs data-ic="calendar">${DAYS.map((d,i)=>`<option value="${i}" ${i===dv.day?'selected':''}>${i===0?'Сегодня':i===1?'Завтра':dn[d.getDay()]+', '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')}</option>`).join('')}</select></label>
+    <div class="slots">${SL.map((s,i)=>`<label><input type="radio" name="sl" value="${i}" ${slotOk(dv.day,i)?'':'disabled'} ${i===dv.slot?'checked':''}><span>${s}</span></label>`).join('')}</div>
+    <label class="exact"><input type="checkbox" id="ex" ${dv.exact?'checked':''}>К точному времени ±15 минут, +10 р.</label>
+    ${dv.exact?`<label>Время<input type="text" id="tm" value="${dv.time}" inputmode="numeric" aria-describedby="tmh"></label><small id="tmh" style="color:var(--mut);font-size:12px;margin-top:-6px">Внутри выбранного окна, например ${SL[dv.slot].split('–')[0]}:30</small>`:''}
+    <h4>Кому</h4><label>Имя получателя<input type="text" id="rn" required data-err="Кому вручить букет?"></label><label>Телефон получателя<input type="tel" id="rp" required data-err="Курьер позвонит перед приездом"></label><label>Адрес<input type="text" id="ra" required data-err="Куда везти?" placeholder="Улица, дом, квартира"></label>
+    <label class="exact"><input type="checkbox" id="an">Не говорить, от кого букет</label>
+    <h4>От кого</h4><label>Ваш телефон<input type="tel" id="sp2" required data-err="Пришлём фото букета перед отправкой"></label></form>`;
+  const ex=dv.exact?10:0;
+  dFoot.innerHTML=`<div class="row"><span>Букеты и доставка</span><span>${sp(sub()+delivery())}</span></div>${ex?`<div class="row"><span>К точному времени</span><span>${sp(ex)}</span></div>`:''}<div class="tot"><small>К оплате</small>${sp(sub()+delivery()+ex)}</div><div style="display:flex;gap:8px"><button class="btn ghost" type="button" id="back">Назад</button><button class="btn rose" type="submit" form="df" style="flex:1">Заказать</button></div>`;
+  window.csEnhance&&csEnhance(dBody);window.kit&&kit.init();
+  $('#back').onclick=()=>{step='cart';drawD()};
+  const keep=()=>{['rn','rp','ra','sp2'].forEach(id=>{const el=$('#'+id);if(el)dv[id]=el.value});const an=$('#an');if(an)dv.an=an.checked};
+  const restore=()=>{['rn','rp','ra','sp2'].forEach(id=>{const el=$('#'+id);if(el&&dv[id])el.value=dv[id]});if(dv.an)$('#an').checked=true};restore();
+  $('#dd').addEventListener('change',e=>{keep();dv.day=+e.target.value;dv.slot=-1;drawD()});
+  dBody.querySelector('.slots').addEventListener('change',e=>{dv.slot=+e.target.value;if(dv.exact){keep();dv.time=SL[dv.slot].split('–')[0]+':30';drawD()}});
+  $('#ex').addEventListener('change',e=>{keep();dv.exact=e.target.checked;dv.time=SL[dv.slot].split('–')[0]+':30';drawD()});
+  const tm=$('#tm');if(tm)tm.addEventListener('input',()=>{dv.time=tm.value});
+  $('#df').addEventListener('submit',e=>{e.preventDefault();const f=$('#df');if(!kit.check(f))return;
+    if(dv.exact){const [a,b]=SL[dv.slot].split('–').map(Number),m=/^(\d{1,2})[:.](\d{2})$/.exec(tm.value.trim());if(!m||+m[1]<a||+m[1]>=b||+m[2]>59){kit.toast('Проверьте время','Нужно время внутри окна '+SL[dv.slot]+', например '+a+':30');tm.focus();return}}
+    const no='ST-'+(4000+Math.floor(Math.random()*5000)),when=(dv.day===0?'сегодня':dv.day===1?'завтра':dn[DAYS[dv.day].getDay()]+', '+DAYS[dv.day].getDate())+' '+(dv.exact?'к '+tm.value.trim():'с '+SL[dv.slot].replace('–',' до ')),who=$('#rn').value.trim();
+    cart=[];save();badge();step='cart';dv={day:0,slot:-1,exact:false,time:'12:00'};
+    dBody.innerHTML=`<div class="cempty"><svg width="120" height="120" viewBox="0 0 200 210" aria-hidden="true">${bouquet(B[0][1],'pink')}</svg><h3 style="font-size:26px;color:var(--ink)">Заказ ${no} принят</h3><span>${esc(who)} получит букет ${when}. Фото готового букета пришлём на ваш телефон перед отправкой.</span><button class="btn" type="button" data-close>Отлично</button></div>`;dFoot.innerHTML='';$('#dT').textContent='Готово'})};
+dBody.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;cart.splice(+b.dataset.rm,1);save();badge();drawD()});
+badge();$('#cartB').classList.remove('bump');
+/* таймер: успеем ли сегодня */
+const tick=()=>{const n=new Date(),h=n.getHours()+n.getMinutes()/60;const lim=20;let txt,t;
+  if(h<lim&&h>=8){const left=(lim-h)*3600-n.getSeconds();const hh=Math.floor(left/3600),mm=Math.floor(left%3600/60);t=hh+':'+String(mm).padStart(2,'0');txt=`<b>до 20:00</b>: закажите готовый букет, и доставим сегодня`}
+  else{t='завтра';txt=`<b>с 9:00</b>: сегодня приём на ближайшую доставку закрыт, но можно заказать на утро`}
+  $('#clk').textContent=t;$('#clkT').innerHTML=txt};tick();setInterval(tick,30000);
+}
+</script>
+</body>
+</html>
