@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фитнес-студия «Планка»</title>
+<meta name="description" content="Фитнес-студия «Планка»: расписание групповых занятий с местами в реальном времени, запись и лист ожидания, абонементы с расчётом цены. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231b1b1f%22/%3E%3Crect x=%226%22 y=%2214%22 width=%2220%22 height=%224%22 rx=%222%22 fill=%22%23c6f432%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE бодро и коротко, как тренер на разминке; юмор без сарказма
+   IDEA табло спортзала: тёмный графит, кислотный лайм, крупные цифры, полоски заполненности
+   COLOUR графит #1b1b1f, #26262c, лайм #c6f432, белый, оранжевый #ff6b35 для «мест почти нет»
+   TYPE Oswald (заголовки, цифры) + Montserrat (текст)
+   LAYOUT экран 1: лозунг и ближайшее занятие; затем расписание на всю ширину, мои записи, абонементы */
+:root{--cs-accent:#1b1b1f;--cs-ring:rgba(198,244,50,.45);--cs-border:1px solid #d9d9de;--cs-radius:12px;--cs-icbg:#f1fbd6;--cs-hl:#f6fce6;--cs-shadow:0 22px 44px -16px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.08);color-scheme:light;
+  --gr:#1b1b1f;--gr-2:#26262c;--gr-3:#33333b;--lime:#c6f432;--lime-d:#9fcc12;--org:#ff6b35;--ink:#1b1b1f;--mut:#6b6b75;--line:#e4e4e8;--bg:#f4f4f1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;text-transform:uppercase;line-height:1;letter-spacing:.005em;margin:0}
+h2{font-size:clamp(36px,5vw,64px)}
+h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,100px) max(5vw,16px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,40px)}
+.sh p{color:var(--mut);max-width:30em}
+.demo{background:#000;color:#d7f78a;font-size:13px;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--lime);color:var(--gr);font:700 15px/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{background:#d4ff4a;box-shadow:0 12px 26px -12px rgba(159,204,18,.8)}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--gr);color:#fff}
+.btn.dark:hover{background:var(--gr-3);box-shadow:none}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.btn.line:hover{box-shadow:inset 0 0 0 2px var(--lime);color:var(--lime)}
+:focus-visible{outline:3px solid var(--lime-d);outline-offset:2px}
+/* навигация */
+nav{position:sticky;top:0;z-index:30;background:var(--gr);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:26px;min-height:66px;padding:0 max(5vw,16px);max-width:1340px}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px/1 Oswald,sans-serif;text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
+.logo i{width:34px;height:18px;border-radius:5px;background:var(--lime);position:relative}
+.logo i::after{content:"";position:absolute;left:5px;right:5px;top:7px;height:4px;border-radius:2px;background:var(--gr)}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#bdbdc6;transition:color .2s}
+.links a:hover{color:var(--lime)}
+.my{position:relative;display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.my b{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--gr-3);display:inline-grid;place-items:center;font-size:12px;transition:background .2s,color .2s}
+.my b.on{background:var(--lime);color:var(--gr)}
+nav .btn{min-height:42px;padding:0 18px;font-size:13px}
+/* первый экран */
+.hero{background:var(--gr);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(52px,8.4vw,124px);line-height:.92}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .lead{margin-top:22px;font-size:17px;color:#bdbdc6;max-width:30em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.next{margin:28px 0 clamp(40px,5vw,64px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:16px 18px;border-radius:18px;background:var(--gr-2);max-width:520px}
+.next .t{font:600 34px/1 Oswald,sans-serif;color:var(--lime);grid-row:1/3;grid-column:1}
+.next b{font-size:16px;grid-column:2}
+.next span{font-size:13px;color:#9d9da8;grid-column:2}
+.next .btn{grid-row:1/3;grid-column:3;min-height:42px;font-size:12px;padding:0 16px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--gr-3)}
+.facts div{padding:22px 16px 26px 0}
+.facts div+div{padding-left:20px;border-left:1px solid var(--gr-3)}
+.facts b{display:block;font:600 clamp(32px,4vw,48px)/1 Oswald,sans-serif;color:#fff}
+.facts span{font-size:13px;color:#9d9da8}
+.fig{align-self:stretch;display:flex;align-items:flex-end}
+.fig svg{width:100%;height:auto}
+.bar-a{animation:lift 2.4s ease-in-out infinite;transform-origin:250px 300px}
+@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* расписание */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.week button{border:0;background:#fff;border-radius:14px;padding:12px 6px;display:grid;justify-items:center;gap:2px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);font:inherit;color:var(--ink);transition:background .2s,box-shadow .2s}
+.week button small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600}
+.week button b{font:600 24px/1 Oswald,sans-serif}
+.week button em{font-style:normal;font-size:11px;color:var(--mut)}
+.week button:hover{box-shadow:inset 0 0 0 1px var(--gr)}
+.week button[aria-pressed=true]{background:var(--gr);color:#fff;box-shadow:none}
+.week button[aria-pressed=true] small,.week button[aria-pressed=true] em{color:var(--lime)}
+.filters{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:0;background:transparent;box-shadow:inset 0 0 0 1px #cfcfd6;color:var(--ink);font:600 13px Montserrat,sans-serif;padding:9px 14px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s,box-shadow .2s}
+.chips button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chips button:hover{box-shadow:inset 0 0 0 1px var(--gr)}
+.chips button[aria-pressed=true]{background:var(--gr);color:#fff;box-shadow:none}
+.tod{display:flex;background:#fff;border-radius:99px;padding:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.tod button{border:0;background:transparent;font:600 13px Montserrat,sans-serif;color:var(--mut);padding:8px 14px;border-radius:99px;cursor:pointer}
+.tod button[aria-pressed=true]{background:var(--lime);color:var(--gr)}
+.sched{display:grid;gap:8px}
+.cl{display:grid;grid-template-columns:96px minmax(0,1.5fr) minmax(0,1fr) 180px 190px;align-items:center;gap:18px;padding:16px 20px;background:#fff;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);position:relative;overflow:hidden;transition:box-shadow .2s}
+.cl::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.cl:hover{box-shadow:inset 0 0 0 1px #c9c9d0}
+.cl.mine{box-shadow:inset 0 0 0 2px var(--lime-d);background:#fbfef2}
+.cl.done{opacity:.5}
+.cl .tm b{display:block;font:600 26px/1 Oswald,sans-serif}
+.cl .tm span{font-size:12px;color:var(--mut)}
+.cl h3{font-size:20px}
+.cl .meta{font-size:13px;color:var(--mut);display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:4px}
+.lvl{display:inline-flex;gap:2px;align-items:center}
+.lvl i{width:5px;height:12px;border-radius:2px;background:#d9d9de}
+.lvl i.on{background:var(--gr)}
+.tr{display:flex;align-items:center;gap:10px;font-size:14px}
+.tr span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 14px Oswald,sans-serif;color:var(--gr);background:var(--c);flex:none}
+.cap{display:grid;gap:6px;font-size:12px;color:var(--mut)}
+.cap b{color:var(--ink);font-size:13px}
+.cap .meter{height:6px;border-radius:99px;background:#ececf0;overflow:hidden}
+.cap .meter i{display:block;height:100%;border-radius:99px;background:var(--gr);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.cap.low b{color:var(--org)}
+.cap.low .meter i{background:var(--org)}
+.cap.full b{color:var(--mut)}
+.cl .btn{min-height:44px;font-size:12px;padding:0 16px;width:100%}
+.cl .btn.wl{background:#fff;box-shadow:inset 0 0 0 2px var(--gr);color:var(--gr)}
+.cl .btn.wl:hover{background:var(--gr);color:#fff}
+.cl .btn.in{background:var(--gr);color:var(--lime)}
+.empty{padding:36px;text-align:center;background:#fff;border-radius:18px;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+/* мои записи */
+.mine-b{background:var(--gr);color:#fff;border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:start}
+.mine-b p{color:#9d9da8;margin-top:10px}
+.mine-b .stat{display:flex;gap:28px;margin-top:22px}
+.mine-b .stat b{display:block;font:600 40px/1 Oswald,sans-serif;color:var(--lime)}
+.mine-b .stat span{font-size:12px;color:#9d9da8}
+.ml{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ml li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--gr-2)}
+.ml .d{font:600 15px/1.1 Oswald,sans-serif;text-transform:uppercase;text-align:center;min-width:56px;padding:6px;border-radius:10px;background:var(--gr-3)}
+.ml .d b{display:block;font-size:22px;color:var(--lime)}
+.ml small{display:block;color:#9d9da8;font-size:12px}
+.ml button{border:0;background:transparent;color:#bdbdc6;font:600 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;padding:8px}
+.ml button:hover{color:var(--org)}
+.ml .w{color:var(--org);font-size:12px}
+.ml-e{padding:26px;border-radius:14px;border:1px dashed var(--gr-3);color:#9d9da8;text-align:center}
+/* абонементы */
+.sub{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.sb{background:#fff;border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:24px;align-content:start}
+.sb fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.sb legend{font:600 18px Oswald,sans-serif;text-transform:uppercase;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:grid;gap:2px;padding:14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,background .2s;height:100%}
+.opts span b{font:600 22px/1 Oswald,sans-serif}
+.opts span small{font-size:12px;color:var(--mut)}
+.opts span em{font-style:normal;font-size:11px;font-weight:700;color:var(--gr);background:var(--lime);border-radius:99px;padding:2px 8px;justify-self:start;margin-top:4px}
+.opts input:checked+span{box-shadow:inset 0 0 0 2px var(--gr);background:#fafaf7}
+.opts input:focus-visible+span{outline:3px solid var(--lime-d);outline-offset:2px}
+.adds{display:grid;gap:8px}
+.adds label{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-size:14px}
+.adds input{width:20px;height:20px;accent-color:var(--gr);flex:none}
+.adds i{margin-left:auto;font-style:normal;color:var(--mut);font-size:13px;white-space:nowrap}
+.res{background:var(--lime);border-radius:24px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px}
+.res h3{font-size:26px}
+.res dl{margin:0;display:grid}
+.res dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(27,27,31,.15);font-size:14px}
+.res dd{margin:0;font-weight:700;text-align:right}
+.res .total{margin-top:auto}
+.res .total small{display:block;font-size:13px;font-weight:600}
+.res .total output{display:block;font:700 clamp(56px,7vw,84px)/1 Oswald,sans-serif}
+.res .total s{color:rgba(27,27,31,.5);font-size:15px;margin-left:6px}
+.res .per{font-size:14px;font-weight:600}
+.res .btn{width:100%}
+/* тренеры */
+.coaches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.coach{display:block;width:100%;background:#fff;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.coach svg{width:100%;height:auto;aspect-ratio:4/3}
+.coach div{padding:16px 18px 18px;display:grid;gap:4px}
+.coach h3{font-size:20px}
+.coach p{font-size:13px;color:var(--mut)}
+.coach .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.coach .tags span{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--bg)}
+/* контакты */
+.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ct div{background:#fff;border-radius:20px;padding:22px;box-shadow:inset 0 0 0 1px var(--line)}
+.ct small{display:block;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-bottom:6px}
+.ct b{font-size:17px}
+footer{background:var(--gr);color:#9d9da8;padding:28px max(5vw,16px);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--lime);text-decoration:none}
+/* модалка записи */
+.bk h3{font-size:28px;margin-bottom:6px}
+.bk p{color:var(--mut);margin-bottom:16px;font-size:14px}
+.bk form{display:grid;gap:12px}
+.bk label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.bk input{height:50px;border-radius:12px;border:1px solid #d9d9de;padding:0 14px;font:500 16px Montserrat,sans-serif;color:var(--ink)}
+.bk input:focus{outline:0;border-color:var(--gr);box-shadow:0 0 0 4px rgba(198,244,50,.45)}
+.bk .first{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:#f1fbd6;font-size:13px;font-weight:600}
+@media(max-width:1100px){.cl{grid-template-columns:80px minmax(0,1fr) 150px;grid-template-areas:"t n b" "t r c"}.cl .tm{grid-area:t}.cl .nm{grid-area:n}.cl .tr{grid-area:r}.cl .cap{grid-area:c}.cl .act{grid-area:b}.coaches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.links{display:none}.hero .wrap,.mine-b,.sub{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px;margin:0 auto}.my span{display:none}}
+@media(max-width:600px){.week{grid-template-columns:repeat(7,minmax(46px,1fr));overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}.week button{padding:10px 2px}.week button b{font-size:20px}.cl{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"t n" "t r" "c c" "b b";gap:10px 14px;padding:16px}.cl .tm b{font-size:22px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}.ct{grid-template-columns:minmax(0,1fr)}.coaches{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.coach div{padding:12px}.coach h3{font-size:17px}.coach p{font-size:12px}.cta{flex-direction:column}.next{grid-template-columns:auto minmax(0,1fr)}.next .btn{grid-column:1/3;grid-row:auto}.facts div{padding-right:8px}.facts div+div{padding-left:12px}.ml li{grid-template-columns:auto minmax(0,1fr)}.ml button{grid-column:2;justify-self:start;padding:4px 0}nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Студия «Планка» придумана, а вот пресс после неё был бы настоящий. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Планка</a>
+  <div class="links"><a href="#raspisanie">Расписание</a><a href="#abonementy">Абонементы</a><a href="#trenery">Тренеры</a><a href="#kontakty">Контакты</a></div>
+  <a class="my" href="#moi"><span>Мои записи</span><b id="myN">0</b></a>
+  <a class="btn" href="#raspisanie">Записаться</a>
+</div></nav>
+<main>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Держим <em>планку.</em> И&nbsp;вас научим</h1>
+    <p class="lead">Групповые тренировки до 12 человек: силовые, пилатес, йога, растяжка и танцы. Места видно в расписании, запись в два касания.</p>
+    <div class="cta"><a class="btn" href="#raspisanie">Выбрать занятие</a><a class="btn line" href="#abonementy">Рассчитать абонемент</a></div>
+    <div class="next" id="next"><span class="t" id="nT">—</span><b id="nN">Ищу ближайшее занятие</b><span id="nM"></span><button class="btn" type="button" id="nB">Записаться</button></div>
+  </div>
+  <div class="fig"><svg viewBox="0 0 500 420" role="img" aria-label="Иллюстрация: гриф со штангой и кислотные блины">
+    <circle cx="260" cy="230" r="170" fill="#26262c"/>
+    <circle cx="260" cy="230" r="120" fill="none" stroke="#33333b" stroke-width="2" stroke-dasharray="4 10"/>
+    <g class="bar-a">
+      <rect x="40" y="194" width="420" height="14" rx="7" fill="#9d9da8"/>
+      <rect x="70" y="132" width="34" height="138" rx="10" fill="#c6f432"/><rect x="108" y="150" width="22" height="102" rx="8" fill="#9fcc12"/>
+      <rect x="396" y="132" width="34" height="138" rx="10" fill="#c6f432"/><rect x="370" y="150" width="22" height="102" rx="8" fill="#9fcc12"/>
+      <rect x="132" y="186" width="10" height="30" rx="3" fill="#ff6b35"/><rect x="358" y="186" width="10" height="30" rx="3" fill="#ff6b35"/>
+      <text x="250" y="174" font-family="Oswald,sans-serif" font-size="34" font-weight="700" fill="#c6f432" text-anchor="middle">40 КГ</text>
+    </g>
+    <rect x="0" y="380" width="500" height="40" fill="#c6f432"/>
+    <g fill="#1b1b1f"><rect x="20" y="394" width="70" height="12" rx="6"/><rect x="110" y="394" width="40" height="12" rx="6"/><rect x="170" y="394" width="90" height="12" rx="6"/><rect x="280" y="394" width="50" height="12" rx="6"/><rect x="350" y="394" width="120" height="12" rx="6"/></g>
+  </svg></div>
+</div>
+<div class="wrap"><div class="facts"><div><b>34</b><span>занятия в неделю</span></div><div><b>12</b><span>человек максимум в группе</span></div><div><b>1-е</b><span>занятие бесплатно</span></div></div></div>
+</header>
+
+<section class="band" id="raspisanie"><div class="wrap">
+  <div class="sh"><h2>Расписание</h2><p>Места обновляются сразу после записи. Если группа заполнена, встаньте в лист ожидания: напишем, когда место освободится.</p></div>
+  <div class="week" id="week"></div>
+  <div class="filters"><div class="chips" id="dir" role="group" aria-label="Направление"></div><div class="tod" id="tod" role="group" aria-label="Время дня"><button type="button" aria-pressed="true" data-t="all">Весь день</button><button type="button" aria-pressed="false" data-t="m">Утро</button><button type="button" aria-pressed="false" data-t="d">День</button><button type="button" aria-pressed="false" data-t="e">Вечер</button></div></div>
+  <div class="sched" id="sched" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="moi" style="padding-top:0"><div class="wrap">
+  <div class="mine-b">
+    <div><h2 style="font-size:clamp(32px,4vw,48px)">Мои записи</h2><p>Записи сохраняются в этом браузере. Отменить можно за 3 часа до начала без списания занятия.</p>
+      <div class="stat"><div><b id="stA">0</b><span>занятий впереди</span></div><div><b id="stW">0</b><span>в листе ожидания</span></div></div></div>
+    <ul class="ml" id="ml"></ul>
+  </div>
+</div></section>
+
+<section class="band" id="abonementy" style="background:#ebebe6"><div class="wrap">
+  <div class="sh"><h2>Абонементы</h2><p>Соберите абонемент под свой ритм: чем дольше срок, тем дешевле одно занятие.</p></div>
+  <div class="sub">
+    <form class="sb" id="sf" onsubmit="return false">
+      <fieldset><legend>Сколько раз в неделю</legend><div class="opts three" id="fq"></div></fieldset>
+      <fieldset><legend>Срок</legend><div class="opts" id="pd"></div></fieldset>
+      <fieldset><legend>Дополнительно</legend><div class="adds" id="ad"></div></fieldset>
+    </form>
+    <div class="res" aria-live="polite">
+      <h3 id="rT">Абонемент</h3>
+      <dl><div><dt>Занятий всего</dt><dd id="rN">—</dd></div><div><dt>Заморозка</dt><dd id="rF">—</dd></div><div><dt>Действует до</dt><dd id="rD">—</dd></div></dl>
+      <div class="total"><small>Итого</small><output id="rP">0</output><span class="per" id="rPer"></span></div>
+      <button class="btn dark" type="button" id="rB">Оформить абонемент</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="trenery"><div class="wrap">
+  <div class="sh"><h2>Тренеры</h2><p>Нажмите на тренера, чтобы увидеть только его занятия в расписании.</p></div>
+  <div class="coaches" id="coaches"></div>
+</div></section>
+
+<section class="band" id="kontakty" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2>Контакты</h2></div>
+  <div class="ct"><div><small>Адрес</small><b>Минск, пр. Прессовый, 4, 2 этаж</b></div><div><small>Часы</small><b>Пн–Пт 7:00–22:00, Сб–Вс 9:00–20:00</b></div><div><small>Телефон</small><b><a href="tel:+375290001212" style="text-decoration:none">+375 (29) 000-12-12</a></b></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Фитнес-студия «Планка». Разминка обязательна.</span><a href="#raspisanie">Расписание на неделю</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+/* направления и тренеры */
+const DIR={str:['Силовые','#c6f432'],pil:['Пилатес','#8ad8ff'],yog:['Йога','#ffc46b'],str2:['Растяжка','#ff9ec4'],dan:['Танцы','#b79bff']};
+const CO=[['Алексей Гантелин','Силовые и функциональный тренинг. КМС по пауэрлифтингу.',['str'],'#c6f432'],['Ольга Гибкова','Растяжка и пилатес. Садится на шпагат и вас посадит.',['pil','str2'],'#ff9ec4'],['Лена Асанова','Хатха-йога и дыхание. Учит не торопиться.',['yog'],'#ffc46b'],['Тимур Бачатов','Танцы для тех, кто «не танцует». Пока.',['dan'],'#b79bff']];
+/* недельная сетка: [день недели 1-7, время, минут, название, направление, тренер, уровень 1-3, мест] */
+const G=[];
+const add=(days,t,m,n,d,c,l,cap)=>days.forEach(w=>G.push({w,t,m,n,d,c,l,cap}));
+add([1,3,5],'7:30',55,'Утренний функционал','str',0,2,12);
+add([1,3,5],'19:00',60,'Сильное тело','str',0,2,12);
+add([2,4],'20:00',60,'Штанга для начинающих','str',0,1,8);
+add([6],'11:00',75,'Кроссфит-суббота','str',0,3,12);
+add([2,4],'9:00',55,'Пилатес на мате','pil',1,1,10);
+add([1,3],'18:00',55,'Пилатес с роллом','pil',1,2,10);
+add([2,4,6],'19:00',60,'Растяжка и шпагаты','str2',1,2,12);
+add([7],'12:00',60,'Мягкая растяжка','str2',1,1,12);
+add([1,3,5],'8:00',60,'Хатха-йога','yog',2,1,12);
+add([2,4],'13:00',45,'Йога в обед','yog',2,1,8);
+add([7],'10:00',90,'Йога выходного дня','yog',2,2,12);
+add([2,5],'21:00',55,'Латина соло','dan',3,1,12);
+add([3,6],'20:00',55,'Хай-хилс','dan',3,2,10);
+G.sort((a,b)=>{const m=x=>{const [h,mm]=x.t.split(':');return +h*60+ +mm};return m(a)-m(b)});
+/* даты на 7 дней вперёд */
+const dn=['вс','пн','вт','ср','чт','пт','сб'],dnf=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const D=[];for(let i=0;i<7;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);D.push(d)}
+const wd=d=>d.getDay()||7;
+const mins=t=>{const [h,m]=t.split(':');return +h*60+ +m};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const key=(di,g)=>ds(D[di])+'|'+g.t+'|'+g.n;
+/* занятость: «другие люди» детерминированно, плюс свои записи из localStorage */
+const LS='planka-bookings';let my={};try{my=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(my))}catch(e){}};
+const others=(di,g)=>{let x=(D[di].getDate()+7)*7919+mins(g.t)*104729+g.n.length*1299709;x=(x^(x>>>7))*2654435761>>>0;const base=Math.round(g.cap*(.35+(x%60)/100));return Math.min(g.cap,base+(di<2?2:0))};
+const taken=(di,g)=>{const k=key(di,g);return Math.min(g.cap,others(di,g)+(my[k]&&my[k].s==='in'?1:0))};
+const past=(di,g)=>di===0&&mins(g.t)<=new Date().getHours()*60+new Date().getMinutes();
+let day=0,fd='all',ft='all',fc=-1;
+const tod=t=>{const m=mins(t);return m<12*60?'m':m<17*60?'d':'e'};
+/* неделя */
+const week=$('#week');
+const drawWeek=()=>{week.innerHTML=D.map((d,i)=>{const n=G.filter(g=>g.w===wd(d)&&!past(i,g)).length;return `<button type="button" aria-pressed="${i===day}" data-i="${i}"><small>${i===0?'сег':dn[d.getDay()]}</small><b>${d.getDate()}</b><em>${n} ${pl(n,['занятие','занятия','занятий'])}</em></button>`}).join('')};
+week.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;drawWeek();draw()});
+/* фильтры */
+const dir=$('#dir');dir.innerHTML=`<button type="button" aria-pressed="true" data-d="all">Все</button>`+Object.entries(DIR).map(([k,v])=>`<button type="button" aria-pressed="false" data-d="${k}" style="--c:${v[1]}"><i></i>${v[0]}</button>`).join('');
+dir.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fd=b.dataset.d;fc=-1;dir.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#tod').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ft=b.dataset.t;$$('#tod button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+/* список занятий */
+const sched=$('#sched');
+const lv=l=>`<span class="lvl" title="Уровень ${l} из 3">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</span>`;
+const end=g=>{const m=mins(g.t)+g.m;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+const draw=()=>{const list=G.filter(g=>g.w===wd(D[day])&&(fd==='all'||g.d===fd)&&(ft==='all'||tod(g.t)===ft)&&(fc<0||g.c===fc));
+  if(!list.length){sched.innerHTML=`<div class="empty">${fc>=0?'У этого тренера сегодня нет занятий. Попробуйте другой день.':'По этим фильтрам занятий нет. Попробуйте другой день или время.'}</div>`;return}
+  sched.innerHTML=list.map(g=>{const k=key(day,g),st=my[k]&&my[k].s,tk=taken(day,g),left=g.cap-tk,ps=past(day,g),c=DIR[g.d][1];
+    const capCls=left===0?'full':left<=2?'low':'';
+    const btn=ps?`<button class="btn wl" type="button" disabled>Прошло</button>`:st==='in'?`<button class="btn in" type="button" data-k="${k}" data-a="cancel">✓ Вы записаны</button>`:st==='wait'?`<button class="btn wl" type="button" data-k="${k}" data-a="cancel">В ожидании · отменить</button>`:left>0?`<button class="btn" type="button" data-k="${k}" data-a="book">Записаться</button>`:`<button class="btn wl" type="button" data-k="${k}" data-a="wait">В лист ожидания</button>`;
+    return `<article class="cl ${st==='in'?'mine':''} ${ps?'done':''}" style="--c:${c}"><div class="tm"><b>${g.t}</b><span>до ${end(g)}</span></div><div class="nm"><h3>${esc(g.n)}</h3><div class="meta"><span>${DIR[g.d][0]}</span><span>${g.m} мин</span>${lv(g.l)}</div></div><div class="tr"><span style="--c:${CO[g.c][3]}">${CO[g.c][0][0]}</span>${CO[g.c][0].split(' ')[0]}</div><div class="cap ${capCls}"><b>${left===0?'Мест нет':left<=2?'Осталось '+left+' '+pl(left,['место','места','мест']):'Свободно '+left+' из '+g.cap}</b><div class="meter"><i style="width:${tk/g.cap*100}%"></i></div></div><div class="act">${btn}</div></article>`}).join('')};
+/* запись: при первом визите спрашиваем имя и телефон, дальше записываем сразу */
+const LSU='planka-user';let user=null;try{user=JSON.parse(localStorage.getItem(LSU))}catch(e){}
+const find=k=>{const [dk,t,n]=k.split('|');const di=D.findIndex(d=>ds(d)===dk);return {di,g:G.find(g=>g.t===t&&g.n===n&&g.w===wd(D[di]))}};
+const when=di=>di===0?'сегодня':di===1?'завтра':dnf[D[di].getDay()]+', '+D[di].getDate()+'.'+String(D[di].getMonth()+1).padStart(2,'0');
+const commit=(k,s)=>{const {di,g}=find(k);my[k]={s};save();refresh();kit.toast(s==='in'?'Вы записаны':'Вы в листе ожидания',`${g.n}, ${when(di)} в ${g.t}`+(s==='wait'?'. Напишем, если место освободится':''))};
+const ask=(k,s)=>{const {di,g}=find(k);const m=kit.modal(`<div class="bk"><h3>${esc(g.n)}</h3><p>${when(di)} в ${g.t} · ${CO[g.c][0]} · ${g.m} мин</p><form novalidate><label>Имя<input type="text" id="bn" autocomplete="given-name" required data-err="Как к вам обращаться?"></label><label>Телефон<input type="tel" id="bp" autocomplete="tel" required data-err="Нужен для подтверждения"></label><div class="first">★ Первое занятие бесплатно. Возьмите воду и удобную обувь</div><button class="btn dark" type="submit">${s==='in'?'Записаться':'Встать в лист ожидания'}</button></form></div>`);
+  kit.init();const f=m.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(f))return;user={n:f.querySelector('#bn').value.trim()};try{localStorage.setItem(LSU,JSON.stringify(user))}catch(e){}m.close();commit(k,s)})};
+sched.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!window.kit)return;const k=b.dataset.k,a=b.dataset.a;
+  if(a==='cancel'){delete my[k];save();refresh();kit.toast('Запись отменена','Место вернулось в расписание');return}
+  const s=a==='book'?'in':'wait';if(user)commit(k,s);else ask(k,s)});
+/* мои записи */
+const ml=$('#ml');
+const drawMine=()=>{const ks=Object.keys(my).filter(k=>{const {di,g}=find(k);return di>=0&&g&&!past(di,g)}).sort();
+  const a=ks.filter(k=>my[k].s==='in').length,w=ks.length-a;$('#stA').textContent=a;$('#stW').textContent=w;const n=$('#myN');n.textContent=ks.length;n.classList.toggle('on',ks.length>0);
+  ml.innerHTML=ks.length?ks.map(k=>{const {di,g}=find(k);return `<li><span class="d">${di===0?'сег':dn[D[di].getDay()]}<b>${D[di].getDate()}</b></span><div><b>${esc(g.n)}</b><small>${g.t}–${end(g)} · ${CO[g.c][0]}</small>${my[k].s==='wait'?'<span class="w">Лист ожидания</span>':''}</div><button type="button" data-k="${k}">Отменить</button></li>`}).join(''):`<li class="ml-e">Пока пусто. Выберите занятие в расписании, и оно появится здесь.</li>`};
+ml.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;delete my[b.dataset.k];save();refresh();kit&&kit.toast('Запись отменена','')});
+/* ближайшее занятие на первом экране */
+const drawNext=()=>{for(let di=0;di<7;di++){const g=G.find(g=>g.w===wd(D[di])&&!past(di,g)&&taken(di,g)<g.cap&&!my[key(di,g)]);if(g){const left=g.cap-taken(di,g);$('#nT').textContent=g.t;$('#nN').textContent=g.n;$('#nM').textContent=`${when(di)} · ${CO[g.c][0]} · осталось ${left} ${pl(left,['место','места','мест'])}`;$('#nB').onclick=()=>{day=di;fd='all';ft='all';fc=-1;drawWeek();draw();$('#raspisanie').scrollIntoView({behavior:'smooth'})};return}}$('#next').hidden=true};
+const refresh=()=>{drawWeek();draw();drawMine();drawNext()};
+/* тренеры */
+const HB=['','M86 72q0-44 34-44t34 44v58H86z','M120 22a14 14 0 1 1 0 28 14 14 0 0 1 0-28z',''];
+const HF=['M90 68q0-36 30-36t30 36q-6-16-30-16t-30 16z','M89 66q2-34 31-34t31 34q-14-16-31-16t-31 16z','M91 64q0-30 29-30t29 30q-12-12-29-12t-29 12z','M89 68q-2-36 31-38 28 0 32 32-16-16-36-10-14 4-27 16z'];
+const face=(c,i)=>`<svg viewBox="0 0 240 180" aria-hidden="true"><rect width="240" height="180" fill="#1b1b1f"/><circle cx="190" cy="40" r="60" fill="${c}" opacity=".9"/>${HB[i]?`<path d="${HB[i]}" fill="#0e0e10"/>`:''}<path d="M60 180q0-62 60-66 60 4 60 66z" fill="#33333b"/><path d="M96 116l24 30 24-30" fill="${c}"/><rect x="108" y="94" width="24" height="22" fill="#d9a88a"/><ellipse cx="120" cy="74" rx="30" ry="34" fill="#e8b899"/><path d="${HF[i]}" fill="#0e0e10"/><circle cx="109" cy="76" r="3" fill="#1b1b1f"/><circle cx="131" cy="76" r="3" fill="#1b1b1f"/><path d="M110 90q10 7 20 0" stroke="#a8553f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+$('#coaches').innerHTML=CO.map((c,i)=>`<button type="button" class="coach" data-c="${i}" style="border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer">${face(c[3],i)}<div><h3>${c[0]}</h3><p>${c[1]}</p><span class="tags">${c[2].map(d=>`<span>${DIR[d][0]}</span>`).join('')}</span></div></button>`).join('');
+$('#coaches').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;fc=+b.dataset.c;fd='all';ft='all';dir.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));$$('#tod button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));
+  const di=D.findIndex((d,i)=>G.some(g=>g.c===fc&&g.w===wd(d)&&!past(i,g)));day=Math.max(0,di);drawWeek();draw();$('#raspisanie').scrollIntoView({behavior:'smooth'});window.kit&&kit.toast('Занятия тренера',CO[fc][0]+'. Чтобы увидеть всех, нажмите «Все»')});
+/* абонементы: цена за занятие падает со сроком и частотой */
+const FQ=[[2,'2 раза','в неделю',14],[3,'3 раза','в неделю',12.5],[0,'Безлимит','каждый день',0]];
+const PD=[[1,'1 месяц','',1,7],[3,'3 месяца','−10%',.9,14],[6,'6 месяцев','−18%',.82,30],[12,'12 месяцев','−25%',.75,60]];
+const AD=[['pt','Персональная тренировка раз в месяц',45],['tw','Полотенце и шкафчик',12],['fr','Гостевой визит для друга',20]];
+$('#fq').innerHTML=FQ.map((f,i)=>`<label><input type="radio" name="fq" value="${i}" ${i===1?'checked':''}><span><b>${f[1]}</b><small>${f[2]}</small></span></label>`).join('');
+$('#pd').innerHTML=PD.map((p,i)=>`<label><input type="radio" name="pd" value="${i}" ${i===1?'checked':''}><span><b>${p[1].split(' ')[0]}</b><small>${p[1].split(' ')[1]}</small>${p[2]?`<em>${p[2]}</em>`:''}</span></label>`).join('');
+$('#ad').innerHTML=AD.map(a=>`<label><input type="checkbox" value="${a[0]}">${a[1]}<i>+${a[2]} р./мес</i></label>`).join('');
+const sp=n=>Math.round(n).toLocaleString('ru-RU');let shown=0,raf=0;
+const anim=to=>{cancelAnimationFrame(raf);const from=shown,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/450);shown=from+(to-from)*(1-Math.pow(1-k,3));$('#rP').textContent=sp(shown)+' р.';if(k<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)};
+const calc=()=>{const f=FQ[+$('[name=fq]:checked').value],p=PD[+$('[name=pd]:checked').value],ad=$$('#ad input:checked').map(c=>AD.find(a=>a[0]===c.value));
+  const month=f[0]?f[0]*4.3*f[3]:189,base=month*p[0],tot=base*p[3]+ad.reduce((s,a)=>s+a[2]*p[0],0),n=f[0]?Math.round(f[0]*4.3*p[0]):0;
+  const till=new Date();till.setMonth(till.getMonth()+p[0]);till.setDate(till.getDate()+p[4]);
+  $('#rT').textContent=`${f[1]} ${f[0]?'в неделю':''} на ${p[1]}`.replace('  ',' ');$('#rN').textContent=n?n+' '+pl(n,['занятие','занятия','занятий']):'без ограничений';$('#rF').textContent=p[4]+' '+pl(p[4],['день','дня','дней']);$('#rD').textContent=till.toLocaleDateString('ru-RU');
+  anim(tot);$('#rPer').textContent=n?`≈ ${(tot/n).toFixed(2).replace('.',',')} р. за занятие`+(p[3]<1?`, экономия ${sp(base-base*p[3])} р.`:''):(p[3]<1?`экономия ${sp(base-base*p[3])} р.`:'занимайтесь хоть каждый день')};
+$('#sf').addEventListener('change',calc);calc();
+$('#rB').addEventListener('click',()=>{if(!window.kit)return;const m=kit.modal(`<div class="bk"><h3>Оформить абонемент</h3><p>${$('#rT').textContent} · ${$('#rP').textContent}. Оплата на ресепшене или картой по ссылке.</p><form novalidate><label>Имя<input type="text" required data-err="Как к вам обращаться?"></label><label>Телефон<input type="tel" required data-err="Пришлём ссылку на оплату"></label><button class="btn dark" type="submit">Отправить заявку</button></form></div>`);kit.init();const f=m.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(f))return;m.close();kit.toast('Заявка отправлена','Администратор пришлёт ссылку на оплату в течение 15 минут')})});
+refresh();
+}
+</script>
+</body>
+</html>
