@@ -39,3 +39,5 @@
 .cs .cs-list li.cs-opt{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;text-align:left}
 .cs .cs-list li.cs-opt>svg.cs-chk{display:block!important;flex:0 0 18px!important;margin-left:auto;align-self:center}
 .cs .cs-list li.cs-opt>span.cs-t{flex:1 1 auto!important;min-width:0;display:block}
+/* закрытый список не шире поля: иначе невидимый попап растягивает страницу на телефоне */
+.cs:not(.open) .cs-pop{max-width:100%;overflow:hidden}

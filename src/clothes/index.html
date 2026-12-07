@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Магазин одежды «Рукав»</title>
+<meta name="description" content="Магазин базовой одежды «Рукав»: каталог с фильтрами по размеру, цвету и цене, подбор размера по меркам, избранное и корзина. Демо-сайт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2322201d%22/%3E%3Cpath d=%22M9 10l5-3h4l5 3 3 5-3 2-2-2v10H11V15l-2 2-3-2z%22 fill=%22%23d9c3a5%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE коротко и спокойно, как бирка на хорошей вещи; юмор только в мелочах
+   IDEA витрина минималистичного бутика: много воздуха, тонкие линии, вещи на светлом фоне
+   COLOUR почти чёрный #22201d, лён #f3efe8, песок #d9c3a5, белый, красный #c8442f только для скидок
+   TYPE Tenor Sans (заголовки, прописные) + Jost (текст и интерфейс)
+   LAYOUT экран 1: коллекция и три категории; каталог: фильтры слева, сетка справа */
+:root{--cs-accent:#22201d;--cs-ring:rgba(217,195,165,.5);--cs-border:1px solid #d8d1c6;--cs-radius:4px;--cs-icbg:#f3efe8;--cs-hl:#f6f3ee;--cs-shadow:0 20px 40px -18px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);color-scheme:light;
+  --ink:#22201d;--mut:#77726a;--line:#e2dcd2;--linen:#f3efe8;--sand:#d9c3a5;--sale:#c8442f;--bg:#faf8f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Tenor Sans",sans-serif;font-weight:400;line-height:1.1;letter-spacing:.02em;margin:0;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font-size:15px;letter-spacing:.06em}
+p{margin:0}
+.wrap{max-width:1320px;margin:0 auto}
+.band{padding:clamp(56px,7vw,96px) max(4vw,16px)}
+.demo{background:#000;color:#cfc6b8;font-size:13px;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:0;border:1px solid var(--ink);background:var(--ink);color:#fff;font:500 13px/1 Jost,sans-serif;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;cursor:pointer;transition:background .25s,color .25s;white-space:nowrap}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.4;cursor:default;background:var(--ink);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* навигация */
+nav{position:sticky;top:0;z-index:30;background:rgba(250,248,245,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:66px;padding:0 max(4vw,16px);max-width:1400px}
+.logo{font:400 26px/1 "Tenor Sans",sans-serif;letter-spacing:.24em;text-decoration:none;text-transform:uppercase}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.icons{display:flex;gap:4px;margin-left:8px}
+.ib{position:relative;width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.ib b{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:#fff;font:600 11px/18px Jost,sans-serif;text-align:center;padding:0 4px;transform:scale(0);transition:transform .25s}
+.ib b.on{transform:none}
+.ib[aria-pressed=true] svg{fill:var(--ink)}
+/* первый экран */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(640px,78vh);border-bottom:1px solid var(--line)}
+.hero .txt{padding:clamp(40px,6vw,96px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero small{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.hero h1{font-size:clamp(42px,6vw,88px);line-height:.98}
+.hero p{color:var(--mut);max-width:28em;font-size:17px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .pic{background:var(--linen);display:grid;grid-template-columns:1fr 1fr;gap:1px;border-left:1px solid var(--line)}
+.hero .pic a{position:relative;background:var(--linen);display:grid;place-items:center;text-decoration:none;overflow:hidden}
+.hero .pic a:first-child{grid-row:1/3;background:#ece5da}
+.hero .pic svg{width:70%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hero .pic a:hover svg{transform:scale(1.05)}
+.hero .pic span{position:absolute;left:18px;bottom:16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.perks div{padding:18px max(2vw,12px);font-size:14px;color:var(--mut);border-left:1px solid var(--line)}
+.perks div:first-child{border-left:0}
+.perks b{display:block;color:var(--ink);font-weight:500}
+/* каталог */
+.cat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.side{position:sticky;top:90px;display:grid;gap:0;max-height:calc(100vh - 110px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.side details{border-bottom:1px solid var(--line);padding:14px 0}
+.side summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+.side summary::-webkit-details-marker{display:none}
+.side summary::after{content:"+";font-size:18px;color:var(--mut)}
+.side details[open] summary::after{content:"−"}
+.fbox{display:grid;gap:6px;padding-top:12px}
+.ck{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}
+.ck input{width:16px;height:16px;accent-color:var(--ink);margin:0}
+.ck em{margin-left:auto;font-style:normal;color:var(--mut);font-size:13px}
+.szs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-top:12px}
+.szs button,.pszs button{height:40px;border:1px solid var(--line);background:#fff;font:500 13px Jost,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.szs button:hover,.pszs button:hover:not(:disabled){border-color:var(--ink)}
+.szs button[aria-pressed=true],.pszs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sws{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
+.sw{width:30px;height:30px;border-radius:50%;border:0;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer;position:relative;padding:0}
+.sw[aria-pressed=true]::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--ink)}
+.range{padding-top:14px;display:grid;gap:8px}
+.range input{width:100%;accent-color:var(--ink)}
+.range div{display:flex;justify-content:space-between;font-size:14px}
+.side .reset{margin-top:16px;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.topbar .cnt{font-size:14px;color:var(--mut)}
+.topbar .rt{display:flex;gap:10px;align-items:center}
+.topbar .srt{width:230px}
+.fbtn{display:none}
+.scrim{display:none}
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;min-height:0}
+.act button{border:1px solid var(--line);background:#fff;font:400 13px Jost,sans-serif;padding:6px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;color:var(--ink)}
+.act button::after{content:"×";color:var(--mut);font-size:15px;line-height:1}
+.act button:hover{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px) clamp(10px,1.4vw,18px)}
+.pr{position:relative;display:flex;flex-direction:column;gap:10px;cursor:pointer}
+.pr .ph{position:relative;aspect-ratio:3/4;background:var(--linen);display:grid;place-items:center;overflow:hidden;transition:background .3s}
+.pr:hover .ph{background:#ece5da}
+.pr .ph svg.g{width:72%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pr:hover .ph svg.g{transform:scale(1.05)}
+.pr .lb{position:absolute;left:10px;top:10px;display:flex;gap:4px}
+.pr .lb span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:3px 8px;background:#fff}
+.pr .lb .s{background:var(--sale);color:#fff}
+.pr .fav{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.pr .fav[aria-pressed=true] svg{fill:var(--ink)}
+.pr .fav.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.3)}}
+.pr .qs{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:4px;flex-wrap:wrap;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.pr:hover .qs{opacity:1;transform:none}
+.pr .qs span{flex:1;min-width:32px;text-align:center;background:#fff;font-size:12px;padding:5px 0}
+.pr .qs span.no{color:#bbb;text-decoration:line-through}
+.pr h3{font:400 15px/1.35 Jost,sans-serif;text-transform:none;letter-spacing:0}
+.pr .pp{display:flex;gap:8px;align-items:baseline;font-size:15px;font-weight:500}
+.pr .pp s{color:var(--mut);font-weight:400;font-size:13px}
+.pr .pp.sale b{color:var(--sale)}
+.pr .dots{display:flex;gap:5px}
+.pr .dots i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.none{grid-column:1/-1;padding:60px 20px;text-align:center;color:var(--mut);display:grid;gap:14px;justify-items:center}
+/* карточка товара */
+.kit-modal.wide>div{width:min(920px,100%);border-radius:0}
+body .kit-modal>div{border-radius:0}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:24px}
+.pd .ph{background:var(--linen);aspect-ratio:3/4;display:grid;place-items:center}
+.pd .ph svg{width:72%}
+.pd .in{display:grid;gap:16px;align-content:start;padding-top:10px}
+.pd h3{font-size:22px;letter-spacing:.04em}
+.pd .pp{font-size:20px;font-weight:500;display:flex;gap:10px;align-items:baseline}
+.pd .pp s{font-size:15px;color:var(--mut);font-weight:400}
+.pd .lbl{display:flex;justify-content:space-between;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.pd .lbl button{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px}
+.pszs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.pszs button:disabled{color:#c2bdb4;background:repeating-linear-gradient(135deg,#fff 0 6px,#f6f3ee 6px 12px);cursor:default}
+.pd .stock{font-size:14px;min-height:22px}
+.pd .stock.low{color:var(--sale)}
+.pd .row{display:flex;gap:8px}
+.pd .row .btn{flex:1}
+.pd .row .fv{flex:none;width:50px;padding:0}
+.pd ul{margin:0;padding:0 0 0 18px;color:var(--mut);font-size:14px}
+/* подбор размера */
+.sg{display:grid;gap:16px}
+.kit-modal .sg{padding:28px 24px 24px}
+.sg label{display:grid;gap:4px}
+.sg h3{font-size:20px}
+.sg .tabs{display:flex;border-bottom:1px solid var(--line)}
+.sg .tabs button{border:0;background:none;padding:10px 14px;font:500 14px Jost,sans-serif;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.sg .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.sg .fs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sg label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.sg input[type=number]{height:46px;border:1px solid var(--line);padding:0 12px;font:16px Jost,sans-serif;color:var(--ink);width:100%}
+.sg input:focus{outline:0;border-color:var(--ink)}
+.sg .res{background:var(--linen);padding:16px;display:flex;align-items:center;gap:16px}
+.sg .res b{font:400 40px/1 "Tenor Sans",sans-serif;min-width:64px;text-align:center}
+.sg .res span{font-size:14px;color:var(--mut)}
+.sg table{width:100%;border-collapse:collapse;font-size:14px}
+.sg th,.sg td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+.sg th{font-weight:500;color:var(--mut)}
+.sg tr.hi td{background:var(--ink);color:#fff}
+/* корзина-подсказка */
+.mini{position:fixed;right:max(4vw,16px);top:84px;z-index:40;width:min(340px,calc(100vw - 32px));background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.45),0 0 0 1px var(--line);padding:16px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.mini.on{opacity:1;transform:none;pointer-events:auto}
+.mini .ph{background:var(--linen);aspect-ratio:3/4;display:grid;place-items:center}
+.mini .ph svg{width:80%}
+.mini small{display:block;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.mini b{display:block;font-weight:500;font-size:14px;margin:2px 0}
+.mini span{font-size:13px;color:var(--mut)}
+.mini .btn{grid-column:1/-1;min-height:42px}
+.rz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center}
+.dv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:30px max(4vw,16px);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 0 0 auto;width:min(340px,88vw);max-height:none;background:var(--bg);z-index:70;padding:20px;clip-path:inset(0 0 0 100%);visibility:hidden;transition:clip-path .4s cubic-bezier(.2,.7,.2,1),visibility 0s .4s;box-shadow:-20px 0 60px -20px rgba(0,0,0,.4)}.side.on{clip-path:inset(0 0 0 -60px);visibility:visible;transition:clip-path .4s cubic-bezier(.2,.7,.2,1)}.fbtn{display:inline-flex;min-height:42px;padding:0 16px}.scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}.scrim.on{opacity:1;pointer-events:auto}}
+@media(max-width:900px){.links{display:none}.hero{grid-template-columns:minmax(0,1fr)}.hero .pic{min-height:360px;border-left:0;border-top:1px solid var(--line)}.perks{grid-template-columns:repeat(2,minmax(0,1fr))}.perks div:nth-child(3){border-left:0}.perks div:nth-child(n+3){border-top:1px solid var(--line)}.pd{grid-template-columns:minmax(0,1fr)}.rz,.dv{grid-template-columns:minmax(0,1fr)}.pd .ph{aspect-ratio:4/3}.pr .qs{display:none}}
+@media(max-width:600px){.pd{padding:16px;gap:16px}.topbar .srt{width:100%}.topbar .rt{width:100%}.topbar .rt>*{flex:1}.sg .fs{grid-template-columns:1fr 1fr}.pszs{grid-template-columns:repeat(5,minmax(0,1fr))}.hero .cta .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт из портфолио. Магазин «Рукав» придуман, но базовая белая футболка нужна всем. <a href="../index.html">Вернуться в портфолио</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Рукав</a>
+  <div class="links"><a href="#katalog" data-cat="all">Каталог</a><a href="#katalog" data-cat="sale">Скидки</a><a href="#razmer">Размеры</a><a href="#dostavka">Доставка</a></div>
+  <div class="icons">
+    <button class="ib" type="button" id="favB" aria-pressed="false" aria-label="Показать избранное"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b id="favN">0</b></button>
+    <button class="ib" type="button" id="bagB" aria-label="Корзина"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b></button>
+  </div>
+</div></nav>
+<main id="top">
+<header class="hero">
+  <div class="txt">
+    <small>Базовая коллекция · зима 2026</small>
+    <h1>Вещи, которые носят, а&nbsp;не&nbsp;хранят</h1>
+    <p>Плотный хлопок, честные размеры и цены без «распродаж» на 90%. Подберите размер по меркам, и вещь сядет с первого раза.</p>
+    <div class="cta"><a class="btn" href="#katalog">Смотреть каталог</a><a class="btn ghost" href="#razmer">Подобрать размер</a></div>
+  </div>
+  <div class="pic" id="heroPic"></div>
+</header>
+<div class="perks"><div><b>Примерка при курьере</b>оплатите только то, что подошло</div><div><b>Доставка 1–2 дня</b>по Беларуси, от 150 р. бесплатно</div><div><b>Обмен 30 дней</b>если не угадали с размером</div><div><b>Бирка без сюрпризов</b>состав и мерки у каждой вещи</div></div>
+
+<section class="band" id="katalog"><div class="wrap cat">
+  <aside class="side" id="side" aria-label="Фильтры">
+    <details open><summary>Категория</summary><div class="fbox" id="fType"></div></details>
+    <details open><summary>Размер</summary><div class="szs" id="fSize"></div></details>
+    <details open><summary>Цвет</summary><div class="sws" id="fColor"></div></details>
+    <details open><summary>Цена</summary><div class="range"><input type="range" id="fPrice" min="40" max="320" step="10" value="320" aria-label="Максимальная цена"><div><span>от 40 р.</span><b id="fPriceV">до 320 р.</b></div></div></details>
+    <details open><summary>Ещё</summary><div class="fbox"><label class="ck"><input type="checkbox" id="fSale">Только со скидкой</label><label class="ck"><input type="checkbox" id="fNew">Новинки</label></div></details>
+    <button class="btn ghost reset" type="button" id="fReset">Сбросить фильтры</button>
+    <button class="btn reset" type="button" id="fDone" style="display:none">Показать</button>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div>
+    <div class="topbar"><span class="cnt" id="cnt"></span><div class="rt"><button class="btn ghost fbtn" type="button" id="fOpen">Фильтры</button><div class="srt"><select id="srt" data-cs aria-label="Сортировка"><option value="pop">По популярности</option><option value="new">Сначала новинки</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></div></div></div>
+    <div class="act" id="act"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" id="razmer" style="background:var(--linen)"><div class="wrap rz">
+  <div style="display:grid;gap:16px"><h2>Размер с первого раза</h2><p style="color:var(--mut)">Введите рост и обхват груди, а для обуви длину стопы. Подскажу размер по нашей таблице, она одинаковая для всех вещей «Рукава».</p></div>
+  <div id="sgInline" style="background:#fff;padding:clamp(18px,3vw,32px);box-shadow:0 0 0 1px var(--line)"></div>
+</div></section>
+
+<section class="band" id="dostavka"><div class="wrap dv">
+  <div style="background:var(--bg);padding:28px;display:grid;gap:8px"><h3>Курьер по Минску</h3><p style="color:var(--mut)">На следующий день, 9 р. Бесплатно от 150 р. Примерка 15 минут.</p></div>
+  <div style="background:var(--bg);padding:28px;display:grid;gap:8px"><h3>Европочта и Белпочта</h3><p style="color:var(--mut)">1–3 дня по Беларуси, от 5 р. Оплата при получении.</p></div>
+  <div style="background:var(--bg);padding:28px;display:grid;gap:8px"><h3>Шоурум</h3><p style="color:var(--mut)">Минск, ул. Швейная, 14. Каждый день 11:00–20:00, кофе за счёт заведения.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 «Рукав». Сшито с запасом по швам.</span><a href="tel:+375250001414" style="text-decoration:none">+375 (25) 000-14-14</a></div></footer>
+<div class="mini" id="mini" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+/* вещи рисуем SVG: силуэт по типу, цвет из выбранного варианта */
+const shade=(h,k)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*k);g=Math.round(g*k);b=Math.round(b*k);return `rgb(${Math.min(255,r)},${Math.min(255,g)},${Math.min(255,b)})`};
+const G={
+ tee:c=>`<path d="M60 40l30-14h40l30 14 30 34-26 18-14-12v118H70V80L56 92 30 74z" fill="${c}"/><path d="M90 26q20 18 40 0" fill="none" stroke="${shade(c,.75)}" stroke-width="5"/><path d="M70 80v118M150 80v118" stroke="${shade(c,.88)}" stroke-width="2"/>`,
+ hoodie:c=>`<path d="M58 50l30-18h44l30 18 28 70-24 10-16-38v124H70V92l-16 38-24-10z" fill="${c}"/><path d="M88 32q-4 40 22 46 26-6 22-46" fill="${shade(c,.8)}"/><path d="M104 78v28M116 78v28" stroke="${shade(c,.6)}" stroke-width="3" stroke-linecap="round"/><path d="M84 158h52v30H84z" fill="${shade(c,.9)}"/>`,
+ pants:c=>`<path d="M68 30h84l10 180h-40l-12-120-12 120H58z" fill="${c}"/><path d="M68 30h84v14H68z" fill="${shade(c,.82)}"/><path d="M110 44v40" stroke="${shade(c,.75)}" stroke-width="2"/><path d="M78 56q12 10 24 0M118 56q12 10 24 0" fill="none" stroke="${shade(c,.75)}" stroke-width="2"/>`,
+ jacket:c=>`<path d="M56 46l34-18h40l34 18 26 84-24 6-14-42v116H68V94l-14 42-24-6z" fill="${c}"/><path d="M90 28l20 30 20-30" fill="${shade(c,.75)}"/><path d="M110 58v150" stroke="${shade(c,.6)}" stroke-width="3"/><path d="M76 120h24v6H76zM120 120h24v6h-24z" fill="${shade(c,.7)}"/><path d="M56 46q-6 30 0 50M164 46q6 30 0 50" stroke="${shade(c,.85)}" stroke-width="3" fill="none"/>`,
+ shoes:c=>`<path d="M30 150q0-40 20-54l30 6q20 30 70 36 40 4 42 30v16H30z" fill="${c}"/><path d="M30 178h162v14H30z" fill="#f4f1ea"/><path d="M30 192h162" stroke="#d6cfc2" stroke-width="3"/><path d="M76 104l8 14M88 106l8 14M100 110l8 14" stroke="${shade(c,.65)}" stroke-width="4" stroke-linecap="round"/><path d="M120 140q30 10 60 10" stroke="${shade(c,.8)}" stroke-width="3" fill="none"/>`};
+const art=(t,c)=>`<svg class="g" viewBox="0 0 220 220" aria-hidden="true">${G[t](c)}</svg>`;
+const TYPES={tee:'Футболки',hoodie:'Худи и свитшоты',pants:'Брюки',jacket:'Куртки',shoes:'Обувь'};
+const COL={white:['Белый','#f4f2ee'],black:['Чёрный','#2a2826'],sand:['Песочный','#d9c3a5'],olive:['Олива','#6f7350'],navy:['Тёмно-синий','#2e3a55'],grey:['Серый меланж','#a9a7a2'],rust:['Ржавый','#b0573a'],milk:['Молочный','#ece4d4']};
+const CL=['XS','S','M','L','XL'],SH=['39','40','41','42','43','44','45'];
+/* товары: id, название, тип, цена, старая цена, цвета, остатки по размерам, популярность, новинка, описание */
+const P=[
+ ['t1','Футболка плотная 240 г','tee',59,0,['white','black','sand','olive'],[3,8,12,6,2],98,0,'Хлопок 100%, плотность 240 г/м². Не просвечивает и не перекашивается после стирки.'],
+ ['t2','Футболка оверсайз','tee',65,79,['milk','grey','navy'],[0,4,1,5,3],84,0,'Свободный крой, спущенное плечо. Носите на размер меньше, если хотите по фигуре.'],
+ ['t3','Лонгслив в рубчик','tee',72,0,['black','milk','rust'],[2,6,6,3,0],70,1,'Хлопок с эластаном, плотный рубчик. Под пиджак и в одиночку.'],
+ ['h1','Худи на флисе','hoodie',149,0,['grey','black','olive','sand'],[2,7,9,7,4],95,0,'Трёхнитка с начёсом 380 г. Капюшон держит форму, карман на кнопках.'],
+ ['h2','Свитшот без принта','hoodie',119,139,['milk','navy','rust'],[1,0,3,4,2],80,0,'Мягкий футер, широкая резинка. Именно тот свитшот, который ищут годами.'],
+ ['h3','Худи на молнии','hoodie',165,0,['black','grey'],[0,3,5,2,1],66,1,'Металлическая молния, внутренние швы обработаны тесьмой.'],
+ ['p1','Брюки чиносы','pants',129,0,['sand','navy','black','olive'],[2,5,8,6,2],88,0,'Хлопковый твил с эластаном. Посадка средняя, низ прямой.'],
+ ['p2','Джоггеры','pants',109,129,['grey','black'],[3,6,4,0,1],77,0,'Футер с начёсом, манжеты снизу, шнурок не выпадает при стирке.'],
+ ['p3','Широкие брюки','pants',145,0,['milk','black'],[1,2,3,2,0],60,1,'Высокая посадка, складки спереди, длина в пол.'],
+ ['j1','Куртка-рубашка','jacket',219,0,['olive','sand','black'],[0,2,4,3,1],82,1,'Плотный хлопок на тонкой подкладке. Межсезонье в одной вещи.'],
+ ['j2','Пуховик короткий','jacket',319,359,['black','navy','milk'],[1,3,2,2,1],91,0,'Утеплитель 200 г, держит до −20 °C. Капюшон отстёгивается.'],
+ ['j3','Ветровка','jacket',159,0,['rust','navy'],[2,4,4,2,2],58,0,'Водоотталкивающая ткань, складывается в собственный карман.'],
+ ['s1','Кеды кожаные','shoes',189,0,['white','black'],[2,3,5,6,4,2,1],93,0,'Натуральная кожа, подошва прошита. Белые и правда остаются белыми, если протирать.'],
+ ['s2','Кроссовки замшевые','shoes',229,269,['sand','grey'],[0,2,3,2,1,0,1],79,0,'Замша и сетка, амортизирующая пена. Лёгкие, 290 г.'],
+ ['s3','Челси','shoes',259,0,['black','rust'],[1,1,2,3,2,1,0],68,1,'Гладкая кожа, эластичные вставки, подошва с протектором для зимы.']];
+const sizesOf=p=>p[2]==='shoes'?SH:CL;
+/* состояние */
+const LF='rukav-fav',LB='rukav-bag';let fav=new Set(),bag=[];
+try{fav=new Set(JSON.parse(localStorage.getItem(LF))||[]);bag=JSON.parse(localStorage.getItem(LB))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(LF,JSON.stringify([...fav]));localStorage.setItem(LB,JSON.stringify(bag))}catch(e){}};
+const st={types:new Set(),sizes:new Set(),colors:new Set(),max:320,sale:false,news:false,favOnly:false,sort:'pop'};
+const pcol=new Map();/* выбранный цвет в карточке */
+/* фильтры */
+const cnt=t=>P.filter(p=>p[2]===t).length;
+$('#fType').innerHTML=Object.entries(TYPES).map(([k,v])=>`<label class="ck"><input type="checkbox" value="${k}">${v}<em>${cnt(k)}</em></label>`).join('');
+$('#fSize').innerHTML=[...CL,...SH].map(s=>`<button type="button" aria-pressed="false" data-s="${s}">${s}</button>`).join('');
+$('#fColor').innerHTML=Object.entries(COL).map(([k,v])=>`<button class="sw" type="button" aria-pressed="false" data-c="${k}" style="--c:${v[1]}" aria-label="${v[0]}" title="${v[0]}"></button>`).join('');
+$('#fType').addEventListener('change',e=>{e.target.checked?st.types.add(e.target.value):st.types.delete(e.target.value);draw()});
+$('#fSize').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;st.sizes.has(s)?st.sizes.delete(s):st.sizes.add(s);draw()});
+$('#fColor').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;st.colors.has(c)?st.colors.delete(c):st.colors.add(c);draw()});
+$('#fPrice').addEventListener('input',e=>{st.max=+e.target.value;draw()});
+$('#fSale').addEventListener('change',e=>{st.sale=e.target.checked;draw()});
+$('#fNew').addEventListener('change',e=>{st.news=e.target.checked;draw()});
+$('#srt').addEventListener('change',e=>{st.sort=e.target.value;draw()});
+const reset=()=>{st.types.clear();st.sizes.clear();st.colors.clear();st.max=320;st.sale=st.news=st.favOnly=false;$$('#fType input').forEach(i=>i.checked=false);$('#fPrice').value=320;$('#fSale').checked=false;$('#fNew').checked=false;draw()};
+$('#fReset').addEventListener('click',reset);
+/* мобильная панель фильтров */
+const side=$('#side'),scrim=$('#scrim');const openF=o=>{side.classList.toggle('on',o);scrim.classList.toggle('on',o);$('#fDone').style.display=o?'':'none';document.body.style.overflow=o?'hidden':''};
+$('#fOpen').addEventListener('click',()=>openF(true));scrim.addEventListener('click',()=>openF(false));$('#fDone').addEventListener('click',()=>openF(false));
+/* размер есть в наличии хоть в одном цвете */
+const has=(p,s)=>{const i=sizesOf(p).indexOf(s);return i>=0&&p[6][i]>0};
+const list=()=>P.filter(p=>(!st.types.size||st.types.has(p[2]))&&(!st.sizes.size||[...st.sizes].some(s=>has(p,s)))&&(!st.colors.size||p[5].some(c=>st.colors.has(c)))&&p[3]<=st.max&&(!st.sale||p[4])&&(!st.news||p[8])&&(!st.favOnly||fav.has(p[0])))
+  .sort((a,b)=>st.sort==='asc'?a[3]-b[3]:st.sort==='desc'?b[3]-a[3]:st.sort==='new'?b[8]-a[8]||b[7]-a[7]:b[7]-a[7]);
+const heart='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const grid=$('#grid');
+function draw(){const L=list();
+  $('#cnt').textContent=`${L.length} ${pl(L.length,['вещь','вещи','вещей'])}`+(st.favOnly?' в избранном':'');
+  $$('#fSize button').forEach(b=>b.setAttribute('aria-pressed',st.sizes.has(b.dataset.s)));$$('#fColor button').forEach(b=>b.setAttribute('aria-pressed',st.colors.has(b.dataset.c)));$('#fPriceV').textContent='до '+st.max+' р.';$('#favB').setAttribute('aria-pressed',st.favOnly);
+  const chips=[...[...st.types].map(t=>['t',t,TYPES[t]]),...[...st.sizes].map(s=>['s',s,'Размер '+s]),...[...st.colors].map(c=>['c',c,COL[c][0]]),...(st.max<320?[['m','','до '+st.max+' р.']]:[]),...(st.sale?[['sale','','Со скидкой']]:[]),...(st.news?[['new','','Новинки']]:[]),...(st.favOnly?[['fav','','Избранное']]:[])];
+  $('#act').innerHTML=chips.map(c=>`<button type="button" data-k="${c[0]}" data-v="${c[1]}">${esc(c[2])}</button>`).join('');
+  grid.innerHTML=L.length?L.map(p=>{const c=pcol.get(p[0])||p[5][0],sz=sizesOf(p);return `<article class="pr" data-id="${p[0]}" tabindex="0" aria-label="${esc(p[1])}, ${p[3]} р."><div class="ph">${art(p[2],COL[c][1])}<div class="lb">${p[8]?'<span>Новинка</span>':''}${p[4]?`<span class="s">−${Math.round((1-p[3]/p[4])*100)}%</span>`:''}</div><button class="fav" type="button" aria-pressed="${fav.has(p[0])}" aria-label="В избранное" data-fav="${p[0]}">${heart}</button><div class="qs">${sz.map((s,i)=>`<span class="${p[6][i]?'':'no'}">${s}</span>`).join('')}</div></div><h3>${esc(p[1])}</h3><div class="pp ${p[4]?'sale':''}"><b>${p[3]} р.</b>${p[4]?`<s>${p[4]} р.</s>`:''}</div><div class="dots">${p[5].map(k=>`<i style="--c:${COL[k][1]}" title="${COL[k][0]}"></i>`).join('')}</div></article>`}).join('')
+   :`<div class="none"><b>${st.favOnly?'В избранном пока пусто':'Таких вещей нет'}</b><span>${st.favOnly?'Нажмите на сердечко у вещи, чтобы сохранить её.':'Попробуйте убрать часть фильтров.'}</span><button class="btn ghost" type="button" id="none">${st.favOnly?'Смотреть каталог':'Сбросить фильтры'}</button></div>`;
+  const n=$('#none');if(n)n.onclick=reset}
+$('#act').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
+  if(k==='t'){st.types.delete(v);$(`#fType input[value="${v}"]`).checked=false}else if(k==='s')st.sizes.delete(v);else if(k==='c')st.colors.delete(v);else if(k==='m'){st.max=320;$('#fPrice').value=320}else if(k==='sale'){st.sale=false;$('#fSale').checked=false}else if(k==='new'){st.news=false;$('#fNew').checked=false}else if(k==='fav')st.favOnly=false;draw()});
+const counts=()=>{const f=$('#favN'),b=$('#bagN');f.textContent=fav.size;f.classList.toggle('on',fav.size>0);b.textContent=bag.length;b.classList.toggle('on',bag.length>0)};
+const toggleFav=(id,btn)=>{fav.has(id)?fav.delete(id):fav.add(id);save();counts();if(btn){btn.setAttribute('aria-pressed',fav.has(id));btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop')}if(st.favOnly)draw()};
+grid.addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav,f);return}const a=e.target.closest('.pr');if(a)openP(a.dataset.id)});
+grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pr')){e.preventDefault();openP(e.target.dataset.id)}});
+$('#favB').addEventListener('click',()=>{st.favOnly=!st.favOnly;draw();$('#katalog').scrollIntoView({behavior:'smooth'})});
+$$('.links [data-cat]').forEach(a=>a.addEventListener('click',()=>{reset();if(a.dataset.cat==='sale'){st.sale=true;$('#fSale').checked=true;draw()}}));
+/* карточка товара */
+function openP(id){if(!window.kit)return;const p=P.find(x=>x[0]===id),sz=sizesOf(p);let c=pcol.get(id)||p[5][0],s=null;
+  const m=kit.modal(`<div class="pd"><div class="ph" id="pdPh">${art(p[2],COL[c][1])}</div><div class="in"><h3>${esc(p[1])}</h3><div class="pp"><b>${p[3]} р.</b>${p[4]?`<s>${p[4]} р.</s>`:''}</div>
+    <div class="lbl"><span>Цвет: <b id="pdC" style="color:var(--ink);font-weight:500">${COL[c][0]}</b></span></div><div class="sws" id="pdSw" style="padding:0">${p[5].map(k=>`<button class="sw" type="button" data-c="${k}" style="--c:${COL[k][1]}" aria-pressed="${k===c}" aria-label="${COL[k][0]}"></button>`).join('')}</div>
+    <div class="lbl"><span>Размер</span><button type="button" id="pdG">Подобрать размер</button></div><div class="pszs" id="pdS" style="grid-template-columns:repeat(${Math.min(sz.length,7)},minmax(0,1fr))">${sz.map((x,i)=>`<button type="button" data-s="${x}" aria-pressed="false" ${p[6][i]?'':'disabled'}>${x}</button>`).join('')}</div>
+    <div class="stock" id="pdSt">Выберите размер</div>
+    <div class="row"><button class="btn" type="button" id="pdAdd">В корзину</button><button class="btn ghost fv" type="button" id="pdFav" aria-pressed="${fav.has(id)}" aria-label="В избранное">${heart}</button></div>
+    <ul><li>${esc(p[9])}</li><li>Модель на фото: рост 182, размер M</li><li>Обмен и возврат 30 дней</li></ul></div></div>`,'wide');
+  const upd=()=>{m.querySelector('#pdPh').innerHTML=art(p[2],COL[c][1]);m.querySelector('#pdC').textContent=COL[c][0];m.querySelectorAll('#pdSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
+    m.querySelectorAll('#pdS button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));const i=sz.indexOf(s),q=i>=0?p[6][i]:0,el=m.querySelector('#pdSt');el.className='stock'+(s&&q<=2?' low':'');el.textContent=!s?'Выберите размер':q<=2?`Осталось ${q} ${pl(q,['штука','штуки','штук'])} — разбирают`:'В наличии, отправим завтра';m.querySelector('#pdFav').setAttribute('aria-pressed',fav.has(id))};
+  m.querySelector('#pdSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c=b.dataset.c;pcol.set(id,c);upd();draw()});
+  m.querySelector('#pdS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;s=b.dataset.s;upd()});
+  m.querySelector('#pdFav').addEventListener('click',()=>{toggleFav(id);upd();draw()});
+  m.querySelector('#pdG').addEventListener('click',()=>{m.close();setTimeout(()=>openGuide(p[2]==='shoes'?'shoes':'cl'),280)});
+  m.querySelector('#pdAdd').addEventListener('click',()=>{if(!s){const el=m.querySelector('#pdSt');el.className='stock low';el.textContent='Сначала выберите размер';m.querySelector('#pdS button:not(:disabled)').focus();return}
+    bag.push([id,c,s]);save();counts();m.close();mini(p,c,s)})}
+/* мини-корзина после добавления */
+let mt=0;const mini=(p,c,s)=>{const el=$('#mini');const sum=bag.reduce((a,b)=>a+P.find(x=>x[0]===b[0])[3],0);
+  el.innerHTML=`<div class="ph">${art(p[2],COL[c][1])}</div><div><small>Добавлено в корзину</small><b>${esc(p[1])}</b><span>${COL[c][0]}, размер ${s}</span><br><span>В корзине ${bag.length} ${pl(bag.length,['вещь','вещи','вещей'])} на ${sum} р.</span></div><button class="btn" type="button" id="miniGo">Оформить заказ</button>`;
+  el.classList.add('on');clearTimeout(mt);mt=setTimeout(()=>el.classList.remove('on'),5000);
+  $('#miniGo').onclick=()=>{el.classList.remove('on');checkout()}};
+const checkout=()=>{if(!bag.length){kit.toast('Корзина пуста','Добавьте вещь из каталога');return}const sum=bag.reduce((a,b)=>a+P.find(x=>x[0]===b[0])[3],0),d=sum>=150?0:9;
+  const m=kit.modal(`<div class="sg"><h3>Оформление</h3><div style="display:grid;gap:8px">${bag.map((b,i)=>{const p=P.find(x=>x[0]===b[0]);return `<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:8px"><span>${esc(p[1])}<br><small style="color:var(--mut)">${COL[b[1]][0]}, ${b[2]}</small></span><span style="white-space:nowrap">${p[3]} р. <button type="button" data-rm="${i}" style="border:0;background:none;color:var(--mut);cursor:pointer" aria-label="Удалить">×</button></span></div>`}).join('')}</div>
+    <div style="display:flex;justify-content:space-between"><span>Доставка курьером</span><b>${d?d+' р.':'бесплатно'}</b></div><div style="display:flex;justify-content:space-between;font-size:20px"><span>Итого</span><b>${sum+d} р.</b></div>
+    <form id="co" novalidate style="display:grid;gap:10px"><label>Имя<input type="text" required data-err="Как к вам обращаться?" style="height:46px;border:1px solid var(--line);padding:0 12px;font:16px Jost,sans-serif"></label><label>Телефон<input type="tel" required data-err="Курьер позвонит перед приездом" style="height:46px;border:1px solid var(--line);padding:0 12px;font:16px Jost,sans-serif"></label><button class="btn" type="submit">Заказать с примеркой</button></form></div>`);
+  kit.init();m.addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(!r)return;bag.splice(+r.dataset.rm,1);save();counts();m.close();if(bag.length)setTimeout(checkout,280)});
+  m.querySelector('#co').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;bag=[];save();counts();m.close();kit.toast('Заказ принят','Курьер привезёт завтра и подождёт 15 минут, пока вы примеряете')})};
+$('#bagB').addEventListener('click',()=>window.kit&&checkout());
+/* подбор размера: одна таблица для блока на странице и для окна из карточки */
+const TB=[['XS',158,166,80,86],['S',164,172,86,94],['M',170,178,94,102],['L',176,184,102,110],['XL',182,190,110,118]];
+const TS=[['39',24.6],['40',25.3],['41',26],['42',26.7],['43',27.3],['44',28],['45',28.7]];
+const guide=(root,mode='cl')=>{const v={h:178,ch:98,ft:26.5};
+  const render=()=>{root.innerHTML=`<div class="sg"><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="${mode==='cl'}" data-m="cl">Одежда</button><button type="button" role="tab" aria-selected="${mode==='shoes'}" data-m="shoes">Обувь</button></div>
+    ${mode==='cl'?`<div class="fs"><label>Рост, см<input type="number" id="gH" value="${v.h}" min="140" max="210"></label><label>Обхват груди, см<input type="number" id="gC" value="${v.ch}" min="70" max="140"></label></div>`:`<div class="fs"><label>Длина стопы, см<input type="number" id="gF" value="${v.ft}" min="22" max="31" step=".1"></label><span style="font-size:13px;color:var(--mut);align-self:end">Встаньте на лист бумаги и отметьте пятку и большой палец.</span></div>`}
+    <div class="res"><b id="gR">M</b><span id="gT"></span></div>
+    <table>${mode==='cl'?`<tr><th>Размер</th><th>Рост</th><th>Грудь</th></tr>${TB.map(r=>`<tr data-r="${r[0]}"><td>${r[0]}</td><td>${r[1]}–${r[2]}</td><td>${r[3]}–${r[4]}</td></tr>`).join('')}`:`<tr><th>EU</th><th>Стопа, см</th></tr>${TS.map(r=>`<tr data-r="${r[0]}"><td>${r[0]}</td><td>до ${String(r[1]).replace('.',',')}</td></tr>`).join('')}`}</table></div>`;
+    const calc=()=>{let r,t;if(mode==='cl'){v.h=+(root.querySelector('#gH').value)||0;v.ch=+(root.querySelector('#gC').value)||0;const byC=TB.find(x=>v.ch<x[4])||TB[4],byH=TB.find(x=>v.h<x[2])||TB[4];const ic=TB.indexOf(byC),ih=TB.indexOf(byH);r=TB[Math.max(ic,ih)][0];
+        t=v.ch<TB[0][3]-4||v.ch>TB[4][4]+6?'Похоже, нужен размер за пределами линейки. Напишите нам, подскажем модель.':ic!==ih?`По груди ${byC[0]}, по росту ${byH[0]}. Берите ${r}: рукава и длина будут в самый раз.`:`Ваш размер ${r}. Для оверсайза можно взять на размер меньше.`}
+      else{v.ft=+(root.querySelector('#gF').value)||0;const x=TS.find(x=>v.ft<=x[1]);r=x?x[0]:'45+';t=x?`Стопа ${String(v.ft).replace('.',',')} см: размер ${r}. Если стопа широкая, возьмите на полразмера больше.`:'Стопа длиннее нашей линейки, напишите нам.'}
+      root.querySelector('#gR').textContent=r;root.querySelector('#gT').textContent=t;root.querySelectorAll('tr[data-r]').forEach(tr=>tr.classList.toggle('hi',tr.dataset.r===r))};
+    root.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));root.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;render()});calc()};
+  render()};
+guide($('#sgInline'));
+const openGuide=mode=>{const m=kit.modal('<div id="gm"></div>');guide(m.querySelector('#gm'),mode)};
+/* первый экран: три категории */
+$('#heroPic').innerHTML=[['hoodie','olive','Худи'],['tee','white','Футболки'],['shoes','black','Обувь']].map(h=>`<a href="#katalog" data-t="${h[0]}">${art(h[0],COL[h[1]][1])}<span>${h[2]}</span></a>`).join('');
+$('#heroPic').addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(!a)return;reset();st.types.add(a.dataset.t);$(`#fType input[value="${a.dataset.t}"]`).checked=true;draw()});
+counts();draw();
+}
+</script>
+</body>
+</html>

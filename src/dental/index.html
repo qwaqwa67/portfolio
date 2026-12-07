@@ -419,7 +419,7 @@ const nAll=nearest(D.map((d,i)=>i));
 if(nAll){$('#nearT').textContent='Свободно '+when(nAll.dy,nAll.ti);$('#nearD').textContent=D[nAll.di][1]+' · '+D[nAll.di][0];$('#nearB').addEventListener('click',()=>pick(nAll.di,nAll.dy,nAll.ti))}else $('#near').hidden=true;
 bf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(bf))return;const di=who();if(di==null){kit.toast('Выберите время','Свободное время отмечено без зачёркивания');return}
   const ti=+slots.querySelector('input:checked').value,nm=$('#nm').value.trim(),rm=bf.querySelector('[name=rm]:checked').value;
-  kit.modal(`<h3 style="font:600 24px Geologica,sans-serif;margin:0 0 10px">${esc(nm)}, вы записаны</h3><p style="margin:0 0 14px;color:#5a7177">${D[di][1]} ${D[di][0]}, ${when(selDay,ti)}. Напоминание придёт в ${rm}.</p><p style="margin:0;padding:12px 14px;border-radius:12px;background:#e8f5f4;font-size:14px">Заполните <a href="#anketa" onclick="this.closest('.kit-modal').close()" style="color:#0e5e6f;font-weight:600">анкету до приёма</a>, чтобы врач подготовился заранее.</p>`);
+  kit.modal(`<div style="padding:30px 26px 26px"><h3 style="font:600 24px Geologica,sans-serif;margin:0 0 10px;padding-right:36px">${esc(nm)}, вы записаны</h3><p style="margin:0 0 14px;color:#5a7177">${D[di][1]} ${D[di][0]}, ${when(selDay,ti)}. Напоминание придёт в ${rm}.</p><p style="margin:0;padding:12px 14px;border-radius:12px;background:#e8f5f4;font-size:14px">Заполните <a href="#anketa" onclick="this.closest('.kit-modal').close()" style="color:#0e5e6f;font-weight:600">анкету до приёма</a>, чтобы врач подготовился заранее.</p></div>`);
   /* слот занят: убираем его из доступных */
   taken.add(di+'-'+selDay+'-'+ti);bf.reset();fillDocs();drawDays();drawSlots()});
 /* анкета */
