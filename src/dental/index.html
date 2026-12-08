@@ -52,7 +52,7 @@ nav .tel{font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
 nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 /* первый экран */
 .hero{background:linear-gradient(180deg,var(--bg),#fff);padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(48px,6vw,80px)}
-.hero .wrap{position:relative;display:grid;justify-items:center;text-align:center;max-width:860px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;max-width:860px}
 .hero h1{font-size:clamp(36px,5vw,64px)}
 .hero .lead{margin-top:18px;font-size:18px;color:var(--mut);max-width:34em}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -171,6 +171,7 @@ input[aria-invalid=true]{border-color:#e0533a}
 .sum dd{margin:0;text-align:right;font-weight:500}
 .sum .tot{display:flex;justify-content:space-between;align-items:baseline;font:600 26px Geologica,sans-serif}
 .sum .tot small{font:400 14px Rubik,sans-serif;color:#a9d9da}
+@media(max-width:360px){.tot{font-size:22px;flex-wrap:wrap;gap:2px 8px}}
 .sum .btn{background:#fff;color:var(--sea);width:100%}
 .sum .btn:hover{background:var(--pale)}
 .sum p{font-size:13px;color:#a9d9da;position:relative}

@@ -55,6 +55,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
 .h-link:hover{border-color:var(--deep)}
 .h-free{background:#fff;border-radius:28px;padding:24px 24px 18px;box-shadow:0 34px 70px -36px rgba(47,24,70,.45),0 0 0 1px var(--line)}
 .hf-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+@media(max-width:360px){.hf-top{flex-wrap:wrap;gap:8px}}
 .hf-top h2{font-size:24px;color:var(--deeper)}
 .hf-day{display:flex;padding:3px;border-radius:999px;background:var(--pale)}
 .hf-day button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--mut);padding:7px 14px;border-radius:999px;cursor:pointer}
@@ -109,8 +110,8 @@ input,select{font:inherit;font-size:16px;min-height:48px;border:1px solid #cdb9e
 .sl input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
 .hint{margin:8px 0 0;font-size:13px;color:var(--mut)}
 .dur{display:block;font-style:normal;font-size:13px;color:var(--mut);font-weight:400}
-.bsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:16px;border:1px solid #e3d6ef;overflow:hidden}
-.bsum div{padding:12px 14px;border-left:1px solid #efe6f7}.bsum div:first-child{border-left:0}
+.bsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border-radius:16px;border:1px solid #e3d6ef;overflow:hidden}
+.bsum div{padding:12px 14px;border-left:1px solid #efe6f7}.bsum div:nth-child(odd){border-left:0}.bsum div:nth-child(n+3){border-top:1px solid #efe6f7}
 .bsum span{display:block;font-size:12px;color:var(--mut)}.bsum b{display:block;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
 .pay{border:0;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .pay legend{font-weight:500;font-size:15px;margin-bottom:8px;padding:0}
@@ -120,7 +121,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;border:1px solid #cdb9e
 .pay b{display:block;font-size:15px;color:var(--ink)}
 .pay input:checked+span{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
 .pay input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
-@media(max-width:620px){.bsum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bsum div:nth-child(3){border-left:0}.bsum div:nth-child(n+3){border-top:1px solid #efe6f7}.pay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.pay{grid-template-columns:minmax(0,1fr)}}
 .ok{display:none;background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line)}
 .ok.on{display:block}
 .contacts{background:var(--pale)}
@@ -341,6 +342,7 @@ const drawSlots=()=>{const msel=document.getElementById('ms'),mv=msel?msel.value
 const drawSum=()=>{const r=svOf(sv.value)||['','',60],tm=(sl.querySelector('input:checked')||{}).value;document.getElementById('bsum').innerHTML=[['Стоимость',r[1]],['Длительность',dur(r[2])],['Мастер',(()=>{const m=document.getElementById('ms').value;return m&&m!=='Любой мастер'?m:'любой свободный'})()],['Начало',tm?(dt.selectedIndex<2?dt.value.toLowerCase():dt.value)+', '+tm:'нет окон']].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')};
 sl.addEventListener('change',drawSum);
 dt.addEventListener('change',drawSlots);drawSlots();
+if(!sl.querySelector('input:not(:disabled)')&&dt.options.length>1){dt.selectedIndex=1;dt.dispatchEvent(new Event('change'))}
 const f=document.getElementById('f'),ok=document.getElementById('ok');
 f.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(f))return;const n=document.getElementById('nm').value.trim();const tm=(sl.querySelector('input:checked')||{}).value||'';if(!tm){kit.toast('Нет свободного времени','Выберите другой день или мастера',3200);return}const r=svOf(sv.value),st=new Date();st.setDate(st.getDate()+dt.selectedIndex);const [hh,mm]=tm.split(':').map(Number);st.setHours(hh,mm,0,0);
   kit.book({title:n+', вы записаны',rows:[['Услуга',sv.value],['Стоимость',r[1]],['Длительность',dur(r[2])],['Мастер',ms.value!=='Любой мастер'?ms.value:'любой свободный'],['Когда',(dt.selectedIndex<2?dt.value:dt.value)+', '+tm]],pay:+f.querySelector('[name=pay]:checked').value,start:st,min:r[2],what:'Чёлка и Ко: '+sv.value,note:'Администратор позвонит, если что-то изменится. Это демо: заявка никуда не отправлена.'});f.reset();drawSlots();ms.csRefresh&&ms.csRefresh()});

@@ -77,7 +77,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max
 @media(hover:hover){.sv-arr:hover{background:var(--gr);color:#fff}.sv-thumbs button:hover{box-shadow:0 0 0 1px var(--gr)}}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .timer{margin-top:28px;display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);max-width:470px}
-.timer .clock{font:700 28px/1 "Playfair Display",serif;color:var(--rasp);font-variant-numeric:tabular-nums}
+.timer .clock{flex:none;font:700 28px/1 "Playfair Display",serif;color:var(--rasp);font-variant-numeric:tabular-nums}
 .timer span{font-size:14px;color:var(--mut)}
 .timer b{color:var(--ink)}
 /* каталог */
@@ -122,6 +122,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max
 .fl svg{width:40px;height:40px}
 .fl b{display:block;font-size:15px}
 .fl small{color:var(--mut);font-size:13px}
+@media(max-width:360px){.fl div{grid-template-columns:30px minmax(0,1fr) auto;gap:8px}.fl svg{width:30px;height:30px}.fl .stp button{width:30px;height:30px}}
 .stp{display:flex;align-items:center;gap:4px;background:#fff;border-radius:99px;padding:3px;box-shadow:0 0 0 1px var(--line)}
 .stp button{width:34px;height:34px;border:0;border-radius:50%;background:transparent;font:700 18px Nunito,sans-serif;color:var(--gr);cursor:pointer}
 .stp button:hover{background:var(--sand)}

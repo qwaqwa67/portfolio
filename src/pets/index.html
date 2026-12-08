@@ -50,6 +50,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 max
 .links a:hover{color:var(--org)}
 .cartb{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 16px;border:0;border-radius:16px;background:var(--cocoa);color:#fff;font:800 14px Mulish,sans-serif;cursor:pointer;white-space:nowrap}
 .cartb b{background:var(--yel);color:var(--cocoa);border-radius:10px;padding:2px 8px;font-size:13px}
+@media(max-width:360px){.cartb{padding:0 9px;gap:6px;height:42px}.srch{width:36px}.logo{gap:6px}}
 .cartb.bump{animation:bump .4s}
 @keyframes bump{40%{transform:scale(1.1) rotate(-3deg)}}
 /* первый экран */
@@ -134,6 +135,8 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 max
 .stp button:hover{background:var(--cream)}
 .stp button:disabled{opacity:.3;cursor:default}
 .stp output{min-width:22px;text-align:center;font-weight:800}
+.stp button{flex:none}.stp output{flex:1}
+@media(max-width:380px){.row:has(.stp){grid-template-columns:minmax(0,1fr)!important}.freq{flex-wrap:wrap;gap:10px}}
 .save{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#e6f6f1;border-radius:18px;padding:14px 16px}
 .save b{font:700 26px Comfortaa,sans-serif;color:#2c8a71}
 .save s{color:var(--mut);font-size:14px}

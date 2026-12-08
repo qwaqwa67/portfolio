@@ -50,7 +50,7 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:66px;padding:0 max
 /* первый экран */
 .hero{border-bottom:1px solid var(--line);padding:clamp(18px,3vw,40px) max(4vw,16px) clamp(28px,4vw,56px)}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:end;gap:18px 40px}
-.wm{font-family:"Tenor Sans",serif;font-weight:400;font-size:clamp(84px,21vw,318px);line-height:.78;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 0 -.05em}
+.wm{font-family:"Tenor Sans",serif;font-weight:400;font-size:clamp(84px,17vw,280px);line-height:.78;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 0 -.05em}
 .hd-r{padding-bottom:.6vw}
 .hd-r p{color:var(--mut);font-size:15px;max-width:26em}
 .hcat{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
@@ -61,6 +61,7 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:66px;padding:0 max
 .nw-h a{font-size:14px;color:var(--mut)}
 .nw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 @media(hover:hover){.hcat a:hover{border-color:currentColor}}
+@media(max-width:1000px){.hd{grid-template-columns:minmax(0,1fr)}.hd-r{max-width:560px}}
 @media(max-width:900px){.hd{grid-template-columns:minmax(0,1fr)}.nw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:0 max(4vw,16px)}.nw::-webkit-scrollbar{display:none}.nw .pr{flex:none;width:min(46vw,240px);scroll-snap-align:start}.wm{font-size:26vw}}
 .perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .perks div{padding:18px max(2vw,12px);font-size:14px;color:var(--mut);border-left:1px solid var(--line)}
