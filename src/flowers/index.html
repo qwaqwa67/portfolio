@@ -52,22 +52,34 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max
 @keyframes bump{40%{transform:scale(1.12)}}
 /* первый экран */
 .hero{padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(40px,5vw,72px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
-.hero h1{font-size:clamp(40px,5.8vw,76px)}
-.hero h1 span{color:var(--rasp)}
-.hero .lead{margin-top:20px;font-size:18px;color:var(--mut);max-width:31em}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.srch{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+@media(max-width:900px){.srch{margin-left:auto}}
+@media(hover:hover){.srch:hover{background:var(--sand)}}
+.sv-stage{position:relative;aspect-ratio:1;max-width:540px;width:100%;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff,var(--sand) 72%)}
+.sv-stage>svg{position:absolute;inset:7%;transition:opacity .25s,transform .35s}
+.sv-stage>svg.sw{opacity:0;transform:translateY(8px) scale(.97)}
+.sv-arr{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:0;background:#fff;color:var(--ink);box-shadow:0 10px 24px -14px rgba(31,51,34,.6);cursor:pointer;display:grid;place-items:center}
+.sv-arr.l{left:0}.sv-arr.r{right:0}
+.sv-n{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);background:var(--gr);color:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.sv-badge{display:inline-block;vertical-align:2px;margin-right:8px;padding:2px 11px;border-radius:999px;background:var(--rose);color:#fff;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(40px,5.4vw,72px)}
+.sv-comp{margin-top:14px;font-size:17px;color:var(--mut);max-width:28em}
+.sv-row{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:26px}
+.sv-row .sizes{margin:0;flex:none;width:156px;background:var(--sand)}
+.sv-p{font:700 34px/1 "Playfair Display",serif;font-variant-numeric:tabular-nums}
+.sv-thumbs{display:flex;gap:8px;margin-top:26px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.sv-thumbs::-webkit-scrollbar{display:none}
+.sv-thumbs button{flex:none;width:58px;height:58px;border-radius:14px;border:0;background:#fff;box-shadow:0 0 0 1px var(--line);padding:4px;cursor:pointer}
+.sv-thumbs button[aria-pressed=true]{box-shadow:0 0 0 2px var(--rasp)}
+.sv-more{margin-top:18px;font-size:15px;font-weight:700}
+.sv-more a{color:var(--gr);margin-right:18px}
+@media(hover:hover){.sv-arr:hover{background:var(--gr);color:#fff}.sv-thumbs button:hover{box-shadow:0 0 0 1px var(--gr)}}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .timer{margin-top:28px;display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);max-width:470px}
 .timer .clock{font:700 28px/1 "Playfair Display",serif;color:var(--rasp);font-variant-numeric:tabular-nums}
 .timer span{font-size:14px;color:var(--mut)}
 .timer b{color:var(--ink)}
-.usp{display:flex;gap:10px 26px;flex-wrap:wrap;list-style:none;padding:0;margin:26px 0 0;font-size:14px;font-weight:600}
-.usp li{display:flex;align-items:center;gap:8px}
-.usp li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rose)}
-.hero-b{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff,var(--sand) 70%)}
-.hero-b svg{position:absolute;inset:6%}
-.tag{position:absolute;right:2%;bottom:14%;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 16px 30px -18px rgba(31,51,34,.5);font-size:13px;color:var(--mut)}
-.tag b{display:block;font:700 22px "Playfair Display",serif;color:var(--ink)}
 /* каталог */
 .cat-f{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -180,8 +192,8 @@ footer.site{background:var(--gr-2);color:#c4d6bc;padding:30px max(5vw,16px);font
 footer.site .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer.site a{color:#fff;text-decoration:none}
 @media(max-width:1080px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:900px){.links{display:none}.hero .wrap,.builder{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-b{max-width:400px}.zones{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cards{gap:10px}.card .cb{padding:12px}.card h3{font-size:16px}.card p{display:none}.buy{flex-direction:column;align-items:stretch}.buy b{font-size:19px}.wraps{grid-template-columns:repeat(2,minmax(0,1fr))}.card-row{grid-template-columns:minmax(0,1fr)}.pcard{max-width:260px}.cta .btn{flex:1}.cartb span{display:none}.sort{width:100%}.timer{flex-wrap:wrap;gap:6px 14px}}
+@media(max-width:900px){.links{display:none}.hero .wrap,.builder{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sv-stage{max-width:380px}.zones{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards{gap:10px}.card .cb{padding:12px}.card h3{font-size:16px}.card p{display:none}.buy{flex-direction:column;align-items:stretch}.buy b{font-size:19px}.wraps{grid-template-columns:repeat(2,minmax(0,1fr))}.card-row{grid-template-columns:minmax(0,1fr)}.pcard{max-width:260px}.cta .btn{flex:1}.cartb span{display:none}.sort{width:100%}.timer{flex-wrap:wrap;gap:6px 14px}.sv-arr{width:40px;height:40px;margin-top:-20px}.sv-p{font-size:30px}.sv-row .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -198,19 +210,24 @@ footer.site a{color:#fff;text-decoration:none}
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32"><circle cx="16" cy="12" r="8" fill="#f08aa6"/><circle cx="16" cy="12" r="3.5" fill="#d94b74"/><path d="M16 20v10M16 25q-6-1-7-6 6 0 7 6z" stroke="#2f4a32" stroke-width="2" fill="#7fae74"/></svg>Стебелёк</a>
   <div class="links"><a href="#katalog">Букеты</a><a href="#sobrat">Собрать свой</a><a href="#dostavka">Доставка</a></div>
+  <button class="srch" type="button" id="srchB" aria-label="Поиск букетов"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
   <button class="cartb" type="button" id="cartB" aria-label="Открыть корзину"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Корзина</span><b id="cartN">0</b></button>
 </div></nav>
 <main>
 
 <header class="hero" id="top"><div class="wrap">
+  <div class="sv-stage"><svg viewBox="0 0 200 210" id="heroSvg" role="img" aria-label="Букет"></svg>
+    <button class="sv-arr l" type="button" data-sv="-1" aria-label="Предыдущий букет"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="sv-arr r" type="button" data-sv="1" aria-label="Следующий букет"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="sv-n" id="svN">1 / 8</span></div>
   <div>
-    <h1>Цветы к&nbsp;поводу и&nbsp;<span>к&nbsp;минуте</span></h1>
-    <p class="lead">Свежие букеты по Минску с доставкой к точному времени. Соберите свой букет, допишите открытку, а курьер позвонит получателю заранее.</p>
-    <div class="cta"><a class="btn rose" href="#katalog">Выбрать букет</a><a class="btn ghost" href="#sobrat">Собрать свой</a></div>
+    <h1 id="svName">Утро в Вильнюсе</h1>
+    <p class="sv-comp"><span class="sv-badge" id="svB">Хит</span><span id="svC"></span></p>
+    <div class="sv-row"><div class="sizes" role="group" aria-label="Размер букета" id="svS"></div><b class="sv-p" id="svP"></b><button class="btn rose" type="button" id="svAdd">В корзину</button></div>
     <div class="timer"><span class="clock" id="clk">--:--</span><span id="clkT">Считаю, успеем ли сегодня…</span></div>
-    <ul class="usp"><li>Фото букета перед отправкой</li><li>Стоят от 7 дней</li><li>Открытка бесплатно</li></ul>
+    <div class="sv-thumbs" id="svT" role="group" aria-label="Другие букеты"></div>
+    <p class="sv-more"><a href="#katalog">Весь каталог</a><a href="#sobrat">Собрать свой букет</a></p>
   </div>
-  <div class="hero-b"><svg viewBox="0 0 200 210" id="heroSvg" role="img" aria-label="Букет из пионов, роз и эвкалипта в крафтовой бумаге"></svg><div class="tag"><b>4,9 ★</b>1 280 отзывов</div></div>
 </div></header>
 
 <section class="band" id="katalog" style="padding-top:0"><div class="wrap">
@@ -307,7 +324,23 @@ $('#sort').addEventListener('change',drawCards);
 cards.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){bsize[+s.dataset.b]=+s.dataset.s;drawCards();cards.querySelector(`[data-b="${s.dataset.b}"][data-s="${s.dataset.s}"]`).focus();return}
   const a=e.target.closest('[data-add]');if(!a)return;const i=+a.dataset.add,b=B[i],c=sizeComp(b[1],SZ[bsize[i]][1]);addCart({name:b[0],size:SZ[bsize[i]][0],comp:c,wrap:b[2],price:price(c,b[2]),ready:true})});
 drawCards();
-$('#heroSvg').innerHTML=bouquet(B[0][1],'kraft');
+$('#srchB').addEventListener('click',()=>window.kit&&kit.search(B.map((b,i)=>({id:i,t:b[0],s:b[1].map(([id,n])=>F.find(f=>f[0]===id)[1].toLowerCase()+' '+n).join(', '),p:sp(price(b[1],b[2])),k:b[3].map(o=>(OCC.find(x=>x[0]===o)||['',''])[1]).join(' ')+' '+b[1].map(([id])=>F.find(f=>f[0]===id)[1]).join(' ')+' '+(W.find(w=>w[0]===b[2])||W[0])[1],pic:`<svg viewBox="0 0 200 210">${bouquet(b[1],b[2])}</svg>`})),id=>{occ='all';$$('#occ button').forEach((x,j)=>x.setAttribute('aria-pressed',j===0));drawCards();const c=$(`[data-add="${id}"]`);if(c){const a=c.closest('.card');a.scrollIntoView({behavior:'smooth',block:'center'});a.classList.remove('kit-hl');void a.offsetWidth;a.classList.add('kit-hl')}},'Пионы, маме, в коробке…'));
+/* витрина на первом экране */
+let sv=0,svs=1;const svBy=B.map((b,i)=>i).sort((a,b)=>B[b][5]-B[a][5]);
+const drawSv=anim=>{const i=svBy[sv],b=B[i],c=sizeComp(b[1],SZ[svs][1]),n=c.reduce((t,x)=>t+x[1],0),w=W.find(x=>x[0]===b[2]),hs=$('#heroSvg');
+  const put=()=>{hs.innerHTML=bouquet(c,b[2]);hs.setAttribute('aria-label','Букет «'+b[0]+'»');hs.classList.remove('sw')};
+  if(anim){hs.classList.add('sw');setTimeout(put,180)}else put();
+  $('#svName').textContent=b[0];$('#svB').textContent=b[4]||'В наличии';$('#svN').textContent=(sv+1)+' / '+B.length;
+  $('#svC').textContent=c.map(([id,m])=>F.find(f=>f[0]===id)[1].toLowerCase()+' '+m).join(', ')+' · '+n+' '+pl(n,['стебель','стебля','стеблей'])+' · упаковка: '+w[1].toLowerCase();
+  $('#svP').textContent=sp(price(c,b[2]));
+  $('#svS').innerHTML=SZ.map((z,j)=>`<button type="button" aria-pressed="${j===svs}" data-z="${j}">${z[0]}</button>`).join('');
+  $$('#svT button').forEach((t,j)=>t.setAttribute('aria-pressed',j===sv))};
+$('#svT').innerHTML=svBy.map((i,j)=>`<button type="button" data-t="${j}" aria-label="Букет «${B[i][0]}»"><svg viewBox="0 0 200 210" aria-hidden="true">${bouquet(B[i][1],B[i][2])}</svg></button>`).join('');
+$('#svT').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t||+t.dataset.t===sv)return;sv=+t.dataset.t;drawSv(1)});
+$$('[data-sv]').forEach(a=>a.addEventListener('click',()=>{sv=(sv+ +a.dataset.sv+B.length)%B.length;drawSv(1);const t=$$('#svT button')[sv],r=$('#svT');if(t)r.scrollLeft=Math.max(0,t.offsetLeft-r.offsetLeft-r.clientWidth/2+29)}));
+$('#svS').addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(!z)return;svs=+z.dataset.z;drawSv(1)});
+$('#svAdd').addEventListener('click',()=>{const i=svBy[sv],b=B[i],c=sizeComp(b[1],SZ[svs][1]);addCart({name:b[0],size:SZ[svs][0],comp:c,wrap:b[2],price:price(c,b[2]),ready:true})});
+drawSv();
 /* конструктор */
 const mine=Object.fromEntries(F.map(f=>[f[0],0]));mine.peony=2;mine.rose=5;mine.euc=3;let wrap='kraft';
 $('#fl').innerHTML=F.map(f=>`<div><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#f-${f[0]}" x="-20" y="-20" width="40" height="40"/></svg><span><b>${f[1]}</b><small>${f[2]} · ${String(f[3]).replace('.',',')} р.</small></span><span class="stp"><button type="button" data-f="${f[0]}" data-d="-1" aria-label="Убрать: ${f[1]}">−</button><output id="o-${f[0]}">0</output><button type="button" data-f="${f[0]}" data-d="1" aria-label="Добавить: ${f[1]}">+</button></span></div>`).join('');
@@ -343,11 +376,12 @@ const slotOk=(di,si)=>di>0||+SL[si].split('–')[0]>=minH();
 let step='cart',dv={day:0,slot:-1,exact:false,time:'12:00'};
 const sub=()=>cart.reduce((s,i)=>s+i.price,0);
 const delivery=()=>sub()>=150?0:12;
+const PRm={code:null,pct:0},disc=()=>Math.round(sub()*PRm.pct/100);
 const drawD=()=>{if(!cart.length){step='cart';dBody.innerHTML=`<div class="cempty"><svg width="90" height="90" viewBox="0 0 200 210" aria-hidden="true">${bouquet([],'kraft')}</svg><b>В корзине пока пусто</b><span>Выберите готовый букет или соберите свой.</span><button class="btn" type="button" data-close>К букетам</button></div>`;dFoot.innerHTML='';$('#dT').textContent='Корзина';return}
   if(step==='cart'){$('#dT').textContent='Корзина';
     dBody.innerHTML=cart.map((it,i)=>`<div class="ci"><span class="t"><svg viewBox="0 0 200 210" aria-hidden="true">${bouquet(it.comp,it.wrap)}</svg></span><span><b>${esc(it.name)}${it.size?' · '+it.size:''}</b><small>${it.comp.map(([id,n])=>F.find(f=>f[0]===id)[1].toLowerCase()+' '+n).join(', ')}</small>${it.card?`<small>Открытка: «${esc(it.card)}»</small>`:''}</span><span class="r"><strong>${sp(it.price)}</strong><button class="rm" type="button" data-rm="${i}">Удалить</button></span></div>`).join('')+(sub()<150?`<p style="font-size:13px;color:var(--mut);margin:4px 0 0">Добавьте ещё ${sp(150-sub())}, и доставка будет бесплатной.</p>`:'');
-    dFoot.innerHTML=`<div class="row"><span>Букеты</span><span>${sp(sub())}</span></div><div class="row"><span>Доставка</span><span>${delivery()?sp(delivery()):'бесплатно'}</span></div><div class="tot"><small>Итого</small>${sp(sub()+delivery())}</div><button class="btn rose" type="button" id="toDel">Оформить доставку</button>`;
-    $('#toDel').onclick=()=>{step='del';drawD()};return}
+    dFoot.innerHTML=`<div id="pcW"></div><div class="row"><span>Букеты</span><span>${sp(sub())}</span></div>${disc()?`<div class="row"><span>Скидка по промокоду</span><span>−${sp(disc())}</span></div>`:''}<div class="row"><span>Доставка</span><span>${delivery()?sp(delivery()):'бесплатно'}</span></div><div class="tot"><small>Итого</small>${sp(sub()+delivery()-disc())}</div><button class="btn rose" type="button" id="toDel">Оформить доставку</button>`;
+    window.kit&&kit.promo($('#pcW'),PRm,drawD);$('#toDel').onclick=()=>{step='del';drawD()};return}
   $('#dT').textContent='Доставка';
   if(dv.slot<0||!slotOk(dv.day,dv.slot)){dv.slot=SL.findIndex((s,i)=>slotOk(dv.day,i));if(dv.slot<0){dv.day=1;dv.slot=0}}
   dBody.innerHTML=`<form class="dl" id="df" novalidate><h4>Когда</h4><label>День<select id="dd" data-cs data-ic="calendar">${DAYS.map((d,i)=>`<option value="${i}" ${i===dv.day?'selected':''}>${i===0?'Сегодня':i===1?'Завтра':dn[d.getDay()]+', '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')}</option>`).join('')}</select></label>
@@ -358,7 +392,7 @@ const drawD=()=>{if(!cart.length){step='cart';dBody.innerHTML=`<div class="cempt
     <label class="exact"><input type="checkbox" id="an">Не говорить, от кого букет</label>
     <h4>От кого</h4><label>Ваш телефон<input type="tel" id="sp2" required data-err="Пришлём фото букета перед отправкой"></label></form>`;
   const ex=dv.exact?10:0;
-  dFoot.innerHTML=`<div class="row"><span>Букеты и доставка</span><span>${sp(sub()+delivery())}</span></div>${ex?`<div class="row"><span>К точному времени</span><span>${sp(ex)}</span></div>`:''}<div class="tot"><small>К оплате</small>${sp(sub()+delivery()+ex)}</div><div style="display:flex;gap:8px"><button class="btn ghost" type="button" id="back">Назад</button><button class="btn rose" type="submit" form="df" style="flex:1">Заказать</button></div>`;
+  dFoot.innerHTML=`<div class="row"><span>Букеты и доставка${disc()?', со скидкой':''}</span><span>${sp(sub()+delivery()-disc())}</span></div>${ex?`<div class="row"><span>К точному времени</span><span>${sp(ex)}</span></div>`:''}<div class="tot"><small>К оплате</small>${sp(sub()+delivery()-disc()+ex)}</div><div style="display:flex;gap:8px"><button class="btn ghost" type="button" id="back">Назад</button><button class="btn rose" type="submit" form="df" style="flex:1">Заказать</button></div>`;
   window.csEnhance&&csEnhance(dBody);window.kit&&kit.init();
   $('#back').onclick=()=>{step='cart';drawD()};
   const keep=()=>{['rn','rp','ra','sp2'].forEach(id=>{const el=$('#'+id);if(el)dv[id]=el.value});const an=$('#an');if(an)dv.an=an.checked};
@@ -370,7 +404,7 @@ const drawD=()=>{if(!cart.length){step='cart';dBody.innerHTML=`<div class="cempt
   $('#df').addEventListener('submit',e=>{e.preventDefault();const f=$('#df');if(!kit.check(f))return;
     if(dv.exact){const [a,b]=SL[dv.slot].split('–').map(Number),m=/^(\d{1,2})[:.](\d{2})$/.exec(tm.value.trim());if(!m||+m[1]<a||+m[1]>=b||+m[2]>59){kit.toast('Проверьте время','Нужно время внутри окна '+SL[dv.slot]+', например '+a+':30');tm.focus();return}}
     const no='ST-'+(4000+Math.floor(Math.random()*5000)),when=(dv.day===0?'сегодня':dv.day===1?'завтра':dn[DAYS[dv.day].getDay()]+', '+DAYS[dv.day].getDate())+' '+(dv.exact?'к '+tm.value.trim():'с '+SL[dv.slot].replace('–',' до ')),who=$('#rn').value.trim();
-    cart=[];save();badge();step='cart';dv={day:0,slot:-1,exact:false,time:'12:00'};
+    cart=[];save();badge();step='cart';PRm.code=null;PRm.pct=0;dv={day:0,slot:-1,exact:false,time:'12:00'};
     dBody.innerHTML=`<div class="cempty"><svg width="120" height="120" viewBox="0 0 200 210" aria-hidden="true">${bouquet(B[0][1],'pink')}</svg><h3 style="font-size:26px;color:var(--ink)">Заказ ${no} принят</h3><span>${esc(who)} получит букет ${when}. Фото готового букета пришлём на ваш телефон перед отправкой.</span><button class="btn" type="button" data-close>Отлично</button></div>`;dFoot.innerHTML='';$('#dT').textContent='Готово'})};
 dBody.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;cart.splice(+b.dataset.rm,1);save();badge();drawD()});
 badge();$('#cartB').classList.remove('bump');

@@ -42,13 +42,41 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 .btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #fff}
 :focus-visible{outline:3px solid #ffb02e;outline-offset:2px}
 .hero{background:var(--g);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(32px,5vw,64px) max(5vw,16px)}
-.hero h1{font-size:clamp(36px,5vw,62px)}
-.hero p{font-size:18px;color:var(--st);margin:18px 0 26px;max-width:32em}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;padding:0;list-style:none}
-.badges li{background:var(--g2);border-radius:8px;padding:8px 14px;font-size:15px}
-.bay{width:100%;height:auto;border-radius:14px}
+.hero .wrap{padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.dg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 40px;flex-wrap:wrap}
+.hero h1{font-size:clamp(38px,5.4vw,70px);line-height:1}
+.dg-head p{font-size:17px;color:var(--st);max-width:30em}
+.dg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:30px;align-items:stretch}
+.badges{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;color:var(--st)}
+.badges li{display:flex;align-items:center;gap:8px}
+.badges li::before{content:"";width:8px;height:8px;background:var(--red);transform:rotate(45deg);flex:none}
+.dg-stage{position:relative;background:var(--g2);border-radius:16px;padding:18px 18px 16px;display:grid;gap:10px}
+.dg-cls{display:flex;flex-wrap:wrap;gap:6px}
+.dg-cls button,.dg-z button{border:0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;border-radius:8px;padding:7px 12px;background:#3a424a;color:var(--st)}
+.dg-cls button[aria-pressed=true]{background:#fff;color:var(--g)}
+.dg-car{width:100%;height:auto;display:block;overflow:visible}
+.hs{cursor:pointer;outline:none}
+.hs .ring{fill:rgba(226,38,43,.22);stroke:#ff6b6f;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:hsP 2s ease-out infinite}
+.hs .dot{fill:#fff;stroke:var(--red);stroke-width:5}
+.hs:hover .dot,.hs:focus-visible .dot{fill:#ffd27a}
+.hs.on .ring{fill:#fff;stroke:#fff;animation:none;opacity:.2}
+.hs.on .dot{fill:var(--red);stroke:#fff}
+.hs:focus-visible .ring{stroke:#ffd27a;stroke-width:3}
+@keyframes hsP{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.dg-z{display:flex;flex-wrap:wrap;gap:6px}
+.dg-z button[aria-pressed=true]{background:var(--red);color:#fff}
+.dg-p{background:#fff;color:var(--g);border-radius:16px;padding:22px;display:grid;align-content:start;gap:14px}
+.dg-p h2{font-size:24px;line-height:1.15}
+.dg-p ul{list-style:none;margin:0;padding:0}
+.dg-p li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #e3e7ea;font-size:15px}
+.dg-p li b{white-space:nowrap}
+.dg-p .tm{font-size:14px;color:#5b646d}
+.dg-p .acts{display:grid;gap:8px;margin-top:auto}
+.dg-p .btn.ghost{color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
+.dg-p .btn.ghost:hover{background:var(--g);color:#fff}
+@media(prefers-reduced-motion:reduce){.hs .ring{animation:none}}
+@media(max-width:900px){.dg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dg-stage{padding:12px}.dg-p{padding:18px}.dg-p h2{font-size:21px}}
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:36px}
 .s{border:2px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
 .s svg{width:44px;height:44px}
@@ -129,9 +157,8 @@ input[type=text],input[type=tel],select{font:inherit;font-size:16px;min-height:4
 .ok{color:#ffd27a;min-height:1.2em;margin:0}
 footer{background:#000;color:var(--st);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px max(5vw,16px)}
-@media(max-width:900px){.to .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap,.cwrap,.why .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}.order{position:static}.links{display:none}}
+@media(max-width:900px){.to .wrap{grid-template-columns:minmax(0,1fr)}.cwrap,.why .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}.order{position:static}.links{display:none}}
 @media(max-width:480px){.tof{grid-template-columns:minmax(0,1fr)}.days button b{font-size:16px}}
-@media(prefers-reduced-motion:no-preference){.lamp{animation:blink 2.4s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}}
 </style>
 </head>
 <body>
@@ -144,46 +171,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <main>
 
 <header class="hero" id="top"><div class="wrap">
-  <div>
-    <h1>Ремонт авто без сюрпризов в&nbsp;чеке и&nbsp;стуков под&nbsp;капотом</h1>
-    <p>Называем цену до начала работ и согласовываем каждую доплату по телефону. Старые запчасти возвращаем вам в пакете.</p>
-    <div class="cta"><a class="btn" href="#kalkulyator">Рассчитать стоимость</a><a class="btn ghost" href="#zapis">Записаться в бокс</a></div>
-    <ul class="badges"><li>4 подъёмника</li><li>Гарантия 12 месяцев</li><li>Диагностика за 30 минут</li></ul>
+  <div class="dg-head">
+    <h1>Покажите, где&nbsp;стучит</h1>
+    <p>Нажмите на узел машины: покажем работы, цену для вашего кузова и время в боксе. Цену фиксируем до начала ремонта.</p>
   </div>
-  <svg class="bay" viewBox="0 0 640 440" role="img" aria-label="Иллюстрация: машина на подъёмнике в боксе автосервиса">
-    <defs>
-      <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a424a"/><stop offset="1" stop-color="#2b3137"/></linearGradient>
-      <linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a4f"/><stop offset="1" stop-color="#b5161b"/></linearGradient>
-      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe3f3"/><stop offset="1" stop-color="#7d97ad"/></linearGradient>
-      <g id="wh"><circle r="34" fill="#111"/><circle r="20" fill="#9aa4ad"/><circle r="8" fill="#5b646d"/><g stroke="#5b646d" stroke-width="4"><path d="M0-18v36M-18 0h36"/></g></g>
-    </defs>
-    <rect width="640" height="440" fill="url(#wl)"/>
-    <g fill="#e2262b"><path d="M0 0h640v40H0z"/></g>
-    <g fill="#1d2125"><path d="M0 28l20-28h28L20 40H0zm60 12L88 0h28L88 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40zm68 0l28-40h28l-28 40z" opacity=".35"/></g>
-    <text x="560" y="130" font-family="Russo One" font-size="72" fill="#3f474f" text-anchor="middle">П</text>
-    <circle class="lamp" cx="100" cy="72" r="10" fill="#ffb02e"/>
-    <g transform="translate(40 96)">
-      <rect width="150" height="110" rx="6" fill="#1d2125"/>
-      <g fill="#c9d0d6"><rect x="16" y="14" width="10" height="60" rx="4"/><rect x="36" y="14" width="10" height="70" rx="4"/><rect x="56" y="14" width="10" height="50" rx="4"/><rect x="78" y="14" width="56" height="12" rx="6"/><circle cx="96" cy="58" r="18" fill="none" stroke="#c9d0d6" stroke-width="8"/></g>
-      <rect x="16" y="90" width="118" height="10" rx="3" fill="#e2262b"/>
-    </g>
-    <rect x="0" y="380" width="640" height="60" fill="#14171a"/>
-    <rect x="0" y="376" width="640" height="6" fill="#ffb02e"/>
-    <g fill="#5b646d"><rect x="120" y="200" width="22" height="180"/><rect x="498" y="200" width="22" height="180"/></g>
-    <g fill="#c9d0d6"><rect x="116" y="196" width="30" height="10"/><rect x="494" y="196" width="30" height="10"/></g>
-    <rect x="120" y="280" width="400" height="12" rx="3" fill="#9aa4ad"/>
-    <ellipse cx="320" cy="388" rx="230" ry="10" fill="#000" opacity=".4"/>
-    <g transform="translate(110 150)">
-      <path d="M20 120q-14 0-14-16v-26q0-14 14-18l70-16 64-46q12-8 28-8h150q18 0 30 12l46 46 30 6q22 4 22 24v26q0 16-16 16z" fill="url(#car)"/>
-      <path d="M180 22h66v44H118zM262 22h46q10 0 18 8l34 36H262z" fill="url(#gl)"/>
-      <path d="M190 30l-30 30M286 30l-24 26" stroke="#fff" stroke-width="5" opacity=".6"/>
-      <path d="M20 78h400" stroke="#ff8a8d" stroke-width="3" opacity=".7"/>
-      <rect x="400" y="80" width="24" height="10" rx="4" fill="#ffd27a"/>
-      <rect x="8" y="80" width="18" height="10" rx="4" fill="#ff8a8d"/>
-      <use href="#wh" x="96" y="124"/><use href="#wh" x="330" y="124"/>
-    </g>
-    <g transform="translate(560 300)"><rect x="-26" y="0" width="52" height="80" rx="6" fill="#e2262b"/><rect x="-20" y="8" width="40" height="22" rx="3" fill="#1d2125"/><rect x="-26" y="70" width="52" height="10" fill="#b5161b"/></g>
-  </svg>
+  <div class="dg">
+    <div class="dg-stage">
+      <div class="dg-cls" id="dgc" role="group" aria-label="Тип кузова"></div>
+      <svg class="dg-car" viewBox="0 0 680 300" aria-hidden="true">
+        <defs><linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a4f"/><stop offset="1" stop-color="#b5161b"/></linearGradient><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe3f3"/><stop offset="1" stop-color="#7d97ad"/></linearGradient>
+        <g id="hw"><circle r="44" fill="#0e1012"/><circle r="27" fill="#9aa4ad"/><circle r="11" fill="#5b646d"/><g stroke="#5b646d" stroke-width="5"><path d="M0-24v48M-24 0h48"/></g></g></defs>
+        <path d="M20 282h640" stroke="#3a424a" stroke-width="2" stroke-dasharray="2 10"/>
+        <ellipse cx="350" cy="282" rx="290" ry="9" fill="#000" opacity=".45"/>
+        <g transform="translate(60 40) scale(1.3)">
+          <path d="M20 120q-14 0-14-16v-26q0-14 14-18l70-16 64-46q12-8 28-8h150q18 0 30 12l46 46 30 6q22 4 22 24v26q0 16-16 16z" fill="url(#hc)"/>
+          <path d="M180 22h66v44H118zM262 22h46q10 0 18 8l34 36H262z" fill="url(#hg)"/>
+          <path d="M190 30l-30 30M286 30l-24 26" stroke="#fff" stroke-width="5" opacity=".6"/>
+          <path d="M20 78h400" stroke="#ff8a8d" stroke-width="3" opacity=".7"/>
+          <rect x="400" y="80" width="24" height="10" rx="4" fill="#ffd27a"/><rect x="8" y="80" width="18" height="10" rx="4" fill="#ff8a8d"/>
+        </g>
+        <use href="#hw" x="185" y="201"/><use href="#hw" x="489" y="201"/>
+        <g class="hs" data-z="eng" transform="translate(505 118)" tabindex="0" role="button" aria-label="Двигатель"><circle class="ring" r="22"/><circle class="dot" r="9"/></g><g class="hs" data-z="diag" transform="translate(590 160)" tabindex="0" role="button" aria-label="Электрика и диагностика"><circle class="ring" r="22"/><circle class="dot" r="9"/></g><g class="hs" data-z="brk" transform="translate(478 236)" tabindex="0" role="button" aria-label="Тормоза"><circle class="ring" r="22"/><circle class="dot" r="9"/></g><g class="hs" data-z="tyr" transform="translate(190 236)" tabindex="0" role="button" aria-label="Шины и развал"><circle class="ring" r="22"/><circle class="dot" r="9"/></g><g class="hs" data-z="ac" transform="translate(330 70)" tabindex="0" role="button" aria-label="Кондиционер"><circle class="ring" r="22"/><circle class="dot" r="9"/></g>
+      </svg>
+      <div class="dg-z" id="dgz" role="group" aria-label="Узлы"><button type="button" data-z="eng">Двигатель</button><button type="button" data-z="diag">Электрика и диагностика</button><button type="button" data-z="brk">Тормоза</button><button type="button" data-z="tyr">Шины и развал</button><button type="button" data-z="ac">Кондиционер</button></div>
+    </div>
+    <aside class="dg-p" id="dgp" aria-live="polite"></aside>
+  </div>
+  <ul class="badges"><li>4 подъёмника</li><li>Гарантия 12 месяцев</li><li>Диагностика за 30 минут</li><li>Старые запчасти отдаём вам</li></ul>
 </div></header>
 
 <section class="band" id="uslugi"><div class="wrap">
@@ -289,8 +303,24 @@ const calc=()=>{const k=cls[+cf.querySelector('[name=cl]:checked').value][1];con
  const fr=Math.min((t-disc)/400,1);document.getElementById('ndl').setAttribute('transform',`rotate(${Math.round(-90+180*fr)} 100 100)`);document.getElementById('gz').textContent=fr>=.8?'Красная зона. Может, начнём с диагностики?':fr>=.4?'Едем уверенно':'Холостой ход, чек лёгкий';
  document.getElementById('tm').textContent=sel.length?`Около ${h.toFixed(1).replace('.',',')} ч в боксе`+(disc?` · скидка 10% за 3 работы и больше: −${disc} р.`:''):'';};
 cf.addEventListener('change',calc);calc();
+/* первый экран: схема машины, узел → работы и цена для выбранного кузова */
+{const ZN={eng:['Двигатель',[0,7]],diag:['Электрика и диагностика',[1]],brk:['Тормоза',[2,3]],tyr:['Шины и развал',[4,5]],ac:['Кондиционер',[6]]};
+let z='eng',ci=0;const dgp=document.getElementById('dgp'),dgc=document.getElementById('dgc');
+dgc.innerHTML=cls.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${i===ci}">${c[0]}</button>`).join('');
+const show=()=>{const k=cls[ci][1],js=ZN[z][1].map(i=>jobs[i]),t=js.reduce((s,j)=>s+Math.round(j[1]*k),0),h=js.reduce((s,j)=>s+j[2],0);
+  document.querySelectorAll('.hs').forEach(g=>g.classList.toggle('on',g.dataset.z===z));document.querySelectorAll('#dgz button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.z===z)));
+  dgp.innerHTML=`<h2>${ZN[z][0]}</h2><ul>${js.map(j=>`<li><span>${j[0]}</span><b>от ${Math.round(j[1]*k)} р.</b></li>`).join('')}</ul><p class="tm">${cls[ci][0]} · около ${h.toFixed(1).replace('.',',')} ч в боксе${js.length>1?` · вместе от ${t} р.`:''}</p><div class="acts"><button class="btn" type="button" data-go="calc">Добавить в расчёт</button><a class="btn ghost" href="#zapis">Записаться в бокс</a></div>`};
+const pick=v=>{z=v;show()};
+document.querySelectorAll('.hs').forEach(g=>{g.addEventListener('click',()=>pick(g.dataset.z));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.z)}})});
+document.getElementById('dgz').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.z)});
+dgc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.c;dgc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));show()});
+dgp.addEventListener('click',e=>{if(!e.target.closest('[data-go]'))return;cf.querySelector(`[name=cl][value="${ci}"]`).checked=true;ZN[z][1].forEach(i=>{cf.querySelector(`#jobs input[value="${i}"]`).checked=true});calc();
+  document.getElementById('kalkulyator').scrollIntoView({behavior:'smooth'});window.kit&&kit.toast('Добавлено в расчёт',ZN[z][0]+': работы отмечены в калькуляторе.')});
+show()}
 const bj=document.getElementById('bj');
-const setJobs=()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')].map(x=>jobs[+x.value][0]);bj.innerHTML=sel.length?`Работы из калькулятора: <b>${sel.join(', ').toLowerCase()}</b> · ${document.getElementById('tot').textContent}`:'Работы: <b>плановое ТО</b>. Отметьте работы в калькуляторе, и они появятся здесь.'};
+const hfmt=h=>{const m=Math.round(h*60/10)*10;return m<60?m+' мин':Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':'')};
+const bhrs=()=>{const v=[...cf.querySelectorAll('#jobs input:checked')].reduce((a,x)=>a+jobs[+x.value][2],0);return v||1};
+const setJobs=()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')].map(x=>jobs[+x.value][0]);bj.innerHTML=sel.length?`Работы из калькулятора: <b>${sel.join(', ').toLowerCase()}</b> · ${document.getElementById('tot').textContent} · в боксе около ${hfmt(bhrs())}`:'Работы: <b>плановое ТО</b>. Отметьте работы в калькуляторе, и они появятся здесь.'};
 document.getElementById('tobook').addEventListener('click',()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')];document.getElementById('bw').value=sel.length&&jobs[+sel[0].value][0].includes('Шиномонтаж')?'Шиномонтаж':'Плановое ТО';document.getElementById('bw').dispatchEvent(new Event('change'));setJobs()});
 cf.addEventListener('change',setJobs);setJobs();
 /* календарь записи */
@@ -321,7 +351,8 @@ document.getElementById('tobk').addEventListener('click',()=>{const bw=document.
 const why=[['Цена до начала работ','Если по ходу нашли что-то ещё, звоним и спрашиваем. Без вашего «да» не делаем.'],['Видео из бокса','Снимаем на телефон изношенные детали и присылаем в Viber.'],['Гарантия 12 месяцев','На работы и на запчасти, купленные у нас.'],['Зона ожидания','Кофе, Wi-Fi и окно в бокс, чтобы видеть свою машину.']];
 document.getElementById('why').innerHTML=why.map((w,i)=>`<li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="${i%2?'#1d2125':'#e2262b'}"/><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${w[0]}</b><span>${w[1]}</span></div></li>`).join('');
 const bf=document.getElementById('bf');
-bf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(bf))return;if(!tm){kit.toast('Выберите время','На выбранный день нет свободных мест.');return}const n=document.getElementById('bn').value.trim();kit.toast(`${n}, вы записаны`,`${dl[di].getDate()} ${mn[dl[di].getMonth()]} в ${tm}, ${document.getElementById('bw').value.toLowerCase()}. Это демо, заявка никуда не отправлена.`,6000);bf.reset();setJobs();drawSlots()});
+bf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(bf))return;if(!tm){kit.toast('Выберите время','На выбранный день нет свободных мест.');return}const n=document.getElementById('bn').value.trim(),sel=[...cf.querySelectorAll('#jobs input:checked')].map(x=>jobs[+x.value][0]),st=new Date(dl[di]);st.setHours(parseInt(tm),0,0,0);
+  kit.book({title:`${n}, вы записаны`,rows:[['Работы',sel.length?sel.join(', ').toLowerCase():'плановое ТО'],['Стоимость',sel.length?'от '+document.getElementById('tot').textContent:'по осмотру'],['В боксе',`около ${hfmt(bhrs())}`],['Когда',`${dl[di].getDate()} ${mn[dl[di].getMonth()]}, ${tm}`]].concat(document.getElementById('bc').value.trim()?[['Машина',document.getElementById('bc').value.trim()]]:[]),start:st,min:Math.round(bhrs()*60),what:'Подкапотье: '+(sel[0]||'плановое ТО'),note:'Мастер-приёмщик позвонит накануне. Пока машина в боксе, можно подождать в зоне с кофе. Это демо: заявка никуда не отправлена.'});bf.reset();setJobs();drawSlots()});
 }
 </script>
 </body>

@@ -89,11 +89,16 @@ p{margin:0}
 .js .hero.on h1 .ln>span{transform:none}
 .hero-side{display:grid;gap:30px;padding-bottom:12px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(52px,6vw,88px);border-top:1px solid var(--line-2)}
-.fact{padding:24px 24px 4px 0;display:grid;gap:8px;align-content:start}
-.fact+.fact{padding-left:24px;border-left:1px solid var(--line)}
-.fact b{font:600 clamp(34px,3.4vw,50px)/.95 var(--sans);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.fact span{font-size:14px;color:var(--ink-2);line-height:1.5}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(52px,6vw,88px)}
+.pf{position:relative;display:grid;align-content:start;gap:6px;padding:18px 18px 20px;border-radius:var(--r-l);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:box-shadow .35s var(--ease),transform .35s var(--ease)}
+.pf-th{position:relative;display:block;height:78px;margin-bottom:12px}
+.pf-th img{position:absolute;top:0;left:calc(var(--k)*30px);width:112px;height:70px;object-fit:cover;object-position:top;border-radius:8px;background:var(--bg-2);box-shadow:0 0 0 1px rgba(13,16,22,.08),0 10px 22px -14px rgba(13,16,22,.5);transform:rotate(calc((var(--k) - 1.5)*2.5deg));transition:transform .5s var(--ease),left .5s var(--ease)}
+.pf-n{display:flex;align-items:baseline;gap:10px;font-size:16px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.pf-n b{font:600 clamp(34px,3vw,44px)/.9 var(--sans);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.pf-s{font-size:14px;color:var(--ink-2);line-height:1.45}
+.pf>.ico{position:absolute;right:16px;top:18px;width:18px;height:18px;color:var(--ink-3);transition:transform var(--t) var(--ease),color var(--t)}
+.pf:focus-visible{outline:2px solid var(--acc-hi);outline-offset:3px}
+@media(hover:hover){.pf:hover{box-shadow:inset 0 0 0 1px var(--line-2),var(--sh-1);transform:translateY(-2px)}.pf:hover .pf-th img{left:calc(var(--k)*40px);transform:rotate(calc((var(--k) - 1.5)*4deg)) translateY(-2px)}.pf:hover>.ico{transform:translateX(3px);color:var(--acc)}}
 /* заявки: канал, тестовая заявка, уведомления */
 .inbox{position:relative;margin-top:clamp(56px,7vw,104px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:center;padding:clamp(22px,3.6vw,52px);border-radius:var(--r-xl);background:radial-gradient(120% 90% at 0% 0%,#fff,#efeeea 72%);box-shadow:inset 0 0 0 1px var(--line)}
 .ib-text{display:grid;gap:20px;align-content:center;padding:clamp(4px,1vw,12px)}
@@ -275,8 +280,8 @@ footer .ico{width:16px;height:16px}
 @media(max-width:1120px){.menu{display:none}.nav .btn{margin-left:auto}.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1120px){.plist{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:960px){.tp{grid-template-columns:minmax(0,1fr)}.tp-side{position:static}}
-@media(max-width:900px){.hero-top,.faq-g,.cg,.sh{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){padding-left:0;border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}.plist{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){padding-left:0;border-left:0}.step:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}}
-@media(max-width:600px){body{font-size:16px}.logo small{display:none}.caps,.dgrid,.plist{grid-template-columns:minmax(0,1fr)}.tab{padding:16px 12px 18px;font-size:15px}.steps{grid-template-columns:minmax(0,1fr)}.step+.step{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:0}.cta .btn{flex:1 1 100%}.qb p,.qb ul{padding-right:0}.cr{padding:12px}}
+@media(max-width:900px){.hero-top,.faq-g,.cg,.sh{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.plist{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){padding-left:0;border-left:0}.step:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}}
+@media(max-width:600px){body{font-size:16px}.proof{gap:8px}.pf{padding:14px 14px 16px}.pf-th{height:60px;margin-bottom:8px}.pf-th img{width:84px;height:53px;left:calc(var(--k)*18px)}.pf-n{flex-direction:column;gap:4px;font-size:14px}.pf-s{font-size:13px}.pf>.ico{display:none}.logo small{display:none}.caps,.dgrid,.plist{grid-template-columns:minmax(0,1fr)}.tab{padding:16px 12px 18px;font-size:15px}.steps{grid-template-columns:minmax(0,1fr)}.step+.step{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:0}.cta .btn{flex:1 1 100%}.qb p,.qb ul{padding-right:0}.cr{padding:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}.js .rv{opacity:1;transform:none}.js .hero h1 .ln>span{transform:none}}
 </style>
 </head>
@@ -315,11 +320,12 @@ footer .ico{width:16px;height:16px}
       <div class="cta"><a class="btn acc" href="#kontakty">Обсудить проект<svg class="ico go"><use href="#i-arrow"/></svg></a><a class="btn line" href="#sajty">Смотреть сайты</a></div>
     </div>
   </div>
-  <div class="facts rv" style="--d:.45s">
-    <div class="fact"><b data-count="4">4</b><span>направления: магазины, онлайн-запись, лендинги и сайты компаний</span></div>
-    <div class="fact"><b data-count="4">4</b><span>канала для заявок: Telegram, Viber, WhatsApp и почта</span></div>
-    <div class="fact"><b data-count="100" data-suf="%">100%</b><span>адаптация под смартфон, планшет и компьютер</span></div>
-    <div class="fact"><b>1:1</b><span>работаете напрямую со мной, без посредников</span></div>
+  <div class="proof rv" style="--d:.45s">
+    <a class="pf" href="#sajty" data-tab="t-zapis"><span class="pf-th" aria-hidden="true"><img src="img/t-salon.jpg" alt="" width="272" height="170" decoding="async" style="--k:0" onerror="this.style.opacity=0"><img src="img/t-dental.jpg" alt="" width="272" height="170" decoding="async" style="--k:1" onerror="this.style.opacity=0"><img src="img/t-fitness.jpg" alt="" width="272" height="170" decoding="async" style="--k:2" onerror="this.style.opacity=0"><img src="img/t-autoservice.jpg" alt="" width="272" height="170" decoding="async" style="--k:3" onerror="this.style.opacity=0"></span><span class="pf-n"><b>4</b>сайта с онлайн-записью</span><span class="pf-s">Салон, стоматология, фитнес, автосервис</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="pf" href="#sajty" data-tab="t-magaziny"><span class="pf-th" aria-hidden="true"><img src="img/t-flowers.jpg" alt="" width="272" height="170" decoding="async" style="--k:0" onerror="this.style.opacity=0"><img src="img/t-clothes.jpg" alt="" width="272" height="170" decoding="async" style="--k:1" onerror="this.style.opacity=0"><img src="img/t-pets.jpg" alt="" width="272" height="170" decoding="async" style="--k:2" onerror="this.style.opacity=0"><img src="img/t-tiles.jpg" alt="" width="272" height="170" decoding="async" style="--k:3" onerror="this.style.opacity=0"></span><span class="pf-n"><b>4</b>интернет-магазина</span><span class="pf-s">Цветы, одежда, зоотовары, плитка</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="pf" href="#sajty" data-tab="t-lendingi"><span class="pf-th" aria-hidden="true"><img src="img/t-ceilings.jpg" alt="" width="272" height="170" decoding="async" style="--k:0" onerror="this.style.opacity=0"><img src="img/t-tutor.jpg" alt="" width="272" height="170" decoding="async" style="--k:1" onerror="this.style.opacity=0"><img src="img/t-photographer.jpg" alt="" width="272" height="170" decoding="async" style="--k:2" onerror="this.style.opacity=0"></span><span class="pf-n"><b>3</b>лендинга</span><span class="pf-s">Потолки, репетитор, фотограф</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="pf" href="#sajty" data-tab="t-kompanii"><span class="pf-th" aria-hidden="true"><img src="img/t-renovation.jpg" alt="" width="272" height="170" decoding="async" style="--k:0" onerror="this.style.opacity=0"><img src="img/t-bakery.jpg" alt="" width="272" height="170" decoding="async" style="--k:1" onerror="this.style.opacity=0"><img src="img/t-law.jpg" alt="" width="272" height="170" decoding="async" style="--k:2" onerror="this.style.opacity=0"><img src="img/t-furniture.jpg" alt="" width="272" height="170" decoding="async" style="--k:3" onerror="this.style.opacity=0"></span><span class="pf-n"><b>4</b>сайта компаний</span><span class="pf-s">Ремонт, пекарня, юристы, мебель</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
   </div>
 
   <div class="inbox rv" id="zayavki">
@@ -403,9 +409,9 @@ footer .ico{width:16px;height:16px}
 </div></section>
 
 <section class="band" id="stoimost"><div class="wrap">
-  <div class="sh rv"><h2>Стоимость</h2><p class="lead">Ориентировочные цены по основным типам сайтов. Точная сумма зависит от объёма и функций.</p></div>
+  <div class="sh rv"><h2>Стоимость</h2><p class="lead">Ориентировочные цены по основным типам сайтов. Точная сумма зависит от объёма работ и функций.</p></div>
   <div class="rv">
-    <ul class="plist" id="plist"></ul>
+    <ul class="plist" id="plist"><li><b>Сайт-визитка</b><span>Одна страница с услугами, ценами, контактами и картой</span><em><small>от</small>300<small class="cur">BYN</small></em></li><li><b>Лендинг</b><span>Продающая страница под одну услугу или акцию</span><em><small>от</small>400<small class="cur">BYN</small></em></li><li><b>Сайт с онлайн-записью</b><span>Выбор услуги, мастера и удобного времени</span><em><small>от</small>600<small class="cur">BYN</small></em></li><li><b>Сайт компании</b><span>Несколько страниц: услуги, работы, отзывы и контакты</span><em><small>от</small>900<small class="cur">BYN</small></em></li><li><b>Интернет-магазин</b><span>Каталог, корзина и оформление заказа</span><em><small>от</small>1 200<small class="cur">BYN</small></em></li></ul>
     <p class="pnote"><span>Опишите задачу, и я рассчитаю точную стоимость и сроки. Это бесплатно и ни к чему не обязывает.</span><a class="btn acc" href="#kontakty">Обсудить проект<svg class="ico go"><use href="#i-arrow"/></svg></a></p>
   </div>
 </div></section>
@@ -423,7 +429,7 @@ footer .ico{width:16px;height:16px}
 <section class="band" id="voprosy" style="padding-top:0"><div class="wrap faq-g">
   <div class="rv"><h2>Частые вопросы</h2></div>
   <div class="qa rv" style="--d:.1s" id="qa">
-    <div class="q" data-open><button type="button" aria-expanded="true" aria-controls="q1">Сколько стоит сайт?<span class="pm" aria-hidden="true"></span></button><div class="qb" id="q1"><div><ul id="qprice"></ul><p>Точная цена зависит от функций. Опишите задачу, и я рассчитаю стоимость и сроки.</p></div></div></div>
+    <div class="q" data-open><button type="button" aria-expanded="true" aria-controls="q1">Сколько стоит сайт?<span class="pm" aria-hidden="true"></span></button><div class="qb" id="q1"><div><ul id="qprice"><li><span>Сайт-визитка</span><b>от 300 BYN</b></li><li><span>Лендинг</span><b>от 400 BYN</b></li><li><span>Сайт с онлайн-записью</span><b>от 600 BYN</b></li><li><span>Сайт компании</span><b>от 900 BYN</b></li><li><span>Интернет-магазин</span><b>от 1 200 BYN</b></li></ul><p>Точная цена зависит от функций. Опишите задачу, и я рассчитаю стоимость и сроки.</p></div></div></div>
     <div class="q"><button type="button" aria-expanded="false" aria-controls="q2">Куда будут приходить заявки?<span class="pm" aria-hidden="true"></span></button><div class="qb" id="q2"><div><p>В любой удобный вам канал: Telegram, Viber, WhatsApp или на электронную почту. Можно подключить несколько сразу.</p></div></div></div>
     <div class="q"><button type="button" aria-expanded="false" aria-controls="q3">У меня нет текстов и фотографий<span class="pm" aria-hidden="true"></span></button><div class="qb" id="q3"><div><p>Тексты подготовлю по вашим ответам на вопросы брифа. Вместо фотографий можно использовать аккуратные иллюстрации, как в демо-сайтах портфолио.</p></div></div></div>
     <div class="q"><button type="button" aria-expanded="false" aria-controls="q4">Можно ли вносить изменения после запуска?<span class="pm" aria-hidden="true"></span></button><div class="qb" id="q4"><div><p>Да. После запуска я остаюсь на связи и вношу правки в рамках поддержки. Её срок зависит от масштаба проекта и оговаривается заранее.</p></div></div></div>
@@ -456,11 +462,6 @@ setTimeout(()=>rv.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.
 $('#qa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.parentElement,open=!q.hasAttribute('data-open');q.toggleAttribute('data-open',open);b.setAttribute('aria-expanded',String(open))});
 /* подсветка карточек за курсором */
 $('#caps').addEventListener('pointermove',e=>{const c=e.target.closest('.cap');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
-/* цены: один источник для прайса, вопросов и калькулятора */
-const T=[['vz','Сайт-визитка','Одна страница: услуги, цены, контакты и карта',600],['ld','Лендинг','Продающая страница под одну услугу или акцию',800],['zp','Сайт с онлайн-записью','Выбор услуги, мастера и свободного времени',1200],['kc','Сайт с калькулятором','Расчёт стоимости по параметрам клиента',1400],['sh','Интернет-магазин','Каталог, корзина и оформление заказа',2200]];
-const sp=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
-$('#plist').innerHTML=T.map(t=>`<li><b>${t[1]}</b><span>${t[2]}</span><em><small>от</small>${sp(t[3])}<small class="cur">BYN</small></em></li>`).join('');
-$('#qprice').innerHTML=T.map(t=>`<li><span>${t[1]}</span><b>от ${sp(t[3])} BYN</b></li>`).join('');
 /* вкладки направлений: стрелки, Home/End, индикатор под активной вкладкой */
 const tabs=[...document.querySelectorAll('#tabs .tab')],ind=$('#tabind');
 const mv=t=>{const p=t===tabs[0]?0:18;ind.style.width=t.offsetWidth-p-18+'px';ind.style.transform=`translateX(${t.offsetLeft+p}px)`};
@@ -469,6 +470,7 @@ const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-sele
   const l=t.offsetLeft-24,r=t.offsetLeft+t.offsetWidth+24;if(l<tb.scrollLeft||r>tb.scrollLeft+tb.clientWidth)tb.scrollTo({left:l<tb.scrollLeft?l:r-tb.clientWidth,behavior:'smooth'})};
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(n===undefined)return;e.preventDefault();pick(tabs[(n+tabs.length)%tabs.length],true)})});
 const cur=()=>tabs.find(t=>t.getAttribute('aria-selected')==='true');
+document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>pick(document.getElementById(a.dataset.tab))));
 addEventListener('resize',()=>{mv(cur());fade()});document.fonts&&document.fonts.ready.then(()=>{mv(cur());fade()});mv(cur());fade();
 /* заявки: выбор канала, тестовая заявка и спокойный автопоказ, пока блок на экране */
 {
@@ -495,9 +497,6 @@ st.addEventListener('pointerenter',()=>hov=true);st.addEventListener('pointerlea
 if(!calm&&'IntersectionObserver' in window){new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.35}).observe(box);
   setInterval(()=>{if(vis&&!hov&&!document.hidden&&Date.now()>pause)push()},4000)}
 }
-/* счётчики в цифрах */
-const cnt=[...document.querySelectorAll('[data-count]')];
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io2=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io2.unobserve(e.target);const el=e.target,to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}},{threshold:.6});cnt.forEach(c=>io2.observe(c))}
 }
 </script>
 </body>

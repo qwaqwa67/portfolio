@@ -54,25 +54,36 @@ nav .wrap{display:flex;align-items:center;gap:26px;min-height:66px;padding:0 max
 nav .btn{min-height:42px;padding:0 18px;font-size:13px}
 /* первый экран */
 .hero{background:var(--gr);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px) 0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
-.hero h1{font-size:clamp(52px,8.4vw,124px);line-height:.92}
-.hero h1 em{font-style:normal;color:var(--lime)}
-.hero .lead{margin-top:22px;font-size:17px;color:#bdbdc6;max-width:30em}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.next{margin:28px 0 clamp(40px,5vw,64px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:16px 18px;border-radius:18px;background:var(--gr-2);max-width:520px}
-.next .t{font:600 34px/1 Oswald,sans-serif;color:var(--lime);grid-row:1/3;grid-column:1}
-.next b{font-size:16px;grid-column:2}
-.next span{font-size:13px;color:#9d9da8;grid-column:2}
-.next .btn{grid-row:1/3;grid-column:3;min-height:42px;font-size:12px;padding:0 16px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--gr-3)}
-.facts div{padding:22px 16px 26px 0}
-.facts div+div{padding-left:20px;border-left:1px solid var(--gr-3)}
-.facts b{display:block;font:600 clamp(32px,4vw,48px)/1 Oswald,sans-serif;color:#fff}
-.facts span{font-size:13px;color:#9d9da8}
-.fig{align-self:stretch;display:flex;align-items:flex-end}
-.fig svg{width:100%;height:auto}
-.bar-a{animation:lift 2.4s ease-in-out infinite;transform-origin:250px 300px}
-@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero .wrap{display:block}
+.bd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 48px;flex-wrap:wrap;padding-bottom:26px;border-bottom:2px solid var(--lime)}
+.hero h1{font-size:clamp(54px,8.6vw,128px);line-height:.88;text-transform:uppercase}
+.bd-head p{max-width:24em;color:#bdbdc6;font-size:15px}
+.bd-head p b{display:block;font:600 22px/1.2 Oswald,sans-serif;color:var(--lime);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.board{margin-top:6px}
+.bd-row{display:grid;grid-template-columns:110px minmax(0,1fr) 190px 168px;align-items:center;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--gr-3);animation:bdIn .5s both;animation-delay:calc(var(--k)*70ms)}
+@keyframes bdIn{from{opacity:0;transform:translateY(8px)}}
+.bd-t{font:600 44px/1 Oswald,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.bd-t small{display:block;font:600 12px/1.2 Montserrat,sans-serif;color:#9d9da8;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.bd-n b{display:flex;align-items:center;gap:10px;font:600 22px/1.15 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.bd-n b i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.bd-n span{display:block;font-size:13px;color:#9d9da8;margin:4px 0 0 20px}
+.bd-s{display:grid;gap:6px}
+.bd-s .seg{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.bd-s .seg i{height:8px;border-radius:2px;background:#3a3a44}
+.bd-s .seg i.on{background:var(--lime)}
+.bd-s .seg i.x{display:none}
+.bd-s small{font-size:12px;color:#bdbdc6;font-weight:600}
+.bd-s small.full{color:var(--org)}
+.bd-row .btn{min-height:44px;font-size:12px;padding:0 16px;width:100%}
+.bd-row .btn.line{color:#fff}
+.bd-row.mine{opacity:.75}
+.bd-row .ok{font-size:13px;font-weight:700;color:var(--lime);text-align:center}
+.bd-empty{padding:28px 0;color:#bdbdc6}
+.bd-foot{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:30px 0 clamp(40px,5vw,64px)}
+.bd-foot span{margin-left:auto;font:600 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--lime)}
+@media(max-width:900px){.bd-row{grid-template-columns:90px minmax(0,1fr) 150px}.bd-row .btn,.bd-row .ok{grid-column:2/4}.bd-t{font-size:36px}}
+@media(max-width:600px){.bd-row{grid-template-columns:74px minmax(0,1fr);gap:10px 14px}.bd-s{grid-column:2}.bd-row .btn,.bd-row .ok{grid-column:2}.bd-t{font-size:30px}.bd-n b{font-size:18px}.bd-n span{margin-left:20px}.bd-foot span{margin-left:0;flex-basis:100%}.bd-foot .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.bd-row{animation:none}}
 /* расписание */
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
 .week button{border:0;background:#fff;border-radius:14px;padding:12px 6px;display:grid;justify-items:center;gap:2px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);font:inherit;color:var(--ink);transition:background .2s,box-shadow .2s}
@@ -191,8 +202,8 @@ footer a{color:var(--lime);text-decoration:none}
 .bk input:focus{outline:0;border-color:var(--gr);box-shadow:0 0 0 4px rgba(198,244,50,.45)}
 .bk .first{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:#f1fbd6;font-size:13px;font-weight:600}
 @media(max-width:1100px){.cl{grid-template-columns:80px minmax(0,1fr) 150px;grid-template-areas:"t n b" "t r c"}.cl .tm{grid-area:t}.cl .nm{grid-area:n}.cl .tr{grid-area:r}.cl .cap{grid-area:c}.cl .act{grid-area:b}.coaches{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.links{display:none}.hero .wrap,.mine-b,.sub{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px;margin:0 auto}.my span{display:none}}
-@media(max-width:600px){.week{grid-template-columns:repeat(7,minmax(46px,1fr));overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}.week button{padding:10px 2px}.week button b{font-size:20px}.cl{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"t n" "t r" "c c" "b b";gap:10px 14px;padding:16px}.cl .tm b{font-size:22px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}.ct{grid-template-columns:minmax(0,1fr)}.coaches{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.coach div{padding:12px}.coach h3{font-size:17px}.coach p{font-size:12px}.cta{flex-direction:column}.next{grid-template-columns:auto minmax(0,1fr)}.next .btn{grid-column:1/3;grid-row:auto}.facts div{padding-right:8px}.facts div+div{padding-left:12px}.ml li{grid-template-columns:auto minmax(0,1fr)}.ml button{grid-column:2;justify-self:start;padding:4px 0}nav .btn{display:none}}
+@media(max-width:900px){.links{display:none}.mine-b,.sub{grid-template-columns:minmax(0,1fr)}.my span{display:none}}
+@media(max-width:600px){.week{grid-template-columns:repeat(7,minmax(46px,1fr));overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}.week button{padding:10px 2px}.week button b{font-size:20px}.cl{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"t n" "t r" "c c" "b b";gap:10px 14px;padding:16px}.cl .tm b{font-size:22px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}.ct{grid-template-columns:minmax(0,1fr)}.coaches{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.coach div{padding:12px}.coach h3{font-size:17px}.coach p{font-size:12px}.cta{flex-direction:column}.ml li{grid-template-columns:auto minmax(0,1fr)}.ml button{grid-column:2;justify-self:start;padding:4px 0}nav .btn{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -207,28 +218,13 @@ footer a{color:var(--lime);text-decoration:none}
 <main>
 
 <header class="hero" id="top"><div class="wrap">
-  <div>
-    <h1>Держим <em>планку.</em> И&nbsp;вас научим</h1>
-    <p class="lead">Групповые тренировки до 12 человек: силовые, пилатес, йога, растяжка и танцы. Места видно в расписании, запись в два касания.</p>
-    <div class="cta"><a class="btn" href="#raspisanie">Выбрать занятие</a><a class="btn line" href="#abonementy">Рассчитать абонемент</a></div>
-    <div class="next" id="next"><span class="t" id="nT">—</span><b id="nN">Ищу ближайшее занятие</b><span id="nM"></span><button class="btn" type="button" id="nB">Записаться</button></div>
+  <div class="bd-head">
+    <h1>Сегодня в&nbsp;зале</h1>
+    <p><b id="bdDate">—</b>Групповые тренировки до 12 человек. Места на табло обновляются сразу после записи.</p>
   </div>
-  <div class="fig"><svg viewBox="0 0 500 420" role="img" aria-label="Иллюстрация: гриф со штангой и кислотные блины">
-    <circle cx="260" cy="230" r="170" fill="#26262c"/>
-    <circle cx="260" cy="230" r="120" fill="none" stroke="#33333b" stroke-width="2" stroke-dasharray="4 10"/>
-    <g class="bar-a">
-      <rect x="40" y="194" width="420" height="14" rx="7" fill="#9d9da8"/>
-      <rect x="70" y="132" width="34" height="138" rx="10" fill="#c6f432"/><rect x="108" y="150" width="22" height="102" rx="8" fill="#9fcc12"/>
-      <rect x="396" y="132" width="34" height="138" rx="10" fill="#c6f432"/><rect x="370" y="150" width="22" height="102" rx="8" fill="#9fcc12"/>
-      <rect x="132" y="186" width="10" height="30" rx="3" fill="#ff6b35"/><rect x="358" y="186" width="10" height="30" rx="3" fill="#ff6b35"/>
-      <text x="250" y="174" font-family="Oswald,sans-serif" font-size="34" font-weight="700" fill="#c6f432" text-anchor="middle">40 КГ</text>
-    </g>
-    <rect x="0" y="380" width="500" height="40" fill="#c6f432"/>
-    <g fill="#1b1b1f"><rect x="20" y="394" width="70" height="12" rx="6"/><rect x="110" y="394" width="40" height="12" rx="6"/><rect x="170" y="394" width="90" height="12" rx="6"/><rect x="280" y="394" width="50" height="12" rx="6"/><rect x="350" y="394" width="120" height="12" rx="6"/></g>
-  </svg></div>
-</div>
-<div class="wrap"><div class="facts"><div><b>34</b><span>занятия в неделю</span></div><div><b>12</b><span>человек максимум в группе</span></div><div><b>1-е</b><span>занятие бесплатно</span></div></div></div>
-</header>
+  <div class="board" id="board" aria-live="polite"></div>
+  <div class="bd-foot"><a class="btn" href="#raspisanie">Расписание на неделю</a><a class="btn line" href="#abonementy">Рассчитать абонемент</a><span>Первое занятие бесплатно</span></div>
+</div></header>
 
 <section class="band" id="raspisanie"><div class="wrap">
   <div class="sh"><h2>Расписание</h2><p>Места обновляются сразу после записи. Если группа заполнена, встаньте в лист ожидания: напишем, когда место освободится.</p></div>
@@ -349,7 +345,12 @@ const drawMine=()=>{const ks=Object.keys(my).filter(k=>{const {di,g}=find(k);ret
   ml.innerHTML=ks.length?ks.map(k=>{const {di,g}=find(k);return `<li><span class="d">${di===0?'сег':dn[D[di].getDay()]}<b>${D[di].getDate()}</b></span><div><b>${esc(g.n)}</b><small>${g.t}–${end(g)} · ${CO[g.c][0]}</small>${my[k].s==='wait'?'<span class="w">Лист ожидания</span>':''}</div><button type="button" data-k="${k}">Отменить</button></li>`}).join(''):`<li class="ml-e">Пока пусто. Выберите занятие в расписании, и оно появится здесь.</li>`};
 ml.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;delete my[b.dataset.k];save();refresh();kit&&kit.toast('Запись отменена','')});
 /* ближайшее занятие на первом экране */
-const drawNext=()=>{for(let di=0;di<7;di++){const g=G.find(g=>g.w===wd(D[di])&&!past(di,g)&&taken(di,g)<g.cap&&!my[key(di,g)]);if(g){const left=g.cap-taken(di,g);$('#nT').textContent=g.t;$('#nN').textContent=g.n;$('#nM').textContent=`${when(di)} · ${CO[g.c][0]} · осталось ${left} ${pl(left,['место','места','мест'])}`;$('#nB').onclick=()=>{day=di;fd='all';ft='all';fc=-1;drawWeek();draw();$('#raspisanie').scrollIntoView({behavior:'smooth'})};return}}$('#next').hidden=true};
+/* первый экран: табло ближайших занятий (сегодня, а если вечер, то и завтра) */
+const drawNext=()=>{const rows=[];for(let di=0;di<2&&rows.length<5;di++)G.filter(g=>g.w===wd(D[di])&&!past(di,g)).forEach(g=>{if(rows.length<5)rows.push({di,g})});
+  const d=D[0];$('#bdDate').textContent=dnf[d.getDay()]+', '+d.getDate()+' '+['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][d.getMonth()];
+  $('#board').innerHTML=rows.length?rows.map(({di,g},k)=>{const kk=key(di,g),t=taken(di,g),left=g.cap-t,m=my[kk];
+    return `<div class="bd-row${m?' mine':''}" style="--k:${k}"><div class="bd-t">${g.t}${di?'<small>завтра</small>':''}</div><div class="bd-n"><b><i style="--c:${DIR[g.d][1]}"></i>${esc(g.n)}</b><span>${CO[g.c][0]} · ${g.m} мин</span></div><div class="bd-s"><span class="seg">${Array.from({length:12},(x,i)=>`<i class="${i>=g.cap?'x':i<t?'on':''}"></i>`).join('')}</span><small class="${left?'':'full'}">${left?`свободно ${left} из ${g.cap}`:'мест нет'}</small></div>${m?`<span class="ok">${m.s==='in'?'Вы записаны':'Вы в листе ожидания'}</span>`:`<button class="btn${left?'':' line'}" type="button" data-bk="${kk}" data-s="${left?'in':'wait'}">${left?'Записаться':'В лист ожидания'}</button>`}</div>`}).join(''):'<div class="bd-empty">На сегодня и завтра занятий не осталось. Посмотрите расписание на неделю.</div>'};
+$('#board').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b||!window.kit)return;if(user)commit(b.dataset.bk,b.dataset.s);else ask(b.dataset.bk,b.dataset.s)});
 const refresh=()=>{drawWeek();draw();drawMine();drawNext()};
 /* тренеры */
 const HB=['','M86 72q0-44 34-44t34 44v58H86z','M120 22a14 14 0 1 1 0 28 14 14 0 0 1 0-28z',''];

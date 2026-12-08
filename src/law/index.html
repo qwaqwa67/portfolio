@@ -52,15 +52,31 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 /* первый экран */
 .hero{background:var(--nv);color:#fff;padding:clamp(48px,7vw,100px) max(5vw,16px);position:relative;overflow:hidden}
 .hero::after{content:"§";position:absolute;right:-2%;top:50%;transform:translateY(-50%);font:600 clamp(280px,40vw,560px)/1 Spectral,serif;color:rgba(184,160,122,.08);pointer-events:none}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
-.hero h1{font-size:clamp(40px,5.6vw,74px);font-weight:500}
-.hero h1 b{color:var(--br);font-weight:600}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(36px,4.2vw,58px);font-weight:500}
+.chk{background:var(--paper);color:var(--ink);border-radius:4px;padding:clamp(20px,2.8vw,32px);box-shadow:0 40px 80px -40px rgba(0,0,0,.8);position:relative}
+.chk h2{font-size:clamp(24px,2.4vw,30px);font-weight:600}
+.chk .lbl{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.sit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sit button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:3px;padding:10px 12px;font:500 15px "IBM Plex Sans",sans-serif;color:var(--ink);cursor:pointer}
+.sit button small{display:block;font-size:12px;color:var(--mut)}
+.sit button[aria-pressed=true]{border-color:var(--nv);box-shadow:inset 0 0 0 1px var(--nv);background:#fff}
+.dt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dt input{height:44px;border:1px solid var(--line);border-radius:3px;padding:0 10px;font:500 15px "IBM Plex Sans",sans-serif;color:var(--ink);background:#fff;min-width:0;flex:1 1 150px}
+.dt button{border:0;background:transparent;color:var(--nv);font:500 14px "IBM Plex Sans",sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
+.res{margin-top:20px;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
+.res .n{font:600 clamp(48px,5vw,64px)/.9 Spectral,serif;color:var(--ok);font-variant-numeric:tabular-nums;grid-row:1/3}
+.res.warn .n,.res.late .n{color:var(--wax)}
+.res b{font-size:16px}
+.res span{font-size:14px;color:var(--mut)}
+.tl{grid-column:1/-1;height:6px;border-radius:3px;background:#e7e2d7;margin-top:12px;overflow:hidden}
+.tl i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.res.warn .tl i,.res.late .tl i{background:var(--wax)}
+.chk .btn{width:100%;margin-top:18px}
+.chk .fine{font-size:12px;color:var(--mut);margin-top:10px}
+@media(hover:hover){.sit button:hover{border-color:var(--nv)}}
 .hero .lead{margin-top:22px;font-size:18px;color:#c3c7d4;max-width:30em}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.facts{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.15)}
-.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.15)}
-.facts b{font:600 34px/1 Spectral,serif;color:var(--br)}
-.facts span{color:#c3c7d4;text-align:right}
 /* виды дел */
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .case{background:#fff;padding:26px;display:grid;gap:12px;align-content:start;text-align:left;border:0;font:inherit;color:inherit;cursor:pointer;transition:background .2s}
@@ -160,11 +176,20 @@ footer a{color:var(--br);text-decoration:none}
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <h1>Разберём ваше дело <b>по пунктам</b> и поставим точку</h1>
-    <p class="lead">Опишите ситуацию в форме из четырёх шагов: она подскажет, не истекает ли срок, и какие документы взять на встречу. Первые 20 минут консультации бесплатно.</p>
+    <h1>Юристы по трудовым, долговым и семейным делам в<h1>Юристы по&nbsp;трудовым, долговым и&nbsp;семейным делам в&nbsp;Минске</h1>nbsp;Минске</h1>
+    <p class="lead">16 лет в судах Беларуси. Первые 20 минут консультации бесплатно, ответ на любое обращение в течение суток.</p>
     <div class="cta"><a class="btn br" href="#forma">Описать ситуацию</a><a class="btn line" href="#dela">Виды дел и цены</a></div>
   </div>
-  <div class="facts"><div><b>16 лет</b><span>практики в судах Беларуси</span></div><div><b>1 900+</b><span>дел, из них 82% в пользу клиента</span></div><div><b>24 часа</b><span>на ответ по любому обращению</span></div></div>
+  <section class="chk" aria-labelledby="chkT">
+    <h2 id="chkT">Успеваете оспорить?</h2>
+    <span class="lbl">Что случилось</span>
+    <div class="sit" id="sit"></div>
+    <span class="lbl">Когда это произошло</span>
+    <div class="dt"><input type="date" id="dtI" aria-label="Дата события"><button type="button" data-ago="1">вчера</button><button type="button" data-ago="7">неделю назад</button><button type="button" data-ago="30">месяц назад</button></div>
+    <div class="res" id="res" aria-live="polite"></div>
+    <a class="btn" href="#forma" id="chkGo">Описать ситуацию юристу</a>
+    <p class="fine">Срок считается по общему правилу. Точный срок по вашему делу юрист проверит по документам.</p>
+  </section>
 </div></header>
 
 <section class="band" id="dela"><div class="wrap">
@@ -230,7 +255,7 @@ const render=()=>{const p=$('#pane'),c=C[W.c];head();
   ${nav('Дальше',W.sub!=null)}`;
   window.csEnhance&&csEnhance(p)}
  if(W.step===3){p.innerHTML=`<h3>Какие документы уже есть?</h3><p class="hint">Отметьте то, что на руках. Остальное подскажу, где взять.</p><div class="docs">${c[6].map((d,i)=>`<label><input type="checkbox" value="${i}"${W.docs.has(i)?' checked':''}>${d}</label>`).join('')}</div><label class="fld">Опишите ситуацию своими словами<textarea id="txt" maxlength="600" placeholder="Например: в марте уволили по статье за прогул, хотя я был на больничном">${esc(W.txt)}</textarea></label><p class="cnt" id="cnt">${W.txt.length} / 600</p>${nav('Дальше')}`}
- if(W.step===4){p.innerHTML=`<h3>Как с вами связаться?</h3><form id="cf" novalidate style="display:grid;gap:14px"><div class="row2"><input type="text" id="nm" placeholder="Имя" required data-err="Как к вам обращаться?" aria-label="Имя" value="${esc(W.name)}"><input type="tel" id="tl" placeholder="Телефон" required data-err="Нужен номер для связи" aria-label="Телефон" value="${esc(W.tel)}"></div><div class="opts c3">${[['call','Звонок'],['tg','Telegram'],['viber','Viber']].map(([k,v])=>`<label><input type="radio" name="how" value="${k}"${W.how===k?' checked':''}><span>${v}</span></label>`).join('')}</div><p style="font-size:14px;color:var(--mut)">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Всё, что вы рассказали, остаётся между вами и юристом.</p><div class="nav2"><button class="btn line" type="button" data-back>Назад</button><button class="btn br" type="submit">Отправить юристу</button></div></form>`;window.kit&&kit.init()}
+ if(W.step===4){p.innerHTML=`<h3>Как с вами связаться?</h3><form id="cf" novalidate style="display:grid;gap:14px"><div class="row2"><input type="text" id="nm" placeholder="Имя" required data-err="Как к вам обращаться?" aria-label="Имя" value="${esc(W.name)}"><input type="tel" id="tl" placeholder="Телефон" required data-err="Нужен номер для связи" aria-label="Телефон" value="${esc(W.tel)}"></div><div class="opts c3">${[['call','Звонок'],['tg','Telegram'],['viber','Viber']].map(([k,v])=>`<label><input type="radio" name="how" value="${k}"${W.how===k?' checked':''}><span>${v}</span></label>`).join('')}</div><p style="font-size:14px;color:var(--mut)">Всё, что вы рассказали, остаётся между вами и юристом.</p><div class="nav2"><button class="btn line" type="button" data-back>Назад</button><button class="btn br" type="submit">Отправить юристу</button></div></form>`;window.kit&&kit.init()}
  if(W.step===5){const d=dl(),l=L[c[7]],no='СТ-'+String(Date.now()).slice(-5),miss=c[6].filter((x,i)=>!W.docs.has(i));$$('#stl li').forEach(li=>li.className='done');
   p.innerHTML=`<div class="done-c"><span class="no">Обращение ${no}</span><h3>Принято<b>.</b> Ставим точку вместе</h3><div class="law">${av(l[5],c[7]!==1)}<span><b>${l[0]}</b><small>${l[1]}. ${W.how==='call'?'Позвонит':'Напишет в '+(W.how==='tg'?'Telegram':'Viber')} ${d&&d.left<=10?'в течение часа: дело срочное':'сегодня до 19:00'}.</small></span></div>
   <div><h3 style="font-size:20px;margin-bottom:10px">Что взять на встречу</h3><ul class="bring">${c[6].map((x,i)=>`<li class="${W.docs.has(i)?'have':''}">${x}</li>`).join('')}</ul>${miss.length?`<p style="font-size:14px;color:var(--mut);margin-top:10px">Не хватает ${miss.length} ${pl(miss.length,['документа','документов','документов'])}. Юрист подскажет, где их получить, иногда можно запросить через суд.</p>`:''}</div>
@@ -244,6 +269,26 @@ pane.addEventListener('click',e=>{if(e.target.closest('[data-next]')){W.step++;r
 pane.addEventListener('submit',e=>{e.preventDefault();if(window.kit&&!kit.check(e.target))return;W.step=5;render();scrollTop();window.kit&&kit.toast('Обращение отправлено','Юрист свяжется с вами в рабочее время')});
 const scrollTop=()=>{const r=$('#forma .wz').getBoundingClientRect();if(r.top<0)$('#forma .wz').scrollIntoView({behavior:'smooth'})};
 $('#cases').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;W.c=+b.dataset.c;W.sub=null;W.docs.clear();W.step=2;render();$('#forma').scrollIntoView({behavior:'smooth'})});
+/* первый экран: проверка срока */
+{const SIT=[['Уволили',2,0,30,'месяц на иск'],['Спор после ДТП',4,0,15,'15 дней на жалобу'],['Должны по расписке',3,0,1095,'3 года давности'],['Банк требует долг',3,2,1095,'3 года давности']];let si=0;
+ const dI=$('#dtI'),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+ const ago=n=>{const d=today0();d.setDate(d.getDate()-n);return d};
+ dI.value=iso(ago(10));dI.max=iso(today0());
+ const MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+ $('#sit').innerHTML=SIT.map((x,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===si}">${x[0]}<small>${x[4]}</small></button>`).join('');
+ const since=()=>{const v=dI.value.split('-').map(Number);if(v.length<3||!v[0])return null;const d=new Date(v[0],v[1]-1,v[2]);return Math.round((today0()-d)/864e5)};
+ const draw=()=>{const x=SIT[si],n=since(),r=$('#res');$$('#sit button').forEach((b,i)=>b.setAttribute('aria-pressed',i===si));
+  if(n==null||n<0){r.className='res';r.innerHTML='<span style="grid-column:1/-1">Укажите дату, когда это произошло.</span>';return}
+  const left=x[3]-n,end=today0();end.setDate(end.getDate()+left);const pct=Math.min(100,Math.max(0,n/x[3]*100));
+  r.className='res'+(left<0?' late':left<=7?' warn':'');
+  r.innerHTML=left<0?`<span class="n">0</span><b>Срок, скорее всего, прошёл ${Math.abs(left)} ${pl(Math.abs(left),['день','дня','дней'])} назад</b><span>Иногда его можно восстановить. Расскажите, что помешало.</span><span class="tl"><i style="width:100%"></i></span>`
+   :`<span class="n">${left}</span><b>${pl(left,['день остался','дня осталось','дней осталось'])}</b><span>Срок истекает ${end.getDate()} ${MG[end.getMonth()]} ${end.getFullYear()}${left<=7?'. Лучше начать сегодня.':''}</span><span class="tl"><i style="width:${pct.toFixed(1)}%"></i></span>`};
+ $('#sit').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;si=+b.dataset.s;draw()});
+ dI.addEventListener('input',draw);dI.addEventListener('change',draw);
+ $$('[data-ago]').forEach(b=>b.addEventListener('click',()=>{dI.value=iso(ago(+b.dataset.ago));draw()}));
+ $('#chkGo').addEventListener('click',()=>{const x=SIT[si],n=since()||0;W.c=x[1];W.sub=x[2];W.when=n<7?'d7':n<=31?'m1':n<=183?'m6':n<=1095?'y3':'old';W.step=2;render()});
+ draw()}
 render();
 }
 </script>

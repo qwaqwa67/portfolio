@@ -49,11 +49,19 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .ncta{min-height:44px;padding:0 18px;font-size:15px}
 /* первый экран */
 .hero{background:var(--pine);color:#fff;padding:clamp(40px,6vw,84px) max(5vw,16px) 0;overflow:hidden}
-.hero .wrap:not(.lw){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:end}
-.hero h1{font-size:clamp(38px,5.2vw,68px)}
-.hero h1 span{background:linear-gradient(transparent 62%,rgba(224,176,79,.55) 62%)}
-.hero .lead{margin-top:20px;font-size:19px;color:#c9d1c2;max-width:28em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero{padding-top:clamp(16px,2.4vw,32px)!important}
+.cmp.hcmp{aspect-ratio:16/6.4;border-radius:12px}
+.hcmp .cap{position:absolute;left:14px;bottom:14px;background:rgba(20,28,21,.78);color:#fff;border-radius:6px;padding:8px 12px;font-size:14px;pointer-events:none;max-width:calc(100% - 28px)}
+.hcmp .cap b{font-family:"Roboto Slab",serif}
+.hrow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(28px,4vw,56px);align-items:end;margin-top:clamp(22px,3vw,36px)}
+.hero h1{font-size:clamp(36px,4.6vw,62px)}
+.hero .lead{margin-top:14px;font-size:18px;color:#c9d1c2;max-width:30em}
+.hrt{display:grid;gap:14px;justify-items:start}
+.hrt .rooms{display:flex;flex-wrap:wrap;gap:6px}
+.hrt .rooms button{border:0;border-radius:6px;padding:9px 14px;background:rgba(255,255,255,.08);color:#dfe5da;font:600 15px "Source Sans 3",sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.hrt .rooms button[aria-pressed=true]{background:var(--mus);color:var(--pine-d);box-shadow:none}
+.hrt small{color:#aab5a6;font-size:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
 .level{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--mus);color:var(--pine-d);border-radius:10px 10px 0 0;position:relative}
 .level::before{content:"";position:absolute;left:50%;top:50%;width:64px;height:18px;margin:-9px 0 0 -32px;border-radius:9px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 2px rgba(31,41,32,.25)}
 .level::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#8bc34a;box-shadow:0 0 0 2px rgba(31,41,32,.3)}
@@ -61,8 +69,6 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .level div+div{border-left:1px solid rgba(31,41,32,.18)}
 .level b{display:block;font:700 30px/1.1 "Roboto Slab",serif}
 .level span{font-size:15px;font-weight:600}
-.hv{position:relative;align-self:stretch;display:flex;align-items:end}
-.hv svg{width:100%;height:auto;border-radius:12px 12px 0 0}
 /* объекты */
 .fb{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px 18px;align-items:end;margin-bottom:20px}
 .fg{display:grid;gap:6px}
@@ -143,7 +149,7 @@ footer{background:var(--pine-d);color:#a9b3a2;padding:28px max(5vw,16px);font-si
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--mus);text-decoration:none}
 @media(max-width:1000px){.objs{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-template-columns:1fr 1fr}.fb .sel{width:100%}}
-@media(max-width:900px){.links{display:none}.hero .wrap:not(.lw),.zam{grid-template-columns:minmax(0,1fr)}.prices{grid-template-columns:minmax(0,1fr)}.level{grid-template-columns:repeat(2,minmax(0,1fr))}.level div:nth-child(3){border-left:0}.level div:nth-child(n+3){border-top:1px solid rgba(31,41,32,.18)}.level::before,.level::after{display:none}.od{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.links{display:none}.hrow,.zam{grid-template-columns:minmax(0,1fr)}.cmp.hcmp{aspect-ratio:4/3.4}.hcmp .cap{font-size:12px;padding:6px 9px;left:8px;bottom:8px}.prices{grid-template-columns:minmax(0,1fr)}.level{grid-template-columns:repeat(2,minmax(0,1fr))}.level div:nth-child(3){border-left:0}.level div:nth-child(n+3){border-top:1px solid rgba(31,41,32,.18)}.level::before,.level::after{display:none}.od{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ncta{display:none}.cta{flex-direction:column}.objs{grid-template-columns:minmax(0,1fr)}.fb{grid-template-columns:minmax(0,1fr)}.level div{padding:14px}.level b{font-size:24px}.zam .row{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:90px 1fr auto}}
 @media(hover:none){.ob .pic i{display:none}}
 @media(max-width:900px){.rooms{padding-right:48px}}
@@ -160,12 +166,12 @@ footer a{color:var(--mus);text-decoration:none}
 <main>
 
 <header class="hero" id="top"><div class="wrap">
-  <div style="padding-bottom:clamp(8px,2vw,24px)">
-    <h1>Ремонт со сметой, <span>которая не растёт</span> по ходу работ</h1>
-    <p class="lead">Фиксируем цену в договоре, работаем по графику и каждую пятницу присылаем фотоотчёт. Посмотрите 140 сданных объектов: у каждого есть «до» и «после».</p>
-    <div class="cta"><a class="btn" href="#obekty">Смотреть объекты</a><a class="btn ghost" href="#zamer">Бесплатный замер</a></div>
+  <div class="cmp hcmp" id="hcmp"><div id="hcb"></div><span class="hd"></span><span class="lb a">До</span><span class="lb b">После</span><input type="range" min="0" max="100" value="50" aria-label="Сравнение до и после ремонта"><span class="cap" id="hcap"></span></div>
+  <div class="hrow">
+    <div><h1>Ремонт квартир под&nbsp;ключ в&nbsp;Минске</h1>
+      <p class="lead">Смета фиксируется в договоре и не растёт по ходу работ. Каждую пятницу присылаем фотоотчёт с объекта.</p></div>
+    <div class="hrt"><small>Потяните ползунок. Сменить комнату:</small><div class="rooms" id="hrm"></div><div class="cta"><a class="btn" href="#obekty">Все 140 объектов</a><a class="btn ghost" href="#zamer">Бесплатный замер</a></div></div>
   </div>
-  <div class="hv" id="hv"></div>
 </div>
 <div class="wrap lw"><div class="level"><div><b>140</b><span>сданных объектов</span></div><div><b>0 р.</b><span>доплат сверх сметы</span></div><div><b>3 года</b><span>гарантии на работы</span></div><div><b>11</b><span>своих бригад, без субподряда</span></div></div></div>
 </header>
@@ -232,7 +238,7 @@ const room=(kind,style,after)=>{const s=ST[style];let g='';
  g+=`<path d="M300 0v30" stroke="${s.dark}" stroke-width="2"/><ellipse cx="300" cy="36" rx="34" ry="10" fill="${s.dark}"/><ellipse cx="300" cy="44" rx="40" ry="10" fill="#ffe2a8" opacity=".35"/>`;
  return g};
 const svgR=(k,st,a,cls='')=>`<svg class="${cls}" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${room(k,st,a)}</svg>`;
-$('#hv').innerHTML=svgR('living','scandi',true);
+
 /* объекты: название, тип, комнат, стиль, м², дней, смета р., район, год, помещения, отзыв */
 const RM={living:'Гостиная',kitchen:'Кухня',bed:'Спальня',bath:'Ванная'};
 const O=[['Двушка у Каменной Горки','flat',2,'scandi',54,62,7300,'Фрунзенский район','2025',['living','kitchen','bed','bath'],'Сдали на 3 дня раньше графика. Соседи даже не жаловались.'],
@@ -272,6 +278,15 @@ $('#objs').addEventListener('click',e=>{const b=e.target.closest('.ob');if(!b||!
  m.querySelector('#rms').addEventListener('click',e=>{const x=e.target.closest('[data-r]');if(!x)return;rk=x.dataset.r;m.querySelectorAll('#rms button').forEach(y=>y.setAttribute('aria-pressed',y===x));drawC()});
  m.querySelector('#odGo').addEventListener('click',()=>{m.close();const t=$('#zT');t.value=o[6]/o[4]>160?'Под ключ с дизайном':'Капитальный ремонт';t.dispatchEvent(new Event('change'));$('#zf input[inputmode]').value=o[4]})});
 draw();
+/* первый экран: до и после на реальном объекте */
+{const o=O[0],hc=$('#hcmp'),hi=hc.querySelector('input');let rk=o[9][0];
+ const drawH=()=>{$('#hcb').innerHTML=svgR(rk,o[3],false)+svgR(rk,o[3],true,'af');$('#hcap').innerHTML=`<b>${o[0]}</b> · ${RM[rk].toLowerCase()} · ${o[4]} м², ${o[5]} ${pl(o[5],['день','дня','дней'])}, ${num(o[6])} р.`;$$('#hrm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rk))};
+ $('#hrm').innerHTML=o[9].map(k=>`<button type="button" data-r="${k}">${RM[k]}</button>`).join('');
+ $('#hrm').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;rk=b.dataset.r;drawH()});
+ const setX=v=>{hi.value=v;hc.style.setProperty('--x',v+'%')};hi.addEventListener('input',()=>setX(hi.value));
+ drawH();setX(50);
+ /* один раз показываю, что ползунок двигается */
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){let done=false;const io=new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=true;io.disconnect();const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1800);setX(Math.round(50-22*Math.sin(k*Math.PI)));if(k<1&&!hc.matches(':active'))requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),600)});io.observe(hc)}}
 $('#zf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(e.target))return;kit.toast('Заявка принята','Прораб перезвонит в течение часа и договорится о времени замера');e.target.reset()});
 }
 </script>

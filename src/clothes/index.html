@@ -48,18 +48,20 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:66px;padding:0 max
 .ib b.on{transform:none}
 .ib[aria-pressed=true] svg{fill:var(--ink)}
 /* первый экран */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(640px,78vh);border-bottom:1px solid var(--line)}
-.hero .txt{padding:clamp(40px,6vw,96px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
-.hero small{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.hero h1{font-size:clamp(40px,5.3vw,78px);line-height:.98}
-.hero p{color:var(--mut);max-width:28em;font-size:17px}
-.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
-.hero .pic{background:var(--linen);display:grid;grid-template-columns:1fr 1fr;gap:1px;border-left:1px solid var(--line)}
-.hero .pic a{position:relative;background:var(--linen);display:grid;place-items:center;text-decoration:none;overflow:hidden}
-.hero .pic a:first-child{grid-row:1/3;background:#ece5da}
-.hero .pic svg{width:70%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.hero .pic a:hover svg{transform:scale(1.05)}
-.hero .pic span{position:absolute;left:18px;bottom:16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.hero{border-bottom:1px solid var(--line);padding:clamp(18px,3vw,40px) max(4vw,16px) clamp(28px,4vw,56px)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:end;gap:18px 40px}
+.wm{font-family:"Tenor Sans",serif;font-weight:400;font-size:clamp(84px,21vw,318px);line-height:.78;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 0 -.05em}
+.hd-r{padding-bottom:.6vw}
+.hd-r p{color:var(--mut);font-size:15px;max-width:26em}
+.hcat{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.hcat a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.hcat a.s{color:var(--sale)}
+.nw-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:clamp(24px,3.4vw,44px) 0 14px;border-top:1px solid var(--ink);padding-top:12px}
+.nw-h h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-family:Jost,sans-serif;font-weight:500}
+.nw-h a{font-size:14px;color:var(--mut)}
+.nw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(hover:hover){.hcat a:hover{border-color:currentColor}}
+@media(max-width:900px){.hd{grid-template-columns:minmax(0,1fr)}.nw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:0 max(4vw,16px)}.nw::-webkit-scrollbar{display:none}.nw .pr{flex:none;width:min(46vw,240px);scroll-snap-align:start}.wm{font-size:26vw}}
 .perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .perks div{padding:18px max(2vw,12px);font-size:14px;color:var(--mut);border-left:1px solid var(--line)}
 .perks div:first-child{border-left:0}
@@ -174,8 +176,8 @@ body .kit-modal>div{border-radius:0}
 footer{border-top:1px solid var(--line);padding:30px max(4vw,16px);font-size:14px;color:var(--mut)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 0 0 auto;width:min(340px,88vw);max-height:none;background:var(--bg);z-index:70;padding:20px;clip-path:inset(0 0 0 100%);visibility:hidden;transition:clip-path .4s cubic-bezier(.2,.7,.2,1),visibility 0s .4s;box-shadow:-20px 0 60px -20px rgba(0,0,0,.4)}.side.on{clip-path:inset(0 0 0 -60px);visibility:visible;transition:clip-path .4s cubic-bezier(.2,.7,.2,1)}.fbtn{display:inline-flex;min-height:42px;padding:0 16px}.scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}.scrim.on{opacity:1;pointer-events:auto}}
-@media(max-width:900px){.links{display:none}.hero{grid-template-columns:minmax(0,1fr)}.hero .pic{min-height:360px;border-left:0;border-top:1px solid var(--line)}.perks{grid-template-columns:repeat(2,minmax(0,1fr))}.perks div:nth-child(3){border-left:0}.perks div:nth-child(n+3){border-top:1px solid var(--line)}.pd{grid-template-columns:minmax(0,1fr)}.rz,.dv{grid-template-columns:minmax(0,1fr)}.pd .ph{aspect-ratio:4/3}.pr .qs{display:none}}
-@media(max-width:600px){.pd{padding:16px;gap:16px}.topbar .srt{width:100%}.topbar .rt{width:100%}.topbar .rt>*{flex:1}.sg .fs{grid-template-columns:1fr 1fr}.pszs{grid-template-columns:repeat(5,minmax(0,1fr))}.hero .cta .btn{flex:1}}
+@media(max-width:900px){.links{display:none}.perks{grid-template-columns:repeat(2,minmax(0,1fr))}.perks div:nth-child(3){border-left:0}.perks div:nth-child(n+3){border-top:1px solid var(--line)}.pd{grid-template-columns:minmax(0,1fr)}.rz,.dv{grid-template-columns:minmax(0,1fr)}.pd .ph{aspect-ratio:4/3}.pr .qs{display:none}}
+@media(max-width:600px){.pd{padding:16px;gap:16px}.topbar .srt{width:100%}.topbar .rt{width:100%}.topbar .rt>*{flex:1}.sg .fs{grid-template-columns:1fr 1fr}.pszs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -185,19 +187,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <a class="logo" href="#top">Рукав</a>
   <div class="links"><a href="#katalog" data-cat="all">Каталог</a><a href="#katalog" data-cat="sale">Скидки</a><a href="#razmer">Размеры</a><a href="#dostavka">Доставка</a></div>
   <div class="icons">
+    <button class="ib" type="button" id="srchB" aria-label="Поиск по каталогу"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button class="ib" type="button" id="favB" aria-pressed="false" aria-label="Показать избранное"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b id="favN">0</b></button>
     <button class="ib" type="button" id="bagB" aria-label="Корзина"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b></button>
   </div>
 </div></nav>
 <main id="top">
 <header class="hero">
-  <div class="txt">
-    <small>Базовая коллекция · зима 2026</small>
-    <h1>Вещи, которые носят, а&nbsp;не&nbsp;хранят</h1>
-    <p>Плотный хлопок, честные размеры и цены без «распродаж» на 90%. Подберите размер по меркам, и вещь сядет с первого раза.</p>
-    <div class="cta"><a class="btn" href="#katalog">Смотреть каталог</a><a class="btn ghost" href="#razmer">Подобрать размер</a></div>
+  <div class="hd">
+    <h1 class="wm">Рукав</h1>
+    <div class="hd-r"><p>Базовая одежда из плотного хлопка. Шоурум на Октябрьской, 19, доставка по Беларуси за 1–2 дня, примерка при курьере.</p>
+      <div class="hcat" id="hcat"><a href="#katalog" data-h="new">Новое</a><a href="#katalog" data-h="tee">Футболки</a><a href="#katalog" data-h="hoodie">Худи</a><a href="#katalog" data-h="pants">Брюки</a><a href="#katalog" data-h="jacket">Куртки</a><a href="#katalog" data-h="shoes">Обувь</a><a class="s" href="#katalog" data-h="sale">Скидки</a></div></div>
   </div>
-  <div class="pic" id="heroPic"></div>
+  <div class="nw-h"><h2>Новое этой зимой</h2><a href="#katalog" data-h="new">Все новинки</a></div>
+  <div class="nw" id="nw"></div>
 </header>
 <div class="perks"><div><b>Примерка при курьере</b>оплатите только то, что подошло</div><div><b>Доставка 1–2 дня</b>по Беларуси, от 150 р. бесплатно</div><div><b>Обмен 30 дней</b>если не угадали с размером</div><div><b>Бирка без сюрпризов</b>состав и мерки у каждой вещи</div></div>
 
@@ -308,7 +311,7 @@ function draw(){const L=list();
 $('#act').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
   if(k==='t'){st.types.delete(v);$(`#fType input[value="${v}"]`).checked=false}else if(k==='s')st.sizes.delete(v);else if(k==='c')st.colors.delete(v);else if(k==='m'){st.max=320;$('#fPrice').value=320}else if(k==='sale'){st.sale=false;$('#fSale').checked=false}else if(k==='new'){st.news=false;$('#fNew').checked=false}else if(k==='fav')st.favOnly=false;draw()});
 const counts=()=>{const f=$('#favN'),b=$('#bagN');f.textContent=fav.size;f.classList.toggle('on',fav.size>0);b.textContent=bag.length;b.classList.toggle('on',bag.length>0)};
-const toggleFav=(id,btn)=>{fav.has(id)?fav.delete(id):fav.add(id);save();counts();if(btn){btn.setAttribute('aria-pressed',fav.has(id));btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop')}if(st.favOnly)draw()};
+const toggleFav=(id,btn)=>{fav.has(id)?fav.delete(id):fav.add(id);save();counts();if(btn){btn.setAttribute('aria-pressed',fav.has(id));btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop')}if(st.favOnly)draw();if(btn&&!btn.closest('#nw'))drawNew()};
 grid.addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav,f);return}const a=e.target.closest('.pr');if(a)openP(a.dataset.id)});
 grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pr')){e.preventDefault();openP(e.target.dataset.id)}});
 $('#favB').addEventListener('click',()=>{st.favOnly=!st.favOnly;draw();$('#katalog').scrollIntoView({behavior:'smooth'})});
@@ -334,13 +337,16 @@ let mt=0;const mini=(p,c,s)=>{const el=$('#mini');const sum=bag.reduce((a,b)=>a+
   el.innerHTML=`<div class="ph">${art(p[2],COL[c][1])}</div><div><small>Добавлено в корзину</small><b>${esc(p[1])}</b><span>${COL[c][0]}, размер ${s}</span><br><span>В корзине ${bag.length} ${pl(bag.length,['вещь','вещи','вещей'])} на ${sum} р.</span></div><button class="btn" type="button" id="miniGo">Оформить заказ</button>`;
   el.classList.add('on');clearTimeout(mt);mt=setTimeout(()=>el.classList.remove('on'),5000);
   $('#miniGo').onclick=()=>{el.classList.remove('on');checkout()}};
+const PRc={code:null,pct:0};
 const checkout=()=>{if(!bag.length){kit.toast('Корзина пуста','Добавьте вещь из каталога');return}const sum=bag.reduce((a,b)=>a+P.find(x=>x[0]===b[0])[3],0),d=sum>=150?0:9;
   const m=kit.modal(`<div class="sg"><h3>Оформление</h3><div style="display:grid;gap:8px">${bag.map((b,i)=>{const p=P.find(x=>x[0]===b[0]);return `<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:8px"><span>${esc(p[1])}<br><small style="color:var(--mut)">${COL[b[1]][0]}, ${b[2]}</small></span><span style="white-space:nowrap">${p[3]} р. <button type="button" data-rm="${i}" style="border:0;background:none;color:var(--mut);cursor:pointer" aria-label="Удалить">×</button></span></div>`}).join('')}</div>
-    <div style="display:flex;justify-content:space-between"><span>Доставка курьером</span><b>${d?d+' р.':'бесплатно'}</b></div><div style="display:flex;justify-content:space-between;font-size:20px"><span>Итого</span><b>${sum+d} р.</b></div>
+    <div id="cot" style="display:grid;gap:8px"></div>
     <form id="co" novalidate style="display:grid;gap:10px"><label>Имя<input type="text" required data-err="Как к вам обращаться?" style="height:46px;border:1px solid var(--line);padding:0 12px;font:16px Jost,sans-serif"></label><label>Телефон<input type="tel" required data-err="Курьер позвонит перед приездом" style="height:46px;border:1px solid var(--line);padding:0 12px;font:16px Jost,sans-serif"></label><button class="btn" type="submit">Заказать с примеркой</button></form></div>`);
-  kit.init();m.addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(!r)return;bag.splice(+r.dataset.rm,1);save();counts();m.close();if(bag.length)setTimeout(checkout,280)});
-  m.querySelector('#co').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;bag=[];save();counts();m.close();kit.toast('Заказ принят','Курьер привезёт завтра и подождёт 15 минут, пока вы примеряете')})};
+  kit.init();const upd=()=>{const dis=Math.round(sum*PRc.pct/100);m.querySelector('#cot').innerHTML=`<div id="cpw"></div>${dis?`<div style="display:flex;justify-content:space-between"><span>Скидка по промокоду</span><b>−${dis} р.</b></div>`:''}<div style="display:flex;justify-content:space-between"><span>Доставка курьером</span><b>${d?d+' р.':'бесплатно'}</b></div><div style="display:flex;justify-content:space-between;font-size:20px"><span>Итого</span><b>${sum-dis+d} р.</b></div>`;kit.promo(m.querySelector('#cpw'),PRc,upd)};upd();
+  m.addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(!r)return;bag.splice(+r.dataset.rm,1);save();counts();m.close();if(bag.length)setTimeout(checkout,280)});
+  m.querySelector('#co').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;bag=[];PRc.code=null;PRc.pct=0;save();counts();m.close();kit.toast('Заказ принят','Курьер привезёт завтра и подождёт 15 минут, пока вы примеряете')})};
 $('#bagB').addEventListener('click',()=>window.kit&&checkout());
+$('#srchB').addEventListener('click',()=>window.kit&&kit.search(P.map(p=>({id:p[0],t:esc(p[1]),s:TYPES[p[2]]+' · '+p[5].map(c=>COL[c][0].toLowerCase()).join(', '),p:p[3]+' р.',k:p[9]+' '+(p[8]?'новинка':'')+(p[4]?' скидка распродажа':'')+' '+sizesOf(p).filter((x,i)=>p[6][i]).join(' '),pic:art(p[2],COL[p[5][0]][1])})),id=>openP(id),'Худи, чёрный, размер M…'));
 /* подбор размера: одна таблица для блока на странице и для окна из карточки */
 const TB=[['XS',158,166,80,86],['S',164,172,86,94],['M',170,178,94,102],['L',176,184,102,110],['XL',182,190,110,118]];
 const TS=[['39',24.6],['40',25.3],['41',26],['42',26.7],['43',27.3],['44',28],['45',28.7]];
@@ -358,8 +364,12 @@ const guide=(root,mode='cl')=>{const v={h:178,ch:98,ft:26.5};
 guide($('#sgInline'));
 const openGuide=mode=>{const m=kit.modal('<div id="gm"></div>');guide(m.querySelector('#gm'),mode)};
 /* первый экран: три категории */
-$('#heroPic').innerHTML=[['hoodie','olive','Худи'],['tee','white','Футболки'],['shoes','black','Обувь']].map(h=>`<a href="#katalog" data-t="${h[0]}">${art(h[0],COL[h[1]][1])}<span>${h[2]}</span></a>`).join('');
-$('#heroPic').addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(!a)return;reset();st.types.add(a.dataset.t);$(`#fType input[value="${a.dataset.t}"]`).checked=true;draw()});
+/* первый экран: новинки и разделы */
+function drawNew(){const nw=$('#nw');if(!nw)return;nw.innerHTML=P.filter(p=>p[8]).map(p=>{const c=pcol.get(p[0])||p[5][0],sz=sizesOf(p);return `<article class="pr" data-id="${p[0]}" tabindex="0" aria-label="${esc(p[1])}, ${p[3]} р."><div class="ph">${art(p[2],COL[c][1])}<button class="fav" type="button" aria-pressed="${fav.has(p[0])}" aria-label="В избранное" data-fav="${p[0]}">${heart}</button><div class="qs">${sz.map((x,i)=>`<span class="${p[6][i]?'':'no'}">${x}</span>`).join('')}</div></div><h3>${esc(p[1])}</h3><div class="pp"><b>${p[3]} р.</b></div></article>`}).join('')}
+drawNew();
+$('#nw').addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav,f);draw();return}const a=e.target.closest('.pr');if(a)openP(a.dataset.id)});
+$('#nw').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pr')){e.preventDefault();openP(e.target.dataset.id)}});
+$$('[data-h]').forEach(a=>a.addEventListener('click',()=>{const h=a.dataset.h;reset();if(h==='new'){st.news=true;$('#fNew').checked=true}else if(h==='sale'){st.sale=true;$('#fSale').checked=true}else{st.types.add(h);$(`#fType input[value="${h}"]`).checked=true}draw()}));
 counts();draw();
 }
 </script>

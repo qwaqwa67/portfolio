@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /portfolio/src/
+Sitemap: https://qwaqwa67.github.io/portfolio/sitemap.xml

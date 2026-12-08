@@ -54,30 +54,31 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 @keyframes blink{50%{opacity:.25}}
 /* первый экран: тетрадь в клетку */
 .hero{padding:clamp(40px,6vw,80px) max(5vw,16px);background-image:linear-gradient(#e4e1fb 1px,transparent 1px),linear-gradient(90deg,#e4e1fb 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(36px,4.6vw,58px)}
-.hero h1 s{text-decoration:none;position:relative;display:inline-block;color:var(--mut)}
-.hero h1 s::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:.12em;background:var(--red);border-radius:4px;transform:rotate(-6deg)}
-.hero h1 b{color:var(--ind)}
-.hero .lead{margin-top:20px;font-size:18px;color:var(--mut);max-width:30em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.seats{background:#fff;border-radius:26px;padding:clamp(20px,3vw,30px);box-shadow:0 30px 60px -30px rgba(32,22,120,.45),0 0 0 1.5px var(--line);display:grid;gap:16px;position:relative}
-.seats::before{content:"";position:absolute;top:-14px;right:30px;width:70px;height:28px;background:var(--amb);opacity:.85;transform:rotate(4deg);border-radius:3px}
-.seats h3{font-size:18px}
-.seats .big{display:flex;align-items:baseline;gap:10px}
-.seats .big b{font:700 64px/1 Ubuntu,sans-serif;color:var(--red)}
-.seats .big span{color:var(--mut);font-size:15px}
-.dots{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px}
-.dots i{aspect-ratio:1;border-radius:8px;background:var(--ind);transition:background .3s}
-.dots i.free{background:#fff;box-shadow:inset 0 0 0 2px var(--ind)}
-.timer{display:flex;gap:8px}
-.timer div{flex:1;background:var(--chalk);border-radius:14px;padding:10px 4px;text-align:center}
-.timer b{display:block;font:700 26px/1.1 Ubuntu,sans-serif}
-.timer small{font-size:12px;color:var(--mut)}
-.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:34px}
-.res3 div{border-left:3px solid var(--amb);padding-left:12px}
-.res3 b{display:block;font:700 28px Ubuntu,sans-serif;color:var(--ind)}
-.res3 span{font-size:14px;color:var(--mut)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,4.6vw,60px)}
+.hero .lead{margin-top:18px;font-size:18px;color:var(--mut);max-width:30em}
+.seats{margin-top:30px;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 0 0 1.5px var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:center;max-width:520px}
+.seats .big{display:flex;align-items:baseline;gap:8px;grid-row:1/3}
+.seats .big b{font:700 46px/1 Ubuntu,sans-serif;color:var(--red)}
+.seats .big span{color:var(--mut);font-size:14px;line-height:1.25;max-width:6.5em}
+.dots{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}
+.dots i{aspect-ratio:1;border-radius:3px;background:var(--ind);transition:background .3s}
+.dots i.free{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ind)}
+.tline{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.timer{display:flex;gap:8px;font-variant-numeric:tabular-nums}
+.timer b{font:700 15px Ubuntu,sans-serif;color:var(--ink);margin-right:3px}
+.timer small{font-size:13px}
+.timer div:last-child{display:none}
+.sheet{position:relative;background:#fff;border-radius:6px 6px 26px 6px;padding:26px clamp(18px,3vw,34px) 26px clamp(42px,5vw,64px);box-shadow:0 30px 60px -30px rgba(32,22,120,.45),0 0 0 1.5px var(--line);background-image:linear-gradient(90deg,transparent calc(clamp(42px,5vw,64px) - 16px),rgba(232,71,60,.45) calc(clamp(42px,5vw,64px) - 16px),rgba(232,71,60,.45) calc(clamp(42px,5vw,64px) - 14px),transparent calc(clamp(42px,5vw,64px) - 14px)),linear-gradient(#ebe9fb 1px,transparent 1px);background-size:100% 100%,100% 32px;background-position:0 0,0 18px}
+.sheet::before{content:"";position:absolute;top:-14px;right:34px;width:80px;height:28px;background:var(--amb);opacity:.85;transform:rotate(4deg);border-radius:3px}
+.sh-top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);font-weight:500}
+.sh-top b{color:var(--ind)}
+.sheet h2{font-size:clamp(26px,2.6vw,34px);margin:12px 0 18px}
+.sh-ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sh-ch button{text-align:left;border:0;background:var(--chalk);border-radius:16px;padding:14px 16px;font:600 17px Ubuntu,sans-serif;color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .2s,background .2s,transform .2s}
+.sh-ch small{display:block;font:400 14px "Fira Sans",sans-serif;color:var(--mut);margin-top:2px}
+.sheet .note{margin-top:16px;font-size:14px;color:var(--mut)}
+@media(hover:hover){.sh-ch button:hover{box-shadow:inset 0 0 0 2px var(--ind);background:#fff;transform:translateY(-2px)}}
 /* квиз */
 .qz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
 .qc{background:#fff;border-radius:26px;box-shadow:0 0 0 1.5px var(--line);padding:clamp(20px,3vw,32px);display:grid;gap:18px;align-content:start}
@@ -176,7 +177,7 @@ footer{background:#120d4a;color:#a6a1d8;padding:28px max(5vw,16px);font-size:14p
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--amb);text-decoration:none}
 @media(max-width:960px){.links{display:none}.hero .wrap,.qz{grid-template-columns:minmax(0,1fr)}.tars{grid-template-columns:minmax(0,1fr)}.tar.rec{transform:none}.groups{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.nseat em{display:none}.cta{flex-direction:column}.ch.c3{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.grade .g{grid-template-columns:repeat(5,minmax(0,1fr))}.res3 b{font-size:22px}.seats .big b{font-size:52px}.timer b{font-size:22px}.tbar{flex-direction:column;align-items:stretch}.tog{justify-content:stretch}.tog button{flex:1}.gr{grid-template-columns:minmax(0,1fr)}.rc .kv b{font-size:18px}.rc .acts{flex-direction:column}}
+@media(max-width:600px){.nseat em{display:none}.sh-ch{gap:8px}.sh-ch button{padding:12px;font-size:16px}.sh-ch small{font-size:13px}.seats{grid-template-columns:minmax(0,1fr)}.seats .big{grid-row:auto}.seats .big span{max-width:none}.ch.c3{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.grade .g{grid-template-columns:repeat(5,minmax(0,1fr))}.res3 b{font-size:22px}.seats .big b{font-size:52px}.timer b{font-size:22px}.tbar{flex-direction:column;align-items:stretch}.tog{justify-content:stretch}.tog button{flex:1}.gr{grid-template-columns:minmax(0,1fr)}.rc .kv b{font-size:18px}.rc .acts{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -191,19 +192,25 @@ footer a{color:var(--amb);text-decoration:none}
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <h1>Готовим к ЦЭ и ЦТ так, что <s>двойка</s> <b>десятка</b> становится привычкой</h1>
-    <p class="lead">Группы до 8 человек, пробные тесты каждый месяц и прогресс, который видно родителям в цифрах. Первое занятие бесплатно.</p>
-    <div class="cta"><a class="btn" href="#kviz">Подобрать программу за минуту</a><a class="btn ghost" href="#tarify">Тарифы</a></div>
-    <div class="res3"><div><b>+27</b><span>баллов ЦТ в среднем за год</span></div><div><b>81</b><span>средний балл выпускников</span></div><div><b>8</b><span>учеников в группе, не больше</span></div></div>
+    <h1>Подготовка к&nbsp;ЦЭ и&nbsp;ЦТ в&nbsp;группах до&nbsp;8&nbsp;человек</h1>
+    <p class="lead">Математика, физика, языки и химия. Пробный тест каждый месяц, прогресс родители видят в цифрах. Первое занятие бесплатно.</p>
+    <div class="seats" aria-live="polite">
+      <div class="big"><b id="hSeats">5</b><span id="hSeatsT">мест осталось из 48</span></div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div class="tline"><span>Январские группы стартуют через</span><div class="timer" id="timer"><div><b>0</b><small>дней</small></div><div><b>0</b><small>часов</small></div><div><b>0</b><small>минут</small></div><div><b>0</b><small>секунд</small></div></div><a href="#gruppy" style="color:var(--ind);font-weight:600">Выбрать группу</a></div>
+    </div>
   </div>
-  <aside class="seats" aria-live="polite">
-    <h3>Набор в январские группы</h3>
-    <div class="big"><b id="hSeats">5</b><span id="hSeatsT">мест осталось из 48</span></div>
-    <div class="dots" id="dots" aria-hidden="true"></div>
-    <p style="font-size:14px;color:var(--mut)">До старта занятий:</p>
-    <div class="timer" id="timer"><div><b>0</b><small>дней</small></div><div><b>0</b><small>часов</small></div><div><b>0</b><small>минут</small></div><div><b>0</b><small>секунд</small></div></div>
-    <a class="btn amb" href="#gruppy">Выбрать группу</a>
-  </aside>
+  <div class="sheet">
+    <div class="sh-top"><span>Подбор программы</span><span><b>1</b> из 5</span></div>
+    <h2>В каком классе ученик?</h2>
+    <div class="sh-ch" id="shCh">
+      <button type="button" data-cl="7">5–8 класс<small>подтянуть программу</small></button>
+      <button type="button" data-cl="9">9 класс<small>впереди ЦЭ</small></button>
+      <button type="button" data-cl="10">10 класс<small>начать спокойно</small></button>
+      <button type="button" data-cl="11">11 класс<small>ЦЭ и ЦТ в этом году</small></button>
+    </div>
+    <p class="note">Дальше предмет, оценка, цель и формат. В конце покажу программу и прогноз оценки по месяцам.</p>
+  </div>
 </div></header>
 
 <section class="band" id="kviz"><div class="wrap">
@@ -291,6 +298,7 @@ const drawRc=()=>{const rc=$('#rc');if(q<=QN){rc.innerHTML=`<div class="empty"><
  $('#rcGo').onclick=()=>{filt=a.sb;drawFil();drawGroups();$('#gruppy').scrollIntoView({behavior:'smooth'})};drawTars()};
 const showQ=()=>{$$('.qs').forEach(s=>s.classList.toggle('on',+s.dataset.q===Math.min(q,QN)));const pr=Math.round((Math.min(q,QN+1)-1)/QN*100);$('#qb').style.width=pr+'%';$('#qp').textContent=pr+'%';$('#qn').textContent=q>QN?'Готово':`Вопрос ${q} из ${QN}`;$('#qBack').disabled=q===1;$('#qNext').textContent=q>=QN?'Показать программу':'Дальше';$('#qNext').hidden=q>QN;drawRc()};
 $('#qNext').addEventListener('click',()=>{q++;showQ();if(q>QN&&innerWidth<960)$('#rc').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#shCh').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;$(`#qf [name=cl][value="${b.dataset.cl}"]`).checked=true;q=2;showQ();$('#kviz').scrollIntoView({behavior:'smooth',block:'start'})});
 $('#qBack').addEventListener('click',()=>{q=Math.max(1,Math.min(q,QN)-1);showQ()});
 $('#qf').addEventListener('change',()=>{if(q>QN)drawRc()});
 /* тарифы */

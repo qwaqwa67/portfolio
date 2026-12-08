@@ -16,6 +16,22 @@ kit.modal=(html,cls='')=>{const m=document.createElement('div');m.className='kit
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.kit-x'))close()});
   requestAnimationFrame(()=>{m.classList.add('on');m.querySelector('.kit-x').focus({preventScroll:true})});
   m.close=close;return m};
+/* подтверждение записи: при предоплате сначала шаг оплаты, затем номер записи и файл для календаря.
+   o={title,rows:[[k,v]],pay:сумма или 0,note,start:Date,min:минут,what:название для календаря} */
+kit.book=o=>{const e=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const rows=r=>`<dl class="kit-bk-dl">${r.map(([k,v])=>`<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join('')}</dl>`;
+  const no=1000+Math.floor(Math.random()*8999);
+  const ics=()=>{if(!o.start)return'';const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),en=new Date(+o.start+(o.min||60)*6e4);
+    const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//demo//RU','BEGIN:VEVENT','UID:'+no+'-'+Date.now()+'@demo','DTSTAMP:'+z(new Date()),'DTSTART:'+z(o.start),'DTEND:'+z(en),'SUMMARY:'+(o.what||o.title).replace(/[,;]/g,' '),'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Напоминание','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    return `<a class="kit-bk-cal" download="zapis-${no}.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(t)}">Добавить в календарь</a>`};
+  const done=paid=>`<div class="kit-bk"><div class="kit-bk-ic">${CHK}</div><h3>${e(o.title)}</h3><p class="kit-bk-no">Запись № ${no}</p>${rows(o.rows.concat(o.pay?[['Предоплата',paid?o.pay+' р., оплачено':'при визите']]:[]))}<p class="kit-bk-n">${e(o.note||'Напомню о записи за день. Это демо: заявка никуда не отправлена.')}</p><div class="kit-bk-a">${ics()}<button type="button" class="kit-bk-ok">Готово</button></div></div>`;
+  const m=kit.modal(o.pay?`<div class="kit-bk"><h3>Предоплата ${e(o.pay)} р.</h3><p class="kit-bk-s">Время закрепляется за вами, сумма вычитается из стоимости.</p>${rows(o.rows)}<div class="kit-bk-card"><span>Номер карты</span><b>4242 4242 4242 4242</b><span>Тестовая карта демо-сайта</span></div><div class="kit-bk-a"><button type="button" class="kit-bk-skip">Оплачу на месте</button><button type="button" class="kit-bk-pay">Оплатить ${e(o.pay)} р.</button></div></div>`:done(false),'kit-wide');
+  const box=m.firstElementChild;
+  box.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+    if(b.classList.contains('kit-bk-ok'))m.close();
+    if(b.classList.contains('kit-bk-skip')){o.pay&&(box.innerHTML=box.querySelector('.kit-x').outerHTML+done(false))}
+    if(b.classList.contains('kit-bk-pay')){b.disabled=true;b.textContent='Оплата…';setTimeout(()=>{box.innerHTML=box.querySelector('.kit-x').outerHTML+done(true);box.querySelector('.kit-bk-ok').focus({preventScroll:true})},900)}});
+  return m};
 /* маска телефона +375 (XX) XXX-XX-XX */
 const fmt=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('375'))d=d.slice(3);else if(d.startsWith('80'))d=d.slice(2);d=d.slice(0,9);let s='+375';if(d.length)s+=' ('+d.slice(0,2);if(d.length>=2)s+=')';if(d.length>2)s+=' '+d.slice(2,5);if(d.length>5)s+='-'+d.slice(5,7);if(d.length>7)s+='-'+d.slice(7,9);return s};
 kit.phoneOk=v=>v.replace(/\D/g,'').replace(/^375/,'').length===9;
@@ -26,11 +42,13 @@ const mask=i=>{if(masked.has(i))return;masked.add(i);i.inputMode='tel';
   i.addEventListener('input',()=>{const end=i.selectionStart===i.value.length;i.value=fmt(i.value);if(end)i.setSelectionRange(i.value.length,i.value.length)})};
 /* проверка форм: показывает подсказку у поля */
 kit.check=form=>{let first=null;form.querySelectorAll('.kit-err').forEach(e=>e.remove());
-  form.querySelectorAll('input,textarea').forEach(el=>{el.removeAttribute('aria-invalid');if(el.disabled||el.type==='radio'||el.type==='checkbox'||el.type==='hidden')return;let msg='';
+  form.querySelectorAll('input,textarea').forEach(el=>{el.removeAttribute('aria-invalid');if(el.disabled||el.type==='radio'||el.type==='hidden')return;let msg='';
+    if(el.type==='checkbox'){if(el.required&&!el.checked){msg=el.dataset.err||'Отметьте, чтобы продолжить';el.setAttribute('aria-invalid','true');const e=document.createElement('span');e.className='kit-err';e.textContent=msg;e.id=(el.id||'c')+'-err';el.setAttribute('aria-describedby',e.id);(el.closest('label')||el).after(e);first=first||el}return}
     if(el.required&&!el.value.trim())msg=el.dataset.err||'Заполните это поле';
     else if(el.type==='tel'&&el.value.trim()&&!kit.phoneOk(el.value))msg='Номер должен быть в формате +375 (XX) XXX-XX-XX';
     if(msg){el.setAttribute('aria-invalid','true');const e=document.createElement('span');e.className='kit-err';e.textContent=msg;e.id=(el.id||'f')+'-err';el.setAttribute('aria-describedby',e.id);(el.closest('label')||el).after(e);first=first||el}});
   if(first)first.focus();return!first};
+document.addEventListener('change',e=>{const el=e.target;if(el.type==='checkbox'&&el.checked&&el.getAttribute('aria-invalid')==='true'){el.removeAttribute('aria-invalid');const n=document.getElementById((el.id||'c')+'-err');if(n)n.remove()}});
 document.addEventListener('input',e=>{const el=e.target;if(el.getAttribute&&el.getAttribute('aria-invalid')==='true'&&el.value.trim()){el.removeAttribute('aria-invalid');const n=document.getElementById((el.id||'f')+'-err');if(n)n.remove()}});
 /* меню на телефоне */
 const burger=()=>{const nav=document.querySelector('nav'),links=nav&&nav.querySelector('.links');if(!links)return;nav.querySelectorAll('.kit-burger').forEach(n=>n.remove());nav.classList.remove('kit-open');
@@ -55,6 +73,50 @@ const fit=()=>{const nav=document.querySelector('nav'),w=nav&&nav.querySelector(
   /* последний шаг: чуть уменьшить логотип, но не обрезать его */
   if(logo){let f=parseFloat(getComputedStyle(logo).fontSize),n=0;while(over()&&n++<8){f*=.93;logo.style.fontSize=f+'px'}}};
 addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
-const init=()=>{burger();fit();document.querySelectorAll('input[type=tel]').forEach(mask)};
+/* промокод в корзине: state={code,pct}, redraw перерисовывает корзину */
+kit.promo=(el,state,redraw,codes={'ПЕРВЫЙ':10})=>{if(!el)return;
+  el.innerHTML=state.code?`<div class="kit-promo on"><span>Промокод <b>${state.code}</b>, скидка ${state.pct}%</span><button type="button">Убрать</button></div>`
+   :`<div class="kit-promo"><input type="text" placeholder="Промокод" aria-label="Промокод" autocomplete="off" autocapitalize="characters" enterkeyhint="done"><button type="button">Применить</button></div><small class="kit-promo-hint">На первый заказ: ПЕРВЫЙ, −10%</small>`;
+  const b=el.querySelector('button'),i=el.querySelector('input');
+  const go=()=>{if(state.code){state.code=null;state.pct=0;redraw();return}const v=(i.value||'').trim().toUpperCase().replace(/Ё/g,'Е');if(!v){i.focus();return}
+    const pct=codes[v];if(pct){state.code=v;state.pct=pct;redraw()}else{let h=el.querySelector('.kit-promo-hint');h.textContent='Такого промокода нет. Попробуйте ПЕРВЫЙ';h.classList.add('bad');i.select()}};
+  b.addEventListener('click',go);i&&i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}})};
+/* поиск по каталогу: items=[{id,t,s,p,k,pic}], pick(id) */
+kit.search=(items,pick,ph='Поиск по каталогу')=>{const m=kit.modal(`<div class="kit-search"><label class="kit-sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="${ph}" aria-label="${ph}" autocomplete="off" enterkeyhint="search"></label><div class="kit-sr" role="list"></div></div>`,'kit-top');
+  const i=m.querySelector('input'),r=m.querySelector('.kit-sr');
+  const norm=t=>String(t).toLowerCase().replace(/ё/g,'е');
+  const draw=()=>{const q=norm(i.value.trim()).split(/\s+/).filter(Boolean);const L=q.length?items.filter(x=>{const h=norm(x.t+' '+(x.s||'')+' '+(x.k||''));return q.every(w=>h.includes(w.length>3?w.slice(0,-1):w))}):items.slice(0,6);
+    r.innerHTML=(q.length?'':'<p class="kit-sh">Популярное</p>')+(L.length?L.map(x=>`<button type="button" role="listitem" data-id="${x.id}">${x.pic?`<span class="kit-sp">${x.pic}</span>`:''}<span class="kit-st"><b>${x.t}</b>${x.s?`<small>${x.s}</small>`:''}</span>${x.p?`<em>${x.p}</em>`:''}</button>`).join(''):'<p class="kit-sh">Ничего не нашлось. Попробуйте другое слово.</p>')};
+  i.addEventListener('input',draw);i.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=r.querySelector('[data-id]');if(f){e.preventDefault();f.click()}}});
+  r.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;m.close();setTimeout(()=>pick(b.dataset.id),60)});
+  draw();setTimeout(()=>i.focus(),80);return m};
+/* реквизиты демо-компаний (все вымышлены) */
+const LEGAL={salon:['ИП Чёлкина Анна Викторовна','291457830','г. Красиво, ул. Зеркальная, 1'],dental:['ООО «Тридцать два»','193512032','г. Минск, ул. Эмалевая, 32'],fitness:['ООО «Планка Спорт»','193600121','г. Минск, пр. Прессовый, 4'],autoservice:['ООО «Подкапотье»','391270017','г. Моторск, ул. Поршневая, 4'],
+ flowers:['ИП Стебелькова Ольга Ивановна','193447070','г. Минск, ул. Тычинковая, 7'],clothes:['ООО «Рукав и Ко»','193551414','г. Минск, ул. Октябрьская, 19'],pets:['ООО «Миска полна»','193665050','г. Минск, ул. Хвостовая, 5'],tiles:['ООО «Шов в шов»','193776778','г. Минск, ул. Глазурная, 12'],
+ ceilings:['ИП Потолкин Игорь Сергеевич','193880011','г. Минск, ул. Высотная, 11'],tutor:['ИП Отличникова Мария Павловна','193910010','г. Минск, ул. Отличная, 10'],photographer:['ИП Вспышкина Алина Андреевна','193924455','г. Минск'],
+ renovation:['ООО «Ровные стены»','193931122','г. Минск, ул. Сурганова, 3'],bakery:['ООО «Пышка и Чашка»','291700007','г. Вкусновск, ул. Сдобная, 7'],law:['ООО «Статья и точка»','193301010','г. Минск, ул. Процессуальная, 7, офис 12'],furniture:['ИП Шкафов Пётр Иванович','690608090','г. Борисов, ул. Столярная, 5']};
+const slug=location.pathname.split('/').filter(Boolean).find(x=>LEGAL[x]);const LG=LEGAL[slug]||['Компания','100000000','г. Минск'];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* политика обработки персональных данных */
+kit.privacy=()=>kit.modal(`<div class="kit-doc"><h3>Политика обработки персональных данных</h3><p><b>${esc(LG[0])}</b>, УНП ${LG[1]}, ${esc(LG[2])} (далее оператор) обрабатывает данные, которые вы оставляете в формах сайта.</p><h4>Какие данные</h4><p>Имя, номер телефона, адрес электронной почты, адрес доставки и комментарий к заявке.</p><h4>Зачем</h4><p>Чтобы связаться с вами, подтвердить запись или заказ и выполнить его. Рассылки без вашего отдельного согласия не отправляем.</p><h4>Сколько храним</h4><p>Пока это нужно для выполнения заявки, и не дольше 3 лет, если иное не требует закон.</p><h4>Ваши права</h4><p>Вы можете узнать, какие данные хранятся, исправить их или отозвать согласие, написав оператору. Обработка ведётся по Закону Республики Беларусь «О защите персональных данных».</p><h4>Cookie</h4><p>Сайт использует cookie и счётчик посещений, чтобы понимать, какие страницы полезны. Отключить cookie можно в настройках браузера.</p><p class="kit-muted">Это демо-сайт из портфолио: компания и реквизиты вымышлены, данные из форм никуда не отправляются.</p></div>`,'kit-wide');
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#privacy"]');if(!a)return;e.preventDefault();kit.privacy()});
+/* согласие на обработку данных в формах с телефоном или почтой */
+const consent=()=>document.querySelectorAll('form').forEach(f=>{if(f.querySelector('.kit-consent')||f.classList.contains('kit-noconsent')||!f.querySelector('input[type=tel],input[type=email]'))return;
+  const l=document.createElement('label');l.className='kit-consent';const id='kc'+Math.random().toString(36).slice(2,7);l.innerHTML=`<input type="checkbox" id="${id}" required data-err="Нужно согласие, чтобы отправить заявку"><span>Согласен на обработку персональных данных по <a href="#privacy">политике</a></span>`;
+  const b=[...f.querySelectorAll('button[type=submit],button:not([type])')].pop();if(b){const row=b.parentElement!==f&&b.parentElement.children.length>1?b.parentElement:b;row.before(l)}else f.appendChild(l)});
+/* подвал: реквизиты и политика */
+const legal=()=>{const ft=document.querySelector('body>footer')||[...document.querySelectorAll('footer')].filter(f=>!f.closest('aside,[role=dialog],.pn,.drawer')).pop();if(!ft||ft.querySelector('.kit-legal'))return;const d=document.createElement('div');d.className='kit-legal';d.innerHTML=`<span>${esc(LG[0])}, УНП ${LG[1]}, ${esc(LG[2])}</span><a href="#privacy">Политика конфиденциальности</a>`;ft.appendChild(d)};
+/* телефон в шапке, если его там нет */
+const navTel=()=>{const nav=document.querySelector('nav'),w=nav&&nav.querySelector('.wrap'),links=nav&&nav.querySelector('.links');if(!w||!links||/\+375/.test(nav.textContent))return;
+  const t=document.querySelector('main a[href^="tel:"],footer a[href^="tel:"]');if(!t)return;const a=document.createElement('a');a.className='kit-tel';a.href=t.getAttribute('href');a.textContent=t.textContent.trim().startsWith('+375')?t.textContent.trim():t.getAttribute('href').slice(4).replace(/^\+375(\d\d)(\d{3})(\d\d)(\d\d)$/,'+375 ($1) $2-$3-$4');
+  links.after(a)};
+/* уведомление о cookie */
+const cookie=()=>{let ok=navigator.webdriver;try{ok=ok||localStorage.getItem('kit-cookie')==='1'}catch(e){}if(ok||document.querySelector('.kit-cookie'))return;
+  const c=document.createElement('div');c.className='kit-cookie';c.setAttribute('role','region');c.setAttribute('aria-label','Cookie');c.innerHTML='<p>Сайт использует cookie, чтобы считать посещения. Подробнее в <a href="#privacy">политике</a>.</p><button type="button">Хорошо</button>';
+  c.querySelector('button').addEventListener('click',()=>{try{localStorage.setItem('kit-cookie','1')}catch(e){}c.classList.add('out');setTimeout(()=>c.remove(),300)});setTimeout(()=>document.body.appendChild(c),1200)};
+const init=()=>{consent();burger();fit();document.querySelectorAll('input[type=tel]').forEach(mask)};
+legal();navTel();cookie();
+/* формы, которые появляются позже (корзина, модальные окна, шаги форм), тоже получают согласие и маску */
+let moT=0;new MutationObserver(()=>{clearTimeout(moT);moT=setTimeout(()=>{consent();document.querySelectorAll('input[type=tel]').forEach(mask)},30)}).observe(document.body,{childList:true,subtree:true});
 init();kit.init=init;
 })();

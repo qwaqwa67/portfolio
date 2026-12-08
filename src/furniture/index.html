@@ -49,18 +49,30 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .jobs-b{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:20px;background:var(--kraft);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
 .jobs-b b{background:var(--tape);color:#fff;border-radius:10px;padding:0 7px;font-size:13px}
 /* первый экран */
-.hero{padding:clamp(40px,6vw,80px) max(5vw,16px);background:var(--kraft);background-image:linear-gradient(rgba(74,68,64,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(74,68,64,.07) 1px,transparent 1px);background-size:30px 30px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
-.hero h1{font-size:clamp(42px,5.8vw,76px)}
-.hero h1 span{color:var(--tape-d)}
-.hero .lead{margin-top:20px;font-size:20px;color:var(--mut);max-width:28em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.sign{margin-top:32px;display:flex;gap:14px;align-items:center;font-size:16px;color:var(--mut)}
-.sign svg{width:56px;height:56px;flex:none}
-.sign b{color:var(--ink);display:block;font-size:17px}
-.hero .draw svg{width:100%;height:auto}
-.hero .draw .pen{stroke-dasharray:2000;stroke-dashoffset:2000;animation:pen 2.6s ease forwards .3s}
+.hero{padding:clamp(24px,3.4vw,48px) max(5vw,16px);background:var(--kraft);background-image:linear-gradient(rgba(74,68,64,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(74,68,64,.07) 1px,transparent 1px);background-size:30px 30px}
+.bp{position:relative;background:#fbf7ef;border:2px solid var(--pen);box-shadow:0 0 0 6px #fbf7ef,0 0 0 7px rgba(74,68,64,.5),0 40px 60px -40px rgba(58,42,30,.6);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(20px,3vw,44px);padding:clamp(18px,2.6vw,34px)}
+.hero h1{font-size:clamp(34px,3.8vw,52px)}
+.hero .lead{margin-top:14px;font-size:18px;color:var(--mut);max-width:26em}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.dwg{position:relative;grid-column:1;grid-row:1/3;align-self:end}
+.dwg svg{width:100%;height:auto;display:block}
+.dwg .pen{stroke-dasharray:2400;stroke-dashoffset:2400;animation:pen 2.2s ease forwards .2s}
 @keyframes pen{to{stroke-dashoffset:0}}
+.dim{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;background:#fbf7ef;padding:0 4px;color:var(--tape-d);font:700 16px "Alegreya Sans",sans-serif}
+.dim input{width:4.2ch;border:0;border-bottom:1.5px dashed var(--tape);background:transparent;font:inherit;color:inherit;text-align:center;padding:2px 0;outline:0;-moz-appearance:textfield}
+.dim input:focus{border-bottom-style:solid;background:#fff3e4}
+.dim small{font-weight:500;font-size:12px}
+.bp-t{grid-column:2;align-self:start}
+.stamp{grid-column:2;align-self:end;margin-top:22px;border:2px solid var(--pen);font-size:15px;background:#fff}
+.stamp div{display:grid;grid-template-columns:42% 58%;border-top:1px solid var(--pen)}
+.stamp div:first-child{border-top:0;grid-template-columns:1fr;padding:10px 12px;font:700 20px Alegreya,serif}
+.stamp div:first-child small{display:block;font:400 13px "Alegreya Sans",sans-serif;color:var(--mut)}
+.stamp span{padding:7px 12px;border-left:1px solid var(--pen);font-variant-numeric:tabular-nums}
+.stamp span:first-child{border-left:0;color:var(--mut)}
+.stamp .tot span:last-child{font:700 22px Alegreya,serif;color:var(--tape-d)}
+.stamp .cta{padding:12px;border-top:1px solid var(--pen);display:grid;grid-template-columns:1fr}
+.stamp .cta .btn{width:100%}
+.stamp .cta a.lnk{text-align:center;color:var(--ink);font-size:15px}
 /* каталог */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
 .chips button{border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-radius:20px;padding:8px 16px;font:500 16px "Alegreya Sans",sans-serif;color:var(--ink);cursor:pointer}
@@ -144,7 +156,7 @@ footer{background:var(--nut);color:#cdb99f;padding:28px max(5vw,16px);font-size:
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:#f2c79c;text-decoration:none}
 @media(max-width:1000px){.cat{grid-template-columns:repeat(3,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.sheet{position:static}}
-@media(max-width:900px){.links{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr)}.cat{grid-template-columns:repeat(2,minmax(0,1fr))}.job .jin{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.links{display:none}.bp{grid-template-columns:minmax(0,1fr)}.dwg,.bp-t,.stamp{grid-column:1;grid-row:auto}.dwg{margin-top:18px}.cat{grid-template-columns:repeat(2,minmax(0,1fr))}.job .jin{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.jobs-b span{display:none}.cta{flex-direction:column}.cat{gap:10px}.it .bd{padding:10px 12px 12px}.it .ft{flex-direction:column;align-items:stretch}.dims{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.job>button{grid-template-columns:minmax(0,1fr) auto;padding:16px}.job>button b{grid-column:1;font-size:17px}.job>button i{grid-row:1/3;grid-column:2}.job>button h3{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.hero .draw .pen{stroke-dashoffset:0}}
 </style>
@@ -159,19 +171,20 @@ footer a{color:#f2c79c;text-decoration:none}
 <main>
 
 <header class="hero" id="top"><div class="wrap">
-  <div>
-    <h1>Мебель по вашим размерам, <span>до миллиметра</span></h1>
-    <p class="lead">Шкафы, кухни и гардеробные из своей мастерской в Борисове. Пришлите эскиз или введите размеры, и вы сразу увидите чертёж и цену.</p>
-    <div class="cta"><a class="btn" href="#raschet">Рассчитать шкаф</a><a class="btn line" href="#katalog">Каталог работ</a></div>
-    <div class="sign"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#fff"/><circle cx="20" cy="26" r="8" fill="#e2b48f"/><path d="M12 24q0-10 8-10t8 10q-2-5-8-5t-8 5z" fill="#9a9a9a"/><path d="M8 48q2-12 12-12t12 12" fill="#3a2a1e"/><circle cx="38" cy="30" r="7" fill="#efc4a2"/><path d="M31 28q0-9 7-9t7 9q-3-4-7-4t-7 4z" fill="#6b4a2a"/><path d="M28 50q2-10 10-10t10 10" fill="#d98c4a"/></svg><span><b>Михаил Петрович и Саша</b>отец и сын, 27 лет в деле на двоих</span></div>
+  <div class="bp">
+    <div class="bp-t"><h1>Шкафы и&nbsp;кухни по&nbsp;вашим размерам</h1><p class="lead">Своя мастерская в Борисове. Впишите размеры ниши прямо в чертёж, цена пересчитается сразу.</p></div>
+    <div class="dwg" id="dwg"><svg viewBox="0 0 520 430" role="img" aria-label="Чертёж шкафа-купе с размерами" id="dwgS"></svg>
+      <label class="dim" id="dimW"><input id="hW" inputmode="numeric" maxlength="4" value="2400" aria-label="Ширина, мм"><small>мм</small></label>
+      <label class="dim" id="dimH"><input id="hH" inputmode="numeric" maxlength="4" value="2600" aria-label="Высота, мм"><small>мм</small></label></div>
+    <div class="stamp" aria-live="polite">
+      <div>«Шкаф и сын»<small>мастерская корпусной мебели, Борисов</small></div>
+      <div><span>Изделие</span><span>Шкаф-купе, ЛДСП и&nbsp;зеркало</span></div>
+      <div><span>Габариты</span><span id="stG">2400 × 2600 × 600</span></div>
+      <div><span>Двери</span><span id="stD">3 двери, 3 секции</span></div>
+      <div class="tot"><span>Ориентир</span><span id="stP">0 р.</span></div>
+      <div class="cta"><button class="btn nut" type="button" id="hGo">Рассчитать подробно</button><a class="lnk" href="#katalog">Каталог работ</a></div>
+    </div>
   </div>
-  <div class="draw"><svg viewBox="0 0 520 420" role="img" aria-label="Карандашный чертёж шкафа с размерами">
-    <g fill="none" stroke="#4a4440" stroke-width="2" stroke-linecap="round" class="pen"><rect x="90" y="40" width="300" height="330"/><path d="M190 40v330M290 40v330M90 330h300M100 80h80M200 80h80M300 80h80"/><path d="M90 40l30-22h300l-30 22M390 370l30-22V18"/></g>
-    <g fill="none" stroke="#d98c4a" stroke-width="2"><path d="M90 395h300M90 388v14M390 388v14"/><path d="M60 40v330M53 40h14M53 370h14"/></g>
-    <g fill="#d98c4a" font-family="Alegreya Sans,sans-serif" font-size="18" font-weight="700" text-anchor="middle"><text x="240" y="414">2400</text><text transform="translate(48 205) rotate(-90)">2600</text></g>
-    <g fill="#4a4440" opacity=".7"><circle cx="180" cy="220" r="4"/><circle cx="200" cy="220" r="4"/><circle cx="280" cy="220" r="4"/><circle cx="300" cy="220" r="4"/></g>
-    <g transform="translate(430 300)"><circle r="40" fill="#d98c4a"/><circle r="14" fill="#bd7232"/><rect x="-6" y="38" width="70" height="14" fill="#f2d26b"/><path d="M4 38v6M14 38v10M24 38v6M34 38v10M44 38v6M54 38v10" stroke="#3a2a1e" stroke-width="1.5"/></g>
-  </svg></div>
 </div></header>
 
 <section class="band" id="katalog"><div class="wrap">
@@ -249,6 +262,25 @@ const draw=()=>{const W=v('#dW',600,4800),H=v('#dH',1200,3000),D=v('#dD',350,800
  const m2=(2*H*D+2*W*D+(n-1)*H*D+n*3*(W/n)*D)/1e6,body=m2*55,fa=W*H/1e6*FACE[f][1],hw=k==='coupe'?doors*90+120:doors*35,asm=W/1000*90,tot=body+fa+hw+asm;
  $('#est').innerHTML=`<div><span>Корпус, ${m2.toFixed(1).replace('.',',')} м² ЛДСП 16 мм</span><span>${rub(body)}</span></div><div><span>Фасады: ${FACE[f][0]}, ${(W*H/1e6).toFixed(1).replace('.',',')} м²</span><span>${rub(fa)}</span></div><div><span>${k==='coupe'?'Система купе и ролики':'Петли с доводчиками, ручки'}</span><span>${rub(hw)}</span></div><div><span>Доставка и сборка</span><span>${rub(asm)}</span></div><div class="tot"><span>Ориентир</span><b>${rub(tot)}</b></div><p>Срок изготовления ${W>3000?'4 недели':'3 недели'}. Замер бесплатный, цена фиксируется в договоре.</p>`};
 $('#sm').onclick=()=>{S.sec--;draw()};$('#sp').onclick=()=>{S.sec++;draw()};
+/* первый экран: чертёж с размерами */
+{const hW=$('#hW'),hH=$('#hH'),D=600;let first=true;
+ const val=(el,a,b,def)=>{const n=parseInt(el.value,10);return n>=a&&n<=b?n:def};
+ let W=2400,H=2600;
+ const drawH=()=>{W=val(hW,600,4800,W);H=val(hH,1200,3000,H);const n=Math.max(1,Math.min(6,Math.round(W/800))),doors=Math.max(2,Math.min(4,Math.round(W/900)));
+  const sc=Math.min(400/W,330/H),w=W*sc,h=H*sc,x0=(470-w)/2+30,y0=24,dw=w/doors;let g=`<g fill="none" stroke="#4a4440" stroke-width="2" stroke-linecap="round" class="${first?'pen':''}"><rect x="${x0}" y="${y0}" width="${w}" height="${h}"/><path d="M${x0} ${y0}l26-18h${w}l-26 18M${x0+w} ${y0+h}l26-18V${y0-18}"/></g>`;
+  for(let i=0;i<doors;i++){const dx=x0+i*dw,mir=i%2===1;g+=`<rect x="${(dx+3).toFixed(1)}" y="${y0+5}" width="${(dw-6).toFixed(1)}" height="${h-10}" fill="${mir?'#e3eaec':'#e6cfae'}" stroke="#4a4440" stroke-width="1.4"/>`;
+   if(mir)g+=`<path d="M${dx+dw*.25} ${y0+h*.16}l${dw*.32} ${-h*.06}M${dx+dw*.3} ${y0+h*.25}l${dw*.4} ${-h*.08}" stroke="#fff" stroke-width="3"/>`}
+  g+=`<path d="M${x0} ${y0+5}h${w}M${x0} ${y0+h-5}h${w}" stroke="#8a8f94" stroke-width="3"/>`;
+  for(let i=1;i<n;i++)g+=`<path d="M${(x0+i*w/n).toFixed(1)} ${y0}v${h}" stroke="#4a4440" stroke-dasharray="6 5" opacity=".45"/>`;
+  const yb=y0+h+26,xl=x0-26;
+  g+=`<g stroke="#d98c4a" stroke-width="1.6" fill="none"><path d="M${x0} ${yb}h${w}M${x0} ${yb-8}v16M${x0+w} ${yb-8}v16M${x0} ${y0+h+4}v${yb-y0-h}M${x0+w} ${y0+h+4}v${yb-y0-h}"/><path d="M${xl} ${y0}v${h}M${xl-8} ${y0}h16M${xl-8} ${y0+h}h16"/></g>`;
+  $('#dwgS').setAttribute('viewBox',`0 0 520 ${Math.round(yb+24)}`);$('#dwgS').innerHTML=g;
+  const VH=yb+24,pos=(el,x,y)=>{el.style.left=(x/520*100)+'%';el.style.top=(y/VH*100)+'%'};pos($('#dimW'),x0+w/2,yb);pos($('#dimH'),xl,y0+h/2);
+  const m2=(2*H*D+2*W*D+(n-1)*H*D+n*3*(W/n)*D)/1e6,tot=m2*55+W*H/1e6*95+doors*90+120+W/1000*90;
+  $('#stG').textContent=`${W} × ${H} × ${D}`;$('#stD').textContent=`${doors} ${pl(doors,['дверь','двери','дверей'])}, ${n} ${pl(n,['секция','секции','секций'])}`;$('#stP').textContent='от '+rub(tot);first=false};
+ [hW,hH].forEach(el=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'');drawH()});el.addEventListener('blur',()=>{if(el===hW)hW.value=W;else hH.value=H})});
+ $('#hGo').addEventListener('click',()=>{$('#dW').value=W;$('#dH').value=H;$('#dD').value=D;const c=$('[name=k][value=coupe]');if(c)c.checked=true;const f=$('[name=f][value=combo]');if(f)f.checked=true;S.sec=autoSec();draw();$('#raschet').scrollIntoView({behavior:'smooth',block:'start'})});
+ drawH()}
 ['#dW','#dH','#dD'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='#dW')S.sec=autoSec();draw()}));
 $('#cf').addEventListener('change',e=>{if(['k','f','c'].includes(e.target.name))draw()});
 /* загрузка эскиза: превью картинки и имя файла */
