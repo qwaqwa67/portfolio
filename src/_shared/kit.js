@@ -42,8 +42,19 @@ const burger=()=>{const nav=document.querySelector('nav'),links=nav&&nav.querySe
   links.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
   document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target))set(false)})};
-document.querySelectorAll('#kit-dyn').forEach(n=>n.remove());const st=document.createElement('style');st.id='kit-dyn';st.textContent=`@media(max-width:900px){nav .kit-burger{display:grid}nav.kit-open .links{display:flex!important;flex-direction:column;gap:0!important;position:absolute;left:0;right:0;top:100%;margin:0!important;padding:8px max(5vw,16px) 16px;background:var(--kit-navbg,#fff);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);border-bottom:1px solid rgba(127,127,127,.2)}nav.kit-open .links a{padding:13px 0;border-bottom:1px solid rgba(127,127,127,.18);font-size:17px}nav.kit-open .links a:last-child{border-bottom:0}nav .wrap{flex-wrap:nowrap!important}nav .wrap>.btn{padding:0 16px;min-height:44px;font-size:15px;margin-left:auto;white-space:nowrap}nav .wrap>.btn~.kit-burger{margin-left:2px}nav .logo{white-space:nowrap}}@media(max-width:560px){nav .wrap>.tel{display:none}}`;
+document.querySelectorAll('#kit-dyn').forEach(n=>n.remove());const st=document.createElement('style');st.id='kit-dyn';st.textContent=`nav .kit-cta{display:none}@media(max-width:900px){nav .kit-burger{display:grid}nav.kit-open .links{display:flex!important;flex-direction:column;gap:0!important;position:absolute;left:0;right:0;top:100%;margin:0!important;padding:8px max(5vw,16px) 16px;background:var(--kit-navbg,#fff);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);border-bottom:1px solid rgba(127,127,127,.2)}nav.kit-open .links a{padding:13px 0;border-bottom:1px solid rgba(127,127,127,.18);font-size:17px}nav.kit-open .links a:last-child{border-bottom:0}nav .wrap{flex-wrap:nowrap!important}nav .wrap>.btn{padding:0 16px;min-height:44px;font-size:15px;margin-left:auto;white-space:nowrap}nav .wrap>.btn~.kit-burger{margin-left:2px}nav .logo{white-space:nowrap}nav .wrap>*{flex-shrink:0}nav.kit-tight .wrap>.btn{display:none}nav.kit-tight.kit-open .links .kit-cta{display:block!important;font-weight:700}}@media(max-width:560px){nav .wrap>.tel{display:none}}`;
 document.head.appendChild(st);
-const init=()=>{burger();document.querySelectorAll('input[type=tel]').forEach(mask)};
+/* шапка на узком экране: если логотип и кнопка не помещаются рядом с бургером, кнопка уходит в меню */
+const fit=()=>{const nav=document.querySelector('nav'),w=nav&&nav.querySelector('.wrap'),links=nav&&nav.querySelector('.links');if(!w||!links)return;
+  const btn=w.querySelector(':scope>.btn'),logo=w.querySelector(':scope>.logo');
+  if(btn&&!links.querySelector('.kit-cta')){const c=document.createElement('a');c.className='kit-cta';c.href=btn.getAttribute('href')||'#';c.textContent=btn.textContent.trim();if(!btn.getAttribute('href'))c.addEventListener('click',e=>{e.preventDefault();btn.click()});links.appendChild(c)}
+  nav.classList.remove('kit-tight');w.style.gap='';if(logo)logo.style.fontSize='';
+  const over=()=>w.scrollWidth>w.clientWidth+1;
+  if(over()&&btn)nav.classList.add('kit-tight');
+  if(over())w.style.gap='10px';
+  /* последний шаг: чуть уменьшить логотип, но не обрезать его */
+  if(logo){let f=parseFloat(getComputedStyle(logo).fontSize),n=0;while(over()&&n++<8){f*=.93;logo.style.fontSize=f+'px'}}};
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+const init=()=>{burger();fit();document.querySelectorAll('input[type=tel]').forEach(mask)};
 init();kit.init=init;
 })();

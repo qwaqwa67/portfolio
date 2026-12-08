@@ -144,6 +144,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:13px}
 .opts input{position:absolute;opacity:0;width:1px;height:1px}
 .opts span{display:grid;gap:2px;padding:14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,background .2s;height:100%}
 .opts span b{font:600 22px/1 Oswald,sans-serif}
+@media(max-width:440px){.opts span{padding:12px 10px}.opts span b{font-size:min(19px,4.6vw)}}
 .opts span small{font-size:12px;color:var(--mut)}
 .opts span em{font-style:normal;font-size:11px;font-weight:700;color:var(--gr);background:var(--lime);border-radius:99px;padding:2px 8px;justify-self:start;margin-top:4px}
 .opts input:checked+span{box-shadow:inset 0 0 0 2px var(--gr);background:#fafaf7}
@@ -151,7 +152,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:13px}
 .adds{display:grid;gap:8px}
 .adds label{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-size:14px}
 .adds input{width:20px;height:20px;accent-color:var(--gr);flex:none}
-.adds i{margin-left:auto;font-style:normal;color:var(--mut);font-size:13px;white-space:nowrap}
+.adds i{flex:none;margin-left:auto;font-style:normal;color:var(--mut);font-size:13px;white-space:nowrap}
 .res{background:var(--lime);border-radius:24px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px}
 .res h3{font-size:26px}
 .res dl{margin:0;display:grid}

@@ -28,3 +28,4 @@ nav.kit-open .kit-burger span::after{transform:translateY(-7px) rotate(-45deg)}
 .kit-x svg{width:18px;height:18px}
 body.kit-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.kit-toast{animation:none}.kit-modal,.kit-modal>div{transition:none}}
+@media(max-width:340px){h1,h2,h3{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}.btn{white-space:normal!important;text-align:center;line-height:1.2}}
