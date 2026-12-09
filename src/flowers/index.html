@@ -261,11 +261,11 @@ footer.site a{color:#fff;text-decoration:none}
   <div class="zones">
     <div class="zone"><b>Бесплатно</b><span>по Минску при заказе от 150 р., иначе 12 р.</span></div>
     <div class="zone"><b>За 2 часа</b><span>готовые букеты из каталога, если заказать до 20:00</span></div>
-    <div class="zone"><b>Самовывоз</b><span>Минск, ул. Тычинковая, 7. Скидка 5% на любой букет</span></div>
+    <div class="zone"><b>Самовывоз</b><span>Минск, ул. Немига, 12. Скидка 5% на любой букет</span></div>
   </div>
 </div></section>
 </main>
-<footer class="site"><div class="wrap"><span>© 2026 Цветочная «Стебелёк». Флористы с пыльцой на рукавах.</span><a href="tel:+375440007070">+375 (44) 000-70-70</a></div></footer>
+<footer class="site"><div class="wrap"><span>© 2026 Цветочная мастерская «Стебелёк», Минск</span><a href="tel:+375440007070">+375 (44) 000-70-70</a></div></footer>
 
 <div class="drawer" id="drawer" aria-hidden="true"><div class="bg" data-close></div>
   <section class="pn" role="dialog" aria-modal="true" aria-labelledby="dT">
@@ -275,6 +275,23 @@ footer.site a{color:#fff;text-decoration:none}
   </section>
 </div>
 
+<script>
+window.SITE={type:'shop',name:'Цветочная мастерская «Стебелёк»',
+  pages:{katalog:'Букеты',sobrat:'Собрать букет',dostavka:'Доставка'},
+  home:['katalog','sobrat','dostavka'],
+  cab:['zakazy',{id:'daty',t:'Памятные даты',draw(el){const L=kit.db('dates'),ui=kit.ui;
+      el.innerHTML=`<p class="kit-note">Напомним за 3 дня до праздника и предложим букет. Можно заказать заранее со скидкой 7%.</p><div style="margin-top:14px">${L.map((x,i)=>`<article class="kit-card"><header><b>${ui.esc(x.t)}</b>${ui.badge(x.d,'info')}</header>${ui.kv([['Кому',x.w],['Напомнить','за 3 дня']])}<footer><button type="button" class="kit-lnk" data-del="${i}">Удалить</button></footer></article>`).join('')}</div>
+<form class="kit-f kit-noconsent" novalidate><h3 class="kit-h3">Добавить дату</h3><div class="kit-row"><label class="kit-fld"><span>Повод</span><input name="t" required placeholder="День рождения мамы"></label><label class="kit-fld"><span>Дата</span><input name="d" required placeholder="14 мая"></label></div><label class="kit-fld"><span>Кому</span><input name="w" placeholder="Мама, Ольга Петровна"></label><button class="btn" type="submit" style="width:auto;justify-self:start">Сохранить</button></form>`;
+      el.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.target;if(!f.t.value.trim()||!f.d.value.trim()){kit.toast('Заполните повод и дату');return}kit.push('dates',{t:f.t.value.trim(),d:f.d.value.trim(),w:f.w.value.trim()});kit.toast('Дата сохранена','Напомним за 3 дня');this.draw(el)};
+      el.onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const L=kit.db('dates');L.splice(+b.dataset.del,1);kit.db('dates',L);this.draw(el)}}},'adresa','bonusy','profil'],
+  auth:{cardName:'Карта «Стебелёк»',cash:5},
+  ship:{methods:['courier','pickup'],prices:{courier:12},free:150,days:{courier:'По Минску в 2-часовое окно или к точному времени',pickup:'Ул. Немига, 12, через 2 часа после заказа'},note:'Живые цветы надлежащего качества обмену не подлежат. Если букет не совпал с заказом, заменим его бесплатно.'},
+  returns:'<p>Живые цветы и букеты надлежащего качества обмену и возврату не подлежат.</p><h4>Если что-то не так</h4><p>Перед отправкой пришлём фото букета. Если букет не соответствует заказу или цветы повредили при доставке, сообщите в течение 24 часов: заменим букет бесплатно или вернём деньги.</p><h4>Возврат денег</h4><p>Тем же способом, которым вы платили, в течение 7 дней.</p>',
+  foot:{about:'Букеты из свежих цветов с доставкой по Минску к точному времени. Фото букета перед отправкой.',addr:'Минск, ул. Немига, 12',hours:'Ежедневно 8:00–22:00',mail:'zakaz@stebelek.by',tel:'+375440007070',reg:'Торговый реестр № 547093 от 18.01.2024'},
+  sample(){const d=n=>Date.now()-n*864e5;return{orders:[{no:'ST-7731',date:d(20),items:[{t:'Утро в Вильнюсе, M',q:1,p:98}],sum:98,ship:'Курьером: Минск, ул. Сурганова, 24, кв. 15, к 18:00',pay:'Картой онлайн, •••• 4417',st:'done',step:3,flow:['Принят','Собираем букет','Курьер в пути','Вручён']}],
+    dates:[{t:'День рождения мамы',d:'14 мая',w:'Мама'},{t:'Годовщина свадьбы',d:'2 августа',w:'Жена'}],addr:[{t:'Мама',a:'Минск, ул. Калиновского, 66, кв. 12'}],bonus:{bal:23,spent:98,card:'4400 0707 2213',log:[{t:'Заказ ST-7731',d:d(20),v:5}]}}}
+};
+</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -405,8 +422,13 @@ const drawD=()=>{if(!cart.length){step='cart';dBody.innerHTML=`<div class="cempt
   $('#df').addEventListener('submit',e=>{e.preventDefault();const f=$('#df');if(!kit.check(f))return;
     if(dv.exact){const [a,b]=SL[dv.slot].split('–').map(Number),m=/^(\d{1,2})[:.](\d{2})$/.exec(tm.value.trim());if(!m||+m[1]<a||+m[1]>=b||+m[2]>59){kit.toast('Проверьте время','Нужно время внутри окна '+SL[dv.slot]+', например '+a+':30');tm.focus();return}}
     const no='ST-'+(4000+Math.floor(Math.random()*5000)),when=(dv.day===0?'сегодня':dv.day===1?'завтра':dn[DAYS[dv.day].getDay()]+', '+DAYS[dv.day].getDate())+' '+(dv.exact?'к '+tm.value.trim():'с '+SL[dv.slot].replace('–',' до ')),who=$('#rn').value.trim();
-    cart=[];save();badge();step='cart';PRm.code=null;PRm.pct=0;dv={day:0,slot:-1,exact:false,time:'12:00'};
-    dBody.innerHTML=`<div class="cempty"><svg width="120" height="120" viewBox="0 0 200 210" aria-hidden="true">${bouquet(B[0][1],'pink')}</svg><h3 style="font-size:26px;color:var(--ink)">Заказ ${no} принят</h3><span>${esc(who)} получит букет ${when}. Фото готового букета пришлём на ваш телефон перед отправкой.</span><button class="btn" type="button" data-close>Отлично</button></div>`;dFoot.innerHTML='';$('#dT').textContent='Готово'})};
+    const amount=sub()+delivery()-disc()+(dv.exact?10:0),addr=$('#ra').value.trim(),items=cart.map(it=>({t:it.name+(it.size?', '+it.size:''),q:1,p:it.price}));
+    $('#dT').textContent='Оплата';dFoot.innerHTML='';dBody.innerHTML='<div class="kit-pay" style="padding:0"></div>';
+    kit.pay({amount,order:'Заказ '+no+': букет '+when,methods:['card','erip','halva'],into:dBody.firstChild}).then(r=>{
+      kit.order({no,items,sum:amount,ship:'Курьером: '+addr+', '+when,pay:r.label,st:r.paid?'paid':'wait',step:r.paid?1:0,flow:['Принят','Собираем букет','Курьер в пути','Вручён']});
+      cart=[];save();badge();step='cart';PRm.code=null;PRm.pct=0;dv={day:0,slot:-1,exact:false,time:'12:00'};
+      const u=kit.user();
+      dBody.innerHTML=`<div class="cempty"><svg width="120" height="120" viewBox="0 0 200 210" aria-hidden="true">${bouquet(B[0][1],'pink')}</svg><h3 style="font-size:26px;color:var(--ink)">Заказ ${no} принят</h3><span>${esc(who)} получит букет ${when}. ${r.paid?'Оплата прошла.':'Оплатите в ЕРИП в течение 3 дней.'} Фото готового букета пришлём на ваш телефон перед отправкой.</span>${u?`<span><a href="#kabinet" data-close style="color:inherit;font-weight:700">Статус заказа в личном кабинете</a></span>`:''}<button class="btn" type="button" data-close>Отлично</button></div>`;$('#dT').textContent='Готово'})})};
 dBody.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;cart.splice(+b.dataset.rm,1);save();badge();drawD()});
 badge();$('#cartB').classList.remove('bump');
 /* таймер: успеем ли сегодня */

@@ -153,6 +153,35 @@ textarea:focus,.pane input:focus{outline:0;border-color:var(--nv)}
 .lw .kv b{display:block;font:600 24px Spectral,serif}
 .lw .kv span{font-size:13px;color:var(--mut)}
 /* контакты */
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font:600 19px/1.35 Spectral,serif;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font:400 26px/1 "IBM Plex Sans",sans-serif;color:var(--br-d);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:var(--mut);max-width:46em}
+.us{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.us h1{font-size:clamp(30px,4vw,46px);line-height:1.1}
+.us .lead2{color:var(--mut);font-size:18px;margin-top:12px;max-width:34em}
+.pt{width:100%;border-collapse:collapse;margin-top:26px;background:#fff;border:1px solid var(--line)}
+.pt th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600}
+.pt td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.pt td small{display:block;color:var(--mut);font-size:14px}
+.pt td:last-child,.pt th:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.pt tr:last-child td{border-bottom:0}
+.ord{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px;counter-reset:o}
+.ord li{display:grid;grid-template-columns:36px 1fr;gap:12px;counter-increment:o}
+.ord li::before{content:counter(o);width:32px;height:32px;border:1px solid var(--nv);display:grid;place-items:center;font:600 16px Spectral,serif}
+.ord li small{display:block;color:var(--mut);font-size:15px}
+.side{background:#fff;border:1px solid var(--line);padding:22px;display:grid;gap:14px;position:sticky;top:90px}
+.side .law{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.side .law svg{width:64px;height:58px;background:#e9e4d8}
+.side .law small{display:block;color:var(--mut);font-size:14px}
+.side h3{font-size:20px}
+.side .dl{margin:0;padding:0 0 0 18px;color:var(--mut);font-size:15px;display:grid;gap:4px}
+.sub2{font-size:clamp(22px,2.4vw,28px);margin-top:clamp(30px,4vw,44px)}
+@media(max-width:960px){.us{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.pt td,.pt th{padding:10px 12px}}
 .ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .ct div{border-top:2px solid var(--nv);padding-top:14px;display:grid;gap:4px}
 .ct b{font:600 20px Spectral,serif}
@@ -169,7 +198,7 @@ footer a{color:var(--br);text-decoration:none}
 <div class="demo">Демо-сайт из портфолио. «Статья и точка» придуманы, юридической помощи тут нет, а вот форма работает по-настоящему. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">Статья и точка<b>.</b></a>
-  <div class="links"><a href="#dela">Виды дел</a><a href="#forma">Описать ситуацию</a><a href="#yuristy">Юристы</a><a href="#kontakty">Контакты</a></div>
+  <div class="links"><a href="#dela">Услуги и цены</a><a href="#yuristy">Юристы</a><a href="#voprosy">Вопросы</a><a href="#kontakty">Контакты</a></div>
   <a class="ntel" href="tel:+375173001010">+375 17 300-10-10</a>
 </div></nav>
 <main>
@@ -193,9 +222,11 @@ footer a{color:var(--br);text-decoration:none}
 </div></header>
 
 <section class="band" id="dela"><div class="wrap">
-  <div class="sh"><h2>Виды дел</h2><p>Нажмите на направление, и форма ниже откроется сразу с ним.</p></div>
+  <div class="sh"><h2>Услуги и цены</h2><p>Откройте направление: там цены на каждую услугу, порядок работы и список документов.</p></div>
   <div class="cases" id="cases"></div>
 </div></section>
+
+<section class="band" id="usluga"><div class="wrap" id="uslW"></div></section>
 
 <section class="band" id="forma" style="background:#ebe7dd"><div class="wrap">
   <div class="sh"><h2>Опишите ситуацию</h2><p>Четыре коротких шага. Юрист получит описание до звонка и не будет задавать одни и те же вопросы.</p></div>
@@ -210,15 +241,33 @@ footer a{color:var(--br);text-decoration:none}
   <div class="team" id="team"></div>
 </div></section>
 
+<section class="band" id="voprosy"><div class="wrap">
+  <div class="sh"><h2>Частые вопросы</h2><p>Если вашего вопроса нет, опишите ситуацию в форме, ответим в течение рабочего дня.</p></div>
+  <div class="faq" id="faq"></div>
+</div></section>
+
 <section class="band" id="kontakty" style="padding-top:0"><div class="wrap">
   <div class="ct">
-    <div><b>Офис</b><span>Минск, ул. Процессуальная, 7, офис 12</span><span>пн–пт 9–19, сб по записи</span></div>
+    <div><b>Офис</b><span>Минск, ул. Энгельса, 34А, офис 412</span><span>пн–пт 9–19, сб по записи</span></div>
     <div><b>Телефон</b><a href="tel:+375173001010">+375 17 300-10-10</a><span>отвечаем в рабочее время</span></div>
-    <div><b>Почта</b><a href="mailto:hello@statya.demo">hello@statya.demo</a><span>ответ в течение 24 часов</span></div>
+    <div><b>Почта</b><a href="mailto:info@statya.by">info@statya.by</a><span>ответ в течение 24 часов</span></div>
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 «Статья и точка». Демо-сайт: юридические услуги не оказываются.</span><a href="#forma">Описать ситуацию</a></div></footer>
+<footer><div class="wrap"><span>© 2026 ООО «Статья и точка», юридические услуги</span><a href="#forma">Описать ситуацию</a></div></footer>
+<script>
+window.SITE={type:'company',name:'«Статья и точка»',
+  pages:{dela:'Услуги и цены',usluga:{t:'Услуга',hidden:true,parent:'dela',label:q=>window.lawArea?lawArea(q.id):''},forma:'Описать ситуацию',yuristy:'Юристы',voprosy:'Вопросы и ответы',kontakty:'Контакты'},
+  home:['dela','forma','yuristy','kontakty'],
+  cab:[{id:'delo',t:'Моё дело',draw(el){window.lawCase?lawCase(el):el.innerHTML=''}},{id:'chat',t:'Сообщения',draw(el){window.lawChat?lawChat(el):el.innerHTML=''}},'docs','plat','profil'],
+  auth:{idLabel:'Номер договора',demoId:'СТ-2026-0311',idShort:'договор',idHint:'Указан в договоре на оказание юридических услуг',upSub:'Для клиентов с договором: ход дела, документы, переписка с юристом',perks:['Ход дела и даты заседаний','Документы и переписка с юристом в одном месте','Счета и оплата онлайн']},
+  demoUser:{name:'Андрей Семашко'},
+  foot:{about:'Юридическая компания в Минске: трудовые, семейные, жилищные споры, долги, ДТП и сопровождение бизнеса. Первые 20 минут консультации бесплатно.',addr:'Минск, ул. Энгельса, 34А, офис 412',hours:'Пн–Пт 9:00–19:00, Сб по записи',mail:'info@statya.by',tel:'+375173001010',tel2:'+375296301010',pay:1},
+  sample(){const d=n=>Date.now()+n*864e5;return{
+    docs:[{t:'Договор № СТ-2026-0311',s:'подписан',d:d(-41)},{t:'Претензия работодателю',s:'отправлена заказным письмом',d:d(-35)},{t:'Исковое заявление о восстановлении на работе',s:'подано в суд Центрального района',d:d(-21)},{t:'Расчёт среднего заработка за вынужденный прогул',s:'приложение к иску',d:d(-21)},{t:'Определение о назначении заседания',s:'суд',d:d(-12)}],
+    pays:[{t:'Консультация и правовой анализ',sum:120,paid:true,d:d(-41)},{t:'Претензия и исковое заявление',sum:280,paid:true,d:d(-22)},{t:'Участие в заседании 1',sum:180,paid:false,till:d(9)}]}}
+};
+</script>
 
 <script>
 {
@@ -233,9 +282,9 @@ const C=[['fam','Семейные дела',['Развод и раздел им�
  ['debt','Долги и расписки',['Взыскать долг по расписке','Банк требует долг','Защита от коллекторов'],'от 100 р.',[['owe','Мне должны','по расписке или договору'],['iowe','Я должен','хочу договориться или защититься'],['bank','Банк или коллекторы','требуют деньги'],['guar','Я поручитель','а заёмщик не платит']],1095,['Паспорт','Расписка или договор займа','Переписка о долге','Банковские выписки'],1],
  ['auto','ДТП и автомобили',['Страховая не платит','Лишение прав','Купил машину с проблемой'],'от 130 р.',[['dtp','ДТП','спор о виновнике или ущербе'],['ins','Страховая','занижает выплату или отказывает'],['lic','Лишение прав','или крупный штраф'],['buy','Купил авто','скрытые дефекты, обман']],15,['Паспорт','Водительское удостоверение','Схема ДТП или постановление','Полис страхования','Фото повреждений'],2],
  ['biz','Бизнес',['Регистрация ИП и ООО','Договоры и претензии','Сопровождение проверок'],'от 200 р.',[['reg','Регистрация','ИП или ООО под ключ'],['ctr','Договор','составить или проверить'],['chk','Проверка','налоговая или другие органы'],['cp','Спор с контрагентом','не платит или нарушил договор']],0,['Свидетельство о регистрации','Устав','Договор с контрагентом','Акты и счета','Переписка'],0]];
-const L=[['Ирина Параграфова','Семейные дела и бизнес','Ведёт дела спокойно, даже когда стороны в зале уже не спокойны.',16,640,'#6b4a3a'],['Павел Апелляционов','Жильё, наследство, долги','Знает, как найти выписку, которую «потеряли» три раза.',11,480,'#3d3027'],['Ольга Кассацина','Трудовые споры и ДТП','Бывший юрист страховой: знает, где они экономят на выплатах.',9,390,'#a0703c']];
+const L=[['Ирина Захаревич','Семейные дела и бизнес','Управляющий партнёр. Ведёт сложные разделы имущества и корпоративные споры, медиатор.',16,640,'#6b4a3a'],['Павел Гриневич','Жильё, наследство, долги','Специализируется на спорах с застройщиками и наследственных делах, в том числе с имуществом за рубежом.',11,480,'#3d3027'],['Ольга Мацкевич','Трудовые споры и ДТП','8 лет работала в страховой компании, знает практику выплат по ОСАГО изнутри.',9,390,'#a0703c']];
 const av=(hair,fem)=>`<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M30 180q6-54 70-60 64 6 70 60z" fill="#141a2e"/><path d="M84 120l16 26 16-26z" fill="#fff"/><path d="M96 124h8l-2 30h-4z" fill="#b8a07a"/><rect x="88" y="98" width="24" height="26" rx="8" fill="#e6b896"/><ellipse cx="100" cy="72" rx="34" ry="40" fill="#efc4a2"/>${fem?`<path d="M64 76q-6-52 36-54 42 2 36 54-6-30-36-32-30 2-36 32z" fill="${hair}"/><path d="M64 70q-8 40 6 60l8-50zM136 70q8 40-6 60l-8-50z" fill="${hair}"/>`:`<path d="M66 66q0-40 34-40t34 40q-8-22-34-22t-34 22z" fill="${hair}"/>`}<circle cx="86" cy="76" r="3.4" fill="#141a2e"/><circle cx="114" cy="76" r="3.4" fill="#141a2e"/><path d="M90 96q10 7 20 0" stroke="#a0604a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M76 66h18M106 66h18" stroke="${hair}" stroke-width="3" stroke-linecap="round"/></svg>`;
-$('#cases').innerHTML=C.map((c,i)=>`<button class="case" type="button" data-c="${i}"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[c[0]]}</svg></span><h3>${c[1]}</h3><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="ft"><b>${c[3]}</b><span>Описать ситуацию →</span></div></button>`).join('');
+$('#cases').innerHTML=C.map((c,i)=>`<button class="case" type="button" data-c="${i}"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[c[0]]}</svg></span><h3>${c[1]}</h3><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="ft"><b>${c[3]}</b><span>Цены и порядок →</span></div></button>`).join('');
 $('#team').innerHTML=L.map((l,i)=>`<article class="lw"><div class="ph">${av(l[5],i!==1)}</div><div class="bd"><small>${l[1]}</small><h3>${l[0]}</h3><p>${l[2]}</p><div class="kv"><div><b>${l[3]} лет</b><span>практики</span></div><div><b>${l[4]}</b><span>дел</span></div></div></div></article>`).join('');
 /* пошаговая форма */
 const W={step:1,c:null,sub:null,when:'m1',amt:3000,docs:new Set(),txt:'',name:'',tel:'',how:'call'};
@@ -268,7 +317,7 @@ pane.addEventListener('input',e=>{const t=e.target;if(t.id==='amt'){W.amt=+t.val
 pane.addEventListener('click',e=>{if(e.target.closest('[data-next]')){W.step++;render();scrollTop()}if(e.target.closest('[data-back]')){W.step--;render()}if(e.target.id==='again'){Object.assign(W,{step:1,c:null,sub:null,when:'m1',txt:''});W.docs.clear();render()}});
 pane.addEventListener('submit',e=>{e.preventDefault();if(window.kit&&!kit.check(e.target))return;W.step=5;render();scrollTop();window.kit&&kit.toast('Обращение отправлено','Юрист свяжется с вами в рабочее время')});
 const scrollTop=()=>{const r=$('#forma .wz').getBoundingClientRect();if(r.top<0)$('#forma .wz').scrollIntoView({behavior:'smooth'})};
-$('#cases').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;W.c=+b.dataset.c;W.sub=null;W.docs.clear();W.step=2;render();$('#forma').scrollIntoView({behavior:'smooth'})});
+$('#cases').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const id=C[+b.dataset.c][0];if(window.kit&&kit.go)kit.go('usluga',{id});else renderU(id)});
 /* первый экран: проверка срока */
 {const SIT=[['Уволили',2,0,30,'месяц на иск'],['Спор после ДТП',4,0,15,'15 дней на жалобу'],['Должны по расписке',3,0,1095,'3 года давности'],['Банк требует долг',3,2,1095,'3 года давности']];let si=0;
  const dI=$('#dtI'),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -290,6 +339,36 @@ $('#cases').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if
  $('#chkGo').addEventListener('click',()=>{const x=SIT[si],n=since()||0;W.c=x[1];W.sub=x[2];W.when=n<7?'d7':n<=31?'m1':n<=183?'m6':n<=1095?'y3':'old';W.step=2;render()});
  draw()}
 render();
+/* страница направления */
+const SV={fam:[['Консультация по семейному спору','до 1 часа, первые 20 минут бесплатно',60],['Соглашение об уплате алиментов','составление и нотариальное оформление',150],['Иск о расторжении брака и разделе имущества','подготовка иска и расчёт долей',250],['Представительство в суде','за одно заседание',180],['Брачный договор','разработка под ваши условия',220]],
+ home:[['Консультация по жилищному вопросу','до 1 часа, первые 20 минут бесплатно',60],['Акт и оценка ущерба после залива','организация оценки и претензия',180],['Претензия застройщику','расчёт неустойки',150],['Оформление наследства','сбор документов, работа с нотариусом',300],['Представительство в суде','за одно заседание',200]],
+ work:[['Консультация по трудовому спору','до 1 часа, первые 20 минут бесплатно',50],['Анализ приказа об увольнении','письменное заключение',90],['Иск о восстановлении на работе','с расчётом среднего заработка',220],['Взыскание задолженности по зарплате','претензия и иск',180],['Представительство в суде','за одно заседание',180]],
+ debt:[['Консультация по долгу','до 1 часа, первые 20 минут бесплатно',50],['Претензия должнику','с расчётом процентов',100],['Заявление о выдаче судебного приказа','бесспорные долги по расписке',120],['Иск о взыскании долга','подготовка и подача',200],['Сопровождение исполнительного производства','поиск имущества должника',250]],
+ auto:[['Консультация после ДТП','до 1 часа, первые 20 минут бесплатно',50],['Независимая оценка ущерба','организация осмотра',130],['Претензия в страховую','если занижают выплату',150],['Жалоба на постановление','по делу об административном правонарушении',180],['Представительство в суде','за одно заседание',200]],
+ biz:[['Консультация для бизнеса','до 1 часа',80],['Регистрация ИП или ООО','под ключ, с печатью и счётом',200],['Договор поставки или услуг','разработка или проверка',150],['Сопровождение проверки','до 3 дней',400],['Абонентское обслуживание','в месяц, до 10 часов работы',450]]};
+const STEPS=[['Бесплатная консультация 20 минут','Юрист оценит перспективы и скажет, нужен ли суд'],['Договор и фиксированная цена','Стоимость каждого этапа указана заранее'],['Досудебный порядок','Претензия часто решает спор без суда'],['Суд и исполнение решения','Ведём дело до получения денег или восстановления прав']];
+window.lawArea=id=>{const c=C.find(x=>x[0]===id);return c?c[1]:''};
+const renderU=id=>{const W=$('#uslW'),i=C.findIndex(x=>x[0]===id),c=C[i];if(!W)return;if(!c){W.innerHTML='<p>Направление не найдено. <a href="#dela">Все услуги</a></p>';return}const l=L[c[7]];
+ W.innerHTML=`<div class="us"><div><h1>${c[1]}</h1><p class="lead2">${c[2].join('. ')}. Первые 20 минут консультации бесплатно, дальше по прайсу ниже. Цену всего дела фиксируем в договоре.</p>
+ <table class="pt"><thead><tr><th>Услуга</th><th>Цена</th></tr></thead><tbody>${SV[c[0]].map(x=>`<tr><td>${x[0]}<small>${x[1]}</small></td><td>от ${x[2]} р.</td></tr>`).join('')}</tbody></table>
+ <h2 class="sub2">Как ведём дело</h2><ol class="ord">${STEPS.map(x=>`<li><span><b>${x[0]}</b><small>${x[1]}</small></span></li>`).join('')}</ol>
+ <h2 class="sub2">Частые ситуации</h2><div class="faq" style="margin-top:14px">${c[4].map(x=>`<details><summary>${x[1]}: ${x[2]}</summary><p>Опишите ситуацию в форме. Юрист посмотрит документы до звонка и скажет, ${c[5]?`укладываетесь ли вы в срок (для таких дел он ${term(c[5])}) и `:''}какие шаги нужны в первую очередь.</p></details>`).join('')}</div></div>
+ <aside class="side"><div class="law">${av(l[5],c[7]!==1)}<span><b>${l[0]}</b><small>${l[1]}, ${l[3]} лет практики</small></span></div><h3>Что взять на консультацию</h3><ul class="dl">${c[6].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" type="button" data-form="${i}">Описать ситуацию</button><a class="btn line" href="tel:+375173001010">+375 17 300-10-10</a></aside></div>`};
+document.addEventListener('kit:page',e=>{if(e.detail.page==='usluga')renderU(e.detail.q.id)});
+$('#uslW').addEventListener('click',e=>{const b=e.target.closest('[data-form]');if(!b)return;W.c=+b.dataset.form;W.sub=null;W.docs.clear();W.step=2;render();$('#forma').scrollIntoView({behavior:'smooth'})});
+/* вопросы */
+$('#faq').innerHTML=[['Сколько стоит консультация?','Первые 20 минут бесплатно, по телефону или в офисе. Дальше от 50 р. за час в зависимости от направления. Если заключаем договор, стоимость консультации засчитывается.'],['Можно ли без личной встречи?','Да. Документы можно прислать в личный кабинет или мессенджер, договор подписать электронно, участие в заседании оформляется доверенностью.'],['Что если срок уже прошёл?','Пропущенный срок иногда восстанавливают, если была уважительная причина: болезнь, командировка, неправильная информация. Юрист оценит шансы на консультации.'],['Вы гарантируете результат?','Честно говорить о гарантиях в суде нельзя. Гарантируем сроки подготовки документов, фиксированную цену и регулярный отчёт о ходе дела в личном кабинете.'],['Как платить?','По этапам: картой онлайн, через ЕРИП или по счёту для юрлиц. Счёт на каждый этап появляется в личном кабинете.']].map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
+/* кабинет: дело и переписка */
+window.lawCase=el=>{const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return t},f=t=>t.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});const R=kit.db('req');
+ el.innerHTML=`<article class="kit-card"><header><b>Восстановление на работе и оплата вынужденного прогула</b>${kit.ui.badge('В суде','info')}</header>${kit.ui.steps(['Консультация','Претензия','Иск подан','Заседание','Решение'],2)}${kit.ui.kv([['Суд','Суд Центрального района г. Минска'],['Ближайшее заседание',f(d(9))+', 10:30, зал 7'],['Юрист','Ольга Мацкевич'],['Сумма требований','4 860 р.']])}</article>
+ <article class="kit-card"><header><b>Что дальше</b></header><ul class="kit-items"><li><span>Подготовить письменные пояснения свидетеля</span><em>до ${f(d(5))}</em></li><li><span>Заседание: прийти за 15 минут, взять паспорт</span><em>${f(d(9))}</em></li></ul></article>
+ ${R.length?`<article class="kit-card"><header><b>Новые обращения</b></header><ul class="kit-items">${R.map(r=>`<li><span>${kit.ui.esc(r.t)}</span><em>${kit.ui.esc(r.no)}</em></li>`).join('')}</ul></article>`:''}`};
+window.lawChat=el=>{let M=kit.db('chat');if(!M.length){const t=Date.now();M=[{me:0,t:'Андрей, добрый день. Определение о назначении заседания пришло, загрузила его в документы.',d:t-12*864e5},{me:1,t:'Спасибо! Мне нужно что-то подготовить?',d:t-12*864e5+36e5},{me:0,t:'Да, попросите бывшего коллегу написать пояснения о том, как вам сообщили об увольнении. Образец пришлю завтра.',d:t-12*864e5+72e5}];kit.db('chat',M)}
+ const draw=()=>{el.innerHTML=`<div class="kit-card" style="display:grid;gap:10px">${M.map(m=>`<div style="max-width:80%;justify-self:${m.me?'end':'start'};background:${m.me?'var(--nv,#141a2e)':'#f1efe9'};color:${m.me?'#fff':'inherit'};padding:10px 14px;border-radius:12px;font-size:15px">${m.me?'':'<small style="display:block;font-weight:600;color:#9a8359">Ольга Мацкевич</small>'}${kit.ui.esc(m.t)}<small style="display:block;opacity:.6;font-size:12px;margin-top:4px">${new Date(m.d).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')}</div>
+ <form class="kit-f kit-noconsent" style="display:flex;gap:8px;margin-top:12px" novalidate><label class="kit-fld" style="flex:1"><span>Сообщение юристу</span><input name="m" autocomplete="off" required></label><button class="btn kit-go" type="submit" style="align-self:end">Отправить</button></form>`;
+  const f=el.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();const v=f.elements.m.value.trim();if(!v)return;M.push({me:1,t:v,d:Date.now()});kit.db('chat',M);draw();
+   setTimeout(()=>{if(!el.isConnected)return;M.push({me:0,t:'Получила, отвечу подробно сегодня до 19:00.',d:Date.now()});kit.db('chat',M);draw()},1400)})};draw()};
+pane.addEventListener('submit',()=>{if(W.step===5&&window.kit&&kit.user()){const no=$('#pane .no');no&&kit.push('req',{t:C[W.c][1]+': '+C[W.c][4][W.sub][1],no:no.textContent.replace('Обращение ','')})}});
 }
 </script>
 </body>

@@ -10,10 +10,11 @@ kit.toast=(title,text='',ms=4200)=>{if(!box){box=document.createElement('div');b
   setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320)},ms)};
 /* модальное окно */
 let lastFocus=null;
-kit.modal=(html,cls='')=>{const m=document.createElement('div');m.className='kit-modal '+cls;m.innerHTML=`<div role="dialog" aria-modal="true"><button class="kit-x" type="button" aria-label="Закрыть">${X}</button>${html}</div>`;document.body.appendChild(m);lastFocus=document.activeElement;document.body.classList.add('kit-lock');
-  const close=()=>{m.classList.remove('on');document.body.classList.remove('kit-lock');setTimeout(()=>m.remove(),260);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true});removeEventListener('keydown',esc)};
-  const esc=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc);
-  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.kit-x'))close()});
+const MST=[];kit.modal=(html,cls='')=>{const m=document.createElement('div');m.className='kit-modal '+cls;m.innerHTML=`<div role="dialog" aria-modal="true"><button class="kit-x" type="button" aria-label="Закрыть">${X}</button>${html}</div>`;document.body.appendChild(m);lastFocus=document.activeElement;document.body.classList.add('kit-lock');
+  const prev=lastFocus;MST.push(m);let shut=0;
+  const close=()=>{if(shut)return;shut=1;m.classList.remove('on');const i=MST.indexOf(m);i>-1&&MST.splice(i,1);MST.length||document.body.classList.remove('kit-lock');setTimeout(()=>m.remove(),260);prev&&prev.focus&&prev.focus({preventScroll:true});removeEventListener('keydown',esc);m.dispatchEvent(new Event('kit:close'))};
+  const esc=e=>{if(e.key==='Escape'&&MST[MST.length-1]===m){e.stopImmediatePropagation();close()}};addEventListener('keydown',esc);
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.kit-x,[data-kit-close]'))close()});
   requestAnimationFrame(()=>{m.classList.add('on');m.querySelector('.kit-x').focus({preventScroll:true})});
   m.close=close;return m};
 /* подтверждение записи: при предоплате сначала шаг оплаты, затем номер записи и файл для календаря.
@@ -21,16 +22,21 @@ kit.modal=(html,cls='')=>{const m=document.createElement('div');m.className='kit
 kit.book=o=>{const e=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const rows=r=>`<dl class="kit-bk-dl">${r.map(([k,v])=>`<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join('')}</dl>`;
   const no=1000+Math.floor(Math.random()*8999);
+  const rec={no,title:o.what||o.title,rows:o.rows,start:o.start?+o.start:null,min:o.min||60,pay:o.pay||0,paid:false};
   const ics=()=>{if(!o.start)return'';const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),en=new Date(+o.start+(o.min||60)*6e4);
     const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//demo//RU','BEGIN:VEVENT','UID:'+no+'-'+Date.now()+'@demo','DTSTAMP:'+z(new Date()),'DTSTART:'+z(o.start),'DTEND:'+z(en),'SUMMARY:'+(o.what||o.title).replace(/[,;]/g,' '),'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Напоминание','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     return `<a class="kit-bk-cal" download="zapis-${no}.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(t)}">Добавить в календарь</a>`};
-  const done=paid=>`<div class="kit-bk"><div class="kit-bk-ic">${CHK}</div><h3>${e(o.title)}</h3><p class="kit-bk-no">Запись № ${no}</p>${rows(o.rows.concat(o.pay?[['Предоплата',paid?o.pay+' р., оплачено':'при визите']]:[]))}<p class="kit-bk-n">${e(o.note||'Напомню о записи за день. Это демо: заявка никуда не отправлена.')}</p><div class="kit-bk-a">${ics()}<button type="button" class="kit-bk-ok">Готово</button></div></div>`;
-  const m=kit.modal(o.pay?`<div class="kit-bk"><h3>Предоплата ${e(o.pay)} р.</h3><p class="kit-bk-s">Время закрепляется за вами, сумма вычитается из стоимости.</p>${rows(o.rows)}<div class="kit-bk-card"><span>Номер карты</span><b>4242 4242 4242 4242</b><span>Тестовая карта демо-сайта</span></div><div class="kit-bk-a"><button type="button" class="kit-bk-skip">Оплачу на месте</button><button type="button" class="kit-bk-pay">Оплатить ${e(o.pay)} р.</button></div></div>`:done(false),'kit-wide');
+  const done=paid=>`<div class="kit-bk"><div class="kit-bk-ic">${CHK}</div><h3>${e(o.title)}</h3><p class="kit-bk-no">Запись № ${no}</p>${rows(o.rows.concat(o.pay?[['Предоплата',paid?o.pay+' р., оплачено':'при визите']]:[]))}<p class="kit-bk-n">${e(o.note||'Напомним о записи за день. Это демо: заявка никуда не отправлена.')}</p><div class="kit-bk-acc"></div><div class="kit-bk-a">${ics()}<button type="button" class="kit-bk-ok">Готово</button></div></div>`;
+  const m=kit.modal(o.pay?`<div class="kit-bk"><h3>Предоплата ${e(o.pay)} р.</h3><p class="kit-bk-s">Время закрепляется за вами, сумма вычитается из стоимости.</p>${rows(o.rows)}<div class="kit-bk-a"><button type="button" class="kit-bk-skip">Оплачу на месте</button><button type="button" class="kit-bk-pay">Оплатить ${e(o.pay)} р. картой</button></div></div>`:done(false),'kit-wide');
   const box=m.firstElementChild;
+  const show=paid=>{rec.paid=paid;box.innerHTML=box.querySelector('.kit-x').outerHTML+done(paid);after()};
+  const after=()=>{kit.onBook&&kit.onBook(rec);const sl=box.querySelector('.kit-bk-acc');sl&&kit.onBookDone&&kit.onBookDone(sl,rec);const ok=box.querySelector('.kit-bk-ok');ok&&ok.focus({preventScroll:true})};
+  if(!o.pay)after();
   box.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
     if(b.classList.contains('kit-bk-ok'))m.close();
-    if(b.classList.contains('kit-bk-skip')){o.pay&&(box.innerHTML=box.querySelector('.kit-x').outerHTML+done(false))}
-    if(b.classList.contains('kit-bk-pay')){b.disabled=true;b.textContent='Оплата…';setTimeout(()=>{box.innerHTML=box.querySelector('.kit-x').outerHTML+done(true);box.querySelector('.kit-bk-ok').focus({preventScroll:true})},900)}});
+    if(b.classList.contains('kit-bk-skip'))show(false);
+    if(b.classList.contains('kit-bk-pay')){if(kit.pay){const x=box.querySelector('.kit-x').outerHTML;box.innerHTML=x+'<div class="kit-bk-host"></div>';kit.pay({amount:o.pay,order:'Предоплата по записи № '+no,methods:['card'],into:box.querySelector('.kit-bk-host')}).then(r=>show(!!r.paid))}
+      else{b.disabled=true;b.textContent='Оплата…';setTimeout(()=>show(true),900)}}});
   return m};
 /* маска телефона +375 (XX) XXX-XX-XX */
 const fmt=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('375'))d=d.slice(3);else if(d.startsWith('80'))d=d.slice(2);d=d.slice(0,9);let s='+375';if(d.length)s+=' ('+d.slice(0,2);if(d.length>=2)s+=')';if(d.length>2)s+=' '+d.slice(2,5);if(d.length>5)s+='-'+d.slice(5,7);if(d.length>7)s+='-'+d.slice(7,9);return s};
@@ -72,7 +78,7 @@ const fit=()=>{const nav=document.querySelector('nav'),w=nav&&nav.querySelector(
   if(over())w.style.gap='10px';
   /* последний шаг: чуть уменьшить логотип, но не обрезать его */
   if(logo){let f=parseFloat(getComputedStyle(logo).fontSize),n=0;while(over()&&n++<8){f*=.93;logo.style.fontSize=f+'px'}}};
-addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+kit.fit=fit;addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 /* промокод в корзине: state={code,pct}, redraw перерисовывает корзину */
 kit.promo=(el,state,redraw,codes={'ПЕРВЫЙ':10})=>{if(!el)return;
   el.innerHTML=state.code?`<div class="kit-promo on"><span>Промокод <b>${state.code}</b>, скидка ${state.pct}%</span><button type="button">Убрать</button></div>`
@@ -91,14 +97,16 @@ kit.search=(items,pick,ph='Поиск по каталогу')=>{const m=kit.moda
   r.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;m.close();setTimeout(()=>pick(b.dataset.id),60)});
   draw();setTimeout(()=>i.focus(),80);return m};
 /* реквизиты демо-компаний (все вымышлены) */
-const LEGAL={salon:['ИП Чёлкина Анна Викторовна','291457830','г. Красиво, ул. Зеркальная, 1'],dental:['ООО «Тридцать два»','193512032','г. Минск, ул. Эмалевая, 32'],fitness:['ООО «Планка Спорт»','193600121','г. Минск, пр. Прессовый, 4'],autoservice:['ООО «Подкапотье»','391270017','г. Моторск, ул. Поршневая, 4'],
- flowers:['ИП Стебелькова Ольга Ивановна','193447070','г. Минск, ул. Тычинковая, 7'],clothes:['ООО «Рукав и Ко»','193551414','г. Минск, ул. Октябрьская, 19'],pets:['ООО «Миска полна»','193665050','г. Минск, ул. Хвостовая, 5'],tiles:['ООО «Шов в шов»','193776778','г. Минск, ул. Глазурная, 12'],
- ceilings:['ИП Потолкин Игорь Сергеевич','193880011','г. Минск, ул. Высотная, 11'],tutor:['ИП Отличникова Мария Павловна','193910010','г. Минск, ул. Отличная, 10'],photographer:['ИП Вспышкина Алина Андреевна','193924455','г. Минск'],
- renovation:['ООО «Ровные стены»','193931122','г. Минск, ул. Сурганова, 3'],bakery:['ООО «Пышка и Чашка»','291700007','г. Вкусновск, ул. Сдобная, 7'],law:['ООО «Статья и точка»','193301010','г. Минск, ул. Процессуальная, 7, офис 12'],furniture:['ИП Шкафов Пётр Иванович','690608090','г. Борисов, ул. Столярная, 5']};
+const LEGAL={salon:['ИП Комарова Анна Викторовна','291457830','г. Минск, ул. Кальварийская, 17'],dental:['ООО «Тридцать два»','193512032','г. Минск, ул. Притыцкого, 32'],fitness:['ООО «Планка Спорт»','193600121','г. Минск, пр. Дзержинского, 104'],autoservice:['ООО «Подкапотье»','193127005','г. Минск, ул. Тимирязева, 65Б'],
+ flowers:['ИП Литвинова Ольга Ивановна','193447070','г. Минск, ул. Немига, 12'],clothes:['ООО «Рукав и Ко»','193551414','г. Минск, ул. Октябрьская, 19'],pets:['ООО «Миска полна»','193665050','г. Минск, ул. Притыцкого, 83'],tiles:['ООО «Шов в шов»','193776778','г. Минск, пр. Независимости, 186'],
+ ceilings:['ИП Савченко Игорь Сергеевич','193880011','г. Минск, ул. Тимирязева, 72, офис 4'],tutor:['ИП Лапко Мария Павловна','193910010','г. Минск, ул. Платонова, 10'],photographer:['ИП Вспышкина Алина Андреевна','193924455','г. Минск'],
+ renovation:['ООО «Ровные стены»','193931122','г. Минск, ул. Тимирязева, 67, офис 1102'],bakery:['ООО «Пышка и Чашка»','193700007','г. Минск, ул. Сурганова, 43'],law:['ООО «Статья и точка»','193301010','г. Минск, ул. Энгельса, 34А, офис 412'],furniture:['ИП Шкурко Пётр Иванович','690880900','г. Борисов, ул. Чапаева, 38']};
 const slug=location.pathname.split('/').filter(Boolean).find(x=>LEGAL[x]);const LG=LEGAL[slug]||['Компания','100000000','г. Минск'];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* политика обработки персональных данных */
-kit.privacy=()=>kit.modal(`<div class="kit-doc"><h3>Политика обработки персональных данных</h3><p><b>${esc(LG[0])}</b>, УНП ${LG[1]}, ${esc(LG[2])} (далее оператор) обрабатывает данные, которые вы оставляете в формах сайта.</p><h4>Какие данные</h4><p>Имя, номер телефона, адрес электронной почты, адрес доставки и комментарий к заявке.</p><h4>Зачем</h4><p>Чтобы связаться с вами, подтвердить запись или заказ и выполнить его. Рассылки без вашего отдельного согласия не отправляем.</p><h4>Сколько храним</h4><p>Пока это нужно для выполнения заявки, и не дольше 3 лет, если иное не требует закон.</p><h4>Ваши права</h4><p>Вы можете узнать, какие данные хранятся, исправить их или отозвать согласие, написав оператору. Обработка ведётся по Закону Республики Беларусь «О защите персональных данных».</p><h4>Cookie</h4><p>Сайт использует cookie и счётчик посещений, чтобы понимать, какие страницы полезны. Отключить cookie можно в настройках браузера.</p><p class="kit-muted">Это демо-сайт из портфолио: компания и реквизиты вымышлены, данные из форм никуда не отправляются.</p></div>`,'kit-wide');
+kit.LG=LG;kit.slug=slug;
+kit.privacyHTML=()=>`<p><b>${esc(LG[0])}</b>, УНП ${LG[1]}, ${esc(LG[2])} (далее оператор) обрабатывает данные, которые вы оставляете в формах сайта.</p><h4>Какие данные</h4><p>Имя, номер телефона, адрес электронной почты, адрес доставки и комментарий к заявке.</p><h4>Зачем</h4><p>Чтобы связаться с вами, подтвердить запись или заказ и выполнить его. Рассылки без вашего отдельного согласия не отправляем.</p><h4>Сколько храним</h4><p>Пока это нужно для выполнения заявки, и не дольше 3 лет, если иное не требует закон.</p><h4>Ваши права</h4><p>Вы можете узнать, какие данные хранятся, исправить их или отозвать согласие, написав оператору. Обработка ведётся по Закону Республики Беларусь «О защите персональных данных».</p><h4>Cookie</h4><p>Сайт использует cookie и счётчик посещений, чтобы понимать, какие страницы полезны. Отключить cookie можно в настройках браузера.</p><p class="kit-muted">Это демо-сайт из портфолио: компания и реквизиты вымышлены, данные из форм никуда не отправляются.</p></div>`;
+kit.privacy=()=>kit.modal(`<div class="kit-doc"><h3>Политика обработки персональных данных</h3>${kit.privacyHTML()}</div>`,'kit-wide');
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#privacy"]');if(!a)return;e.preventDefault();kit.privacy()});
 /* согласие на обработку данных в формах с телефоном или почтой */
 const consent=()=>document.querySelectorAll('form').forEach(f=>{if(f.querySelector('.kit-consent')||f.classList.contains('kit-noconsent')||!f.querySelector('input[type=tel],input[type=email]'))return;

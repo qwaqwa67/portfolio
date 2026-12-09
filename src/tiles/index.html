@@ -88,6 +88,30 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .chips button[aria-pressed=true]{background:var(--gr);color:#fff;box-shadow:none}
 .fbar .sel{margin-left:auto;width:220px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.rb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.svc{border:0;background:none;padding:0;font:600 14px Commissioner,sans-serif;color:var(--sage);text-decoration:underline;cursor:pointer;justify-self:start}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.pl .big{aspect-ratio:1;overflow:hidden;position:relative}
+.pl .big svg{width:100%;height:100%}
+.pl .big span{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);font:500 13px var(--mono);padding:4px 8px}
+.pl h1{font-size:clamp(28px,3.6vw,42px);line-height:1.1;font-weight:600}
+.pl .sub{color:var(--mut);margin-top:6px}
+.pl .pr2{font:500 34px var(--mono);letter-spacing:-.04em;margin:18px 0 2px}
+.pl .pr2 small{font:500 14px Commissioner,sans-serif;color:var(--mut);letter-spacing:0}
+.pl .qty{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.pl .stp{display:inline-flex;align-items:center;border:1px solid var(--gr);height:52px}
+.pl .stp button{width:44px;height:100%;border:0;background:none;font-size:20px;cursor:pointer}
+.pl .stp output{min-width:64px;text-align:center;font:500 16px var(--mono)}
+.pl .tb{margin-top:18px;border-top:1px solid var(--line)}
+.pl .tb div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pl .tb span:first-child{color:var(--mut)}
+.pl .tb span:last-child{font-weight:600;text-align:right}
+.pl .wh2{display:grid;gap:6px;margin-top:18px}
+.pl .wh2 div{display:flex;justify-content:space-between;gap:10px;font-size:15px;background:#fff;padding:10px 12px}
+.pl .wh2 b{font-family:var(--mono);font-weight:500}
+.rel3 h2{font-size:clamp(24px,2.6vw,30px);margin:clamp(36px,5vw,56px) 0 18px}
+.rel3 .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pl{grid-template-columns:minmax(0,1fr)}.rel3 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rb{grid-template-columns:minmax(0,1fr)}}
 .tile{background:var(--lime);padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;transition:background .2s}
 .tile:hover{background:#fff}
 .tile .sw{aspect-ratio:1;overflow:hidden;position:relative}
@@ -207,7 +231,7 @@ footer a{color:var(--sand);text-decoration:none}
 
 <header class="hero" id="top"><div class="wrap">
   <h1>Плитка и керамогранит в&nbsp;Минске</h1>
-  <p class="lead">12 коллекций в салоне на Глазурной. Остатки на трёх складах видно сразу, а калькулятор посчитает упаковки с запасом.</p>
+  <p class="lead">12 коллекций в салоне в Уручье. Остатки на трёх складах видно сразу, а калькулятор посчитает упаковки с запасом.</p>
   <div class="hq">
     <form id="hq" role="search"><input id="hqi" type="search" autocomplete="off" placeholder="Мрамор, 60×120, фартук…" aria-label="Поиск плитки" aria-controls="hres"><button type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Найти</span></button></form>
     <div class="hres" id="hres" hidden></div>
@@ -221,6 +245,8 @@ footer a{color:var(--sand);text-decoration:none}
   <div class="fbar"><div class="chips" id="rooms"></div><div class="sel"><select id="sort" data-cs aria-label="Сортировка"><option value="pop">Сначала популярные</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option><option value="big">Крупный формат</option></select></div></div>
   <div class="grid" id="grid"></div>
 </div></section>
+
+<section class="band" id="plitka"><div class="wrap" id="plW"></div></section>
 
 <section class="band" id="raschet" style="background:#ebe6de"><div class="wrap">
   <div class="sh"><h2>Калькулятор плитки</h2><p>Считаю площадь, запас на подрезку, упаковки, клей и затирку. Скидка от объёма применяется сама.</p></div>
@@ -247,7 +273,7 @@ footer a{color:var(--sand);text-decoration:none}
         <div class="rnums"><div><b id="rA">0</b><span>м² с запасом</span></div><div><b id="rP">0</b><span id="rPs">упаковок</span></div><div><b id="rN">0</b><span>плиток</span></div></div>
         <div class="bill" id="bill"></div>
         <div class="tier" id="tier"></div>
-        <a class="btn" href="#ostatki" id="toStock">Проверить остатки на складах</a>
+        <div class="rb"><button class="btn sand" type="button" id="toBuy">Оформить с доставкой</button><a class="btn line" href="#ostatki" id="toStock">Забрать со склада</a></div><button type="button" class="svc" id="svCalc">Сохранить расчёт в кабинете</button>
       </div>
     </div>
   </div>
@@ -262,13 +288,29 @@ footer a{color:var(--sand);text-decoration:none}
 <section class="band" id="salony" style="padding-top:0"><div class="wrap">
   <div class="sh"><h2>Салоны и склады</h2><p>В каждом салоне раскладываем образцы на полу, чтобы посмотреть плитку при дневном свете.</p></div>
   <div class="addr">
-    <div><b>Минск, Уручье</b><span>ул. Глазурная, 12 · салон и склад</span><span>пн–сб 9–20, вс 10–18</span><a href="tel:+375296667788">+375 29 666-77-88</a></div>
-    <div><b>Минск, Шабаны</b><span>пер. Затирочный, 3 · склад-магазин</span><span>пн–пт 8–19, сб 9–15</span><a href="tel:+375296667789">+375 29 666-77-89</a></div>
-    <div><b>Гродно</b><span>ул. Кафельная, 40 · салон и склад</span><span>пн–сб 10–19</span><a href="tel:+375296667790">+375 29 666-77-90</a></div>
+    <div><b>Минск, Уручье</b><span>пр. Независимости, 186 · салон и склад</span><span>пн–сб 9–20, вс 10–18</span><a href="tel:+375296667788">+375 29 666-77-88</a></div>
+    <div><b>Минск, Шабаны</b><span>ул. Ташкентская, 20 · склад-магазин</span><span>пн–пт 8–19, сб 9–15</span><a href="tel:+375296667789">+375 29 666-77-89</a></div>
+    <div><b>Гродно</b><span>ул. Победы, 31 · салон и склад</span><span>пн–сб 10–19</span><a href="tel:+375296667790">+375 29 666-77-90</a></div>
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 «Шов в шов». Швы ровные, цены честные, остатки настоящие (почти).</span><a href="#raschet">Калькулятор плитки</a></div></footer>
+<footer><div class="wrap"><span>© 2026 «Шов в шов», плитка и керамогранит</span><a href="#raschet">Калькулятор плитки</a></div></footer>
+<script>
+window.SITE={type:'shop',name:'Салон плитки «Шов в шов»',
+  pages:{kollekcii:'Коллекции',plitka:{t:'Плитка',hidden:true,parent:'kollekcii',label:q=>window.tileName?tileName(q.id):''},raschet:'Калькулятор плитки',ostatki:'Остатки по складам',salony:'Салоны и склады'},
+  home:['kollekcii','raschet','salony'],
+  shopPage:'kollekcii',
+  cab:['zakazy',{id:'raschety',t:'Мои расчёты',draw(el){window.tileCalcs?tileCalcs(el):el.innerHTML=''}},'adresa','bonusy','profil'],
+  auth:{cardName:'Карта строителя',cash:2,levels:[['Покупатель',0,2],['Мастер',1500,4],['Бригада',5000,6]],perks:['Сохранённые расчёты по комнатам','Бронь на складе и история заказов','Карта строителя: до 6% бонусами']},
+  ship:{methods:['courier','pickup'],prices:{courier:15},free:500,days:{courier:'По Минску на следующий день, подъём на этаж по тарифу',pickup:'Склад в Уручье, пр. Независимости, 186, через 2 часа'}},
+  foot:{about:'Плитка и керамогранит в Минске и Гродно: 12 коллекций в наличии, калькулятор с запасом на подрезку, бронь на складе на 3 дня.',addr:'Минск, пр. Независимости, 186',hours:'Пн–Сб 9:00–20:00, Вс 10:00–18:00',mail:'shop@shovvshov.by',tel:'+375296667788',reg:'Торговый реестр № 548012 от 12.02.2024'},
+  sample(){const d=n=>Date.now()+n*864e5;return{
+    orders:[{no:'208114',date:d(-6),sum:1184,st:'done',step:3,flow:['Принят','Собираем','В пути','Получен'],items:[{t:'Каррара полированная 60×120, 11 уп.',q:1,p:1140},{t:'Клей, 3 мешка по 25 кг',q:1,p:57}],ship:'Курьер, Минск, ул. Лобанка, 94',pay:'Рассрочка «Халва»'}],
+    calcs:[{t:'Каррара полированная',id:'car',mode:'floor',L:3.2,W:2.4,lay:'straight',m2:8.64,packs:6,sum:622,d:d(-8)},{t:'Кабанчик «Белая ночь»',id:'bor',mode:'wall',L:1.8,W:1.6,H:2.5,lay:'offset',m2:16,packs:32,sum:464,d:d(-8)}],
+    addr:[{t:'Квартира',a:'Минск, ул. Лобанка, 94, кв. 117, 6 этаж, лифт'}],
+    bonus:{bal:24,spent:1184,card:'2026 0412 7781',log:[{t:'Заказ № 208114',d:d(-6),v:24}]}}}
+};
+</script>
 
 <script>
 {
@@ -281,20 +323,20 @@ const rub=n=>Math.round(n).toLocaleString('ru-RU')+' р.';
 const rng=a=>()=>{a=a+0x6d2b79f5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* плитка: id, название, фактура, цвета, ширина и высота в см, м² в упаковке, цена за м², помещения, остатки упаковок [Уручье, Шабаны, Гродно], популярность */
 const T=[
- ['car','Каррара тихая','marble',['#f2f0ec','#9ea3a8'],60,120,1.44,72,['bath','floor','kitchen'],[46,12,8],9],
- ['oak','Дуб, который не скрипит','wood',['#b98a5e','#8a6240'],20,120,1.2,58,['floor','kitchen'],[64,40,0],8],
- ['bet','Бетон по любви','stone',['#9a9b97','#7e7f7b'],60,60,1.44,39,['floor','facade','kitchen'],[120,85,60],7],
+ ['car','Каррара полированная','marble',['#f2f0ec','#9ea3a8'],60,120,1.44,72,['bath','floor','kitchen'],[46,12,8],9],
+ ['oak','Дуб натуральный','wood',['#b98a5e','#8a6240'],20,120,1.2,58,['floor','kitchen'],[64,40,0],8],
+ ['bet','Бетон серый','stone',['#9a9b97','#7e7f7b'],60,60,1.44,39,['floor','facade','kitchen'],[120,85,60],7],
  ['ter','Терраццо «Крошка»','terrazzo',['#ece6dc','#c8a27a','#5d7f74','#3d4448'],60,60,1.08,64,['floor','bath','kitchen'],[18,0,9],6],
  ['zel','Зеллиж «Мох»','glaze',['#5d7f74','#4c6b61','#6e9286'],10,10,0.5,96,['bath','kitchen'],[14,6,0],8],
- ['cem','Цементная «Бабушкин ковёр»','cement',['#ece6dc','#3d4448','#b5523b'],20,20,1,49,['floor','bath'],[30,22,11],7],
+ ['cem','Цементная «Пэчворк»','cement',['#ece6dc','#3d4448','#b5523b'],20,20,1,49,['floor','bath'],[30,22,11],7],
  ['grf','Графит матовый','stone',['#45494c','#393c3f'],30,60,1.44,34,['bath','floor','facade'],[90,64,48],8],
  ['bor','Кабанчик «Белая ночь»','glaze',['#f7f6f2','#e8e6df','#efede7'],7.5,15,0.5,29,['bath','kitchen'],[150,40,72],9],
  ['nef','Неро марквина','marble',['#1f2224','#d9d5cc'],60,120,1.44,88,['bath','floor'],[10,4,0],5],
- ['clk','Клинкер «Кирпичик»','wood',['#a5533d','#8a412f'],6,24,0.6,41,['facade','kitchen'],[80,0,52],6],
+ ['clk','Клинкер «Кирпич»','wood',['#a5533d','#8a412f'],6,24,0.6,41,['facade','kitchen'],[80,0,52],6],
  ['sky','Терраццо «Морская галька»','terrazzo',['#dfe6e6','#5d7f74','#3d4448','#c8a27a'],40,40,0.96,55,['bath','floor'],[22,16,4],5],
  ['sand','Песчаник','stone',['#d8c4a6','#c7b192'],30,60,1.26,31,['facade','floor'],[200,140,90],7]];
 const RM={all:'Все',bath:'Ванная',kitchen:'Фартук',floor:'Пол',facade:'Фасад'};
-const WH=[['Уручье','Минск, ул. Глазурная, 12','заберите сегодня до 20:00'],['Шабаны','Минск, пер. Затирочный, 3','заберите сегодня до 19:00'],['Гродно','ул. Кафельная, 40','доставка по Минску послезавтра']];
+const WH=[['Уручье','Минск, пр. Независимости, 186','заберите сегодня до 20:00'],['Шабаны','Минск, ул. Ташкентская, 20','заберите сегодня до 19:00'],['Гродно','ул. Победы, 31','доставка по Минску послезавтра']];
 const byId=id=>T.find(t=>t[0]===id);
 /* одна плитка в SVG: фактура зависит от типа */
 const face=(t,x,y,w,h,r)=>{const [,, k,c]=t;let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${k==='glaze'?c[Math.floor(r()*c.length)]:c[0]}"/>`;
@@ -332,10 +374,29 @@ $('#rooms').innerHTML=Object.entries(RM).map(([k,v],i)=>`<button type="button" a
 const sum=t=>t[9].reduce((a,b)=>a+b,0);
 const drawGrid=()=>{const so=$('#sort').value;let l=T.filter(t=>room==='all'||t[8].includes(room));
  l.sort(so==='cheap'?(a,b)=>a[7]-b[7]:so==='exp'?(a,b)=>b[7]-a[7]:so==='big'?(a,b)=>b[4]*b[5]-a[4]*a[5]:(a,b)=>b[10]-a[10]);
- $('#grid').innerHTML=l.length?l.map(t=>{const s=sum(t),m2=Math.round(s*t[6]);return `<article class="tile"><div class="sw">${swatch(t)}<span>${t[4]}×${t[5]}</span></div><h3>${esc(t[1])}</h3><small>${t[8].map(k=>RM[k]).join(' · ')}</small><span class="st${m2<60?' low':''}"><i></i>${m2} м² на складах</span><div class="pr"><b>${t[7]} <small>р./м²</small></b><button class="go" type="button" data-t="${t[0]}">Рассчитать</button></div></article>`}).join(''):'<p class="none">В этой категории пока пусто</p>'};
+ $('#grid').innerHTML=l.length?l.map(tcard).join(''):'<p class="none">В этой категории пока пусто</p>'};
 $('#rooms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;room=b.dataset.r;$$('#rooms button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGrid()});
 $('#sort').addEventListener('change',drawGrid);
-$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tsel.value=b.dataset.t;tsel.dispatchEvent(new Event('change'));$('#raschet').scrollIntoView({behavior:'smooth'})});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tsel.value=b.dataset.t;tsel.dispatchEvent(new Event('change'));$('#raschet').scrollIntoView({behavior:'smooth'});return}const a=e.target.closest('.tile');if(a&&window.kit&&kit.go)kit.go('plitka',{id:a.dataset.id})});
+window.tileName=id=>{const t=byId(id);return t?t[1]:''};
+const tcard=t=>{const s=sum(t),m2=Math.round(s*t[6]);return `<article class="tile" data-id="${t[0]}" style="cursor:pointer"><div class="sw">${swatch(t)}<span>${t[4]}×${t[5]}</span></div><h3>${esc(t[1])}</h3><small>${t[8].map(k=>RM[k]).join(' · ')}</small><span class="st${m2<60?' low':''}"><i></i>${m2} м² на складах</span><div class="pr"><b>${t[7]} <small>р./м²</small></b><button class="go" type="button" data-t="${t[0]}">Рассчитать</button></div></article>`};
+const KN={marble:'под мрамор',wood:'под дерево',stone:'под камень',terrazzo:'терраццо',glaze:'глазурованная',cement:'цементная'};
+const renderPl=id=>{const W=$('#plW'),t=byId(id);if(!W)return;if(!t){W.innerHTML='<p class="none">Плитка не найдена. <a href="#kollekcii">Все коллекции</a></p>';return}let q=Math.max(1,Math.ceil(5/t[6]));
+ const per=Math.round(t[6]/(t[4]*t[5]/1e4)),pp=t[6]*t[7];
+ W.innerHTML=`<div class="pl"><div class="big">${swatch(t,t[4]>=60?260:t[4]>=20?160:100,9)}<span>${tSize(t)} см</span></div><div><h1>${esc(t[1])}</h1><p class="sub">Керамогранит ${KN[t[2]]}, ${tSize(t)} см · ${t[8].map(k=>RM[k].toLowerCase()).join(', ')}</p>
+ <p class="pr2">${t[7]} р. <small>за м² · ${fx(pp)} р. за упаковку</small></p>
+ <div class="qty"><span class="stp"><button type="button" data-q="-1" aria-label="Меньше">−</button><output id="plQ"></output><button type="button" data-q="1" aria-label="Больше">+</button></span><button class="btn" type="button" id="plBuy"></button></div>
+ <button class="svc" type="button" data-calc>Рассчитать по размерам комнаты</button>
+ <div class="tb">${[['Формат',tSize(t)+' см'],['В упаковке',fx(t[6])+' м², '+per+' шт.'],['Поверхность',t[2]==='glaze'?'глянцевая':t[2]==='marble'?'полированная':'матовая'],['Класс износостойкости',t[8].includes('floor')?'PEI IV':'PEI II'],['Производство',['Испания','Италия','Беларусь'][t[0].length%3]],['Подходит для',t[8].map(k=>RM[k].toLowerCase()).join(', ')]].map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>
+ <div class="wh2">${WH.map((w,i)=>`<div><span>${w[0]}</span><b>${t[9][i]?t[9][i]+' уп.':'нет'}</b></div>`).join('')}</div></div></div>
+ <div class="rel3"><h2>С этой плиткой смотрят</h2><div class="grid">${T.filter(x=>x[0]!==t[0]&&x[8].some(r=>t[8].includes(r))).sort((a,b)=>b[10]-a[10]).slice(0,4).map(tcard).join('')}</div></div>`;
+ const up=()=>{W.querySelector('#plQ').textContent=q+' уп.';W.querySelector('#plBuy').textContent=`Купить ${fx(q*t[6])} м² за ${rub(q*pp)}`};up();
+ W.querySelector('.stp').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;q=Math.max(1,Math.min(200,q+ +b.dataset.q));up()});
+ W.querySelector('[data-calc]').addEventListener('click',()=>toCalc(t[0]));
+ W.querySelector('#plBuy').addEventListener('click',()=>buy([{t:`${t[1]} ${tSize(t)}, ${q} уп. (${fx(q*t[6])} м²)`,q:1,p:Math.round(q*pp)}],Math.round(q*pp)));
+ W.querySelector('.rel3').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){toCalc(b.dataset.t);return}const a=e.target.closest('.tile');if(a)kit.go('plitka',{id:a.dataset.id})})};
+document.addEventListener('kit:page',e=>{if(e.detail.page==='plitka')renderPl(e.detail.q.id)});
+const buy=(items,sum,discount=0)=>{if(!window.kit||!kit.checkout)return;kit.checkout({items,sum,discount,pay:['card','erip','halva','cod'],ship:{methods:['courier','pickup'],prices:{courier:15},free:500,days:{courier:'По Минску на следующий день, подъём на этаж по тарифу',pickup:'Склад в Уручье, пр. Независимости, 186, через 2 часа'}},flow:['Принят','Собираем','В пути','Получен'],note:'Перед доставкой позвоним и согласуем время. Плитку из одной партии отгружаем со склада с нужным оттенком.'})};
 drawGrid();
 /* калькулятор */
 const tsel=$('#tsel');tsel.innerHTML=T.map(t=>`<option value="${t[0]}">${esc(t[1])}, ${t[4]}×${t[5]} · ${t[7]} р./м²</option>`).join('');
@@ -371,7 +432,14 @@ const drawStock=()=>{const {t,packs}=C;const st=t[9],mx=Math.max(packs,...st);co
  else if(all<packs){cb.innerHTML=`На всех складах ${all} уп., а нужно ${packs}. Оформлю предзаказ: поставка через 2 недели.`;cb.classList.add('on')}else cb.classList.remove('on')};
 $('#stock').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||!window.kit)return;const i=+b.dataset.w,q=Math.min(C.packs,C.t[9][i]),m2=q*C.t[6],pr=m2*C.t[7]*(1-C.disc/100);
  const m=kit.modal(`<div class="bk"><h3>Бронь на складе «${WH[i][0]}»</h3><div class="sm"><div><span>${esc(C.t[1])}</span><span>${C.t[4]}×${C.t[5]}</span></div><div><span>${q} ${pl(q,['упаковка','упаковки','упаковок'])}</span><span>${fx(m2)} м²</span></div><div><span>Сумма${C.disc?' со скидкой '+C.disc+'%':''}</span><span>${rub(pr)}</span></div></div><form novalidate><input type="text" placeholder="Имя" required data-err="Как к вам обращаться?" aria-label="Имя"><input type="tel" placeholder="Телефон" required data-err="Позвоню, когда соберём заказ" aria-label="Телефон"><button class="btn" type="submit">Забронировать на 3 дня</button></form></div>`);
- kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;t9(i,q);m.close();kit.toast('Плитка забронирована',`${q} уп. ждут вас на складе «${WH[i][0]}» 3 дня`)})});
+ kit.init();const u=kit.user&&kit.user();if(u){const f=m.querySelector('form');f.querySelector('[type=text]').value=u.name;f.querySelector('[type=tel]').value=u.phone}
+ m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;t9(i,q);m.close();const o=kit.order({sum:Math.round(pr),items:[{t:`${C.t[1]} ${tSize(C.t)}, ${q} уп. (${fx(m2)} м²)`,q:1,p:Math.round(pr)}],st:'ready',step:1,flow:['Бронь','Собран','Получен'],ship:`Самовывоз: склад «${WH[i][0]}», ${WH[i][1]}, бронь до ${new Date(Date.now()+3*864e5).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}`,pay:'При получении'});
+  kit.modal(`<div class="bk" style="text-align:center;display:grid;gap:12px;justify-items:center"><h3>Бронь № ${o.no}</h3><p style="color:var(--mut)">${q} уп. ждут вас на складе «${WH[i][0]}» 3 дня. Назовите номер брони на складе, оплата при получении.</p>${kit.user()?'<a class="btn" href="#kabinet" data-kit-close>Бронь в личном кабинете</a>':'<button class="btn" type="button" data-kit-close>Хорошо</button>'}</div>`)})});
+$('#toBuy').addEventListener('click',()=>{const c=C,items=[{t:`${c.t[1]} ${tSize(c.t)}, ${c.packs} уп. (${fx(c.m2)} м²)`,q:1,p:Math.round(c.base)}];if(c.mix){items.push({t:`Клей, ${c.glue} ${pl(c.glue,['мешок','мешка','мешков'])} по 25 кг`,q:1,p:c.glue*19},{t:`Затирка, ${c.gr} ${pl(c.gr,['пакет','пакета','пакетов'])} по 2 кг`,q:1,p:c.gr*12})}buy(items,Math.round(items.reduce((a,x)=>a+x.p,0)),Math.round(c.dsum))});
+$('#svCalc').addEventListener('click',()=>{if(!window.kit)return;kit.auth.require('Чтобы сохранить расчёт').then(u=>{if(!u)return;const c=C;kit.push('calcs',{t:c.t[1],id:c.t[0],mode,L:c.L,W:c.W,H:c.H,lay:c.lay,m2:c.m2,packs:c.packs,sum:Math.round(c.total),d:Date.now()});kit.toast('Расчёт сохранён','Он в личном кабинете, во вкладке «Мои расчёты»')})});
+window.tileCalcs=el=>{const L=kit.db('calcs'),ui=kit.ui;el.innerHTML=L.length?L.map((c,i)=>`<article class="kit-card" data-i="${i}"><header><b>${ui.esc(c.t)}</b>${ui.badge(c.mode==='floor'?'Пол':'Стены','info')}</header>${ui.kv([['Размеры',c.mode==='floor'?`${fx(c.L)} × ${fx(c.W)} м`:`${fx(c.L)} × ${fx(c.W)} м, высота ${fx(c.H)} м`],['Нужно',`${c.packs} уп., ${fx(c.m2)} м²`],['Сумма',ui.money(c.sum)],['Сохранён',ui.dt(c.d,{day:'numeric',month:'long'})]])}<footer><button type="button" class="kit-lnk" data-open>Открыть в калькуляторе</button><button type="button" class="kit-lnk" data-del>Удалить</button></footer></article>`).join(''):ui.empty('Расчётов пока нет','Посчитайте плитку в калькуляторе и нажмите «Сохранить расчёт».',ui.go('raschet','Открыть калькулятор'));
+ el.onclick=e=>{const a=e.target.closest('[data-open],[data-del]');if(!a)return;const i=+a.closest('[data-i]').dataset.i,L=kit.db('calcs'),c=L[i];if(a.hasAttribute('data-del')){L.splice(i,1);kit.db('calcs',L);window.tileCalcs(el);return}
+  tsel.value=c.id;mode=c.mode;$$('#mode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode));$('#hBox').hidden=$('#doorBox').hidden=mode==='floor';$('#dL').value=c.L;$('#dW').value=c.W;if(c.H)$('#dH').value=c.H;const r=$(`[name=lay][value=${c.lay}]`);r&&(r.checked=true);tsel.dispatchEvent(new Event('change'));kit.go('raschet')}};
 const t9=(i,q)=>{C.t[9][i]-=q;calc();drawGrid()};
 /* события */
 tsel.addEventListener('change',calc);

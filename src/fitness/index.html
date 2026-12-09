@@ -265,11 +265,25 @@ footer a{color:var(--lime);text-decoration:none}
 
 <section class="band" id="kontakty" style="padding-top:0"><div class="wrap">
   <div class="sh"><h2>Контакты</h2></div>
-  <div class="ct"><div><small>Адрес</small><b>Минск, пр. Прессовый, 4, 2 этаж</b></div><div><small>Часы</small><b>Пн–Пт 7:00–22:00, Сб–Вс 9:00–20:00</b></div><div><small>Телефон</small><b><a href="tel:+375290001212" style="text-decoration:none">+375 (29) 000-12-12</a></b></div></div>
+  <div class="ct"><div><small>Адрес</small><b>Минск, пр. Дзержинского, 104, 2 этаж</b></div><div><small>Часы</small><b>Пн–Пт 7:00–22:00, Сб–Вс 9:00–20:00</b></div><div><small>Телефон</small><b><a href="tel:+375290001212" style="text-decoration:none">+375 (29) 000-12-12</a></b></div></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Фитнес-студия «Планка». Разминка обязательна.</span><a href="#raspisanie">Расписание на неделю</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Фитнес-студия «Планка», Минск</span><a href="#raspisanie">Расписание на неделю</a></div></footer>
 
+<script>
+window.SITE={type:'booking',name:'Фитнес-студия «Планка»',
+  pages:{raspisanie:{t:'Расписание',sec:['raspisanie','moi']},abonementy:'Абонементы',trenery:'Тренеры',kontakty:'Контакты'},
+  home:['abonementy','trenery','kontakty'],bookPage:'raspisanie',again:'Открыть расписание',
+  cab:[{id:'zanyatiya',t:'Мои занятия',draw(el){const L=window.planka?planka.mine():[];const ui=kit.ui;
+      el.innerHTML=L.length?L.map(r=>`<article class="kit-card" data-k="${ui.esc(r.k)}"><header><b>${ui.esc(r.n)}</b>${ui.badge(r.past?'Прошло':r.s==='in'?'Вы записаны':'Лист ожидания',r.past?'mute':r.s==='in'?'info':'warn')}</header><p class="kit-when">${ui.dt(r.d,{weekday:'long',day:'numeric',month:'long'})}, ${r.t}</p>${ui.kv([['Тренер',r.c]])}${r.past?'':'<footer><button type="button" class="kit-lnk" data-x>Отменить</button></footer>'}</article>`).join(''):ui.empty('Вы пока никуда не записаны','Выберите занятие в расписании: места обновляются сразу.',ui.go('raspisanie','Открыть расписание'));
+      el.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;planka.cancel(b.closest('[data-k]').dataset.k);kit.toast('Запись отменена','Место вернулось в расписание');this.draw(el)}}},
+    {id:'abonement',t:'Абонемент',draw(el){const a=kit.db('abon'),ui=kit.ui;el.innerHTML=a&&a.t?`<div class="kit-bcard"><div><small>Абонемент</small><b>${ui.esc(a.t)}</b><span>${a.paid?'Оплачен':'Ожидает оплаты'} · ${ui.esc(a.pay||'')}</span></div><div class="kit-bno"><small>Действует до</small><b>${ui.esc(a.till)}</b><span>${ui.esc(a.left)}</span></div></div><h3 class="kit-h3">Заморозка</h3><p class="kit-note">Можно заморозить абонемент, например на время отпуска или болезни. Дни заморозки входят в срок абонемента.</p><p><button type="button" class="kit-lnk" data-fr>Заморозить на 7 дней</button></p>${ui.go('abonementy','Продлить или сменить абонемент',null,'kit-lnk')}`:ui.empty('Абонемента пока нет','Соберите абонемент под свой график, цена за занятие снижается со сроком.',ui.go('abonementy','Выбрать абонемент'));
+      el.onclick=e=>{if(e.target.closest('[data-fr]'))kit.toast('Абонемент заморожен на 7 дней','Срок действия продлён')}}},'profil'],
+  auth:{birthHint:'Бесплатная тренировка в день рождения',cardName:'Клубная карта'},
+  foot:{about:'Групповые тренировки, йога, пилатес и танцы. Группы до 12 человек, расписание и места онлайн.',addr:'Минск, пр. Дзержинского, 104, 2 этаж',hours:'Пн–Пт 7:00–22:00, Сб–Вс 9:00–20:00',mail:'hello@planka.by',tel:'+375290001212'},
+  sample(){const n=new Date();n.setMonth(n.getMonth()+2);return{abon:{t:'3 раза в неделю на 3 месяца',pr:436,till:n.toLocaleDateString('ru-RU'),paid:true,pay:'Картой онлайн, •••• 4417',left:'осталось 27 занятий'}}}
+};
+</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -277,7 +291,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
 /* направления и тренеры */
 const DIR={str:['Силовые','#c6f432'],pil:['Пилатес','#8ad8ff'],yog:['Йога','#ffc46b'],str2:['Растяжка','#ff9ec4'],dan:['Танцы','#b79bff']};
-const CO=[['Алексей Гантелин','Силовые и функциональный тренинг. КМС по пауэрлифтингу.',['str'],'#c6f432'],['Ольга Гибкова','Растяжка и пилатес. Садится на шпагат и вас посадит.',['pil','str2'],'#ff9ec4'],['Лена Асанова','Хатха-йога и дыхание. Учит не торопиться.',['yog'],'#ffc46b'],['Тимур Бачатов','Танцы для тех, кто «не танцует». Пока.',['dan'],'#b79bff']];
+const CO=[['Алексей Шпак','Силовые и функциональный тренинг. КМС по пауэрлифтингу.',['str'],'#c6f432'],['Ольга Климович','Растяжка и пилатес. Сертифицированный инструктор по пилатесу.',['pil','str2'],'#ff9ec4'],['Елена Короткевич','Хатха-йога и дыхательные практики, 9 лет преподавания.',['yog'],'#ffc46b'],['Тимур Алиев','Латина и танцевальный фитнес, группы для начинающих.',['dan'],'#b79bff']];
 /* недельная сетка: [день недели 1-7, время, минут, название, направление, тренер, уровень 1-3, мест] */
 const G=[];
 const add=(days,t,m,n,d,c,l,cap)=>days.forEach(w=>G.push({w,t,m,n,d,c,l,cap}));
@@ -330,6 +344,7 @@ const draw=()=>{const list=G.filter(g=>g.w===wd(D[day])&&(fd==='all'||g.d===fd)&
     return `<article class="cl ${st==='in'?'mine':''} ${ps?'done':''}" style="--c:${c}"><div class="tm"><b>${g.t}</b><span>до ${end(g)}</span></div><div class="nm"><h3>${esc(g.n)}</h3><div class="meta"><span>${DIR[g.d][0]}</span><span>${g.m} мин</span>${lv(g.l)}</div></div><div class="tr"><span style="--c:${CO[g.c][3]}">${CO[g.c][0][0]}</span>${CO[g.c][0].split(' ')[0]}</div><div class="cap ${capCls}"><b>${left===0?'Мест нет':left<=2?'Осталось '+left+' '+pl(left,['место','места','мест']):'Свободно '+left+' из '+g.cap}</b><div class="meter"><i style="width:${tk/g.cap*100}%"></i></div></div><div class="act">${btn}</div></article>`}).join('')};
 /* запись: при первом визите спрашиваем имя и телефон, дальше записываем сразу */
 const LSU='planka-user';let user=null;try{user=JSON.parse(localStorage.getItem(LSU))}catch(e){}
+const known=()=>user||(window.kit&&kit.user&&kit.user());
 const find=k=>{const [dk,t,n]=k.split('|');const di=D.findIndex(d=>ds(d)===dk);return {di,g:G.find(g=>g.t===t&&g.n===n&&g.w===wd(D[di]))}};
 const when=di=>di===0?'сегодня':di===1?'завтра':dnf[D[di].getDay()]+', '+D[di].getDate()+'.'+String(D[di].getMonth()+1).padStart(2,'0');
 const commit=(k,s)=>{const {di,g}=find(k);my[k]={s};save();refresh();kit.toast(s==='in'?'Вы записаны':'Вы в листе ожидания',`${g.n}, ${when(di)} в ${g.t}`+(s==='wait'?'. Напишем, если место освободится':''))};
@@ -337,7 +352,7 @@ const ask=(k,s)=>{const {di,g}=find(k);const m=kit.modal(`<div class="bk"><h3>${
   kit.init();const f=m.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(f))return;user={n:f.querySelector('#bn').value.trim()};try{localStorage.setItem(LSU,JSON.stringify(user))}catch(e){}m.close();commit(k,s)})};
 sched.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!window.kit)return;const k=b.dataset.k,a=b.dataset.a;
   if(a==='cancel'){delete my[k];save();refresh();kit.toast('Запись отменена','Место вернулось в расписание');return}
-  const s=a==='book'?'in':'wait';if(user)commit(k,s);else ask(k,s)});
+  const s=a==='book'?'in':'wait';if(known())commit(k,s);else ask(k,s)});
 /* мои записи */
 const ml=$('#ml');
 const drawMine=()=>{const ks=Object.keys(my).filter(k=>{const {di,g}=find(k);return di>=0&&g&&!past(di,g)}).sort();
@@ -350,8 +365,10 @@ const drawNext=()=>{const rows=[];for(let di=0;di<2&&rows.length<5;di++)G.filter
   const d=D[0];$('#bdDate').textContent=dnf[d.getDay()]+', '+d.getDate()+' '+['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][d.getMonth()];
   $('#board').innerHTML=rows.length?rows.map(({di,g},k)=>{const kk=key(di,g),t=taken(di,g),left=g.cap-t,m=my[kk];
     return `<div class="bd-row${m?' mine':''}" style="--k:${k}"><div class="bd-t">${g.t}${di?'<small>завтра</small>':''}</div><div class="bd-n"><b><i style="--c:${DIR[g.d][1]}"></i>${esc(g.n)}</b><span>${CO[g.c][0]} · ${g.m} мин</span></div><div class="bd-s"><span class="seg">${Array.from({length:12},(x,i)=>`<i class="${i>=g.cap?'x':i<t?'on':''}"></i>`).join('')}</span><small class="${left?'':'full'}">${left?`свободно ${left} из ${g.cap}`:'мест нет'}</small></div>${m?`<span class="ok">${m.s==='in'?'Вы записаны':'Вы в листе ожидания'}</span>`:`<button class="btn${left?'':' line'}" type="button" data-bk="${kk}" data-s="${left?'in':'wait'}">${left?'Записаться':'В лист ожидания'}</button>`}</div>`}).join(''):'<div class="bd-empty">На сегодня и завтра занятий не осталось. Посмотрите расписание на неделю.</div>'};
-$('#board').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b||!window.kit)return;if(user)commit(b.dataset.bk,b.dataset.s);else ask(b.dataset.bk,b.dataset.s)});
+$('#board').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b||!window.kit)return;if(known())commit(b.dataset.bk,b.dataset.s);else ask(b.dataset.bk,b.dataset.s)});
 const refresh=()=>{drawWeek();draw();drawMine();drawNext()};
+/* для личного кабинета: список своих занятий и отмена */
+window.planka={mine:()=>Object.keys(my).map(k=>{const {di,g}=find(k);return di>=0&&g?{k,s:my[k].s,n:g.n,t:g.t+'–'+end(g),c:CO[g.c][0],d:+D[di],past:past(di,g)}:null}).filter(Boolean).sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t)),cancel:k=>{delete my[k];save();refresh()}};
 /* тренеры */
 const HB=['','M86 72q0-44 34-44t34 44v58H86z','M120 22a14 14 0 1 1 0 28 14 14 0 0 1 0-28z',''];
 const HF=['M90 68q0-36 30-36t30 36q-6-16-30-16t-30 16z','M89 66q2-34 31-34t31 34q-14-16-31-16t-31 16z','M91 64q0-30 29-30t29 30q-12-12-29-12t-29 12z','M89 68q-2-36 31-38 28 0 32 32-16-16-36-10-14 4-27 16z'];
@@ -374,7 +391,11 @@ const calc=()=>{const f=FQ[+$('[name=fq]:checked').value],p=PD[+$('[name=pd]:che
   $('#rT').textContent=`${f[1]} ${f[0]?'в неделю':''} на ${p[1]}`.replace('  ',' ');$('#rN').textContent=n?n+' '+pl(n,['занятие','занятия','занятий']):'без ограничений';$('#rF').textContent=p[4]+' '+pl(p[4],['день','дня','дней']);$('#rD').textContent=till.toLocaleDateString('ru-RU');
   anim(tot);$('#rPer').textContent=n?`≈ ${(tot/n).toFixed(2).replace('.',',')} р. за занятие`+(p[3]<1?`, экономия ${sp(base-base*p[3])} р.`:''):(p[3]<1?`экономия ${sp(base-base*p[3])} р.`:'занимайтесь хоть каждый день')};
 $('#sf').addEventListener('change',calc);calc();
-$('#rB').addEventListener('click',()=>{if(!window.kit)return;const m=kit.modal(`<div class="bk"><h3>Оформить абонемент</h3><p>${$('#rT').textContent} · ${$('#rP').textContent}. Оплата на ресепшене или картой по ссылке.</p><form novalidate><label>Имя<input type="text" required data-err="Как к вам обращаться?"></label><label>Телефон<input type="tel" required data-err="Пришлём ссылку на оплату"></label><button class="btn dark" type="submit">Отправить заявку</button></form></div>`);kit.init();const f=m.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(f))return;m.close();kit.toast('Заявка отправлена','Администратор пришлёт ссылку на оплату в течение 15 минут')})});
+$('#rB').addEventListener('click',()=>{if(!window.kit)return;const t=$('#rT').textContent,pr=parseFloat($('#rP').textContent.replace(/\s/g,'').replace(',','.'))||0,till=$('#rD').textContent;
+  const buy=()=>kit.pay({amount:pr,order:'Абонемент: '+t,methods:['card','erip','halva']}).then(r=>{if(!r.paid&&!r.pending)return;
+    if(kit.user())kit.db('abon',{t,pr,till,from:Date.now(),paid:r.paid,pay:r.label,left:$('#rN').textContent});
+    kit.toast(r.paid?'Абонемент оформлен':'Счёт выставлен',r.paid?'Действует до '+till+'. Он уже в личном кабинете':'Оплатите в ЕРИП в течение 3 дней')});
+  kit.auth.require('Абонемент привяжем к вашему профилю').then(u=>{if(u)buy()})});
 refresh();
 }
 </script>

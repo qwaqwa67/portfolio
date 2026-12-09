@@ -189,10 +189,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <header class="hero" id="top"><div class="wrap">
   <div class="h-id">
-    <h1><span class="h-name">Чёлка и&nbsp;Ко</span><span class="h-kind">студия красоты в&nbsp;Красиво</span></h1>
+    <h1><span class="h-name">Чёлка и&nbsp;Ко</span><span class="h-kind">студия красоты в&nbsp;Минске</span></h1>
     <p class="h-meta">Стрижки и окрашивание, маникюр и педикюр, брови и уход за лицом. Шесть мастеров, запись онлайн на любой день недели.</p>
     <ul class="h-info">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>ул. Зеркальная, 1</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>ул. Кальварийская, 17</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>ежедневно 9:00–21:00</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5 2.7.9-5.6-4-3.9 5.6-.8z" fill="currentColor"/></svg>4,9 · 1&nbsp;057 отзывов</li>
     </ul>
@@ -283,10 +283,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="cinfo">
     <h2>Как нас найти</h2>
     <dl>
-      <dt>Адрес</dt><dd>г. Красиво, ул. Зеркальная, 1. Вход со двора, где цветёт сирень</dd>
-      <dt>Телефон</dt><dd>+375 (00) 000-00-01</dd>
+      <dt>Адрес</dt><dd>г. Минск, ул. Кальварийская, 17. Вход со двора, 2 этаж. Метро «Фрунзенская», 7 минут пешком</dd>
+      <dt>Телефон</dt><dd><a href="tel:+375290000001">+375 (29) 000-00-01</a></dd>
       <dt>Часы</dt><dd>Ежедневно 9:00–21:00</dd>
-      <dt>Соцсети</dt><dd>@chelka_demo (не ищите, нас придумали)</dd>
+      <dt>Соцсети</dt><dd>Instagram и Telegram: @chelka.studio</dd>
     </dl>
   </div>
   <div class="map"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема проезда">
@@ -303,8 +303,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </div></section>
 
 </main>
-<footer><div class="wrap"><span>© 2026 Студия «Чёлка и Ко», г. Красиво</span><span>Демо-проект для портфолио</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Студия «Чёлка и Ко», Минск</span><a href="tel:+375290000001">+375 (29) 000-00-01</a></div></footer>
 
+<script>
+/* настройки общего слоя: страницы, кабинет, подвал */
+window.SITE={type:'booking',name:'Студия «Чёлка и Ко»',
+  pages:{uslugi:'Услуги и цены',mastera:'Мастера',raboty:'Работы',podarok:'Сертификаты',zapis:'Онлайн-запись',kontakty:'Контакты'},
+  home:['uslugi','raboty','kontakty'],
+  cab:['zapisi','bonusy','profil'],
+  auth:{birthHint:'Скидка 15% в неделю дня рождения',cardName:'Карта гостя',levels:[['Гость',0,3],['Постоянный',400,5],['Свой человек',1000,7]]},
+  foot:{about:'Студия красоты рядом с метро «Фрунзенская»: стрижки и окрашивание, маникюр и педикюр, брови и уход за лицом.',addr:'Минск, ул. Кальварийская, 17',hours:'Ежедневно 9:00–21:00',mail:'hello@chelka.by',tel:'+375290000001'},
+  sample(){const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return t},at=(n,h,m=0)=>{const t=d(n);t.setHours(h,m,0,0);return+t};
+    return{book:[
+      {no:4127,title:'Маникюр с покрытием',rows:[['Мастер','Ольга'],['Стоимость','50 р.']],start:at(3,15),min:90,st:'soon'},
+      {no:3984,title:'Женская стрижка',rows:[['Мастер','Дарья'],['Стоимость','45 р.']],start:at(-24,11),min:60,st:'done'},
+      {no:3511,title:'Окрашивание в один тон',rows:[['Мастер','Дарья'],['Стоимость','95 р.']],start:at(-63,12,30),min:120,st:'done'},
+      {no:3307,title:'Коррекция и окрашивание бровей',rows:[['Мастер','Алина'],['Стоимость','25 р.']],start:at(-90,18),min:45,st:'done'}],
+     bonus:{bal:86,spent:540,card:'5021 0418 7731',log:[{t:'Визит 4 ноября, стрижка',d:+d(-24),v:2},{t:'Списано при оплате окрашивания',d:+d(-63),v:-20},{t:'Визит 7 октября, окрашивание',d:+d(-63),v:5},{t:'Приветственные бонусы',d:+d(-120),v:100}]}}}
+};
+</script>
 <script>
 {
 const svc=[

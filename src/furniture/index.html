@@ -79,6 +79,35 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .chips button[aria-pressed=true]{background:var(--nut);color:#fff;box-shadow:none}
 .chips button small{color:var(--tape-d);font-weight:700;margin-left:4px}
 .chips button[aria-pressed=true] small{color:#f2c79c}
+.hw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:h}
+.hw li{background:#fff;border-radius:12px;padding:22px;box-shadow:0 0 0 1px var(--line);display:grid;gap:6px;align-content:start;counter-increment:h}
+.hw li::before{content:counter(h);font:700 30px/1 Alegreya,serif;color:var(--tape)}
+.hw b{font:700 20px Alegreya,serif}
+.hw span{color:var(--mut);font-size:15px}
+.pw{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.pw>div{background:var(--nut);color:#efe4d2;border-radius:12px;padding:24px}
+.pw h3{font-size:22px;color:#fff;margin-bottom:10px}
+.pw ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:16px}
+.iz{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.iz .big{background:var(--kraft);border-radius:14px;aspect-ratio:4/3;display:grid;place-items:center;position:relative;background-image:linear-gradient(rgba(74,68,64,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(74,68,64,.07) 1px,transparent 1px);background-size:24px 24px}
+.iz .big svg{width:78%;height:80%}
+.iz h1{font-size:clamp(30px,4vw,44px);line-height:1.1}
+.iz .sub{color:var(--mut);font-size:18px;margin-top:6px}
+.iz .pr{font:700 34px Alegreya,serif;color:var(--nut);margin:16px 0 4px}
+.iz .pr small{font:500 15px "Alegreya Sans",sans-serif;color:var(--mut)}
+.iz .sw{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.iz .sw button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.iz .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--nut)}
+.iz .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.spec2{margin-top:22px;border-top:1px solid var(--line)}
+.spec2 div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.spec2 span:first-child{color:var(--mut)}
+.spec2 span:last-child{font-weight:700;text-align:right}
+.iz .note2{font-size:14px;color:var(--mut);margin-top:12px}
+.rel2 h2{font-size:clamp(24px,2.6vw,30px);margin:clamp(36px,5vw,56px) 0 18px}
+@media(max-width:1000px){.hw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.iz,.pw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.hw{grid-template-columns:minmax(0,1fr)}}
 .cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .it{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .it:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 20px 30px -20px rgba(58,42,30,.5)}
@@ -165,7 +194,7 @@ footer a{color:#f2c79c;text-decoration:none}
 <div class="demo">Демо-сайт из портфолио. «Шкаф и сын» придуманы, а вот кот, который первым проверяет новый шкаф, у каждого свой. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#3a2a1e"/><rect x="8" y="6" width="16" height="20" fill="none" stroke="#d98c4a" stroke-width="2.2"/><path d="M16 6v20" stroke="#d98c4a" stroke-width="2.2"/></svg>Шкаф и сын</a>
-  <div class="links"><a href="#katalog">Каталог</a><a href="#raschet">Расчёт по чертежу</a><a href="#vakansii">Вакансии</a></div>
+  <div class="links"><a href="#katalog">Каталог</a><a href="#raschet">Расчёт по чертежу</a><a href="#kak-zakazat">Как заказать</a><a href="#vakansii">Вакансии</a></div>
   <a class="jobs-b" href="#vakansii"><span>Ищем мастеров</span><b>3</b></a>
 </div></nav>
 <main>
@@ -193,6 +222,8 @@ footer a{color:#f2c79c;text-decoration:none}
   <div class="cat" id="cat"></div>
 </div></section>
 
+<section class="band" id="izdelie"><div class="wrap" id="izW"></div></section>
+
 <section class="band" id="raschet" style="background:#f1e8da"><div class="wrap">
   <div class="sh"><h2>Расчёт по чертежу</h2><p>Введите размеры ниши или загрузите эскиз от руки. Чертёж и цена обновляются сразу, окончательную цену назовём после замера.</p></div>
   <div class="calc">
@@ -210,12 +241,41 @@ footer a{color:#f2c79c;text-decoration:none}
   </div>
 </div></section>
 
+<section class="band" id="kak-zakazat"><div class="wrap">
+  <div class="sh"><h2>Как заказать</h2><p>От замера до сборки обычно 3–4 недели. Цена фиксируется в договоре после замера и не меняется.</p></div>
+  <ol class="hw">
+    <li><b>Расчёт и замер</b><span>Посчитайте на сайте или пришлите эскиз. Замер по Борисову и Минску бесплатный.</span></li>
+    <li><b>Проект и договор</b><span>Чертёж и спецификация в личном кабинете, утверждаете онлайн.</span></li>
+    <li><b>Производство</b><span>14–21 рабочий день в своей мастерской. Статус видно в кабинете.</span></li>
+    <li><b>Доставка и сборка</b><span>Бесплатно по Борисову, по Минской области 0,8 р./км. Сборка за 1 день.</span></li>
+  </ol>
+  <div class="pw">
+    <div><h3>Оплата</h3><ul><li>Предоплата 50% после договора, остаток после сборки</li><li>Картой онлайн, через ЕРИП или наличными в салоне</li><li>Рассрочка 0% до 8 месяцев по карте «Халва» и «Карта покупок»</li></ul></div>
+    <div><h3>Гарантия</h3><ul><li>2 года на корпус и фасады, 5 лет на фурнитуру Blum и Hettich</li><li>Регулировка дверей через 3 месяца бесплатно</li><li>ЛДСП Egger и Kronospan класса эмиссии E1</li></ul></div>
+  </div>
+</div></section>
+
 <section class="band" id="vakansii"><div class="wrap">
   <div class="sh"><h2>Вакансии</h2><p>Мастерская растёт: заказов на 3 месяца вперёд. Ищем людей, которые любят дерево и точные размеры.</p></div>
   <div class="jobs" id="jobs"></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 «Шкаф и сын». Борисов, ул. Столярная, 5. Доставка и сборка по Минской области.</span><a href="tel:+375296008090">+375 29 600-80-90</a></div></footer>
+<footer><div class="wrap"><span>© 2026 «Шкаф и сын». Борисов, ул. Чапаева, 38. Доставка и сборка по Минской области.</span><a href="tel:+375296008090">+375 29 600-80-90</a></div></footer>
+<script>
+window.SITE={type:'company',name:'«Шкаф и сын»',
+  pages:{katalog:'Каталог',izdelie:{t:'Изделие',hidden:true,parent:'katalog',label:q=>window.shkafName?shkafName(q.id):''},raschet:'Расчёт по чертежу','kak-zakazat':'Как заказать',vakansii:'Вакансии'},
+  home:['katalog','raschet'],
+  shopPage:'raschet',
+  cab:['zakazy',{id:'proekt',t:'Проект',draw(el){window.shkafProj?shkafProj(el):el.innerHTML=''}},'docs','plat','profil'],
+  auth:{idLabel:'Номер заказа',demoId:'ШС-2026-0207',idShort:'заказ',idOptional:true,idHint:'Если заказ уже оформлен, он появится в кабинете',upSub:'Сохраняйте расчёты и следите за заказом',bonus:false,perks:['Сохранённые расчёты и чертежи','Статус производства и дата сборки','Документы и оплата онлайн, в том числе рассрочка']},
+  demoUser:{name:'Елена Бурак'},
+  foot:{about:'Мебельная мастерская в Борисове: шкафы-купе, кухни, гардеробные и прихожие по индивидуальным размерам. Замер бесплатно, гарантия 2 года.',addr:'Борисов, ул. Чапаева, 38',hours:'Пн–Пт 9:00–18:00, Сб 10:00–15:00',mail:'zakaz@shkafison.by',tel:'+375296008090',pay:1},
+  sample(){const d=n=>Date.now()+n*864e5;return{
+    orders:[{no:'ШС-2026-0207',date:d(-18),sum:2140,st:'paid',step:2,flow:['Замер','Проект','Производство','Доставка и сборка'],items:[{t:'Шкаф-купе 2400×2600×600, ЛДСП + зеркало, дуб сонома',q:1,p:2140}],ship:'Сборка '+new Date(d(9)).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', Борисов, ул. Гагарина, 52',pay:'Предоплата 50% через ЕРИП'}],
+    docs:[{t:'Договор № ШС-2026-0207',s:'подписан',d:d(-15)},{t:'Чертёж и спецификация',s:'утверждено',d:d(-15)},{t:'Чек предоплаты',s:'ЕРИП',d:d(-15)}],
+    pays:[{t:'Предоплата 50%',sum:1070,paid:true,d:d(-15)},{t:'Остаток после сборки',sum:1070,paid:false,till:d(9)}]}}
+};
+</script>
 
 <script>
 {
@@ -235,10 +295,27 @@ const ITEMS=[['coupe','Шкаф-купе «Тихий ход»','2400×2600×600
 const KN={all:'Всё',coupe:'Шкафы-купе',swing:'Распашные',kitchen:'Кухни',ward:'Гардеробные',kids:'Детские',hall:'Прихожие'};
 let kf='all';
 $('#chips').innerHTML=Object.entries(KN).map(([k,v],i)=>`<button type="button" aria-pressed="${!i}" data-k="${k}">${v}<small>${k==='all'?ITEMS.length:ITEMS.filter(x=>x[0]===k).length}</small></button>`).join('');
-const drawCat=()=>{$('#cat').innerHTML=ITEMS.map((x,i)=>[x,i]).filter(([x])=>kf==='all'||x[0]===kf).map(([x,i])=>`<article class="it"><div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true">${art(x[0],x[3],x[4])}</svg><span>${{coupe:'Шкаф-купе',swing:'Распашной',kitchen:'Кухня',ward:'Гардеробная',kids:'Детская',hall:'Прихожая'}[x[0]]}</span></div><div class="bd"><h3>${x[1]}</h3><small>${x[2]}</small><div class="ft"><b>от ${x[5].toLocaleString('ru-RU')} р.</b><button type="button" data-i="${i}">${x[6]?'Хочу такой':'Обсудить'}</button></div></div></article>`).join('')};
+const card=(x,i)=>`<article class="it"><div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true">${art(x[0],x[3],x[4])}</svg><span>${{coupe:'Шкаф-купе',swing:'Распашной',kitchen:'Кухня',ward:'Гардеробная',kids:'Детская',hall:'Прихожая'}[x[0]]}</span></div><div class="bd"><h3>${x[1]}</h3><small>${x[2]}</small><div class="ft"><b>от ${x[5].toLocaleString('ru-RU')} р.</b><button type="button" data-i="${i}">Подробнее</button></div></div></article>`;
+const drawCat=()=>{$('#cat').innerHTML=ITEMS.map((x,i)=>[x,i]).filter(([x])=>kf==='all'||x[0]===kf).map(([x,i])=>card(x,i)).join('')};
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kf=b.dataset.k;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCat()});
-$('#cat').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=ITEMS[+b.dataset.i];
- if(x[6]){$('#dW').value=x[6];$('#dH').value=x[7];$('#dD').value=x[8];$(`[name=k][value=${x[0]==='hall'?'hall':x[0]}]`).checked=true;$(`[name=f][value=${x[9]}]`).checked=true;$(`[name=c][value="${x[3]}"]`)&&($(`[name=c][value="${x[3]}"]`).checked=true);S.sec=autoSec();draw();$('#raschet').scrollIntoView({behavior:'smooth'})}
+const toCalc=x=>{$('#dW').value=x[6];$('#dH').value=x[7];$('#dD').value=x[8];$(`[name=k][value=${x[0]==='hall'?'hall':x[0]}]`).checked=true;$(`[name=f][value=${x[9]}]`).checked=true;$(`[name=c][value="${x[3]}"]`)&&($(`[name=c][value="${x[3]}"]`).checked=true);S.sec=autoSec();draw();$('#raschet').scrollIntoView({behavior:'smooth'})};
+const KT={coupe:'Шкаф-купе',swing:'Распашной шкаф',kitchen:'Кухня',ward:'Гардеробная',kids:'Детская',hall:'Прихожая'};
+const COLS=[['#c9a27a','Дуб сонома'],['#f1eee8','Белый'],['#5a4232','Орех'],['#6f7378','Графит'],['#5d7a63','Шалфей']];
+window.shkafName=id=>{const x=ITEMS[+id-1];return x?x[1]:''};
+const renderI=id=>{const W=$('#izW'),x=ITEMS[+id-1];if(!W)return;if(!x){W.innerHTML='<p>Изделие не найдено. <a href="#katalog">Весь каталог</a></p>';return}let c=x[3];
+ const sp=[['Тип',KT[x[0]]],['Размеры',x[6]?`${x[6]}×${x[7]}×${x[8]} мм`:x[2]],['Корпус','ЛДСП Egger 16 мм, кромка ПВХ 2 мм'],['Фурнитура',x[0]==='kitchen'?'Blum, доводчики на всех ящиках':'Hettich, доводчики'],['Срок изготовления','14–21 рабочий день'],['Гарантия','2 года, фурнитура 5 лет']];
+ W.innerHTML=`<div class="iz"><div class="big"><svg viewBox="0 0 200 150" aria-hidden="true" id="izA">${art(x[0],c,x[4])}</svg></div><div><h1>${x[1]}</h1><p class="sub">${x[2]}</p><p class="pr">от ${x[5].toLocaleString('ru-RU')} р. <small>в этих размерах</small></p><p style="color:var(--mut);font-size:15px">или от ${Math.ceil(x[5]/8).toLocaleString('ru-RU')} р. в месяц в рассрочку 0% на 8 месяцев</p>
+ <div class="sw" role="group" aria-label="Цвет корпуса">${COLS.map(([v,n])=>`<button type="button" style="background:${v}" aria-label="${n}" title="${n}" data-c="${v}" aria-pressed="${v===c}"></button>`).join('')}</div>
+ <div class="ctas">${x[6]?'<button class="btn" type="button" data-calc>Рассчитать в моих размерах</button>':'<button class="btn" type="button" data-zam>Заказать замер</button>'}<a class="btn line" href="tel:+375296008090">Позвонить</a></div>
+ <div class="spec2">${sp.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div><p class="note2">Цвет на экране может отличаться. Образцы ЛДСП и фасадов замерщик привезёт с собой.</p></div></div>
+ <div class="rel2"><h2>Похожие работы</h2><div class="cat">${ITEMS.map((y,i)=>[y,i]).filter(([y,i])=>i!==+id-1).sort((a,b)=>(b[0][0]===x[0])-(a[0][0]===x[0])).slice(0,4).map(([y,i])=>card(y,i)).join('')}</div></div>`;
+ W.querySelector('.sw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;c=b.dataset.c;W.querySelector('#izA').innerHTML=art(x[0],c,x[4]);W.querySelectorAll('.sw button').forEach(y=>y.setAttribute('aria-pressed',y===b))});
+ const cb=W.querySelector('[data-calc]');cb&&cb.addEventListener('click',()=>toCalc(x));
+ const zb=W.querySelector('[data-zam]');zb&&zb.addEventListener('click',()=>{$('#raschet').scrollIntoView({behavior:'smooth'});setTimeout(()=>{const n=$('#cf input[type=text]');n&&n.focus({preventScroll:true})},500)})};
+document.addEventListener('kit:page',e=>{if(e.detail.page==='izdelie')renderI(e.detail.q.id)});
+$('#izW').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;window.kit&&kit.go?kit.go('izdelie',{id:+b.dataset.i+1}):0});
+$('#cat').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=ITEMS[+b.dataset.i];if(window.kit&&kit.go){kit.go('izdelie',{id:+b.dataset.i+1});return}
+ if(x[6])toCalc(x)
  else window.kit&&kit.toast(x[1],'Это сложное изделие: мастер приедет на замер и посчитает. Оставьте телефон в форме ниже');});
 drawCat();
 /* расчёт: корпус по м² ЛДСП, фасады по типу, фурнитура по секциям */
@@ -289,7 +366,14 @@ const setFile=f=>{if(!f)return;if(f.size>10*1024*1024){window.kit&&kit.toast('Ф
 fi.addEventListener('change',()=>setFile(fi.files[0]));
 ['dragenter','dragover'].forEach(t=>up.addEventListener(t,e=>{e.preventDefault();up.classList.add('drag')}));['dragleave','drop'].forEach(t=>up.addEventListener(t,e=>{e.preventDefault();up.classList.remove('drag')}));
 up.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){try{const dt=new DataTransfer();dt.items.add(f);fi.files=dt.files}catch(er){}setFile(f)}});
-$('#cf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(e.target))return;kit.toast('Чертёж у мастера',`${fi.files[0]?'Эскиз и размеры':'Размеры'} получил Саша. Перезвонит сегодня и договорится о замере`);e.target.querySelectorAll('input[type=text],input[type=tel]').forEach(i=>i.value='')});
+$('#cf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(e.target))return;const tot=parseInt(($('#est .tot b')||{}).textContent.replace(/\D/g,''))||0,t=`${$('#shT').textContent.split(',')[0]} ${v('#dW',600,4800)}×${v('#dH',1200,3000)}×${v('#dD',350,800)}`,no='ШС-'+new Date().getFullYear()+'-'+String(Math.floor(1000+Math.random()*8999));
+ kit.order({no,sum:tot,items:[{t,q:1,p:tot}],st:'new',step:0,flow:['Замер','Проект','Производство','Доставка и сборка'],ship:'Замер: мастер позвонит сегодня',pay:'После замера',bonus:false});
+ kit.modal(`<div class="ap" style="text-align:center;display:grid;gap:12px;justify-items:center"><h3>Заявка ${no}</h3><p style="color:var(--mut)">${fi.files[0]?'Эскиз и размеры':'Размеры'} получил мастер Александр. Перезвонит сегодня до 18:00 и договорится о замере. Предварительная цена ${tot.toLocaleString('ru-RU')} р.</p>${kit.user()?'<a class="btn" href="#kabinet" data-kit-close>Заявка в личном кабинете</a>':'<button class="btn" type="button" data-kit-close>Хорошо</button>'}</div>`);
+ e.target.querySelectorAll('input[type=text],input[type=tel]').forEach(i=>i.value='')});
+window.shkafProj=el=>{const x={w:2400,h:2600,d:600};el.innerHTML=`<p class="kit-note">Проект по договору ШС-2026-0207 утверждён ${new Date(Date.now()-15*864e5).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}. Изменения возможны до начала раскроя.</p>
+ <div class="kit-card" style="margin-top:12px"><svg viewBox="0 0 220 170" style="width:100%;max-height:300px;background:#efe4d2;border-radius:8px" aria-label="Чертёж шкафа"><g transform="translate(20 12)">${art('coupe','#c9a27a','#d6b688')}</g><text x="110" y="166" text-anchor="middle" font-size="9" fill="#4a4440">${x.w} мм</text><text x="12" y="86" font-size="9" fill="#4a4440" transform="rotate(-90 12 86)" text-anchor="middle">${x.h} мм</text></svg></div>
+ <div class="kit-card">${kit.ui.kv([['Изделие','Шкаф-купе, 3 двери'],['Размеры',x.w+'×'+x.h+'×'+x.d+' мм'],['Корпус','ЛДСП Egger, дуб сонома'],['Фасады','ЛДСП + зеркало серебро'],['Наполнение','4 полки, 2 штанги, 3 ящика с доводчиками'],['Сборка',new Date(Date.now()+9*864e5).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', с 10:00']])}</div>`};
+
 draw();
 /* вакансии */
 const J=[['Столяр-сборщик','опыт от 2 лет','2 200–2 800 р.',['Сборка корпусной мебели в мастерской и у клиентов','Работа с кромкой и присадкой','Пятидневка, 8:00–17:00'],['Аккуратность: клиенты видят вашу работу каждый день','Права категории B будут плюсом'],['мастерская','выезды','инструмент наш']],['Замерщик-дизайнер','можно без опыта в мебели','1 800 р. + % от заказа',['Выезд на замер по Минску и области','Эскиз в программе, согласование с клиентом','Гибкий график'],['Умение слушать и рисовать от руки','Своё авто'],['выезды','обучение','процент']],['Ученик мастера','без опыта, научим','1 200 р. на время обучения',['Помощь в мастерской: раскрой, кромка, сборка','Через 3 месяца переход на сдельную оплату'],['Желание работать руками','Пунктуальность'],['обучение','мастерская']]];

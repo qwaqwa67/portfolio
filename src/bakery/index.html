@@ -134,9 +134,20 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 .pm .st output{min-width:24px;text-align:center;font-weight:700}
 .pm .ft .btn{flex:1;gap:6px}
 .co{padding:28px 24px 24px;display:grid;gap:14px;color:var(--ch)}
-.co h3{font-size:22px}
+.co h3{font-size:22px;padding-right:44px}
 .co label{display:grid;gap:6px;font-weight:700;font-size:14px}
 .co input{font:inherit;font-size:16px;min-height:48px;border:2px solid var(--ch);border-radius:12px;padding:0 12px}
+.co .pays{display:grid;gap:8px;border:0;padding:0;margin:0}
+.co .pays legend{font-weight:700;font-size:14px;margin-bottom:6px}
+.co .pays label{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.co .pays label:has(input:checked){border-color:var(--ch);background:#fff6dc}
+.co .pays input{min-height:0;width:18px;height:18px;accent-color:var(--tom);flex:none}
+.co .pays small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.co .lg{font-size:14px;color:var(--mut);margin:0}
+.co .lg button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--tom);text-decoration:underline;cursor:pointer}
+.okb{padding:clamp(24px,4vw,36px);display:grid;gap:12px;justify-items:center;text-align:center;color:var(--ch)}
+.okb .no{font:700 clamp(40px,7vw,56px)/1 Unbounded,sans-serif;background:var(--y);border:3px solid var(--ch);border-radius:16px;padding:10px 18px}
+.okb p{color:var(--mut);max-width:26em}
 .co .sumr{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:12px 0;border-top:2px dashed var(--line)}
 .cake{background:var(--paper)}
 .cake .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
@@ -194,7 +205,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div>
       <h1>Пышка и&nbsp;Чашка</h1>
       <span class="open" id="open"><i></i><span>Открыто до 21:00</span></span>
-      <p>Пекарня-кофейня на углу Сдобной и Бодрой. Печём на месте с семи утра, зерно обжариваем сами.</p>
+      <p>Пекарня-кофейня у метро «Академия наук». Печём на месте с семи утра, зерно обжариваем сами.</p>
       <div class="cta"><a class="btn" href="#menu">Меню и предзаказ</a><a class="btn alt" href="#tort">Торт на заказ</a></div>
     </div>
     <section class="oven" aria-labelledby="ovT">
@@ -248,7 +259,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="band about" id="o-nas"><div class="wrap">
   <div>
     <h2>Маленькая пекарня на углу</h2>
-    <p>Тесто для круассанов раскатываем вручную три дня, хлеб ставим на закваске накануне вечером. Утром здесь пахнет корицей, а к обеду на витрине появляются пироги с вишней и сыром.</p>
+    <p>Слоёное тесто для круассанов готовим три дня, хлеб ставим на закваске накануне вечером. Утром здесь пахнет корицей, а к обеду на витрине появляются пироги с вишней и сыром.</p>
   </div>
   <ul>
     <li><b>3 дня</b>на слоёное тесто для круассана</li>
@@ -261,14 +272,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="band visit" id="kak-dojti"><div class="wrap">
   <div>
     <h2>Адрес и часы</h2>
-    <p style="font-size:18px">г. Вкусновск, ул. Сдобная, 7. Идите на запах корицы, не ошибётесь.<br>Телефон: +375 (00) 700-00-07<br>Соцсети: @pyshka_demo</p>
+    <p style="font-size:18px">Минск, ул. Сурганова, 43, вход с улицы. 3 минуты пешком от метро «Академия наук».<br>Телефон: <a href="tel:+375297000007" style="color:inherit">+375 (29) 700-00-07</a><br>Instagram: @pyshka.chashka</p>
     <a class="btn" href="#menu">Заказать заранее</a>
   </div>
   <div class="hours"><h3 style="font-size:20px">Часы работы</h3><table id="hrs"></table></div>
 </div></section>
 
 </main>
-<footer><div class="wrap"><span>© 2026 Пекарня «Пышка и Чашка», г. Вкусновск</span><span>Демо-проект для портфолио</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Пекарня-кофейня «Пышка и Чашка», Минск</span><span>+375 (29) 700-00-07</span></div></footer>
+<script>
+window.SITE={type:'company',name:'«Пышка и Чашка»',
+  pages:{menu:'Меню и предзаказ',tort:'Торты на заказ','o-nas':'О пекарне','kak-dojti':'Адрес и часы'},
+  home:['menu','o-nas','kak-dojti'],
+  cab:['zakazy',{id:'karta',t:'Карта гостя',draw(el){window.pyshkaCard?pyshkaCard(el):el.innerHTML=''}},'profil'],
+  auth:{idLabel:'Номер карты гостя',demoId:'7700 0418',idShort:'карта',idOptional:true,idHint:'Есть пластиковая карта? Укажите номер, перенесём штампы',upSub:'Карта гостя: штампы за кофе и 5% бонусами',cash:5,perks:['Шестой кофе в подарок по электронной карте','Предзаказ к нужному времени без очереди','Торт ко дню рождения со скидкой 10%'],cardName:'Карта гостя'},
+  demoUser:{name:'Марина Лисовская'},
+  shopPage:'menu',
+  reorder(o){window.pyshkaAgain&&pyshkaAgain(o)},
+  foot:{about:'Пекарня-кофейня у метро «Академия наук»: круассаны, хлеб на закваске, торты на заказ и кофе собственной обжарки.',addr:'Минск, ул. Сурганова, 43',hours:'Пн–Чт 7:00–21:00, Пт 7:00–22:00, Сб 8:00–22:00, Вс 8:00–20:00',mail:'hello@pyshka.by',tel:'+375297000007',pay:1},
+  sample(){const d=n=>Date.now()+n*864e5;return{
+    orders:[{no:'4112',date:d(-2),sum:14.6,st:'done',step:3,flow:['Принят','Готовим','Готов к выдаче','Получен'],items:[{t:'Круассан классический',q:2,p:3.2},{t:'Капучино M',q:2,p:4.1}],ship:'Самовывоз, ул. Сурганова, 43',pay:'Картой онлайн'},
+      {no:'3970',date:d(-16),sum:92,st:'done',step:3,flow:['Заявка','Подтверждён','Готовим','Готов к выдаче'],items:[{t:'Торт «Медовик», 2,5 кг, надпись',q:1,p:92}],ship:'Самовывоз к субботе, 12:00',pay:'Предоплата 50% картой'}],
+    stamps:4,bonus:{bal:12.4,spent:248,card:'7700 0418',log:[{t:'Заказ № 4112',d:d(-2),v:.73},{t:'Торт № 3970',d:d(-16),v:4.6},{t:'Приветственные бонусы',d:d(-40),v:5}]}}}
+};
+</script>
 
 <script>
 {
@@ -301,8 +328,23 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
 items.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;cart[b.dataset.a]=(cart[b.dataset.a]||0)+1;drawCart()});
 document.getElementById('cl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.p||b.dataset.m;cart[k]+=b.dataset.p?1:-1;drawCart()});
 document.getElementById('go').addEventListener('click',()=>{const m=document.getElementById('msg');const n=Object.values(cart).reduce((a,b)=>a+b,0);if(!n){m.textContent='Добавьте хотя бы одну позицию.';return}m.textContent='';
-  const md=kit.modal(`<form class="co" novalidate><h3>Оформление заказа</h3><p style="margin:0;color:var(--mut)">Заберёте: ${document.getElementById('when').value.toLowerCase()}, ул. Сдобная, 7</p><label for="oname">Имя<input id="oname" required autocomplete="name"></label><label for="ophone">Телефон<input id="ophone" type="tel" required autocomplete="tel" placeholder="+375 (00) 000-00-00"></label><div class="sumr"><span>К оплате при получении</span><span>${document.getElementById('sum').textContent}</span></div><button class="btn" type="submit">Подтвердить заказ</button></form>`);
-  kit.init();const fm=md.querySelector('form');fm.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(fm))return;const no=100+Math.floor(Math.random()*899);md.close();kit.toast('Заказ №'+no+' принят','Соберём к выбранному времени. Это демо, заказ никуда не отправлен.',6000);Object.keys(cart).forEach(k=>cart[k]=0);drawCart()})});
+  const when=document.getElementById('when').value,sum=document.getElementById('sum').textContent,num=parseFloat(sum.replace(/\s/g,'').replace(',','.'))||0,u=kit.user&&kit.user();
+  const md=kit.modal(`<form class="co" novalidate><h3>Оформление заказа</h3><p style="margin:0;color:var(--mut)">Самовывоз: ${when.toLowerCase()}, ул. Сурганова, 43</p>${u?'':'<p class="lg">Есть карта гостя? <button type="button" data-login>Войдите</button>, и штампы за кофе сохранятся.</p>'}<label for="oname">Имя<input id="oname" required autocomplete="name" value="${u?u.name.replace(/"/g,''):''}"></label><label for="ophone">Телефон<input id="ophone" type="tel" required autocomplete="tel" placeholder="+375 (00) 000-00-00" value="${u?u.phone:''}"></label>
+  <fieldset class="pays"><legend>Оплата</legend><label><input type="radio" name="op" value="card" checked><span>Картой онлайн<small>Visa, Mastercard, Белкарт через bePaid. Заказ без очереди</small></span></label><label><input type="radio" name="op" value="cash"><span>На кассе при получении<small>Наличными или картой</small></span></label></fieldset>
+  <div class="sumr"><span>Итого</span><span>${sum}</span></div><button class="btn" type="submit">Подтвердить заказ</button></form>`);
+  kit.init();const fm=md.querySelector('form');
+  const lg=fm.querySelector('[data-login]');lg&&lg.addEventListener('click',()=>{md.close();kit.auth.open('in').then(x=>{if(x)document.getElementById('go').click()})});
+  fm.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(fm))return;const card=fm.querySelector('[name=op]:checked').value==='card';
+   const items=Object.keys(cart).filter(k=>cart[k]>0).map(k=>({t:k,q:cart[k],p:all[k][2]}));const cups=items.filter(x=>all[x.t][3]==='cup').reduce((a,x)=>a+x.q,0);
+   const fin=paid=>{const o=kit.order({no:String(1000+Math.floor(Math.random()*8999)),sum:num,items,ship:'Самовывоз, ул. Сурганова, 43, '+when.toLowerCase(),pay:paid?'Картой онлайн':'На кассе',st:paid?'paid':'new',step:1,flow:['Принят','Готовим','Готов к выдаче','Получен']});
+    if(kit.user()&&cups){kit.db('stamps',((+kit.db('stamps')||0)+cups)%6)}
+    const no=o.no;md.close();const ok=kit.modal(`<div class="okb"><h3 style="font-size:22px">Заказ принят</h3><span class="no">${no}</span><p>Назовите этот номер на кассе. Соберём ${when.toLowerCase()}${paid?', заказ уже оплачен':', оплата при получении'}.</p>${kit.user()?'<a class="btn" href="#kabinet" data-kit-close>Статус в личном кабинете</a>':'<button class="btn" type="button" data-kit-close>Хорошо</button>'}</div>`);
+    Object.keys(cart).forEach(k=>cart[k]=0);drawCart()};
+   if(card){md.close();kit.pay({amount:num,order:'Заказ навынос, '+items.length+' '+(items.length===1?'позиция':items.length<5?'позиции':'позиций'),methods:['card']}).then(r=>{if(r.paid)fin(true)})}else fin(false)})});
+window.pyshkaAgain=o=>{(o.items||[]).forEach(i=>{if(all[i.t])cart[i.t]=(cart[i.t]||0)+i.q});drawCart();if(window.kit&&kit.go)kit.go('menu');kit.toast&&kit.toast('Добавили в заказ','Проверьте корзину и выберите время')};
+window.pyshkaCard=el=>{const st=+kit.db('stamps')||0,b=kit.db('bonus')||{};el.innerHTML=`<div class="kit-bcard" style="background:#2b170d;color:#fffaf0"><small>Карта гостя</small><b>${(b.bal||0).toFixed(2).replace('.',',')} р. бонусами</b><span>№ ${b.card||'—'}</span></div>
+ <div class="kit-card" style="margin-top:14px"><header><b>Кофейная карта</b><span class="kit-badge info">${st} из 6</span></header><p style="font-size:15px">Шестой кофе в подарок. Штамп ставится автоматически за каждый кофе в заказе.</p><div class="stamps" style="margin-top:10px;display:flex;gap:8px">${Array.from({length:6},(_,i)=>`<i style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid #2b170d;background:${i<st?'#ffcf4a':i===5?'#fff1f0':'#fff'};font-style:normal;font-weight:700">${i===5?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#e5452e" stroke-width="2" stroke-linecap="round"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6-1 6-1.5S14 5 12 9"/></svg>':i<st?'✓':''}</i>`).join('')}</div></div>
+ <div class="kit-card"><header><b>Как работают бонусы</b></header><ul class="kit-items"><li><span>5% с каждого заказа на сайте</span></li><li><span>Скидка 10% на торт в неделю дня рождения</span></li><li><span>Бонусами можно оплатить до 30% заказа</span></li></ul></div>`};
 /* торт на заказ */
 const fills=[['Шоколад и вишня',42,'#5a2d1c'],['Медовик',36,'#d8a14a'],['Морковный',38,'#e08a3c'],['Красный бархат',44,'#b3283a'],['Фисташка и малина',48,'#93b36a']];
 const decs=[['Свежие ягоды',14],['Надпись',5],['Шоколадный декор',9],['Фигурки',18]];
@@ -324,7 +366,12 @@ const drawCake=()=>{const kg=+document.getElementById('kg').value,fi=+cbf.queryS
   const txt=ctx.value.trim();if(ds.includes(1))svg+=`<text x="200" y="${262-31}" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="${txt.length>14?11:14}" font-weight="700" fill="#2b170d">${(txt||'С праздником!').replace(/[<>&]/g,'')}</text>`;
   document.getElementById('cv').innerHTML=svg};
 cbf.addEventListener('input',drawCake);cbf.addEventListener('change',drawCake);drawCake();
-cbf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(cbf))return;kit.toast('Заявка на торт принята',`${document.getElementById('kgo').textContent}, ${fills[+cbf.querySelector('[name=cf]:checked').value][0].toLowerCase()}, к ${cdt.value}. Кондитер перезвонит. Это демо.`,6000)});
+cbf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(cbf))return;const kg=document.getElementById('kgo').textContent,fi=fills[+cbf.querySelector('[name=cf]:checked').value][0],tot=parseInt(document.getElementById('ctot').textContent),pre=Math.ceil(tot/2),txt=ctx.value.trim();
+ const t=`Торт «${fi}», ${kg}${txt?', надпись':''}`;
+ const md=kit.modal(`<div class="co"><h3>Заказ торта</h3><p style="margin:0;color:var(--mut)">${t}. Самовывоз ${cdt.value}, ул. Сурганова, 43.</p><div class="sumr"><span>Стоимость</span><span>${tot} р.</span></div><p class="lg" style="margin-top:-6px">Чтобы закрепить дату, нужна предоплата 50%. Остаток оплачивается при получении. Кондитер позвонит в течение часа и уточнит детали.</p><button class="btn" type="button" data-pre>Внести предоплату ${pre} р.</button><button class="btn alt" type="button" data-call style="background:#fff">Без предоплаты, жду звонка</button></div>`);
+ const fin=paid=>{const o=kit.order({no:String(1000+Math.floor(Math.random()*8999)),sum:tot,items:[{t,q:1,p:tot}],ship:'Самовывоз '+cdt.value,pay:paid?'Предоплата 50% картой':'После звонка кондитера',st:paid?'paid':'new',step:paid?1:0,flow:['Заявка','Подтверждён','Готовим','Готов к выдаче']});
+  kit.modal(`<div class="okb"><h3 style="font-size:22px">Торт заказан</h3><span class="no">${o.no}</span><p>${paid?'Предоплата получена, дата закреплена. ':''}Кондитер перезвонит на ${cbf.querySelector('#cph').value} и уточнит декор.</p><button class="btn" type="button" data-kit-close>Хорошо</button></div>`);cbf.reset();drawCake()};
+ md.addEventListener('click',ev=>{if(ev.target.closest('[data-call]')){md.close();fin(false)}if(ev.target.closest('[data-pre]')){md.close();kit.pay({amount:pre,order:'Предоплата: '+t,methods:['card','erip']}).then(r=>{if(r.paid)fin(true)})}})});
 drawTabs();drawItems();drawCart();
 const hrs=[['Понедельник','7:00–21:00'],['Вторник','7:00–21:00'],['Среда','7:00–21:00'],['Четверг','7:00–21:00'],['Пятница','7:00–22:00'],['Суббота','8:00–22:00'],['Воскресенье','8:00–20:00']];
 const today=(new Date().getDay()+6)%7;

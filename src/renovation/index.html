@@ -148,6 +148,62 @@ body .kit-modal>div{border-radius:10px}
 footer{background:var(--pine-d);color:#a9b3a2;padding:28px max(5vw,16px);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--mus);text-decoration:none}
+.odp{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.odp h1{font-size:clamp(26px,3.2vw,36px);line-height:1.15}
+.odp .r{padding:clamp(20px,2.6vw,32px)}
+.ob2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.box{background:#fff;border-radius:12px;padding:clamp(20px,2.6vw,30px);box-shadow:0 0 0 1px var(--line)}
+.box h2{font-size:22px;margin-bottom:14px}
+.est{width:100%;border-collapse:collapse;font-size:15px}
+.est th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:0 8px 8px 0;border-bottom:1px solid var(--line)}
+.est td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.est td:last-child,.est th:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.est tfoot td{font-weight:700;border-bottom:0;padding-top:12px;font-size:17px}
+.est small{display:block;color:var(--mut);font-size:13px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding-bottom:14px;position:relative;font-size:15px}
+.tl li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--mus);margin:6px 0 0 5px}
+.tl li::after{content:"";position:absolute;left:10px;top:20px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl small{display:block;color:var(--mut);font-size:13px}
+.rel h2{font-size:clamp(24px,2.6vw,30px);margin:clamp(36px,5vw,56px) 0 18px}
+/* калькулятор */
+.calc{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.calc .box h3{font-size:22px;margin-bottom:16px}
+.cg{display:grid;gap:8px;margin-bottom:18px}
+.cg>span{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.rng{display:flex;align-items:center;gap:14px}
+.rng input{flex:1;accent-color:var(--pine)}
+.rng output{font:700 20px "Roboto Slab",serif;min-width:80px;text-align:right}
+.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ck label{display:flex;gap:10px;align-items:center;background:var(--plas);border-radius:6px;padding:10px 12px;font-size:15px;cursor:pointer}
+.ck input{accent-color:var(--pine);width:18px;height:18px;flex:none}
+.res{background:var(--pine);color:#fff;border-radius:12px;padding:clamp(20px,2.6vw,30px);display:grid;gap:10px;position:sticky;top:90px}
+.res .ln{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#cfd6c9}
+.res .ln b{color:#fff}
+.res .tot{border-top:1px solid rgba(255,255,255,.2);padding-top:12px;margin-top:4px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.res .tot b{font:700 clamp(28px,3vw,36px) "Roboto Slab",serif;color:var(--mus)}
+.res p{font-size:14px;color:#a9b3a2}
+/* о компании */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.facts div{background:#fff;border-radius:10px;padding:22px;box-shadow:0 0 0 1px var(--line)}
+.facts b{display:block;font:700 34px/1 "Roboto Slab",serif;color:var(--pine);margin-bottom:8px}
+.facts span{font-size:15px;color:var(--mut)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px);counter-reset:h}
+.how div{background:#fff;border-radius:10px;padding:22px;box-shadow:0 0 0 1px var(--line);counter-increment:h}
+.how div::before{content:counter(h);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mus);color:var(--pine-d);font:700 16px "Roboto Slab",serif;margin-bottom:12px}
+.how h3{font-size:19px;margin-bottom:6px}
+.how p{font-size:15px;color:var(--mut)}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px)}
+.rv{background:var(--pine);color:#e4e8df;border-radius:10px;padding:24px;display:grid;gap:10px;align-content:start}
+.rv .st{color:var(--mus);letter-spacing:2px}
+.rv p{font-size:16px}
+.rv small{color:#a9b3a2;font-size:14px}
+.docs-l{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.docs-l span{background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:6px;padding:8px 12px;font-size:14px;font-weight:600}
+@media(max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.how,.revs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.ob2,.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}.odp .od{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ck{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.objs{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-template-columns:1fr 1fr}.fb .sel{width:100%}}
 @media(max-width:900px){.links{display:none}.hrow,.zam{grid-template-columns:minmax(0,1fr)}.cmp.hcmp{aspect-ratio:4/3.4}.hcmp .cap{font-size:12px;padding:6px 9px;left:8px;bottom:8px}.prices{grid-template-columns:minmax(0,1fr)}.level{grid-template-columns:repeat(2,minmax(0,1fr))}.level div:nth-child(3){border-left:0}.level div:nth-child(n+3){border-top:1px solid rgba(31,41,32,.18)}.level::before,.level::after{display:none}.od{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ncta{display:none}.cta{flex-direction:column}.objs{grid-template-columns:minmax(0,1fr)}.fb{grid-template-columns:minmax(0,1fr)}.level div{padding:14px}.level b{font-size:24px}.zam .row{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:90px 1fr auto}}
@@ -160,7 +216,7 @@ footer a{color:var(--mus);text-decoration:none}
 <div class="demo">Демо-сайт из портфолио. «Ровные стены» придуманы, а сосед с перфоратором по субботам в 9 утра существует в каждом доме. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2d3a2e"/><path d="M7 25V9M14 25V7M21 25V11M7 25h18" stroke="#e0b04f" stroke-width="3" stroke-linecap="round"/></svg>Ровные стены</a>
-  <div class="links"><a href="#obekty">Объекты</a><a href="#ceny">Цены</a><a href="#zamer">Замер</a></div>
+  <div class="links"><a href="#obekty">Объекты</a><a href="#ceny">Цены и расчёт</a><a href="#kompaniya">О компании</a><a href="#zamer">Замер</a></div>
   <a class="btn pine ncta" href="#zamer">Вызвать прораба</a>
 </div></nav>
 <main>
@@ -170,7 +226,7 @@ footer a{color:var(--mus);text-decoration:none}
   <div class="hrow">
     <div><h1>Ремонт квартир под&nbsp;ключ в&nbsp;Минске</h1>
       <p class="lead">Смета фиксируется в договоре и не растёт по ходу работ. Каждую пятницу присылаем фотоотчёт с объекта.</p></div>
-    <div class="hrt"><small>Потяните ползунок. Сменить комнату:</small><div class="rooms" id="hrm"></div><div class="cta"><a class="btn" href="#obekty">Все 140 объектов</a><a class="btn ghost" href="#zamer">Бесплатный замер</a></div></div>
+    <div class="hrt"><small>Потяните ползунок. Сменить комнату:</small><div class="rooms" id="hrm"></div><div class="cta"><a class="btn" href="#obekty">Смотреть объекты</a><a class="btn ghost" href="#zamer">Бесплатный замер</a></div></div>
   </div>
 </div>
 <div class="wrap lw"><div class="level"><div><b>140</b><span>сданных объектов</span></div><div><b>0 р.</b><span>доплат сверх сметы</span></div><div><b>3 года</b><span>гарантии на работы</span></div><div><b>11</b><span>своих бригад, без субподряда</span></div></div></div>
@@ -189,6 +245,8 @@ footer a{color:var(--mus);text-decoration:none}
   <div class="more"><button class="btn pine" type="button" id="more">Показать ещё</button></div>
 </div></section>
 
+<section class="band" id="obekt"><div class="wrap" id="obektW"></div></section>
+
 <section class="band" id="ceny" style="background:#e8e3d7"><div class="wrap">
   <div class="sh"><h2>Цены за м²</h2><p>Цена работ без материалов. Материалы закупаем по чекам, без наценки, или вы покупаете сами.</p></div>
   <div class="prices">
@@ -196,6 +254,34 @@ footer a{color:var(--mus);text-decoration:none}
     <div class="pr hit"><h3>Капитальный</h3><p class="p">от 110 р. <small>/ м²</small></p><ul><li>электрика и сантехника с нуля</li><li>выравнивание стен и стяжка</li><li>плитка, двери, потолки</li></ul><p class="t">от 2 месяцев</p></div>
     <div class="pr"><h3>Под ключ с дизайном</h3><p class="p">от 160 р. <small>/ м²</small></p><ul><li>дизайн-проект и визуализации</li><li>комплектация мебелью</li><li>авторский надзор</li></ul><p class="t">от 3 месяцев</p></div>
   </div>
+  <div class="calc" id="calc">
+    <div class="box"><h3>Рассчитать стоимость ремонта</h3>
+      <div class="cg"><span>Тип ремонта</span><div class="chips" id="cT"></div></div>
+      <div class="cg"><span>Площадь квартиры</span><div class="rng"><input type="range" id="cA" min="20" max="200" step="1" value="56" aria-label="Площадь, м²"><output id="cAo">56 м²</output></div></div>
+      <div class="cg"><span>Жильё</span><div class="chips" id="cH"></div></div>
+      <div class="cg"><span>Дополнительно</span><div class="ck" id="cX"></div></div>
+    </div>
+    <div class="res" id="cR" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" id="kompaniya"><div class="wrap">
+  <div class="sh"><h2>О компании</h2><p>Работаем в Минске и районе с 2014 года. Свои бригады в штате, прораб на каждом объекте, фиксированная смета в договоре.</p></div>
+  <div class="facts"><div><b>12 лет</b><span>на рынке, ООО с 2014 года</span></div><div><b>11</b><span>бригад в штате, без субподряда</span></div><div><b>3 года</b><span>гарантии на работы по договору</span></div><div><b>4,9</b><span>средняя оценка на Яндекс Картах, 212 отзывов</span></div></div>
+  <div class="how">
+    <div><h3>Замер и консультация</h3><p>Прораб приезжает бесплатно, обмеряет квартиру и записывает пожелания.</p></div>
+    <div><h3>Смета и график</h3><p>За 3 дня присылаем смету по позициям и график работ по неделям.</p></div>
+    <div><h3>Договор</h3><p>Цена и сроки фиксируются. Если затянем по своей вине, неустойка 0,1% в день.</p></div>
+    <div><h3>Работы по этапам</h3><p>Оплата по факту каждого этапа. В личном кабинете видно, что сделано и что дальше.</p></div>
+    <div><h3>Фотоотчёт каждую пятницу</h3><p>Можно не ездить на объект: фото и комментарии прораба появляются в кабинете.</p></div>
+    <div><h3>Сдача и гарантия</h3><p>Приёмка по акту, уборка после ремонта, гарантийный талон на 3 года.</p></div>
+  </div>
+  <div class="revs">
+    <div class="rv"><span class="st" aria-label="5 из 5">★★★★★</span><p>Делали двушку в Каменной Горке. Смета не выросла ни на рубль, фотоотчёты приходили каждую пятницу, сдали раньше срока.</p><small>Наталья К., ремонт 54 м², 2025</small></div>
+    <div class="rv"><span class="st" aria-label="5 из 5">★★★★★</span><p>Прораб Виктор на связи с утра до вечера. Пару раз предложил решения дешевле, чем мы планировали.</p><small>Игорь Л., дом в Ждановичах, 2024</small></div>
+    <div class="rv"><span class="st" aria-label="5 из 5">★★★★★</span><p>Ремонт офиса ночами, чтобы команда работала днём. Утром всё было убрано, ни одной жалобы от соседей по бизнес-центру.</p><small>Ольга М., офис 120 м², 2024</small></div>
+  </div>
+  <div class="docs-l"><span>Аттестат соответствия в строительстве</span><span>Страхование гражданской ответственности</span><span>Член Ассоциации строителей Минщины</span></div>
 </div></section>
 
 <section class="band" id="zamer"><div class="wrap zam">
@@ -210,7 +296,22 @@ footer a{color:var(--mus);text-decoration:none}
   </form>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 «Ровные стены». Минск и Минский район. Перфоратор только с 9 до 19.</span><a href="tel:+375296001122">+375 29 600-11-22</a></div></footer>
+<footer><div class="wrap"><span>© 2026 ООО «Ровные стены». Минск и Минский район.</span><a href="tel:+375296001122">+375 29 600-11-22</a></div></footer>
+<script>
+window.SITE={type:'company',name:'«Ровные стены»',
+  pages:{obekty:'Объекты',obekt:{t:'Объект',hidden:true,parent:'obekty',label:q=>window.renoName?renoName(q.id):''},ceny:'Цены и расчёт',kompaniya:'О компании',zamer:'Вызвать прораба'},
+  home:['obekty','ceny','zamer'],
+  cab:['hod',{id:'foto',t:'Фотоотчёты',draw(el){window.renoFoto?renoFoto(el):el.innerHTML=''}},{id:'smeta',t:'Смета',draw(el){window.renoSmeta?renoSmeta(el):el.innerHTML=''}},'docs','plat','profil'],
+  auth:{idLabel:'Номер договора',demoId:'РС-2026-118',idShort:'договор',idHint:'Указан на первой странице договора',upSub:'Для клиентов с договором: этапы, фотоотчёты, смета',perks:['Этапы работ и график по неделям','Фотоотчёт с объекта каждую пятницу','Смета, акты и оплаты по этапам']},
+  demoUser:{name:'Наталья Ковалёва'},
+  foot:{about:'Ремонт квартир, домов и офисов в Минске и районе. Свои бригады, фиксированная смета, гарантия 3 года.',addr:'Минск, ул. Тимирязева, 67, офис 1102',hours:'Пн–Сб 9:00–19:00',mail:'office@rovnye-steny.by',tel:'+375296001122',tel2:'+375173601122',pay:1},
+  sample(){const d=n=>Date.now()+n*864e5;return{
+    hod:{t:'Капитальный ремонт, ул. Червякова, 54 м²',steps:['Демонтаж','Электрика и сантехника','Стены и стяжка','Чистовая отделка','Сдача'],at:2,kv:[['Прораб','Виктор Шульга'],['Сдача по договору','через 34 дня'],['Готово','46% работ']],contact:['Прораб Виктор','Пишите в Viber или звоните с 8 до 20','+375296001123'],
+      log:[{t:'Фотоотчёт за неделю: штукатурка в спальне',d:d(-2),w:'Виктор'},{t:'Акт по этапу «Электрика и сантехника» подписан',d:d(-9)},{t:'Скрытые работы: фото разводки сохранены',d:d(-11),w:'Виктор'},{t:'Демонтаж завершён, мусор вывезен',d:d(-24)}]},
+    docs:[{t:'Договор № РС-2026-118',s:'подписан',d:d(-30)},{t:'Смета, 64 позиции',s:'PDF, 6 листов',d:d(-30)},{t:'Акт выполненных работ, этап 1',s:'подписан',d:d(-24)},{t:'Акт выполненных работ, этап 2',s:'подписан',d:d(-9)},{t:'Схема электрики и сантехники',s:'PDF',d:d(-11)}],
+    pays:[{t:'Аванс на материалы',sum:2200,paid:true,d:d(-30)},{t:'Этап 1: демонтаж',sum:640,paid:true,d:d(-24)},{t:'Этап 2: инженерия',sum:1980,paid:true,d:d(-9)},{t:'Этап 3: стены и стяжка',sum:2140,paid:false,till:d(8)}]}}
+};
+</script>
 
 <script>
 {
@@ -254,29 +355,39 @@ const O=[['Двушка у Каменной Горки','flat',2,'scandi',54,62,
  ['Трёшка для семьи с детьми','flat',3,'scandi',84,79,11300,'Масюковщина','2024',['living','kitchen','bed','bath'],'Моющиеся краски и пробковый пол в детской.'],
  ['Кухня-гостиная в Лошице','flat',2,'loft',58,52,8600,'Лошица','2025',['living','kitchen','bed'],'Снесли перегородку с согласованием в БТИ.']];
 const TY={all:'Все',flat:'Квартиры',house:'Дома',office:'Офисы'};
+window.renoName=id=>{const o=O[+id-1];return o?o[0]:''};
 let fT='all',fR='all',shown=6;
 $('#fType').innerHTML=Object.entries(TY).map(([k,v],i)=>`<button type="button" aria-pressed="${!i}" data-v="${k}">${v}</button>`).join('');
 $('#fRooms').innerHTML=[['all','Любое'],['1','1'],['2','2'],['3','3'],['4','4+']].map(([k,v],i)=>`<button type="button" aria-pressed="${!i}" data-v="${k}">${v}</button>`).join('');
 const match=o=>{const st=$('#fStyle').value,ar=$('#fArea').value;return (fT==='all'||o[1]===fT)&&(fR==='all'||(fR==='4'?o[2]>=4:o[2]===+fR))&&(st==='all'||o[3]===st)&&(ar==='all'||(ar==='s'?o[4]<50:ar==='m'?o[4]>=50&&o[4]<=90:o[4]>90))};
 const draw=()=>{const l=O.map((o,i)=>[o,i]).filter(([o])=>match(o));const any=fT!=='all'||fR!=='all'||$('#fStyle').value!=='all'||$('#fArea').value!=='all';
  $('#found').innerHTML=`<span>Найдено <b>${l.length} ${pl(l.length,['объект','объекта','объектов'])}</b>${l.length?`, в среднем ${num(l.reduce((s,[o])=>s+o[6]/o[4],0)/l.length)} р. за м²`:''}</span>${any?'<button type="button" id="reset">Сбросить фильтры</button>':''}`;
- $('#objs').innerHTML=l.length?l.slice(0,shown).map(([o,i])=>`<button class="ob" type="button" data-i="${i}"><div class="pic">${svgR(o[9][0],o[3],true)}${svgR(o[9][0],o[3],false,'b4')}<em>${ST[o[3]].n}</em><i>наведите: до</i></div><div class="bd"><h3>${o[0]}</h3><div class="tags"><span>${{flat:'Квартира',house:'Дом',office:'Офис'}[o[1]]}</span><span>${o[2]} ${pl(o[2],['комната','комнаты','комнат'])}</span><span>${o[8]}</span></div><div class="kv"><div><b>${o[4]} м²</b><small>площадь</small></div><div><b>${o[5]} дн.</b><small>срок</small></div><div><b>${num(o[6])} р.</b><small>работы</small></div></div></div></button>`).join(''):'<p class="none">Таких объектов пока нет. Попробуйте убрать один из фильтров.</p>';
+ $('#objs').innerHTML=l.length?l.slice(0,shown).map(([o,i])=>card(i)).join(''):'<p class="none">Таких объектов пока нет. Попробуйте убрать один из фильтров.</p>';
  $('#more').hidden=l.length<=shown;$('#more').textContent=`Показать ещё ${Math.min(6,l.length-shown)}`};
 const chip=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));shown=6;draw()});
 chip('#fType',v=>fT=v);chip('#fRooms',v=>fR=v);
 $('#fStyle').addEventListener('change',()=>{shown=6;draw()});$('#fArea').addEventListener('change',()=>{shown=6;draw()});
 $('#more').addEventListener('click',()=>{shown+=6;draw()});
 $('#found').addEventListener('click',e=>{if(e.target.id!=='reset')return;fT=fR='all';$$('#fType button,#fRooms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='all'));['#fStyle','#fArea'].forEach(s=>{$(s).value='all';$(s).dispatchEvent(new Event('change'))});draw()});
-/* карточка объекта */
-$('#objs').addEventListener('click',e=>{const b=e.target.closest('.ob');if(!b||!window.kit)return;const o=O[+b.dataset.i];let rk=o[9][0];
- const st=[['Черновые работы',.38],['Инженерия',.22],['Чистовая отделка',.3],['Уборка и сдача',.1]];
- const m=kit.modal(`<div class="od"><div class="l"><div class="rooms" id="rms">${o[9].map((k,i)=>`<button type="button" aria-pressed="${!i}" data-r="${k}">${RM[k]}</button>`).join('')}</div><div class="cmp" id="cmp"><div id="cb"></div><span class="hd"></span><span class="lb a">До</span><span class="lb b">После</span><input type="range" min="0" max="100" value="50" aria-label="Сравнение до и после"></div></div>
-  <div class="r"><h3>${o[0]}</h3><p class="addr">${o[7]}, ${o[8]}</p><div class="spec"><div><span>Площадь</span><span>${o[4]} м², ${o[2]} ${pl(o[2],['комната','комнаты','комнат'])}</span></div><div><span>Стиль</span><span>${ST[o[3]].n}</span></div><div><span>Срок по договору</span><span>${o[5]} ${pl(o[5],['день','дня','дней'])}</span></div><div><span>Стоимость работ</span><span>${num(o[6])} р.</span></div><div><span>За м²</span><span>${num(o[6]/o[4])} р.</span></div></div>
-  <div class="bars">${st.map(([n,k])=>`<div><span>${n}</span><i><b style="width:${k*100/.38}%"></b></i><span>${Math.round(o[5]*k)} дн.</span></div>`).join('')}</div><p class="q">«${o[10]}»</p><a class="btn pine" href="#zamer" id="odGo">Хочу так же</a></div></div>`,'wide');
- const cmp=m.querySelector('#cmp'),drawC=()=>{m.querySelector('#cb').innerHTML=svgR(rk,o[3],false)+svgR(rk,o[3],true,'af')};drawC();
+/* страница объекта */
+const STG=[['Черновые работы',.38],['Инженерия',.22],['Чистовая отделка',.3],['Уборка и сдача',.1]];
+const card=i=>{const o=O[i];return `<button class="ob" type="button" data-i="${i}"><div class="pic">${svgR(o[9][0],o[3],true)}${svgR(o[9][0],o[3],false,'b4')}<em>${ST[o[3]].n}</em><i>наведите: до</i></div><div class="bd"><h3>${o[0]}</h3><div class="tags"><span>${{flat:'Квартира',house:'Дом',office:'Офис'}[o[1]]}</span><span>${o[2]} ${pl(o[2],['комната','комнаты','комнат'])}</span><span>${o[8]}</span></div><div class="kv"><div><b>${o[4]} м²</b><small>площадь</small></div><div><b>${o[5]} дн.</b><small>срок</small></div><div><b>${num(o[6])} р.</b><small>работы</small></div></div></div></button>`};
+const EST=[['Демонтаж и вывоз мусора','м²',.07],['Электрика: кабель, точки, щит','точка',.14],['Сантехника: разводка, трапы','точка',.09],['Штукатурка стен по маякам','м²',.2],['Стяжка пола','м²',.11],['Плитка: ванная и фартук','м²',.13],['Покраска и обои','м²',.12],['Напольные покрытия','м²',.06],['Двери, плинтус, финиш','шт.',.05],['Уборка после ремонта','м²',.03]];
+const renderO=id=>{const W=$('#obektW'),o=O[+id-1];if(!W)return;if(!o){W.innerHTML='<p class="none">Объект не найден. <a href="#obekty">Все объекты</a></p>';return}
+ let rk=o[9][0];
+ W.innerHTML=`<div class="odp"><div class="od"><div class="l"><div class="rooms" id="rms">${o[9].map((k,i)=>`<button type="button" aria-pressed="${!i}" data-r="${k}">${RM[k]}</button>`).join('')}</div><div class="cmp" id="cmp"><div id="cb"></div><span class="hd"></span><span class="lb a">До</span><span class="lb b">После</span><input type="range" min="0" max="100" value="50" aria-label="Сравнение до и после"></div></div>
+  <div class="r"><h1>${o[0]}</h1><p class="addr">${o[7]}, ${o[8]}</p><div class="spec"><div><span>Площадь</span><span>${o[4]} м², ${o[2]} ${pl(o[2],['комната','комнаты','комнат'])}</span></div><div><span>Стиль</span><span>${ST[o[3]].n}</span></div><div><span>Срок по договору</span><span>${o[5]} ${pl(o[5],['день','дня','дней'])}</span></div><div><span>Стоимость работ</span><span>${num(o[6])} р.</span></div><div><span>За м²</span><span>${num(o[6]/o[4])} р.</span></div></div>
+  <div class="bars">${STG.map(([n,k])=>`<div><span>${n}</span><i><b style="width:${k*100/.38}%"></b></i><span>${Math.round(o[5]*k)} дн.</span></div>`).join('')}</div><p class="q">«${o[10]}»</p><a class="btn pine" href="#zamer" id="odGo">Хочу так же</a></div></div></div>
+  <div class="ob2"><div class="box"><h2>Смета по работам</h2><table class="est"><thead><tr><th>Работа</th><th>Сумма</th></tr></thead><tbody>${EST.map(([n,u,k])=>`<tr><td>${n}<small>ед.: ${u}</small></td><td>${num(o[6]*k)} р.</td></tr>`).join('')}</tbody><tfoot><tr><td>Итого работы</td><td>${num(o[6])} р.</td></tr></tfoot></table></div>
+  <div class="box"><h2>Как шёл ремонт</h2><ul class="tl">${STG.map(([n,k],i)=>`<li><span><b>${n}</b><small>${i?'с '+(Math.round(o[5]*STG.slice(0,i).reduce((a,x)=>a+x[1],0))+1)+'-го дня':'старт'}, ${Math.round(o[5]*k)} ${pl(Math.round(o[5]*k),['день','дня','дней'])}</small></span></li>`).join('')}<li><span><b>Приёмка по акту</b><small>гарантийный талон на 3 года</small></span></li></ul></div></div>
+  <div class="rel"><h2>Похожие объекты</h2><div class="objs">${O.map((x,i)=>[x,i]).filter(([x,i])=>i!==+id-1).sort((a,b)=>(b[0][1]===o[1])-(a[0][1]===o[1])||(b[0][3]===o[3])-(a[0][3]===o[3])).slice(0,3).map(([,i])=>card(i)).join('')}</div></div>`;
+ const cmp=W.querySelector('#cmp'),drawC=()=>{W.querySelector('#cb').innerHTML=svgR(rk,o[3],false)+svgR(rk,o[3],true,'af')};drawC();
  cmp.querySelector('input').addEventListener('input',e=>cmp.style.setProperty('--x',e.target.value+'%'));
- m.querySelector('#rms').addEventListener('click',e=>{const x=e.target.closest('[data-r]');if(!x)return;rk=x.dataset.r;m.querySelectorAll('#rms button').forEach(y=>y.setAttribute('aria-pressed',y===x));drawC()});
- m.querySelector('#odGo').addEventListener('click',()=>{m.close();const t=$('#zT');t.value=o[6]/o[4]>160?'Под ключ с дизайном':'Капитальный ремонт';t.dispatchEvent(new Event('change'));$('#zf input[inputmode]').value=o[4]})});
+ W.querySelector('#rms').addEventListener('click',e=>{const x=e.target.closest('[data-r]');if(!x)return;rk=x.dataset.r;W.querySelectorAll('#rms button').forEach(y=>y.setAttribute('aria-pressed',y===x));drawC()});
+ W.querySelector('#odGo').addEventListener('click',()=>{const t=$('#zT');t.value=o[6]/o[4]>160?'Под ключ с дизайном':'Капитальный ремонт';t.dispatchEvent(new Event('change'));$('#zf input[inputmode]').value=o[4]})};
+const openO=i=>{if(window.kit&&kit.go)kit.go('obekt',{id:i+1});else renderO(i+1)};
+document.addEventListener('click',e=>{const b=e.target.closest('.ob');if(!b||!b.closest('#objs,#obektW'))return;openO(+b.dataset.i)});
+document.addEventListener('kit:page',e=>{if(e.detail.page==='obekt')renderO(e.detail.q.id)});
 draw();
 /* первый экран: до и после на реальном объекте */
 {const o=O[0],hc=$('#hcmp'),hi=hc.querySelector('input');let rk=o[9][0];
@@ -287,7 +398,28 @@ draw();
  drawH();setX(50);
  /* один раз показываю, что ползунок двигается */
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){let done=false;const io=new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=true;io.disconnect();const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1800);setX(Math.round(50-22*Math.sin(k*Math.PI)));if(k<1&&!hc.matches(':active'))requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),600)});io.observe(hc)}}
-$('#zf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(e.target))return;kit.toast('Заявка принята','Прораб перезвонит в течение часа и договорится о времени замера');e.target.reset()});
+$('#zf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(e.target))return;const f=e.target,no=2600+Math.floor(Math.random()*400);
+ kit.modal(`<div class="kit-done" style="padding:clamp(24px,4vw,40px);display:grid;gap:12px;text-align:center;justify-items:center"><h3 style="font-size:24px">Заявка № ${no} принята</h3><p style="color:var(--mut)">Прораб перезвонит в течение часа в рабочее время и согласует время замера. Замер бесплатный, смету пришлём за 3 дня.</p><button class="btn pine" type="button" data-kit-close>Хорошо</button></div>`);f.reset()});
+/* калькулятор сметы */
+{const CT=[['cos','Косметический',45,.35],['cap','Капитальный',110,.55],['key','Под ключ с дизайном',160,.6]],CH=[['old','Вторичка',1],['new','Новостройка',.9]],CX=[['tp','Тёплые полы',14,'м²'],['dem','Демонтаж старой отделки',8,'м²'],['dz','Дизайн-проект',18,'м²'],['buy','Закупка и доставка материалов',0,'']];
+ let t='cap',h='old';const xs=new Set(['dem']);
+ $('#cT').innerHTML=CT.map(x=>`<button type="button" data-v="${x[0]}" aria-pressed="${x[0]===t}">${x[1]}</button>`).join('');
+ $('#cH').innerHTML=CH.map(x=>`<button type="button" data-v="${x[0]}" aria-pressed="${x[0]===h}">${x[1]}</button>`).join('');
+ $('#cX').innerHTML=CX.map(x=>`<label><input type="checkbox" value="${x[0]}"${xs.has(x[0])?' checked':''}><span>${x[1]}${x[2]?` <small style="color:var(--mut)">+${x[2]} р./м²</small>`:' <small style="color:var(--mut)">бесплатно</small>'}</span></label>`).join('');
+ const calc=()=>{const a=+$('#cA').value,ty=CT.find(x=>x[0]===t),hk=CH.find(x=>x[0]===h)[2];let work=a*ty[2]*hk;const ex=CX.filter(x=>xs.has(x[0])&&x[2]&&!(x[0]==='dz'&&t==='key')).map(x=>[x[1],a*x[2]*(x[0]==='dem'&&h==='new'?0:1)]).filter(x=>x[1]);
+  const exs=ex.reduce((s,x)=>s+x[1],0),mat=a*ty[2]*ty[3],days=Math.round(a*(t==='cos'?.55:t==='cap'?1.05:1.4)+10);$('#cAo').textContent=a+' м²';
+  $('#cR').innerHTML=`<div class="ln"><span>Работы: ${ty[1].toLowerCase()}, ${a} м²</span><b>${num(work)} р.</b></div>${ex.map(x=>`<div class="ln"><span>${x[0]}</span><b>${num(x[1])} р.</b></div>`).join('')}<div class="tot"><span>Работы итого</span><b>${num(work+exs)} р.</b></div><div class="ln"><span>Материалы, ориентировочно</span><b>~${num(mat)} р.</b></div><div class="ln"><span>Срок</span><b>${days}–${Math.round(days*1.2)} дней</b></div><p>Расчёт предварительный. Точную смету по позициям прораб составит после замера и закрепит в договоре.</p><a class="btn" href="#zamer" id="cGo">Записаться на замер</a>`};
+ const chips=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+ chips('#cT',v=>t=v);chips('#cH',v=>h=v);$('#cA').addEventListener('input',calc);
+ $('#cX').addEventListener('change',e=>{e.target.checked?xs.add(e.target.value):xs.delete(e.target.value);calc()});
+ $('#cR').addEventListener('click',e=>{if(!e.target.closest('#cGo'))return;const z=$('#zT');z.value=CT.find(x=>x[0]===t)[1]+' ремонт';if(t==='key')z.value='Под ключ с дизайном';z.dispatchEvent(new Event('change'));$('#zf input[inputmode]').value=$('#cA').value});
+ calc()}
+/* кабинет: фотоотчёты и смета по договору */
+window.renoFoto=el=>{const W=[['Неделя 4','Штукатурка в спальне и коридоре, маяки сняты, стены прогрунтованы.','bed','scandi',2],['Неделя 3','Электрика: кабель уложен, подрозетники установлены. Скрытые работы приняты.','living','scandi',1],['Неделя 2','Сантехника: разводка в ванной, трапы, опрессовка 6 атм. без протечек.','bath','scandi',1],['Неделя 1','Демонтаж завершён, мусор вывезен, стены очищены до основания.','kitchen','scandi',0]];
+ el.innerHTML=`<p class="kit-note">Прораб Виктор публикует отчёт каждую пятницу до 18:00. Ответить на отчёт можно в Viber.</p><div style="display:grid;gap:14px;margin-top:14px">${W.map((w,i)=>`<div class="kit-card" style="display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start"><div style="aspect-ratio:16/10;border-radius:8px;overflow:hidden;position:relative">${svgR(w[2],w[3],w[4]>1)}</div><div><b>${w[0]}</b>${i?'':' <span class="kit-badge">новый</span>'}<p style="margin-top:4px;font-size:15px">${w[1]}</p><small style="color:var(--mut)">${4+i*2} фото · прораб Виктор</small></div></div>`).join('')}</div>`;
+ el.querySelectorAll('svg').forEach(v=>{v.style.position='absolute';v.style.inset='0';v.style.width='100%';v.style.height='100%'})};
+window.renoSmeta=el=>{const tot=8260,done=[1,1,1,.6,.2,0,0,0,0,0];el.innerHTML=`<p class="kit-note">Смета зафиксирована в договоре № РС-2026-118. Отметка показывает, сколько выполнено по каждой позиции.</p><table class="est" style="margin-top:12px"><thead><tr><th>Работа</th><th>Выполнено</th><th>Сумма</th></tr></thead><tbody>${EST.map(([n,u,k],i)=>`<tr><td>${n}</td><td><span class="kit-badge${done[i]===1?' ok':''}">${Math.round(done[i]*100)}%</span></td><td>${num(tot*k)} р.</td></tr>`).join('')}</tbody><tfoot><tr><td>Итого по договору</td><td></td><td>${num(tot)} р.</td></tr></tfoot></table>`};
+
 }
 </script>
 </body>

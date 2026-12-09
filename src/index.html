@@ -164,6 +164,21 @@ p{margin:0}
 .plist em{order:-1;font:600 clamp(28px,2.6vw,37px)/1 var(--sans);font-style:normal;letter-spacing:-.045em;white-space:nowrap;margin-bottom:clamp(18px,2.4vw,40px);font-variant-numeric:tabular-nums}
 .plist em small{font:500 14px var(--sans);letter-spacing:0;color:var(--ink-3);margin-right:6px}
 .plist em .cur{margin:0 0 0 6px}
+.incl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,2vw,24px);margin-top:clamp(16px,2vw,24px)}
+.incl>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(24px,3vw,40px)}
+.incl h3{font-size:clamp(20px,1.8vw,24px);font-weight:600;letter-spacing:-.03em;margin-bottom:clamp(16px,2vw,24px)}
+.incl ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.inc li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.inc li .ico{width:18px;height:18px;margin-top:2px;color:var(--acc)}
+.inc li b{color:var(--ink);font-weight:600}
+.ext li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ext li:last-child{border-bottom:0;padding-bottom:0}
+.ext li b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.ext li em{font:600 16px var(--sans);font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ext li em small{font-weight:500;font-size:13px;color:var(--ink-3)}
+.ext li span{grid-column:1/-1;font-size:14px;color:var(--ink-3);line-height:1.5}
+.ext li span a{color:var(--acc);text-underline-offset:3px}
+@media(max-width:900px){.incl{grid-template-columns:minmax(0,1fr)}}
 .pnote{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;color:var(--ink-2);font-size:15px}
 /* сайты: вкладки по направлениям */
 .tabs{position:relative;display:flex;gap:4px;border-bottom:1px solid var(--line-2);overflow-x:auto;scrollbar-width:none;margin-bottom:clamp(36px,4.4vw,64px)}
@@ -411,6 +426,7 @@ footer .ico{width:16px;height:16px}
   <div class="sh rv"><h2>Стоимость</h2><p class="lead">Ориентировочные цены по основным типам сайтов. Точная сумма зависит от объёма работ и функций.</p></div>
   <div class="rv">
     <ul class="plist" id="plist"><li><b>Сайт-визитка</b><span>Одна страница с услугами, ценами, контактами и картой</span><em><small>от</small>300<small class="cur">BYN</small></em></li><li><b>Лендинг</b><span>Продающая страница под одну услугу или акцию</span><em><small>от</small>400<small class="cur">BYN</small></em></li><li><b>Сайт с онлайн-записью</b><span>Выбор услуги, мастера и удобного времени</span><em><small>от</small>600<small class="cur">BYN</small></em></li><li><b>Сайт компании</b><span>Несколько страниц: услуги, работы, отзывы и контакты</span><em><small>от</small>900<small class="cur">BYN</small></em></li><li><b>Интернет-магазин</b><span>Каталог, корзина и оформление заказа</span><em><small>от</small>1 200<small class="cur">BYN</small></em></li></ul>
+    <div class="incl"><div class="inc"><h3>Входит в любой сайт</h3><ul><li><svg class="ico"><use href="#i-check"/></svg><span><b>Адаптивная версия</b> для телефонов, планшетов и компьютеров</span></li><li><svg class="ico"><use href="#i-check"/></svg><span><b>Приём заявок</b> в Telegram, WhatsApp, Viber или на почту</span></li><li><svg class="ico"><use href="#i-check"/></svg><span><b>Тексты по брифу</b> структура и тексты под ваши услуги</span></li><li><svg class="ico"><use href="#i-check"/></svg><span><b>Базовое SEO</b> заголовки, описания, карта сайта, подключение к Яндекс Вебмастеру и Google</span></li><li><svg class="ico"><use href="#i-check"/></svg><span><b>Политика и согласие</b> на обработку персональных данных по законам РБ</span></li><li><svg class="ico"><use href="#i-check"/></svg><span><b>Карта, кнопки связи, реквизиты</b> всё, что нужно клиенту, чтобы связаться</span></li><li><svg class="ico"><use href="#i-check"/></svg><span><b>Публикация на домене</b> с защищённым соединением HTTPS</span></li><li><svg class="ico"><use href="#i-check"/></svg><span><b>Правки после запуска</b> в течение месяца бесплатно</span></li></ul></div><div class="ext"><h3>Дополнительно</h3><ul><li><b>Онлайн-оплата</b><em><small>от</small> 150 <small>BYN</small></em><span>bePaid, ЕРИП, рассрочка «Халва». <a href="clothes/">Пример в магазине одежды</a></span></li><li><b>Регистрация и личный кабинет</b><em><small>от</small> 250 <small>BYN</small></em><span>история заказов и записей, бонусы, документы. <a href="salon/">Пример в салоне</a></span></li><li><b>Интеграции</b><em><small>от</small> 150 <small>BYN</small></em><span>CRM, YCLIENTS, 1С, Google Таблицы, рассылки</span></li><li><b>Дополнительный язык</b><em><small>от</small> 150 <small>BYN</small></em><span>полная версия сайта на английском или белорусском</span></li><li><b>Дополнительная страница</b><em><small>от</small> 50 <small>BYN</small></em><span>услуга, акция, статья или вакансии</span></li><li><b>Поддержка</b><em><small>от</small> 50 <small>BYN</small> <small>/ мес</small></em><span>правки, обновления и резервные копии</span></li><li><b>Домен и хостинг</b><em><small>по тарифу регистратора</small></em><span>помогу выбрать и оформлю на ваше имя, сайт полностью ваш</span></li></ul></div></div>
     <p class="pnote"><span>Опишите задачу, и я рассчитаю точную стоимость и сроки. Это бесплатно и ни к чему не обязывает.</span><a class="btn acc" href="#kontakty">Обсудить проект<svg class="ico go"><use href="#i-arrow"/></svg></a></p>
   </div>
 </div></section>

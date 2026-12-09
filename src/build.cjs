@@ -14,12 +14,13 @@ async function main(){
   fs.mkdirSync(path.join(OUT,'img'),{recursive:true});
   /* 1. общие компоненты в каждый демо-сайт */
   const sh=n=>rd(path.join(SRC,'_shared',n));
-  const css=`<style id="cs-css">\n${sh('cselect.css')}</style>\n<style id="kit-css">\n${sh('kit.css')}</style>\n</head>`;
-  const js=`<script id="cs-js">\n${sh('cselect.js')}</script>\n<script id="kit-js">\n${sh('kit.js')}</script>\n</body>`;
+  const css=`<style id="cs-css">\n${sh('cselect.css')}</style>\n<style id="kit-css">\n${sh('kit.css')}</style>\n<style id="site-css">\n${sh('site.css')}</style>\n</head>`;
+  const js=`<script id="cs-js">\n${sh('cselect.js')}</script>\n<script id="kit-js">\n${sh('kit.js')}</script>\n<script id="site-js">\n${sh('site.js')}</script>\n</body>`;
   for(const d of DEMOS){const f=path.join(OUT,d,'index.html');let t=rd(f);
     if(t.split('</head>').length!==2||t.split('</body>').length!==2)throw new Error(d+': нужен ровно один </head> и </body>');
     fs.writeFileSync(f,t.replace('</head>',()=>css).replace('</body>',()=>js))}
   /* 2. скриншоты (JPEG кодирует сам Chromium через canvas: формат открывается везде) и «запекание» DOM */
+  const SUB=[];
   const {chromium}=require('playwright');const b=await chromium.launch();
   const pd=await (await b.newContext({viewport:{width:1360,height:900}})).newPage();
   const enc=await (await b.newContext()).newPage();
@@ -32,8 +33,14 @@ async function main(){
     const shot=await pd.screenshot({clip:{x:0,y:nt,width:1360,height:850}});
     await jpg(shot,1088,680,path.join(OUT,'img',d+'.jpg'));await jpg(shot,272,170,path.join(OUT,'img','t-'+d+'.jpg'));
     await pd.goto(u,{waitUntil:'networkidle'});await pd.waitForTimeout(1200);
-    fs.writeFileSync(path.join(OUT,d,'index.html'),'<!DOCTYPE html>\n'+await pd.evaluate(()=>document.documentElement.outerHTML));
-    console.log('demo',d)}
+    const html=()=>pd.evaluate(()=>'<!DOCTYPE html>\n'+document.documentElement.outerHTML);
+    fs.writeFileSync(path.join(OUT,d,'index.html'),await html());
+    /* внутренние страницы: та же разметка с открытой страницей и <base href="../"> */
+    const routes=await pd.evaluate(()=>window.kit&&kit.routes?kit.routes():[]);
+    for(const r of routes){await pd.evaluate(p=>kit.go(p,{},{keep:true}),r.p);await pd.waitForTimeout(120);
+      const dir=path.join(OUT,d,r.p);fs.mkdirSync(dir,{recursive:true});
+      fs.writeFileSync(path.join(dir,'index.html'),(await html()).replace('<head>',()=>'<head><base href="../">'));SUB.push({d,p:r.p,t:r.t,hidden:r.hidden})}
+    console.log('demo',d,routes.length?'+ '+routes.map(r=>r.p).join(', '):'')}
   /* превью главной для мессенджеров и соцсетей (1200×630) */
   {const pm=await (await b.newContext({viewport:{width:1200,height:630}})).newPage();
     await pm.goto('file://'+path.join(OUT,'index.html'),{waitUntil:'networkidle'});await pm.waitForTimeout(1500);
@@ -43,7 +50,8 @@ async function main(){
   for(const f of fs.readdirSync(path.join(OUT,'img')))fs.copyFileSync(path.join(OUT,'img',f),path.join(SRC,'img',f));
   /* 3. SEO: canonical и Open Graph на каждой странице, sitemap.xml, robots.txt */
   const BASE='https://qwaqwa67.github.io/portfolio/';
-  for(const [rel,img] of [['','og'],...DEMOS.map(d=>[d+'/',d])]){const f=path.join(OUT,rel,'index.html');let t=rd(f);
+  for(const [rel,img,sub] of [['','og'],...DEMOS.map(d=>[d+'/',d]),...SUB.map(x=>[x.d+'/'+x.p+'/',x.d,x])]){const f=path.join(OUT,rel,'index.html');let t=rd(f);
+    if(sub)t=t.replace(/<meta name="description" content="([^"]*)"/,(m,c)=>`<meta name="description" content="${sub.t}. ${c}"`);
     const ti=(t.match(/<title>([^<]*)<\/title>/)||[])[1],de=(t.match(/<meta name="description" content="([^"]*)"/)||[])[1];
     if(!ti||!de)throw new Error(rel+': нужны <title> и description');
     const m=[`<link rel="canonical" href="${BASE+rel}">`,'<meta property="og:type" content="website">','<meta property="og:locale" content="ru_RU">',
@@ -53,13 +61,14 @@ async function main(){
     fs.writeFileSync(f,t.replace('</title>',()=>'</title>'+m))}
   const day=new Date().toISOString().slice(0,10);
   fs.writeFileSync(path.join(OUT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-    ['',...DEMOS.map(d=>d+'/')].map(r=>`<url><loc>${BASE+r}</loc><lastmod>${day}</lastmod><priority>${r?'0.6':'1.0'}</priority></url>`).join('\n')+'\n</urlset>\n');
+    ['',...DEMOS.map(d=>d+'/'),...SUB.filter(x=>!x.hidden).map(x=>x.d+'/'+x.p+'/')].map(r=>`<url><loc>${BASE+r}</loc><lastmod>${day}</lastmod><priority>${!r?'1.0':r.split('/').length>2?'0.4':'0.6'}</priority></url>`).join('\n')+'\n</urlset>\n');
   fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nDisallow: /portfolio/src/\nSitemap: ${BASE}sitemap.xml\n`);
   /* 3. минификация HTML */
-  const {minify}=require('html-minifier-terser');
-  for(const f of [path.join(OUT,'index.html'),path.join(OUT,'404.html'),...DEMOS.map(d=>path.join(OUT,d,'index.html'))]){const a=rd(f);
+  const {minify}=require('html-minifier-terser');let tot=0;
+  for(const f of [path.join(OUT,'index.html'),path.join(OUT,'404.html'),...DEMOS.map(d=>path.join(OUT,d,'index.html')),...SUB.map(x=>path.join(OUT,x.d,x.p,'index.html'))]){const a=rd(f);
     const m=await minify(a,{collapseWhitespace:true,conservativeCollapse:true,removeComments:true,minifyCSS:true,minifyJS:{module:false},removeRedundantAttributes:true,useShortDoctype:true});
-    fs.writeFileSync(f,m);console.log(path.relative(OUT,f),a.length,'->',m.length)}
+    fs.writeFileSync(f,m);tot+=m.length;if(f.split(path.sep).length-OUT.split(path.sep).length<3)console.log(path.relative(OUT,f),a.length,'->',m.length)}
+  console.log('страниц:',2+DEMOS.length+SUB.length,'из них внутренних:',SUB.length,'всего KB:',Math.round(tot/1024))
   /* 4. в корень репозитория: заменяем собранные файлы, src/ и служебные не трогаем */
   if(process.argv.includes('--deploy')){
     const keep=new Set(['.git','.build','src','CLAUDE.md','README.md','.nojekyll','.gitignore']);

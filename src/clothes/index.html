@@ -180,6 +180,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.links{display:none}.perks{grid-template-columns:repeat(2,minmax(0,1fr))}.perks div:nth-child(3){border-left:0}.perks div:nth-child(n+3){border-top:1px solid var(--line)}.pd{grid-template-columns:minmax(0,1fr)}.rz,.dv{grid-template-columns:minmax(0,1fr)}.pd .ph{aspect-ratio:4/3}.pr .qs{display:none}}
 @media(max-width:600px){.pd{padding:16px;gap:16px}.topbar .srt{width:100%}.topbar .rt{width:100%}.topbar .rt>*{flex:1}.sg .fs{grid-template-columns:1fr 1fr}.pszs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+.pdp{padding:0;gap:clamp(20px,4vw,56px);align-items:start}
+.pdp .ph{aspect-ratio:4/5;position:sticky;top:90px}
+.pdp h1{font:500 clamp(26px,3vw,36px)/1.15 "Tenor Sans",serif;letter-spacing:.02em;margin:0}
+.pdp .art{margin:0;font-size:13px;color:var(--mut);letter-spacing:.06em}
+.pdp .pp{font-size:24px}
+.acc{border-top:1px solid var(--line);padding:12px 0}
+.acc summary{cursor:pointer;font-size:14px;text-transform:uppercase;letter-spacing:.1em;list-style:none;display:flex;justify-content:space-between}
+.acc summary::after{content:"+";font-size:18px;line-height:1}.acc[open] summary::after{content:"−"}
+.acc p{margin:10px 0 0;font-size:15px;color:var(--mut)}
+.rel{margin-top:clamp(40px,6vw,72px)}
+.rel h2{font:400 clamp(24px,3vw,32px) "Tenor Sans",serif;margin:0 0 20px}
+.relg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rc{border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;gap:6px}
+.rc .ph{display:grid;place-items:center;background:var(--linen);aspect-ratio:3/4}.rc .ph svg{width:70%}
+.rc b{font-weight:500}
+@media(max-width:800px){.pdp{grid-template-columns:minmax(0,1fr)}.pdp .ph{position:static;aspect-ratio:1}.relg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -233,10 +249,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div style="background:var(--bg);padding:28px;display:grid;gap:8px"><h3>Европочта и Белпочта</h3><p style="color:var(--mut)">1–3 дня по Беларуси, от 5 р. Оплата при получении.</p></div>
   <div style="background:var(--bg);padding:28px;display:grid;gap:8px"><h3>Шоурум</h3><p style="color:var(--mut)">Минск, ул. Швейная, 14. Каждый день 11:00–20:00, кофе за счёт заведения.</p></div>
 </div></section>
+<section class="band" id="tovar"><div class="wrap" id="tovarW"></div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 «Рукав». Сшито с запасом по швам.</span><a href="tel:+375250001414" style="text-decoration:none">+375 (25) 000-14-14</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Магазин одежды «Рукав», Минск</span><a href="tel:+375250001414" style="text-decoration:none">+375 (25) 000-14-14</a></div></footer>
 <div class="mini" id="mini" role="status" aria-live="polite"></div>
 
+<script>
+window.SITE={type:'shop',name:'Магазин одежды «Рукав»',
+  pages:{katalog:'Каталог',razmer:'Таблица размеров',dostavka:'Доставка и примерка',tovar:{t:'Товар',hidden:true,parent:'katalog',label:q=>window.shopName?shopName(q.id):''}},
+  home:['katalog','razmer','dostavka'],
+  cab:['zakazy',{id:'izbr',t:'Избранное',draw(el){let f=[];try{f=JSON.parse(localStorage.getItem('rukav-fav'))||[]}catch(e){}el.innerHTML=f.length?`<p class="kit-note">Сохранено вещей: ${f.length}. Избранное синхронизируется между устройствами после входа.</p><ul class="kit-items" style="margin-top:12px">${f.map(id=>`<li><a href="#" data-kit-go="tovar" data-kit-q='{"id":"${id}"}'>${kit.ui.esc(shopName(id))}</a></li>`).join('')}</ul>`:kit.ui.empty('В избранном пусто','Нажмите на сердечко у вещи, чтобы сохранить её.',kit.ui.go('katalog','В каталог'))}},'adresa','bonusy','profil'],
+  reorder(o){kit.toast('Вещи из заказа № '+o.no,'Откройте карточки в каталоге, чтобы выбрать размер');kit.go('katalog')},
+  auth:{cardName:'Клубная карта «Рукав»',cash:5},
+  ship:{methods:['courier','europost','belpost','pickup'],prices:{courier:9,europost:5,belpost:6},free:150,days:{courier:'По Минску на следующий день, примерка 15 минут'},note:'Примерка при курьере по Минску: оплачиваете только подошедшие вещи.'},
+  foot:{about:'Базовая одежда из плотного хлопка: футболки, худи, брюки и обувь. Примерка при курьере, обмен 30 дней.',addr:'Минск, ул. Октябрьская, 19, шоурум',hours:'Ежедневно 11:00–21:00',mail:'shop@rukav.by',tel:'+375250001414',reg:'Торговый реестр № 548211 от 12.03.2024'},
+  sample(){const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return+t};return{orders:[
+    {no:'418230',date:d(-1),items:[{t:'Худи на флисе, серый, M',q:1,p:149},{t:'Футболка плотная 240 г, белый, M',q:2,p:59}],sum:267,ship:'Курьером: Минск, ул. Сурганова, 24, кв. 15',pay:'Картой онлайн, •••• 4417',st:'way',step:2,flow:['Принят','Собираем','Передан в доставку','Получен']},
+    {no:'402117',date:d(-46),items:[{t:'Брюки чиносы, песочный, 32',q:1,p:129}],sum:129,ship:'Европочта: Минск, Отделение № 12',pay:'ЕРИП',st:'done',step:3,flow:['Принят','Собираем','Передан в доставку','Получен']}],
+    addr:[{t:'Дом',a:'Минск, ул. Сурганова, 24, кв. 15, 2 подъезд'}],bonus:{bal:41,spent:396,card:'7700 1414 0418',log:[{t:'Заказ № 402117',d:d(-46),v:6},{t:'Приветственные бонусы',d:d(-90),v:35}]}}}
+};
+</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -318,13 +350,21 @@ grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.
 $('#favB').addEventListener('click',()=>{st.favOnly=!st.favOnly;draw();$('#katalog').scrollIntoView({behavior:'smooth'})});
 $$('.links [data-cat]').forEach(a=>a.addEventListener('click',()=>{reset();if(a.dataset.cat==='sale'){st.sale=true;$('#fSale').checked=true;draw()}}));
 /* карточка товара */
-function openP(id){if(!window.kit)return;const p=P.find(x=>x[0]===id),sz=sizesOf(p);let c=pcol.get(id)||p[5][0],s=null;
-  const m=kit.modal(`<div class="pd"><div class="ph" id="pdPh">${art(p[2],COL[c][1])}</div><div class="in"><h3>${esc(p[1])}</h3><div class="pp"><b>${p[3]} р.</b>${p[4]?`<s>${p[4]} р.</s>`:''}</div>
+function openP(id){if(!window.kit)return;kit.go('tovar',{id})}
+window.shopName=id=>{const p=P.find(x=>x[0]===id);return p?p[1]:''};
+document.addEventListener('kit:page',e=>{if(e.detail.page==='tovar')renderP(e.detail.q.id)});
+function renderP(id){const W=$('#tovarW'),p=P.find(x=>x[0]===id);
+  if(!p){W.innerHTML=`<div class="none" style="padding:60px 0;text-align:center"><b>Товар не найден</b><span>Возможно, его уже раскупили. Посмотрите похожие вещи в каталоге.</span><a class="btn" href="#katalog" style="margin-top:14px">В каталог</a></div>`;return}
+  const sz=sizesOf(p);let c=pcol.get(id)||p[5][0],s=null;
+  const rel=P.filter(x=>x[2]===p[2]&&x[0]!==id).concat(P.filter(x=>x[2]!==p[2]&&x[7]>85)).slice(0,4);
+  const m=W;m.close=()=>{};m.innerHTML=`<div class="pd pdp"><div class="ph" id="pdPh">${art(p[2],COL[c][1])}</div><div class="in"><p class="art">Артикул RK-${p[0].toUpperCase()}${String(p[3]).padStart(3,'0')}</p><h1>${esc(p[1])}</h1><div class="pp"><b>${p[3]} р.</b>${p[4]?`<s>${p[4]} р.</s>`:''}</div>
     <div class="lbl"><span>Цвет: <b id="pdC" style="color:var(--ink);font-weight:500">${COL[c][0]}</b></span></div><div class="sws" id="pdSw" style="padding:0">${p[5].map(k=>`<button class="sw" type="button" data-c="${k}" style="--c:${COL[k][1]}" aria-pressed="${k===c}" aria-label="${COL[k][0]}"></button>`).join('')}</div>
     <div class="lbl"><span>Размер</span><button type="button" id="pdG">Подобрать размер</button></div><div class="pszs" id="pdS" style="grid-template-columns:repeat(${Math.min(sz.length,7)},minmax(0,1fr))">${sz.map((x,i)=>`<button type="button" data-s="${x}" aria-pressed="false" ${p[6][i]?'':'disabled'}>${x}</button>`).join('')}</div>
     <div class="stock" id="pdSt">Выберите размер</div>
     <div class="row"><button class="btn" type="button" id="pdAdd">В корзину</button><button class="btn ghost fv" type="button" id="pdFav" aria-pressed="${fav.has(id)}" aria-label="В избранное">${heart}</button></div>
-    <ul><li>${esc(p[9])}</li><li>Модель на фото: рост 182, размер M</li><li>Обмен и возврат 30 дней</li></ul></div></div>`,'wide');
+    <ul><li>${esc(p[9])}</li><li>Модель на фото: рост 182, размер M</li><li>Обмен и возврат 30 дней</li></ul><details class="acc"><summary>Состав и уход</summary><p>${esc(p[9])} Стирка при 30 °C, не отбеливать, гладить с изнанки.</p></details><details class="acc"><summary>Доставка и примерка</summary><p>Курьером по Минску завтра, Европочтой по Беларуси 1–3 дня. Примерка при курьере: оплачиваете только то, что подошло.</p></details></div></div>
+<div class="rel"><h2>Похожие вещи</h2><div class="relg">${rel.map(x=>`<button type="button" class="rc" data-rel="${x[0]}"><span class="ph">${art(x[2],COL[x[5][0]][1])}</span><b>${esc(x[1])}</b><span>${x[3]} р.</span></button>`).join('')}</div></div>`;
+  m.querySelector('.relg').onclick=e=>{const b=e.target.closest('[data-rel]');if(b)openP(b.dataset.rel)};
   const upd=()=>{m.querySelector('#pdPh').innerHTML=art(p[2],COL[c][1]);m.querySelector('#pdC').textContent=COL[c][0];m.querySelectorAll('#pdSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
     m.querySelectorAll('#pdS button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));const i=sz.indexOf(s),q=i>=0?p[6][i]:0,el=m.querySelector('#pdSt');el.className='stock'+(s&&q<=2?' low':'');el.textContent=!s?'Выберите размер':q<=2?`Осталось ${q} ${pl(q,['штука','штуки','штук'])} — разбирают`:'В наличии, отправим завтра';m.querySelector('#pdFav').setAttribute('aria-pressed',fav.has(id))};
   m.querySelector('#pdSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c=b.dataset.c;pcol.set(id,c);upd();draw()});
@@ -339,13 +379,15 @@ let mt=0;const mini=(p,c,s)=>{const el=$('#mini');const sum=bag.reduce((a,b)=>a+
   el.classList.add('on');clearTimeout(mt);mt=setTimeout(()=>el.classList.remove('on'),5000);
   $('#miniGo').onclick=()=>{el.classList.remove('on');checkout()}};
 const PRc={code:null,pct:0};
-const checkout=()=>{if(!bag.length){kit.toast('Корзина пуста','Добавьте вещь из каталога');return}const sum=bag.reduce((a,b)=>a+P.find(x=>x[0]===b[0])[3],0),d=sum>=150?0:9;
+const checkout=()=>{if(!bag.length){kit.toast('Корзина пуста','Добавьте вещь из каталога');return}const sum=bag.reduce((a,b)=>a+P.find(x=>x[0]===b[0])[3],0),d=0;
   const m=kit.modal(`<div class="sg"><h3>Оформление</h3><div style="display:grid;gap:8px">${bag.map((b,i)=>{const p=P.find(x=>x[0]===b[0]);return `<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:8px"><span>${esc(p[1])}<br><small style="color:var(--mut)">${COL[b[1]][0]}, ${b[2]}</small></span><span style="white-space:nowrap">${p[3]} р. <button type="button" data-rm="${i}" style="border:0;background:none;color:var(--mut);cursor:pointer" aria-label="Удалить">×</button></span></div>`}).join('')}</div>
     <div id="cot" style="display:grid;gap:8px"></div>
-    <form id="co" novalidate style="display:grid;gap:10px"><label>Имя<input type="text" required data-err="Как к вам обращаться?" style="height:46px;border:1px solid var(--line);padding:0 12px;font:16px Jost,sans-serif"></label><label>Телефон<input type="tel" required data-err="Курьер позвонит перед приездом" style="height:46px;border:1px solid var(--line);padding:0 12px;font:16px Jost,sans-serif"></label><button class="btn" type="submit">Заказать с примеркой</button></form></div>`);
-  kit.init();const upd=()=>{const dis=Math.round(sum*PRc.pct/100);m.querySelector('#cot').innerHTML=`<div id="cpw"></div>${dis?`<div style="display:flex;justify-content:space-between"><span>Скидка по промокоду</span><b>−${dis} р.</b></div>`:''}<div style="display:flex;justify-content:space-between"><span>Доставка курьером</span><b>${d?d+' р.':'бесплатно'}</b></div><div style="display:flex;justify-content:space-between;font-size:20px"><span>Итого</span><b>${sum-dis+d} р.</b></div>`;kit.promo(m.querySelector('#cpw'),PRc,upd)};upd();
+    <button class="btn" type="button" id="coGo" style="width:100%">Перейти к оформлению</button></div>`);
+  kit.init();const upd=()=>{const dis=Math.round(sum*PRc.pct/100);m.querySelector('#cot').innerHTML=`<div id="cpw"></div>${dis?`<div style="display:flex;justify-content:space-between"><span>Скидка по промокоду</span><b>−${dis} р.</b></div>`:''}<div style="display:flex;justify-content:space-between;color:var(--mut);font-size:14px"><span>Доставка</span><span>${sum>=150?'бесплатно':'от 5 р., на следующем шаге'}</span></div><div style="display:flex;justify-content:space-between;font-size:20px"><span>Итого</span><b>${sum-dis+d} р.</b></div>`;kit.promo(m.querySelector('#cpw'),PRc,upd)};upd();
   m.addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(!r)return;bag.splice(+r.dataset.rm,1);save();counts();m.close();if(bag.length)setTimeout(checkout,280)});
-  m.querySelector('#co').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;bag=[];PRc.code=null;PRc.pct=0;save();counts();m.close();kit.toast('Заказ принят','Курьер привезёт завтра и подождёт 15 минут, пока вы примеряете')})};
+  m.querySelector('#coGo').addEventListener('click',()=>{const dis=Math.round(sum*PRc.pct/100),items=bag.map(b=>{const p=P.find(x=>x[0]===b[0]);return{t:p[1]+', '+COL[b[1]][0].toLowerCase()+', '+b[2],q:1,p:p[3]}});m.close();
+    setTimeout(()=>kit.checkout({items,sum,discount:dis,pay:['card','erip','halva','cod'],ship:{methods:['courier','europost','belpost','pickup'],prices:{courier:9,europost:5,belpost:6},free:150,days:{courier:'По Минску завтра, примерка 15 минут',pickup:'Шоурум на Октябрьской, 19, сегодня'}},flow:['Принят','Собираем','Передан в доставку','Получен'],note:'Пришлём SMS, когда заказ передадим в доставку. По Минску курьер звонит за час, примерка 15 минут.',
+      done(){bag=[];PRc.code=null;PRc.pct=0;save();counts()}}),280)})};
 $('#bagB').addEventListener('click',()=>window.kit&&checkout());
 $('#srchB').addEventListener('click',()=>window.kit&&kit.search(P.map(p=>({id:p[0],t:esc(p[1]),s:TYPES[p[2]]+' · '+p[5].map(c=>COL[c][0].toLowerCase()).join(', '),p:p[3]+' р.',k:p[9]+' '+(p[8]?'новинка':'')+(p[4]?' скидка распродажа':'')+' '+sizesOf(p).filter((x,i)=>p[6][i]).join(' '),pic:art(p[2],COL[p[5][0]][1])})),id=>openP(id),'Худи, чёрный, размер M…'));
 /* подбор размера: одна таблица для блока на странице и для окна из карточки */

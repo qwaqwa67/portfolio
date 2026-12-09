@@ -166,7 +166,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <nav><div class="wrap">
   <a class="logo" href="#top">Подкапотье <i>СТО</i></a>
   <div class="links"><a href="#uslugi">Услуги</a><a href="#kalkulyator">Калькулятор</a><a href="#to">Расчёт ТО</a><a href="#zapis">Запись</a></div>
-  <span class="tel">+375 (00) 000-00-17</span>
+  <a class="tel" href="tel:+375290000017">+375 (29) 000-00-17</a>
 </div></nav>
 <main>
 
@@ -254,8 +254,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <h2>Запись в бокс</h2>
     <p>Выберите свободное время на подъёмнике и оставьте номер. Мастер-приёмщик перезвонит, уточнит симптомы и подтвердит запись. Воскресенье выходной.</p>
     <dl>
-      <dt>Адрес</dt><dd>г. Моторск, ул. Поршневая, 4 такта</dd>
-      <dt>Телефон</dt><dd>+375 (00) 000-00-17</dd>
+      <dt>Адрес</dt><dd>г. Минск, ул. Тимирязева, 65Б, бокс 4</dd>
+      <dt>Телефон</dt><dd><a href="tel:+375290000017">+375 (29) 000-00-17</a></dd>
       <dt>Часы</dt><dd>Пн–Сб 8:00–20:00</dd>
     </dl>
   </div>
@@ -276,8 +276,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </div></section>
 
 </main>
-<footer><div class="wrap"><span>© 2026 Автосервис «Подкапотье», г. Моторск</span><span>Демо-проект для портфолио</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Автосервис «Подкапотье», Минск</span><a href="tel:+375290000017">+375 (29) 000-00-17</a></div></footer>
 
+<script>
+window.SITE={type:'booking',name:'Автосервис «Подкапотье»',
+  pages:{uslugi:'Услуги и цены',kalkulyator:'Калькулятор ремонта',to:'Расчёт ТО',zapis:'Запись в бокс'},
+  home:['uslugi'],again:'Записаться снова',
+  cab:['zapisi',{id:'garazh',t:'Гараж',draw(el){const u=kit.user(),ui=kit.ui,x=u.extra||{},L=kit.db('service');
+      el.innerHTML=`<h3 class="kit-h3">Мои машины</h3>${x.car?`<article class="kit-card"><header><b>${ui.esc(x.car)}</b>${x.plate?ui.badge(x.plate,'mute'):''}</header>${ui.kv([['Год',x.year],['VIN',x.vin],['Пробег',x.km?x.km+' км':'']])}<footer>${ui.go('to','Рассчитать следующее ТО',null,'kit-lnk')}${ui.go('zapis','Записать машину',null,'kit-lnk')}</footer></article>`:ui.empty('Машина не добавлена','Укажите марку и госномер в профиле, и в записи их не придётся вводить.',ui.go('kabinet','Заполнить профиль',{tab:'profil'}))}
+<h3 class="kit-h3">Сервисная книжка</h3>${L.length?`<ul class="kit-log">${L.map(r=>`<li><span>${ui.esc(r.t)}<small>${ui.dt(r.d,{day:'numeric',month:'long',year:'numeric'})} · ${ui.esc(r.km)} км</small></span><em>${ui.esc(r.p)}</em></li>`).join('')}</ul>`:'<p class="kit-note">Здесь появятся работы, которые сделали в нашем сервисе, с пробегом и ценой.</p>'}`}},'profil'],
+  auth:{birth:false,extra:[{n:'car',l:'Машина',a:'placeholder="VW Passat B6"'},{n:'plate',l:'Госномер, необязательно',a:'placeholder="1234 AB-7" autocapitalize="characters"'}],extraDemo:{car:'Skoda Octavia A7',plate:'4821 KE-7'},notifyText:'Напоминания о записи и о следующем ТО по пробегу.'},
+  demoUser:{name:'Андрей Ковалёв',extra:{car:'VW Passat B6',plate:'7314 AM-7',year:'2008',vin:'WVWZZZ3CZ8E1•••••',km:'214 300'}},
+  foot:{about:'Ремонт и ТО легковых машин и микроавтобусов. Цена до начала работ, гарантия 12 месяцев.',addr:'Минск, ул. Тимирязева, 65Б, бокс 4',hours:'Пн–Сб 8:00–20:00',mail:'service@podkapotie.by',tel:'+375290000017'},
+  sample(){const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return t},at=(n,h)=>{const t=d(n);t.setHours(h,0,0,0);return+t};
+    return{book:[{no:7716,title:'Замена колодок и дисков',rows:[['Машина','VW Passat B6'],['Стоимость','от 85 р.']],start:at(2,10),min:120,st:'soon'},{no:7203,title:'Плановое ТО',rows:[['Машина','VW Passat B6'],['Стоимость','210 р.']],start:at(-96,9),min:180,st:'done'}],
+     service:[{t:'ТО: масло, фильтры, свечи',d:+d(-96),km:'205 100',p:'210 р.'},{t:'Замена ремня ГРМ с помпой',d:+d(-300),km:'190 400',p:'380 р.'},{t:'Развал-схождение',d:+d(-340),km:'188 900',p:'40 р.'}]}}
+};
+</script>
 <script>
 {
 const ic={
@@ -351,6 +366,8 @@ document.getElementById('tobk').addEventListener('click',()=>{const bw=document.
 const why=[['Цена до начала работ','Если по ходу нашли что-то ещё, звоним и спрашиваем. Без вашего «да» не делаем.'],['Видео из бокса','Снимаем на телефон изношенные детали и присылаем в Viber.'],['Гарантия 12 месяцев','На работы и на запчасти, купленные у нас.'],['Зона ожидания','Кофе, Wi-Fi и окно в бокс, чтобы видеть свою машину.']];
 document.getElementById('why').innerHTML=why.map((w,i)=>`<li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="${i%2?'#1d2125':'#e2262b'}"/><path d="M15 27l8 8 14-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${w[0]}</b><span>${w[1]}</span></div></li>`).join('');
 const bf=document.getElementById('bf');
+/* машина из личного кабинета подставляется в форму */
+const carIn=()=>{const u=window.kit&&kit.user&&kit.user(),c=document.getElementById('bc');if(u&&u.extra&&u.extra.car&&!c.value)c.value=u.extra.car+(u.extra.year?', '+u.extra.year:'')};document.addEventListener('kit:auth',carIn);setTimeout(carIn,0);
 bf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(bf))return;if(!tm){kit.toast('Выберите время','На выбранный день нет свободных мест.');return}const n=document.getElementById('bn').value.trim(),sel=[...cf.querySelectorAll('#jobs input:checked')].map(x=>jobs[+x.value][0]),st=new Date(dl[di]);st.setHours(parseInt(tm),0,0,0);
   kit.book({title:`${n}, вы записаны`,rows:[['Работы',sel.length?sel.join(', ').toLowerCase():'плановое ТО'],['Стоимость',sel.length?'от '+document.getElementById('tot').textContent:'по осмотру'],['В боксе',`около ${hfmt(bhrs())}`],['Когда',`${dl[di].getDate()} ${mn[dl[di].getMonth()]}, ${tm}`]].concat(document.getElementById('bc').value.trim()?[['Машина',document.getElementById('bc').value.trim()]]:[]),start:st,min:Math.round(bhrs()*60),what:'Подкапотье: '+(sel[0]||'плановое ТО'),note:'Мастер-приёмщик позвонит накануне. Пока машина в боксе, можно подождать в зоне с кофе. Это демо: заявка никуда не отправлена.'});bf.reset();setJobs();drawSlots()});
 }

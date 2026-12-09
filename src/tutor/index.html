@@ -255,8 +255,22 @@ footer a{color:var(--amb);text-decoration:none}
   <div class="groups" id="groups"></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Курсы «Без двоек». Минск, ул. Отличная, 10. Двойки не принимаются.</span><a href="tel:+375257770010">+375 25 777-00-10</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Курсы «Без двоек». Минск, ул. Платонова, 10</span><a href="tel:+375257770010">+375 25 777-00-10</a></div></footer>
 
+<script>
+window.SITE={type:'landing',name:'Курсы «Без двоек»',
+  cab:[{id:'ucheba',t:'Занятия и ДЗ',draw(el){const x=kit.db('ucheba'),ui=kit.ui;if(!x||!x.next){el.innerHTML=ui.empty('Занятий пока нет','');return}
+      el.innerHTML=`<div class="kit-card"><header><b>Следующее занятие</b>${ui.badge(x.group,'info')}</header><p class="kit-when">${ui.dt(x.next,{weekday:'long',day:'numeric',month:'long'})}, ${x.time}</p>${ui.kv([['Предмет',x.subj],['Преподаватель',x.teach],['Кабинет',x.room]])}</div><h3 class="kit-h3">Домашние задания</h3>${x.hw.map((h,i)=>`<article class="kit-card" data-i="${i}"><header><b>${ui.esc(h.t)}</b>${ui.badge(h.done?'Сдано':'До '+ui.dt(h.till),h.done?'ok':'warn')}</header><p class="kit-note">${ui.esc(h.n)}</p>${h.done?'':'<footer><button type="button" class="kit-lnk" data-hw>Отметить как сделанное</button></footer>'}</article>`).join('')}`;
+      el.onclick=e=>{const b=e.target.closest('[data-hw]');if(!b)return;const x=kit.db('ucheba');x.hw[+b.closest('[data-i]').dataset.i].done=true;kit.db('ucheba',x);kit.toast('Задание сдано','Преподаватель проверит до следующего занятия');this.draw(el)}}},
+    {id:'testy',t:'Пробные ЦТ',draw(el){const L=kit.db('tests'),ui=kit.ui;el.innerHTML=L.length?`<p class="kit-note">Пробное тестирование раз в месяц в формате ЦТ. Цель на экзамене: ${ui.esc(kit.db('goal')||'80+')} баллов.</p><div style="margin-top:14px">${L.map(t=>`<article class="kit-card"><header><b>${ui.esc(t.t)}</b>${ui.badge(t.b+' баллов',t.b>=70?'ok':t.b>=50?'info':'warn')}</header><div class="kit-prog" style="margin:0"><i style="--p:${t.b}%"></i></div><p class="kit-note">${ui.dt(t.d,{day:'numeric',month:'long'})} · ${ui.esc(t.n)}</p></article>`).join('')}</div>`:ui.empty('Пробных тестов пока не было','')}},'plat','profil'],
+  auth:{idLabel:'Номер ученика',idShort:'ученик',demoId:'БД-1042',idHint:'Есть в договоре и в первом SMS от курсов',lead:'kviz',leadText:'Пройдите подбор программы'},
+  demoUser:{name:'Ксения Лапко'},
+  foot:{about:'Подготовка к ЦЭ и ЦТ по математике, русскому языку, физике и английскому. Группы до 8 человек, пробные тесты каждый месяц.',addr:'Минск, ул. Платонова, 10, 3 этаж',hours:'Пн–Сб 9:00–21:00',mail:'info@bezdvoek.by',tel:'+375257770010',pay:1},
+  sample(){const d=n=>Date.now()+n*864e5;return{goal:'85',ucheba:{next:d(2),time:'17:30–19:00',group:'Математика, 11 класс',subj:'Математика: логарифмы',teach:'Марина Сергеевна',room:'кабинет 304',hw:[{t:'Логарифмические уравнения, вариант 4',till:d(2),n:'Задания А1–А10 и Б1–Б4 из сборника. Решение сфотографировать и прислать в Telegram-чат группы.'},{t:'Прогрессии, повторение',till:d(-5),done:true,n:'Проверено: 13 из 14, разбор ошибки на занятии.'}]},
+    tests:[{t:'Пробный ЦТ, декабрь',b:74,d:d(-6),n:'Рост +9: уверенно решены задачи на проценты'},{t:'Пробный ЦТ, ноябрь',b:65,d:d(-36),n:'Слабые темы: тригонометрия, параметры'},{t:'Входной тест, октябрь',b:52,d:d(-66),n:'Стартовый уровень'}],
+    pays:[{t:'Октябрь',sum:220,paid:true,d:d(-66)},{t:'Ноябрь',sum:220,paid:true,d:d(-36)},{t:'Декабрь',sum:220,paid:false,till:d(4)}]}}
+};
+</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

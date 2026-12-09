@@ -209,7 +209,7 @@ footer a{color:var(--gold);text-decoration:none}
   <span>Катя и Денис, свадьба в Несвиже</span>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Алина Вспышкина. Минск, выезд по всей Беларуси.</span><a href="tel:+375291234455">+375 29 123-44-55</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Алина Вспышкина, свадебный фотограф. Минск</span><a href="tel:+375291234455">+375 29 123-44-55</a></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
   <div class="top"><span id="lbN"></span><button type="button" id="lbX" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -219,6 +219,21 @@ footer a{color:var(--gold);text-decoration:none}
   <button class="nx" type="button" id="lbN2" aria-label="Следующее фото"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 
+<script>
+window.SITE={type:'landing',name:'Алина Вспышкина, фотограф',
+  cab:[{id:'semka',t:'Моя съёмка',draw(el){const x=kit.db('shoot'),ui=kit.ui;if(!x||!x.date){el.innerHTML=ui.empty('Съёмка пока не забронирована','',ui.go('home','Выбрать дату'));return}
+      el.innerHTML=`<div class="kit-card"><header><b>${ui.esc(x.t)}</b>${ui.badge(x.st,'info')}</header><p class="kit-when">${ui.dt(x.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>${ui.steps(['Бронь','Договор','Съёмка','Отбор фото','Готовая галерея'],x.at)}${ui.kv([['Пакет',x.pack],['Длительность',x.len],['Место сбора',x.place]])}</div><h3 class="kit-h3">План дня</h3><ul class="kit-log">${x.plan.map(p=>`<li><span>${ui.esc(p[1])}</span><em>${p[0]}</em></li>`).join('')}</ul>`}},
+    {id:'galereya',t:'Галерея',draw(el){const g=kit.db('gal'),ui=kit.ui;const sel=g.sel||[];const N=24;
+      el.innerHTML=`<p class="kit-note">Отметьте сердечком до 60 кадров для ретуши. Выбрано: <b>${sel.length}</b> из 60.</p><div class="kit-gal">${Array.from({length:N},(_,i)=>`<button type="button" data-g="${i}" aria-pressed="${sel.includes(i)}" aria-label="Кадр ${i+1}" style="--h:${(i*47)%360}"><span>${String(i+1).padStart(3,'0')}</span></button>`).join('')}</div><p style="margin-top:14px"><button type="button" class="btn" data-send style="width:auto">Отправить выбор на ретушь</button></p>`;
+      el.onclick=e=>{const b=e.target.closest('[data-g]');if(b){const g=kit.db('gal');g.sel=g.sel||[];const i=+b.dataset.g,k=g.sel.indexOf(i);k<0?g.sel.push(i):g.sel.splice(k,1);kit.db('gal',g);b.setAttribute('aria-pressed',k<0);el.querySelector('.kit-note b').textContent=g.sel.length;return}
+        if(e.target.closest('[data-send]'))kit.toast('Выбор отправлен','Алина пришлёт готовые фото через 3 недели')}}},'docs','plat','profil'],
+  auth:{idLabel:'Код съёмки',idShort:'съёмка',demoId:'AV-0612',idHint:'Указан в договоре и в письме после брони',lead:'daty',leadText:'Забронируйте дату'},
+  demoUser:{name:'Виктория и Артём'},
+  foot:{about:'Свадебная и семейная съёмка в Минске и по всей Беларуси. Предварительный выбор кадров онлайн, готовая галерея через 3 недели.',addr:'Минск, выезд по всей Беларуси',hours:'Ответ в течение часа, 10:00–21:00',mail:'hello@vspyshkina.by',tel:'+375291234455',pay:1},
+  sample(){const d=n=>Date.now()+n*864e5;return{shoot:{t:'Свадебная съёмка',date:d(-9),st:'Отбор фото',at:3,pack:'Полный день, 10 часов',len:'10:00–20:00',place:'ЗАГС на Сурганова, затем Лошицкий парк',plan:[['10:00','Сборы невесты'],['12:30','Регистрация'],['14:00','Прогулка, Лошицкий парк'],['17:00','Банкет, первые 3 часа']]},gal:{sel:[1,4,5,9,13]},
+    docs:[{t:'Договор № AV-0612',s:'подписан',d:d(-120)},{t:'Чек предоплаты',s:'bePaid',d:d(-120)}],pays:[{t:'Бронь даты, 30%',sum:360,paid:true,d:d(-120)},{t:'Остаток после съёмки',sum:840,paid:false,till:d(5)}]}}
+};
+</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
