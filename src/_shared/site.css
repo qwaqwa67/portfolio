@@ -356,3 +356,5 @@ footer .wrap.kit-foot{display:block!important;padding-top:clamp(40px,6vw,64px)!i
 .kit-gal button::after{content:"♥";position:absolute;right:8px;top:6px;font-size:18px;line-height:1;opacity:.45;transition:opacity .15s,transform .15s}
 .kit-gal button[aria-pressed=true]{box-shadow:0 0 0 3px var(--cs-accent,#111)}
 .kit-gal button[aria-pressed=true]::after{opacity:1;color:#ff5a6e;transform:scale(1.15)}
+
+@media(max-width:560px){.kit-tbl thead{display:none}.kit-tbl,.kit-tbl tbody,.kit-tbl tr,.kit-tbl td{display:block}.kit-tbl tr{padding:12px 14px;border-bottom:1px solid #eef0f2}.kit-tbl tr:last-child{border-bottom:0}.kit-tbl td,.kit-tbl tr:last-child td{padding:1px 0;border:0;white-space:normal}.kit-tbl td:first-child{font-weight:700}.kit-tbl td:last-child{white-space:normal;color:#3a3f47}}

@@ -77,7 +77,8 @@ const fit=()=>{const nav=document.querySelector('nav'),w=nav&&nav.querySelector(
   if(over()&&btn)nav.classList.add('kit-tight');
   if(over())w.style.gap='10px';
   /* последний шаг: чуть уменьшить логотип, но не обрезать его */
-  if(logo){let f=parseFloat(getComputedStyle(logo).fontSize),n=0;while(over()&&n++<8){f*=.93;logo.style.fontSize=f+'px'}}};
+  if(logo){let f=parseFloat(getComputedStyle(logo).fontSize),n=0;while(over()&&n++<8){f*=.93;logo.style.fontSize=f+'px'}}
+  if(over())w.style.gap='4px'};
 kit.fit=fit;addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 /* промокод в корзине: state={code,pct}, redraw перерисовывает корзину */
 kit.promo=(el,state,redraw,codes={'ПЕРВЫЙ':10})=>{if(!el)return;
