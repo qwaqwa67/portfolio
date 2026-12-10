@@ -4,7 +4,7 @@
    Нужно: npm i (html-minifier-terser) и Playwright с Chromium (require('playwright')). */
 const fs=require('fs'),path=require('path');
 const SRC=__dirname,ROOT=path.resolve(SRC,'..'),OUT=path.join(ROOT,'.build');
-const SKIP=new Set(['_shared','node_modules','build.cjs','package.json','package-lock.json','img']);
+const SKIP=new Set(['_shared','_foto','node_modules','build.cjs','package.json','package-lock.json','img']);
 const DEMOS=fs.readdirSync(SRC).filter(d=>!d.startsWith('_')&&!['img','node_modules'].includes(d)&&fs.existsSync(path.join(SRC,d,'index.html')));
 const rd=f=>fs.readFileSync(f,'utf8');
 
