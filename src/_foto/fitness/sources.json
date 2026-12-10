@@ -1,0 +1,74 @@
+{
+ "fitness-01": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/dumbbells-weights-weight-lifting-1634750/",
+  "author": "Peggy_Marco",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "fitness-02": {
+  "source": "unsplash",
+  "page": "https://unsplash.com/photos/a-gym-with-a-row-of-machines-and-mirrors-a1IhqqW8JQE",
+  "author": "Ahmet Kurt",
+  "size": [
+   2000,
+   1333
+  ]
+ },
+ "fitness-03": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/woman-stretching-yoga-exercise-2568410/",
+  "author": "StockSnap",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "fitness-04": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/woman-yoga-stretching-meditation-2573216/",
+  "author": "StockSnap",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "fitness-05": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/ballet-girls-feet-floor-reflection-3898440/",
+  "author": "ClickerHappy",
+  "size": [
+   1266,
+   844
+  ]
+ },
+ "fitness-06": {
+  "source": "unsplash",
+  "page": "https://unsplash.com/photos/empty-gym-with-power-rack-barbells-and-weights-j4T5z94b8ns",
+  "author": "Mirko Meister",
+  "size": [
+   2000,
+   1333
+  ]
+ },
+ "fitness-07": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/gym-sports-hall-studio-dance-studio-526996/",
+  "author": "Sendoku",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "fitness-08": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/yellow-changing-room-4719246/",
+  "author": "Derks24",
+  "size": [
+   1280,
+   853
+  ]
+ }
+}

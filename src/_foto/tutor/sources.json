@@ -1,0 +1,38 @@
+{
+ "tutor-01": {
+  "source": "unsplash",
+  "page": "https://unsplash.com/photos/two-students-solving-math-problems-on-a-blackboard-CW2ieLii3DU",
+  "author": "Vitaly Gariev",
+  "size": [
+   2000,
+   1333
+  ]
+ },
+ "tutor-02": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bricks-chairs-classroom-empty-2181920/",
+  "author": "Pexels",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "tutor-03": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/student-typing-keyboard-text-849825/",
+  "author": "StartupStockPhotos",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "tutor-04": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/math-numbers-number-counting-5247958/",
+  "author": "MarandaP",
+  "size": [
+   1280,
+   853
+  ]
+ }
+}

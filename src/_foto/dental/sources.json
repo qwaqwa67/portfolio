@@ -1,0 +1,47 @@
+{
+ "dental-01": {
+  "source": "unsplash",
+  "page": "https://unsplash.com/photos/a-dental-room-with-a-desk-and-chairs-Fdku_oMrDvk",
+  "author": "Kari Bjorn Photography",
+  "size": [
+   2000,
+   1333
+  ]
+ },
+ "dental-02": {
+  "source": "unsplash",
+  "page": "https://unsplash.com/photos/empty-hospital-corridor-with-benches-and-doors-Pk-KuizxQv8",
+  "author": "Tasha Kostyuk",
+  "size": [
+   2000,
+   1333
+  ]
+ },
+ "dental-03": {
+  "source": "unsplash",
+  "page": "https://unsplash.com/photos/dentist-using-microscope-on-patient-in-dental-chair-E-HzFfsQLKk",
+  "author": "Westpoint Dental Clinic",
+  "size": [
+   2000,
+   1333
+  ]
+ },
+ "dental-04": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/furniture-room-clinic-hospital-3182402/",
+  "author": "Taxtar",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "dental-05": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/close-up-lips-glossy-teeth-smile-10437474/",
+  "author": "erwinbosman",
+  "size": [
+   1280,
+   853
+  ]
+ }
+}

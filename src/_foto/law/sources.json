@@ -1,0 +1,83 @@
+{
+ "law-01": {
+  "source": "unsplash",
+  "page": "https://unsplash.com/photos/oval-brown-wooden-conference-table-and-chairs-inside-conference-room-GWe0dlVD9e0",
+  "author": "Benjamin Child",
+  "size": [
+   2000,
+   1333
+  ]
+ },
+ "law-02": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/laptop-office-hand-writing-3196481/",
+  "author": "AymaneJed",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "law-03": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/lady-justice-legal-law-justice-2388500/",
+  "author": "jessica45",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "law-04": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/paper-page-ring-romantic-love-3061485/",
+  "author": "Ylanite",
+  "size": [
+   1278,
+   852
+  ]
+ },
+ "law-05": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/real-estate-homeownership-homebuying-6688945/",
+  "author": "OleksandrPidvalnyi",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "law-06": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/workplace-workspace-home-office-5517744/",
+  "author": "ricardorv30",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "law-07": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/accountant-accounting-adviser-1238598/",
+  "author": "Shutterbug26",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "law-08": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/headlamp-accident-auto-blue-broken-2940/",
+  "author": "PublicDomainPictures",
+  "size": [
+   1210,
+   807
+  ]
+ },
+ "law-09": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/mayor-signature-sign-adult-917149/",
+  "author": "epicioci",
+  "size": [
+   1280,
+   853
+  ]
+ }
+}
