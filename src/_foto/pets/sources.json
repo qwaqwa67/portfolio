@@ -1,0 +1,74 @@
+{
+ "pets-01": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/cat-face-angry-funny-pet-animal-3635300/",
+  "author": "ClickerHappy",
+  "size": [
+   855,
+   855
+  ]
+ },
+ "pets-02": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/folded-ears-kittens-2453763/",
+  "author": "pureart",
+  "size": [
+   1028,
+   1028
+  ]
+ },
+ "pets-03": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/jack-russell-dog-pet-canine-animal-2029214/",
+  "author": "Kost9n4",
+  "size": [
+   853,
+   853
+  ]
+ },
+ "pets-04": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/beagle-puppy-white-background-cute-10589079/",
+  "author": "mypetcalculator",
+  "size": [
+   853,
+   853
+  ]
+ },
+ "pets-05": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/dog-animal-domestic-animal-cute-3140137/",
+  "author": "RitaE",
+  "size": [
+   853,
+   853
+  ]
+ },
+ "pets-22": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/cat-feed-british-shorthair-4376782/",
+  "author": "birgl",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "pets-23": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/puppy-dachshund-dog-cardboard-box-10570431/",
+  "author": "dachshundvibes",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "pets-24": {
+  "source": "unsplash",
+  "page": "https://unsplash.com/photos/a-brown-dog-standing-in-front-of-a-store-xseaK0kISrI",
+  "author": "Daisy D",
+  "size": [
+   2000,
+   1333
+  ]
+ }
+}
