@@ -1,4 +1,13 @@
 {
+ "furn-01": {
+  "source": "нейросеть (прислал Илья)",
+  "page": "",
+  "author": "",
+  "size": [
+   1600,
+   1066
+  ]
+ },
  "furn-02": {
   "source": "unsplash",
   "page": "https://unsplash.com/photos/a-kitchen-with-green-cabinets-and-marble-counter-tops-Rm5otVX6zvY",
@@ -80,6 +89,15 @@
    774
   ]
  },
+ "furn-07": {
+  "source": "нейросеть (прислал Илья)",
+  "page": "",
+  "author": "",
+  "size": [
+   1600,
+   1066
+  ]
+ },
  "furn-08": {
   "source": "pixabay",
   "page": "https://pixabay.com/photos/kitchen-dining-area-sink-cabinet-8323940/",
@@ -98,6 +116,15 @@
    1400
   ]
  },
+ "furn-09": {
+  "source": "нейросеть (прислал Илья)",
+  "page": "",
+  "author": "",
+  "size": [
+   1280,
+   1600
+  ]
+ },
  "furn-10": {
   "source": "pixabay",
   "page": "https://pixabay.com/photos/building-interior-design-furnitures-8714845/",
@@ -114,6 +141,15 @@
   "size": [
    853,
    1066
+  ]
+ },
+ "furn-12": {
+  "source": "нейросеть (прислал Илья)",
+  "page": "",
+  "author": "",
+  "size": [
+   1280,
+   1600
   ]
  },
  "furn-13": {
