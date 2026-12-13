@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Курсы «Без двоек»: подготовка к ЦЭ и ЦТ</title>
+<!--фото: tutor-01 tutor-02 tutor-03 tutor-04 -->
 <meta name="description" content="Курсы «Без двоек»: квиз подбирает программу и прогноз балла, тарифы с пересчётом за месяц и за курс, группы со счётчиком свободных мест. Демо-сайт.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%233b2bd1%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22%23ffb84d%22%3E10%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +32,15 @@ p{margin:0}
 .band{padding:clamp(56px,7vw,96px) max(5vw,16px)}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,40px)}
 .sh p{color:var(--mut);max-width:30em}
+.zn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.zn figure{margin:0;background:#fff;border-radius:6px 6px 22px 6px;overflow:hidden;box-shadow:0 0 0 1.5px #e4e1fb}
+.zn img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.zn figcaption{padding:14px 18px 18px;color:var(--mut);font-size:15px}
+.zn figcaption b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.zn-big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:stretch}
+.zn-big img{height:100%;aspect-ratio:auto;min-height:260px}
+.zn-big figcaption{align-self:center;font-size:17px}
+@media(max-width:800px){.zn{grid-template-columns:minmax(0,1fr)}.zn-big{grid-template-columns:minmax(0,1fr)}.zn-big img{aspect-ratio:3/2;height:auto;min-height:0}}
 .demo{background:#120d4a;color:#c9c4ff;font-size:13px;text-align:center;padding:7px 16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:16px;background:var(--ind);color:#fff;font:700 16px/1 Ubuntu,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .15s;white-space:nowrap}
 .btn:hover{background:var(--ind-d)}
@@ -185,7 +195,7 @@ footer a{color:var(--amb);text-decoration:none}
 <div class="demo">Демо-сайт из портфолио. Курсы «Без двоек» придуманы, а вот страх перед ЦТ вполне настоящий. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3b2bd1"/><text x="16" y="22.5" font-family="Ubuntu,Arial" font-weight="700" font-size="17" text-anchor="middle" fill="#ffb84d">10</text></svg>Без двоек</a>
-  <div class="links"><a href="#kviz">Подбор программы</a><a href="#tarify">Тарифы</a><a href="#gruppy">Группы</a></div>
+  <div class="links"><a href="#kviz">Подбор программы</a><a href="#tarify">Тарифы</a><a href="#gruppy">Группы</a><a href="#zanyatiya">Занятия</a></div>
   <a class="nseat" href="#gruppy"><i></i><span id="navSeats">Осталось 5 мест</span></a>
 </div></nav>
 <main>
@@ -240,6 +250,16 @@ footer a{color:var(--amb);text-decoration:none}
       <div class="qnav"><button class="btn ghost" type="button" id="qBack" disabled>Назад</button><button class="btn" type="button" id="qNext">Дальше</button></div>
     </form>
     <div class="rc" id="rc" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" id="zanyatiya"><div class="wrap">
+  <div class="sh"><h2>Как проходят занятия</h2><p>Группа до 8 человек: у доски работает каждый, а не слушает со стороны.</p></div>
+  <div class="zn">
+    <figure class="zn-big"><img src="img/tutor-01-s.jpg" srcset="img/tutor-01-t.jpg 400w, img/tutor-01-s.jpg 800w, img/tutor-01.jpg 1600w" sizes="(max-width:700px) 92vw, 46vw" alt="Ученики решают задачи у доски" loading="lazy" decoding="async"><figcaption><b>У доски</b>Разбираем задачи вместе, потом решаете сами</figcaption></figure>
+    <figure><img src="img/tutor-02-s.jpg" srcset="img/tutor-02-t.jpg 400w, img/tutor-02-s.jpg 800w, img/tutor-02.jpg 1600w" sizes="(max-width:700px) 92vw, 46vw" alt="Кабинет с партами на группу" loading="lazy" decoding="async"><figcaption><b>Кабинет на 8 мест</b>Светлый класс, у каждого свой стол</figcaption></figure>
+    <figure><img src="img/tutor-03-s.jpg" srcset="img/tutor-03-t.jpg 400w, img/tutor-03-s.jpg 800w, img/tutor-03.jpg 1600w" sizes="(max-width:700px) 92vw, 46vw" alt="Занятие онлайн за ноутбуком" loading="lazy" decoding="async"><figcaption><b>Онлайн, если не можете приехать</b>Те же группы и то же расписание, запись остаётся</figcaption></figure>
+    <figure><img src="img/tutor-04-s.jpg" srcset="img/tutor-04-t.jpg 400w, img/tutor-04-s.jpg 800w, img/tutor-04.jpg 1600w" sizes="(max-width:700px) 92vw, 46vw" alt="Тетрадь с расчётами и калькулятор" loading="lazy" decoding="async"><figcaption><b>Домашние задания</b>Проверяю до следующего занятия, ошибки разбираем на нём</figcaption></figure>
   </div>
 </div></section>
 
