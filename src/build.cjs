@@ -5,7 +5,9 @@
 const fs=require('fs'),path=require('path');
 const SRC=__dirname,ROOT=path.resolve(SRC,'..'),OUT=path.join(ROOT,'.build');
 const SKIP=new Set(['_shared','_foto','node_modules','build.cjs','package.json','package-lock.json','img']);
-const DEMOS=fs.readdirSync(SRC).filter(d=>!d.startsWith('_')&&!['img','node_modules'].includes(d)&&fs.existsSync(path.join(SRC,d,'index.html')));
+const ONLY=((process.argv.find(a=>a.startsWith('--only='))||'').slice(7)).split(',').filter(Boolean); /* node build.cjs --only=tiles,renovation: быстрая проверка, без --deploy */
+if(ONLY.length&&process.argv.includes('--deploy')){console.error('--only нельзя вместе с --deploy');process.exit(1)}
+const DEMOS=fs.readdirSync(SRC).filter(d=>!d.startsWith('_')&&!['img','node_modules'].includes(d)&&fs.existsSync(path.join(SRC,d,'index.html'))&&(!ONLY.length||ONLY.includes(d)));
 const rd=f=>fs.readFileSync(f,'utf8');
 
 async function main(){
@@ -27,6 +29,17 @@ async function main(){
   const jpg=async(png,w,h,out)=>{const data=await enc.evaluate(async([src,w,h])=>{const i=new Image();i.src=src;await i.decode();
       const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,w,h);return c.toDataURL('image/jpeg',.84)},['data:image/png;base64,'+png.toString('base64'),w,h]);
     fs.writeFileSync(out,Buffer.from(data.split(',')[1],'base64'))};
+  /* 2a. фото демо: src/_foto/<демо>/<имя>.jpg → <демо>/img/<имя>.jpg (1600), -s (800), -t (400) по ширине.
+     Берём только те файлы, чьё имя встречается в исходнике демо (в разметке, в данных или в комментарии <!--фото: …-->). Больше исходника не растягиваем. */
+  const PV=[['',1600],['-s',800],['-t',400]],esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const resize=async(buf,w)=>{const data=await enc.evaluate(async([src,w])=>{const i=new Image();i.src=src;await i.decode();const k=Math.min(1,w/i.naturalWidth),W=Math.round(i.naturalWidth*k),H=Math.round(i.naturalHeight*k);
+      const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,W,H);return c.toDataURL('image/jpeg',.82)},['data:image/jpeg;base64,'+buf.toString('base64'),w]);
+    return Buffer.from(data.split(',')[1],'base64')};
+  for(const d of DEMOS){const dir=path.join(SRC,'_foto',d);if(!fs.existsSync(dir))continue;const html=rd(path.join(SRC,d,'index.html'));let n=0,kb=0;
+    const names=fs.readdirSync(dir).filter(f=>/\.jpe?g$/i.test(f)).map(f=>f.replace(/\.jpe?g$/i,'')).filter(f=>new RegExp('(?<![\\p{L}\\p{N}_-])'+esc(f)+'(?![\\p{L}\\p{N}_-])','u').test(html));
+    if(!names.length)continue;fs.mkdirSync(path.join(OUT,d,'img'),{recursive:true});
+    for(const f of names){const src=fs.readFileSync(path.join(dir,f+'.jpg'));for(const [suf,w] of PV){const o=await resize(src,w);fs.writeFileSync(path.join(OUT,d,'img',f+suf+'.jpg'),o);kb+=o.length/1024}n++}
+    console.log('фото',d,n,'шт.',Math.round(kb/1024)+' МБ')}
   for(const d of DEMOS){const u='file://'+path.join(OUT,d,'index.html');
     await pd.goto(u,{waitUntil:'networkidle'});await pd.waitForTimeout(1500);
     const nt=await pd.evaluate(()=>document.querySelector('nav').getBoundingClientRect().top);
@@ -46,8 +59,8 @@ async function main(){
     await pm.goto('file://'+path.join(OUT,'index.html'),{waitUntil:'networkidle'});await pm.waitForTimeout(1500);
     await jpg(await pm.screenshot(),1200,630,path.join(OUT,'img','og.jpg'))}
   await b.close();
-  fs.rmSync(path.join(SRC,'img'),{recursive:true,force:true});fs.mkdirSync(path.join(SRC,'img'),{recursive:true});
-  for(const f of fs.readdirSync(path.join(OUT,'img')))fs.copyFileSync(path.join(OUT,'img',f),path.join(SRC,'img',f));
+  if(!ONLY.length){fs.rmSync(path.join(SRC,'img'),{recursive:true,force:true});fs.mkdirSync(path.join(SRC,'img'),{recursive:true});
+    for(const f of fs.readdirSync(path.join(OUT,'img')))fs.copyFileSync(path.join(OUT,'img',f),path.join(SRC,'img',f))}
   /* 3. SEO: canonical и Open Graph на каждой странице, sitemap.xml, robots.txt */
   const BASE='https://qwaqwa67.github.io/portfolio/';
   for(const [rel,img,sub] of [['','og'],...DEMOS.map(d=>[d+'/',d]),...SUB.map(x=>[x.d+'/'+x.p+'/',x.d,x])]){const f=path.join(OUT,rel,'index.html');let t=rd(f);
