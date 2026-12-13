@@ -75,7 +75,22 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 .menu{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
 .it{background:#fff;border:2px solid var(--ch);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.it svg{width:100%;height:130px;background:var(--y)}
+.it .open{display:block;width:100%;padding:0;border:0;background:var(--y);cursor:pointer}
+.it img{width:100%;height:150px;object-fit:cover;display:block}
+.ph3{margin:0 0 12px;border-radius:14px;overflow:hidden;aspect-ratio:16/7;background:var(--y)}
+.ph3 img{width:100%;height:100%;object-fit:cover;display:block}
+.cfp{margin:16px 0 0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.cfp img{width:96px;height:96px;object-fit:cover;border-radius:16px;border:2px solid var(--ch);display:block}
+.cfp figcaption{font-size:15px;color:var(--mut)}
+.cfp figcaption b{display:block;color:var(--ch);font-family:Unbounded,sans-serif;font-size:15px}
+.cgal{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cgal figure{margin:0;aspect-ratio:1;border-radius:20px;overflow:hidden;border:2px solid var(--ch);background:var(--y)}
+.cgal img{width:100%;height:100%;object-fit:cover;display:block}
+.pgal{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.pgal figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:2px solid #fff}
+.pgal img{width:100%;height:100%;object-fit:cover;display:block}
+.pgal figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;color:#fff;font:600 14px 'Golos Text',sans-serif;background:linear-gradient(transparent,rgba(43,23,13,.75))}
+@media(max-width:900px){.cgal,.pgal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .it .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .it h3{font-size:16px}
 .it p{margin:0;color:var(--mut);font-size:14px;flex:1}
@@ -115,7 +130,7 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 .tag.n{background:var(--tom);color:#fff}
 .nores{grid-column:1/-1;color:var(--mut)}
 .pm{padding:0 0 22px;color:var(--ch)}
-.pm svg{width:100%;height:auto;display:block;background:var(--y)}
+.pm img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--y)}
 .pm .in{padding:20px 24px 0;display:grid;gap:12px}
 .pm h3{font-size:24px}
 .pm p{margin:0;color:var(--mut)}
@@ -189,6 +204,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 @media(max-width:900px){.cake .wrap{grid-template-columns:minmax(0,1fr)}.menu,.about .wrap,.visit .wrap,.hero .top{grid-template-columns:minmax(0,1fr)}.cart{position:static}.links{display:none}}
 @media(prefers-reduced-motion:no-preference){.steam{animation:rise 3.2s ease-in-out infinite}@keyframes rise{0%{opacity:0;transform:translateY(10px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}}
 </style>
+<!--фото: bakery-01 bakery-02 bakery-03 bakery-04 bakery-05 bakery-06 bakery-07 bakery-08 bakery-09 bakery-10 bakery-11 bakery-12 bakery-13 bakery-14 bakery-15 bakery-16 bakery-18 bakery-19 bakery-20 bakery-21 bakery-22 bakery-17-1 bakery-17-2 bakery-17-3 bakery-17-4 -->
 </head>
 <body>
 <div class="demo">Демо-сайт из портфолио. Пекарня «Пышка и Чашка» придумана для портфолио, но круассаны в ней всё равно хрустят. <a href="../index.html">Вернуться в портфолио</a></div>
@@ -209,6 +225,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="cta"><a class="btn" href="#menu">Меню и предзаказ</a><a class="btn alt" href="#tort">Торт на заказ</a></div>
     </div>
     <section class="oven" aria-labelledby="ovT">
+      <figure class="ph3"><img src="img/bakery-21-s.jpg" srcset="img/bakery-21-t.jpg 400w, img/bakery-21-s.jpg 800w" sizes="(max-width:900px) 100vw, 480px" alt="Противень из печи" decoding="async"></figure>
       <div class="oven-h"><h2 id="ovT">Сегодня из печи</h2><span id="ovNow">сейчас 7:00</span></div>
       <ul class="ov" id="ov"></ul>
       <p class="oven-f" id="ovF">Отложим на 2 часа, оплата при получении. <a href="#menu">Весь заказ</a></p>
@@ -253,7 +270,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div>
     <div class="cvis"><svg viewBox="0 40 400 250" id="cv" role="img" aria-label="Предпросмотр торта"></svg></div>
     <div class="ctot"><span>Стоимость торта</span><b id="ctot">0 р.</b></div>
+    <figure class="cfp"><img id="cfi" src="img/bakery-12-t.jpg" alt="Торт в разрезе" decoding="async"><figcaption><b id="cfn"></b>начинка в разрезе</figcaption></figure>
   </div>
+  <div class="cgal"><figure><img src="img/bakery-17-1-s.jpg" srcset="img/bakery-17-1-t.jpg 400w, img/bakery-17-1-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Торт с ягодами и цветами" loading="lazy" decoding="async"></figure><figure><img src="img/bakery-17-2-s.jpg" srcset="img/bakery-17-2-t.jpg 400w, img/bakery-17-2-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Шоколадный торт с ягодами" loading="lazy" decoding="async"></figure><figure><img src="img/bakery-17-3-s.jpg" srcset="img/bakery-17-3-t.jpg 400w, img/bakery-17-3-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Торт с макарунами" loading="lazy" decoding="async"></figure><figure><img src="img/bakery-17-4-s.jpg" srcset="img/bakery-17-4-t.jpg 400w, img/bakery-17-4-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Торт с кремовыми шапками" loading="lazy" decoding="async"></figure></div>
 </div></section>
 
 <section class="band about" id="o-nas"><div class="wrap">
@@ -267,6 +286,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <li><b>Wi-Fi</b>и розетки у каждого столика</li>
     <li><b>Торты</b>на заказ от 1,5 кг за 2 дня, <a href="#tort" style="color:var(--tom);font-weight:700">собрать свой</a></li>
   </ul>
+  <div class="pgal"><figure><img src="img/bakery-18-s.jpg" srcset="img/bakery-18-t.jpg 400w, img/bakery-18-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Витрина" loading="lazy" decoding="async"><figcaption>Витрина</figcaption></figure><figure><img src="img/bakery-19-s.jpg" srcset="img/bakery-19-t.jpg 400w, img/bakery-19-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Зал на 16 мест" loading="lazy" decoding="async"><figcaption>Зал на 16 мест</figcaption></figure><figure><img src="img/bakery-20-s.jpg" srcset="img/bakery-20-t.jpg 400w, img/bakery-20-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Летняя терраса" loading="lazy" decoding="async"><figcaption>Летняя терраса</figcaption></figure><figure><img src="img/bakery-22-s.jpg" srcset="img/bakery-22-t.jpg 400w, img/bakery-22-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Бариста за работой" loading="lazy" decoding="async"><figcaption>Бариста за работой</figcaption></figure></div>
 </div></section>
 
 <section class="band visit" id="kak-dojti"><div class="wrap">
@@ -306,6 +326,8 @@ const menu={
 };
 const pics={cup:'<rect width="250" height="130" fill="#ffcf4a"/><ellipse cx="125" cy="112" rx="60" ry="8" fill="#2b170d" opacity=".25"/><path d="M90 50h70l-6 54q-1 8-9 8h-40q-8 0-9-8z" fill="#fff" stroke="#2b170d" stroke-width="3"/><path d="M160 62q22 0 18 18t-22 14" stroke="#2b170d" stroke-width="5" fill="none"/><ellipse cx="125" cy="50" rx="35" ry="6" fill="#7a4524" stroke="#2b170d" stroke-width="3"/>',cro:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 78) scale(1.4)"><use href="#cro"/></g>',bun:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 72) scale(1.5)"><use href="#bun"/></g>',loaf:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 70)"><use href="#loaf"/></g>',plate:'<rect width="250" height="130" fill="#ffcf4a"/><ellipse cx="125" cy="70" rx="80" ry="34" fill="#fff" stroke="#2b170d" stroke-width="3"/><ellipse cx="110" cy="66" rx="22" ry="12" fill="#e9b05a"/><ellipse cx="140" cy="70" rx="22" ry="12" fill="#e9b05a"/><circle cx="160" cy="60" r="8" fill="#e5452e"/>'};
 const fmt=n=>n.toFixed(2).replace('.',',')+' р.';
+const PH={'Капучино':'01','Флэт уайт':'02','Раф с корицей':'03','Фильтр-кофе':'04','Круассан':'05','Синнабон':'06','Хлеб на закваске':'07','Пирог с вишней':'08','Сырники':'09','Яйцо бенедикт':'10','Каша дня':'11'};
+const mimg=(n,sz,lazy)=>`<img src="img/bakery-${PH[n]}-s.jpg" srcset="img/bakery-${PH[n]}-t.jpg 400w, img/bakery-${PH[n]}-s.jpg 800w" sizes="${sz}" alt="${n}"${lazy?' loading="lazy"':''} decoding="async">`;
 const all={};Object.values(menu).flat().forEach(i=>all[i[0]]=i);
 const cart={'Капучино':2,'Раф с корицей':2,'Круассан':2};
 const tabs=document.getElementById('tabs'),items=document.getElementById('items');
@@ -313,10 +335,10 @@ let cur='Выпечка';
 const drawTabs=()=>{tabs.innerHTML=Object.keys(menu).map(k=>`<button role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('')};
 let tag='';
 const nut={cup:['120 ккал','6 г','5 г','10 г'],cro:['310 ккал','6 г','18 г','32 г'],bun:['380 ккал','7 г','14 г','56 г'],loaf:['240 ккал','8 г','1 г','48 г'],plate:['420 ккал','22 г','18 г','40 г']};
-const drawItems=()=>{let list=tag?Object.values(menu).flat().filter(i=>(i[4]||'').includes(tag)):menu[cur];items.innerHTML=list.length?list.map(i=>`<article class="it">${i[4]?`<span class="tag${/новинка/.test(i[4])&&!/хит/.test(i[4])?' n':''}">${/хит/.test(i[4])?'Хит':/новинка/.test(i[4])?'Новинка':'Постное'}</span>`:''}<button type="button" class="open" data-o="${i[0]}" aria-label="Подробнее: ${i[0]}"><svg viewBox="0 0 250 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pics[i[3]]}</svg></button><div class="b"><h3>${i[0]}</h3><p>${i[1]}</p><div class="r"><span class="pr">${fmt(i[2])}</span><button class="add" data-a="${i[0]}" aria-label="Добавить ${i[0]}">+</button></div></div></article>`).join(''):'<p class="nores">Ничего не нашлось.</p>'};
+const drawItems=()=>{let list=tag?Object.values(menu).flat().filter(i=>(i[4]||'').includes(tag)):menu[cur];items.innerHTML=list.length?list.map(i=>`<article class="it">${i[4]?`<span class="tag${/новинка/.test(i[4])&&!/хит/.test(i[4])?' n':''}">${/хит/.test(i[4])?'Хит':/новинка/.test(i[4])?'Новинка':'Постное'}</span>`:''}<button type="button" class="open" data-o="${i[0]}" aria-label="Подробнее: ${i[0]}">${mimg(i[0],'(max-width:600px) 100vw, 280px',1)}</button><div class="b"><h3>${i[0]}</h3><p>${i[1]}</p><div class="r"><span class="pr">${fmt(i[2])}</span><button class="add" data-a="${i[0]}" aria-label="Добавить ${i[0]}">+</button></div></div></article>`).join(''):'<p class="nores">Ничего не нашлось.</p>'};
 document.getElementById('fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;document.querySelectorAll('#fl button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));tabs.style.opacity=tag?'.45':'';drawItems()});
 items.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(!o)return;const it=all[o.dataset.o],isCup=it[3]==='cup';let q=1,k=1;
-  const m=kit.modal(`<div class="pm"><svg viewBox="0 0 250 130" aria-hidden="true">${pics[it[3]]}</svg><div class="in"><h3>${it[0]}</h3><p>${it[1]}</p><div class="kb">${nut[it[3]].map((v,i)=>`<div><b>${v.split(' ')[0]}</b>${['ккал','белки','жиры','углеводы'][i]}</div>`).join('')}</div>${isCup?'<div class="sz" role="radiogroup" aria-label="Объём"><label><input type="radio" name="sz" value="1" checked><span>S</span></label><label><input type="radio" name="sz" value="1.2"><span>M +20%</span></label><label><input type="radio" name="sz" value="1.4"><span>L +40%</span></label></div>':''}<div class="ft"><div class="st"><button type="button" data-d="-1" aria-label="Меньше">−</button><output>1</output><button type="button" data-d="1" aria-label="Больше">+</button></div><button class="btn" type="button" data-add>Добавить · <span>${fmt(it[2])}</span></button></div></div></div>`);
+  const m=kit.modal(`<div class="pm">${mimg(it[0],'(max-width:700px) 100vw, 520px')}<div class="in"><h3>${it[0]}</h3><p>${it[1]}</p><div class="kb">${nut[it[3]].map((v,i)=>`<div><b>${v.split(' ')[0]}</b>${['ккал','белки','жиры','углеводы'][i]}</div>`).join('')}</div>${isCup?'<div class="sz" role="radiogroup" aria-label="Объём"><label><input type="radio" name="sz" value="1" checked><span>S</span></label><label><input type="radio" name="sz" value="1.2"><span>M +20%</span></label><label><input type="radio" name="sz" value="1.4"><span>L +40%</span></label></div>':''}<div class="ft"><div class="st"><button type="button" data-d="-1" aria-label="Меньше">−</button><output>1</output><button type="button" data-d="1" aria-label="Больше">+</button></div><button class="btn" type="button" data-add>Добавить · <span>${fmt(it[2])}</span></button></div></div></div>`);
   const up=()=>{m.querySelector('output').textContent=q;m.querySelector('[data-add] span').textContent=fmt(it[2]*k*q)};
   m.addEventListener('change',e=>{if(e.target.name==='sz'){k=+e.target.value;up()}});
   m.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){q=Math.max(1,Math.min(20,q+ +d.dataset.d));up()}if(e.target.closest('[data-add]')){const name=k>1?`${it[0]} ${k>1.3?'L':'M'}`:it[0];if(!all[name])all[name]=[name,it[1],Math.round(it[2]*k*10)/10,it[3],it[4]];cart[name]=(cart[name]||0)+q;drawCart();m.close();kit.toast('Добавлено в заказ',`${name} × ${q}`,2400)}})});
@@ -355,6 +377,7 @@ cdt.innerHTML=Array.from({length:10},(_,i)=>{const d=new Date();d.setDate(d.getD
 const cbf=document.getElementById('cb'),ctx=document.getElementById('ctx');
 const drawCake=()=>{const kg=+document.getElementById('kg').value,fi=+cbf.querySelector('[name=cf]:checked').value,ds=[...cbf.querySelectorAll('[name=cd]:checked')].map(x=>+x.value);
   if(ctx.value.trim()&&!ds.includes(1)){cbf.querySelector('[name=cd][value="1"]').checked=true;ds.push(1)}
+  document.getElementById('cfi').src='img/bakery-'+(12+fi)+'-t.jpg';document.getElementById('cfn').textContent=fills[fi][0];document.getElementById('cfi').alt='Торт «'+fills[fi][0]+'» в разрезе';
   document.getElementById('kgo').textContent=String(kg).replace('.',',')+' кг';
   const tot=Math.round(kg*fills[fi][1]+ds.reduce((a,i)=>a+decs[i][1],0));document.getElementById('ctot').textContent=tot+' р.';
   const tiers=kg>=3.5?3:kg>=2.5?2:1,c=fills[fi][2];let y=262,w=250,svg='<ellipse cx="200" cy="270" rx="170" ry="16" fill="#2b170d" opacity=".2"/><rect x="40" y="258" width="320" height="12" rx="6" fill="#fff" stroke="#2b170d" stroke-width="3"/>';
