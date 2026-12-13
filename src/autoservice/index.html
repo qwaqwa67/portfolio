@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Автосервис «Подкапотье»</title>
+<!--фото: auto-01 auto-02 auto-03 auto-04 auto-05 auto-06 auto-07 auto-08 auto-09 auto-10 -->
 <meta name="description" content="Автосервис «Подкапотье»: калькулятор ремонта, запись в бокс и расчёт ТО. Демо-сайт.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%230d1016%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2217%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-family=%22Georgia%22%3EИ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,11 +78,19 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 @media(prefers-reduced-motion:reduce){.hs .ring{animation:none}}
 @media(max-width:900px){.dg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.dg-stage{padding:12px}.dg-p{padding:18px}.dg-p h2{font-size:21px}}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:36px}
-.s{border:2px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:36px}
+.s{border:2px solid var(--line);border-radius:14px;padding:0 0 22px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.s>*:not(img){margin-left:22px!important;margin-right:22px!important}
+.s img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--pale)}
+.s svg{margin-top:4px}
 .s svg{width:44px;height:44px}
 .s p{margin:0;color:var(--mut);flex:1}
 .s b{font-size:18px;white-space:nowrap}
+.bx{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.bx figure{margin:0}
+.bx img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block;background:var(--pale)}
+.bx figcaption{margin-top:8px;color:var(--mut);font-size:15px}
+@media(max-width:700px){.bx{grid-template-columns:minmax(0,1fr)}}
 .calc{background:var(--pale)}
 .cwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
 fieldset{border:0;padding:0;margin:0 0 22px}
@@ -227,6 +236,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="band why"><div class="wrap">
   <h2>Почему к нам возвращаются</h2>
   <ol id="why"></ol>
+  <div class="bx">
+    <figure><img src="img/auto-08-s.jpg" srcset="img/auto-08-t.jpg 400w, img/auto-08-s.jpg 800w, img/auto-08.jpg 1600w" sizes="(max-width:700px) 92vw, 46vw" alt="Бокс с подъёмником" loading="lazy" decoding="async"><figcaption>Бокс с подъёмником: машину видно со всех сторон</figcaption></figure>
+    <figure><img src="img/auto-09-s.jpg" srcset="img/auto-09-t.jpg 400w, img/auto-09-s.jpg 800w, img/auto-09.jpg 1600w" sizes="(max-width:700px) 92vw, 46vw" alt="Зона ожидания" loading="lazy" decoding="async"><figcaption>Зона ожидания: диваны, кофе и Wi-Fi</figcaption></figure>
+    <figure><img src="img/auto-10-s.jpg" srcset="img/auto-10-t.jpg 400w, img/auto-10-s.jpg 800w, img/auto-10.jpg 1600w" sizes="(max-width:700px) 92vw, 46vw" alt="Изношенный тормозной диск" loading="lazy" decoding="async"><figcaption>Так выглядит «видео из бокса»: показываем изношенный диск до замены</figcaption></figure>
+    <figure><img src="img/auto-07-s.jpg" srcset="img/auto-07-t.jpg 400w, img/auto-07-s.jpg 800w, img/auto-07.jpg 1600w" sizes="(max-width:700px) 92vw, 46vw" alt="Въезд в сервис" loading="lazy" decoding="async"><figcaption>Въезд в сервис, парковка у ворот</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="band to" id="to"><div class="wrap">
@@ -304,7 +319,8 @@ const ic={
  ac:'<path d="M24 4v40M7 14l34 20M41 14L7 34" stroke="#1d2125" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="6" fill="#e2262b"/>'
 };
 const svc=[['oil','Замена масла и фильтров','Масло ваше или наше, сброс сервисного интервала.','от 25 р.'],['diag','Компьютерная диагностика','Читаем ошибки, объясняем, что срочно, а что подождёт.','40 р.'],['brake','Тормозная система','Колодки, диски, суппорты, замена жидкости.','от 35 р.'],['tire','Шиномонтаж','Сезонная переобувка, балансировка, хранение колёс.','от 40 р.'],['susp','Ходовая часть','Сход-развал, рычаги, амортизаторы, ступицы.','от 30 р.'],['ac','Кондиционер','Заправка, поиск утечки, чистка испарителя.','от 60 р.']];
-document.getElementById('svc').innerHTML=svc.map(s=>`<article class="s"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p><b>${s[3]}</b></article>`).join('');
+const SPH={oil:1,diag:2,brake:3,tire:4,susp:5,ac:6};
+document.getElementById('svc').innerHTML=svc.map(s=>`<article class="s"><img src="img/auto-0${SPH[s[0]]}-s.jpg" srcset="img/auto-0${SPH[s[0]]}-t.jpg 400w, img/auto-0${SPH[s[0]]}-s.jpg 800w" sizes="(max-width:600px) 92vw, 340px" alt="${s[1]}" loading="lazy" decoding="async"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p><b>${s[3]}</b></article>`).join('');
 const cls=[['Легковой',1],['Кроссовер',1.2],['Внедорожник',1.4],['Микроавтобус',1.5]];
 const jobs=[['Замена масла и фильтра',25,0.5,1],['Компьютерная диагностика',40,0.5,1],['Замена передних колодок',35,0.7,0],['Замена тормозной жидкости',30,0.6,0],['Шиномонтаж, 4 колеса',40,0.8,1],['Сход-развал',45,0.8,0],['Заправка кондиционера',60,0.7,0],['Замена ремня ГРМ',140,3,0]];
 document.getElementById('cls').innerHTML=cls.map((c,i)=>`<label><input type="radio" name="cl" value="${i}" ${i===1?'checked':''}><span>${c[0]}</span></label>`).join('');
