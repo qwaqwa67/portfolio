@@ -28,6 +28,18 @@ h3{font-size:22px}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(56px,7vw,100px) max(5vw,16px)}
+.dirs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.dirs figure,.stud figure{margin:0;position:relative;overflow:hidden;border-radius:16px;background:var(--gr-2)}
+.dirs figure{aspect-ratio:3/4;border-bottom:4px solid var(--c)}
+.dirs img,.stud img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.dirs figcaption,.stud figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(10,10,12,.88));display:grid;gap:2px}
+.dirs figcaption b{font:700 18px Oswald,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--c)}
+.dirs figcaption span{font-size:13px;color:#d6d6dc}
+.stud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.stud figure{aspect-ratio:3/2}
+.stud figcaption{font:600 14px Montserrat,sans-serif;padding-top:30px}
+@media(hover:hover){.dirs figure:hover img,.stud figure:hover img{transform:scale(1.04)}}
+@media(max-width:900px){.dirs{grid-template-columns:repeat(2,minmax(0,1fr))}.dirs figure:last-child{grid-column:span 2;aspect-ratio:2/1}.stud{grid-template-columns:minmax(0,1fr)}}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,40px)}
 .sh p{color:var(--mut);max-width:30em}
 .demo{background:#000;color:#d7f78a;font-size:13px;text-align:center;padding:7px 16px}
@@ -211,7 +223,7 @@ footer a{color:var(--lime);text-decoration:none}
 <div class="demo">Демо-сайт из портфолио. Студия «Планка» придумана, а вот пресс после неё был бы настоящий. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>Планка</a>
-  <div class="links"><a href="#raspisanie">Расписание</a><a href="#abonementy">Абонементы</a><a href="#trenery">Тренеры</a><a href="#kontakty">Контакты</a></div>
+  <div class="links"><a href="#raspisanie">Расписание</a><a href="#studiya">Зал</a><a href="#abonementy">Абонементы</a><a href="#trenery">Тренеры</a><a href="#kontakty">Контакты</a></div>
   <a class="my" href="#moi"><span>Мои записи</span><b id="myN">0</b></a>
   <a class="btn" href="#raspisanie">Записаться</a>
 </div></nav>
@@ -238,6 +250,22 @@ footer a{color:var(--lime);text-decoration:none}
     <div><h2 style="font-size:clamp(32px,4vw,48px)">Мои записи</h2><p>Записи сохраняются в этом браузере. Отменить можно за 3 часа до начала без списания занятия.</p>
       <div class="stat"><div><b id="stA">0</b><span>занятий впереди</span></div><div><b id="stW">0</b><span>в листе ожидания</span></div></div></div>
     <ul class="ml" id="ml"></ul>
+  </div>
+</div></section>
+
+<section class="band" id="studiya" style="background:var(--gr);color:#fff"><div class="wrap">
+  <div class="sh"><h2>Направления и зал</h2><p style="color:#c9c9d1">Пять направлений в группах до 12 человек и два зала: силовой и для групповых программ.</p></div>
+  <div class="dirs">
+    <figure style="--c:#c6f432"><img src="img/fitness-01-s.jpg" srcset="img/fitness-01-t.jpg 400w, img/fitness-01-s.jpg 800w, img/fitness-01.jpg 1600w" sizes="(max-width:900px) 50vw, 230px" alt="Силовые" loading="lazy" decoding="async"><figcaption><b>Силовые</b><span>Гантели, гири и функциональный тренинг</span></figcaption></figure>
+    <figure style="--c:#8ad8ff"><img src="img/fitness-02-s.jpg" srcset="img/fitness-02-t.jpg 400w, img/fitness-02-s.jpg 800w, img/fitness-02.jpg 1600w" sizes="(max-width:900px) 50vw, 230px" alt="Пилатес" loading="lazy" decoding="async"><figcaption><b>Пилатес</b><span>На реформерах и на мате</span></figcaption></figure>
+    <figure style="--c:#ffc46b"><img src="img/fitness-03-s.jpg" srcset="img/fitness-03-t.jpg 400w, img/fitness-03-s.jpg 800w, img/fitness-03.jpg 1600w" sizes="(max-width:900px) 50vw, 230px" alt="Йога" loading="lazy" decoding="async"><figcaption><b>Йога</b><span>Мягкая практика для спины</span></figcaption></figure>
+    <figure style="--c:#ff9ec4"><img src="img/fitness-04-s.jpg" srcset="img/fitness-04-t.jpg 400w, img/fitness-04-s.jpg 800w, img/fitness-04.jpg 1600w" sizes="(max-width:900px) 50vw, 230px" alt="Растяжка" loading="lazy" decoding="async"><figcaption><b>Растяжка</b><span>Гибкость за 55 минут</span></figcaption></figure>
+    <figure style="--c:#b79bff"><img src="img/fitness-05-s.jpg" srcset="img/fitness-05-t.jpg 400w, img/fitness-05-s.jpg 800w, img/fitness-05.jpg 1600w" sizes="(max-width:900px) 50vw, 230px" alt="Танцы" loading="lazy" decoding="async"><figcaption><b>Танцы</b><span>Хореография для начинающих</span></figcaption></figure>
+  </div>
+  <div class="stud">
+    <figure><img src="img/fitness-06-s.jpg" srcset="img/fitness-06-t.jpg 400w, img/fitness-06-s.jpg 800w, img/fitness-06.jpg 1600w" sizes="(max-width:900px) 100vw, 380px" alt="Силовой зал" loading="lazy" decoding="async"><figcaption>Силовой зал</figcaption></figure>
+    <figure><img src="img/fitness-07-s.jpg" srcset="img/fitness-07-t.jpg 400w, img/fitness-07-s.jpg 800w, img/fitness-07.jpg 1600w" sizes="(max-width:900px) 100vw, 380px" alt="Зал групповых программ" loading="lazy" decoding="async"><figcaption>Зал групповых программ</figcaption></figure>
+    <figure><img src="img/fitness-08-s.jpg" srcset="img/fitness-08-t.jpg 400w, img/fitness-08-s.jpg 800w, img/fitness-08.jpg 1600w" sizes="(max-width:900px) 100vw, 380px" alt="Раздевалка и шкафчики" loading="lazy" decoding="async"><figcaption>Раздевалка и шкафчики</figcaption></figure>
   </div>
 </div></section>
 
@@ -272,8 +300,8 @@ footer a{color:var(--lime);text-decoration:none}
 
 <script>
 window.SITE={type:'booking',name:'Фитнес-студия «Планка»',
-  pages:{raspisanie:{t:'Расписание',sec:['raspisanie','moi']},abonementy:'Абонементы',trenery:'Тренеры',kontakty:'Контакты'},
-  home:['abonementy','trenery','kontakty'],bookPage:'raspisanie',again:'Открыть расписание',
+  pages:{raspisanie:{t:'Расписание',sec:['raspisanie','moi']},studiya:'Направления и зал',abonementy:'Абонементы',trenery:'Тренеры',kontakty:'Контакты'},
+  home:['studiya','abonementy','trenery','kontakty'],bookPage:'raspisanie',again:'Открыть расписание',
   cab:[{id:'zanyatiya',t:'Мои занятия',draw(el){const L=window.planka?planka.mine():[];const ui=kit.ui;
       el.innerHTML=L.length?L.map(r=>`<article class="kit-card" data-k="${ui.esc(r.k)}"><header><b>${ui.esc(r.n)}</b>${ui.badge(r.past?'Прошло':r.s==='in'?'Вы записаны':'Лист ожидания',r.past?'mute':r.s==='in'?'info':'warn')}</header><p class="kit-when">${ui.dt(r.d,{weekday:'long',day:'numeric',month:'long'})}, ${r.t}</p>${ui.kv([['Тренер',r.c]])}${r.past?'':'<footer><button type="button" class="kit-lnk" data-x>Отменить</button></footer>'}</article>`).join(''):ui.empty('Вы пока никуда не записаны','Выберите занятие в расписании: места обновляются сразу.',ui.go('raspisanie','Открыть расписание'));
       el.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;planka.cancel(b.closest('[data-k]').dataset.k);kit.toast('Запись отменена','Место вернулось в расписание');this.draw(el)}}},
