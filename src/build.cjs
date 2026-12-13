@@ -29,16 +29,16 @@ async function main(){
   const jpg=async(png,w,h,out)=>{const data=await enc.evaluate(async([src,w,h])=>{const i=new Image();i.src=src;await i.decode();
       const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,w,h);return c.toDataURL('image/jpeg',.84)},['data:image/png;base64,'+png.toString('base64'),w,h]);
     fs.writeFileSync(out,Buffer.from(data.split(',')[1],'base64'))};
-  /* 2a. фото демо: src/_foto/<демо>/<имя>.jpg → <демо>/img/<имя>.jpg (1600), -s (800), -t (400) по ширине.
+  /* 2a. фото демо: src/_foto/<демо>/<имя>.jpg → <демо>/img/<имя>.jpg (1600), -s (800), -t (400) по ширине; JPEG .70 / .74 / .78.
      Берём только те файлы, чьё имя встречается в исходнике демо (в разметке, в данных или в комментарии <!--фото: …-->). Больше исходника не растягиваем. */
-  const PV=[['',1600],['-s',800],['-t',400]],esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  const resize=async(buf,w)=>{const data=await enc.evaluate(async([src,w])=>{const i=new Image();i.src=src;await i.decode();const k=Math.min(1,w/i.naturalWidth),W=Math.round(i.naturalWidth*k),H=Math.round(i.naturalHeight*k);
-      const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,W,H);return c.toDataURL('image/jpeg',.82)},['data:image/jpeg;base64,'+buf.toString('base64'),w]);
+  const PV=[['',1600,.70],['-s',800,.74],['-t',400,.78]],esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const resize=async(buf,w,q)=>{const data=await enc.evaluate(async([src,w,q])=>{const i=new Image();i.src=src;await i.decode();const k=Math.min(1,w/i.naturalWidth),W=Math.round(i.naturalWidth*k),H=Math.round(i.naturalHeight*k);
+      const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,W,H);return c.toDataURL('image/jpeg',q)},['data:image/jpeg;base64,'+buf.toString('base64'),w,q]);
     return Buffer.from(data.split(',')[1],'base64')};
   for(const d of DEMOS){const dir=path.join(SRC,'_foto',d);if(!fs.existsSync(dir))continue;const html=rd(path.join(SRC,d,'index.html'));let n=0,kb=0;
     const names=fs.readdirSync(dir).filter(f=>/\.jpe?g$/i.test(f)).map(f=>f.replace(/\.jpe?g$/i,'')).filter(f=>new RegExp('(?<![\\p{L}\\p{N}_-])'+esc(f)+'(?![\\p{L}\\p{N}_-])','u').test(html));
     if(!names.length)continue;fs.mkdirSync(path.join(OUT,d,'img'),{recursive:true});
-    for(const f of names){const src=fs.readFileSync(path.join(dir,f+'.jpg'));for(const [suf,w] of PV){const o=await resize(src,w);fs.writeFileSync(path.join(OUT,d,'img',f+suf+'.jpg'),o);kb+=o.length/1024}n++}
+    for(const f of names){const src=fs.readFileSync(path.join(dir,f+'.jpg'));for(const [suf,w,q] of PV){const o=await resize(src,w,q);fs.writeFileSync(path.join(OUT,d,'img',f+suf+'.jpg'),o);kb+=o.length/1024}n++}
     console.log('фото',d,n,'шт.',Math.round(kb/1024)+' МБ')}
   for(const d of DEMOS){const u='file://'+path.join(OUT,d,'index.html');
     await pd.goto(u,{waitUntil:'networkidle'});await pd.waitForTimeout(1500);
