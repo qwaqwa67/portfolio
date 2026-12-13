@@ -90,7 +90,13 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .pw ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:16px}
 .iz{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
 .iz .big{background:var(--kraft);border-radius:14px;aspect-ratio:4/3;display:grid;place-items:center;position:relative;background-image:linear-gradient(rgba(74,68,64,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(74,68,64,.07) 1px,transparent 1px);background-size:24px 24px}
-.iz .big svg{width:78%;height:80%}
+.iz .big{overflow:hidden;background-image:none}
+.iz .big img{width:100%;height:100%;object-fit:cover;display:block}
+.iz .tb{display:flex;gap:8px;margin-top:10px}
+.iz .tb button{width:76px;height:56px;border-radius:8px;border:0;padding:0;overflow:hidden;cursor:pointer;opacity:.65;box-shadow:0 0 0 1px var(--line)}
+.iz .tb button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--nut)}
+.iz .tb img{width:100%;height:100%;object-fit:cover;display:block}
+.iz .clab{font-size:14px;color:var(--mut);margin:10px 0 -4px}
 .iz h1{font-size:clamp(30px,4vw,44px);line-height:1.1}
 .iz .sub{color:var(--mut);font-size:18px;margin-top:6px}
 .iz .pr{font:700 34px Alegreya,serif;color:var(--nut);margin:16px 0 4px}
@@ -112,7 +118,12 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .it{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .it:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 20px 30px -20px rgba(58,42,30,.5)}
 .it .pic{aspect-ratio:4/3;background:var(--kraft);display:grid;place-items:center;position:relative}
-.it .pic svg{width:80%;height:84%}
+.it .pic{overflow:hidden}
+.it .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.it .pic span{z-index:1}
+.hw li{overflow:hidden}
+.hw .hp{order:-1;margin:-22px -22px 10px;aspect-ratio:3/2;background:var(--kraft)}
+.hw .hp img{width:100%;height:100%;object-fit:cover;display:block}
 .it .pic span{position:absolute;left:10px;top:10px;background:#fff;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700}
 .it .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .it h3{font-size:20px}
@@ -189,6 +200,7 @@ footer a{color:#f2c79c;text-decoration:none}
 @media(max-width:600px){.jobs-b span{display:none}.cta{flex-direction:column}.cat{gap:10px}.it .bd{padding:10px 12px 12px}.it .ft{flex-direction:column;align-items:stretch}.dims{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.job>button{grid-template-columns:minmax(0,1fr) auto;padding:16px}.job>button b{grid-column:1;font-size:17px}.job>button i{grid-row:1/3;grid-column:2}.job>button h3{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.hero .draw .pen{stroke-dashoffset:0}}
 </style>
+<!--фото: furn-01 furn-02 furn-03 furn-04 furn-05 furn-06 furn-07 furn-08 furn-09 furn-10 furn-11 furn-12 furn-13 furn-14 furn-15 furn-16 furn-02-2 furn-03-2 furn-04-2 furn-06-2 furn-08-2 -->
 </head>
 <body>
 <div class="demo">Демо-сайт из портфолио. «Шкаф и сын» придуманы, а вот кот, который первым проверяет новый шкаф, у каждого свой. <a href="../index.html">Вернуться в портфолио</a></div>
@@ -244,10 +256,10 @@ footer a{color:#f2c79c;text-decoration:none}
 <section class="band" id="kak-zakazat"><div class="wrap">
   <div class="sh"><h2>Как заказать</h2><p>От замера до сборки обычно 3–4 недели. Цена фиксируется в договоре после замера и не меняется.</p></div>
   <ol class="hw">
-    <li><b>Расчёт и замер</b><span>Посчитайте на сайте или пришлите эскиз. Замер по Борисову и Минску бесплатный.</span></li>
-    <li><b>Проект и договор</b><span>Чертёж и спецификация в личном кабинете, утверждаете онлайн.</span></li>
-    <li><b>Производство</b><span>14–21 рабочий день в своей мастерской. Статус видно в кабинете.</span></li>
-    <li><b>Доставка и сборка</b><span>Бесплатно по Борисову, по Минской области 0,8 р./км. Сборка за 1 день.</span></li>
+    <li><div class="hp"><img src="img/furn-16-s.jpg" srcset="img/furn-16-t.jpg 400w, img/furn-16-s.jpg 800w" sizes="(max-width:900px) 100vw, 280px" alt="Замер в нише" loading="lazy" decoding="async"></div><b>Расчёт и замер</b><span>Посчитайте на сайте или пришлите эскиз. Замер по Борисову и Минску бесплатный.</span></li>
+    <li><div class="hp"><img src="img/furn-15-s.jpg" srcset="img/furn-15-t.jpg 400w, img/furn-15-s.jpg 800w" sizes="(max-width:900px) 100vw, 280px" alt="Образцы ЛДСП" loading="lazy" decoding="async"></div><b>Проект и договор</b><span>Чертёж и спецификация в личном кабинете, утверждаете онлайн.</span></li>
+    <li><div class="hp"><img src="img/furn-13-s.jpg" srcset="img/furn-13-t.jpg 400w, img/furn-13-s.jpg 800w" sizes="(max-width:900px) 100vw, 280px" alt="Мастерская" loading="lazy" decoding="async"></div><b>Производство</b><span>14–21 рабочий день в своей мастерской. Статус видно в кабинете.</span></li>
+    <li><div class="hp"><img src="img/furn-14-s.jpg" srcset="img/furn-14-t.jpg 400w, img/furn-14-s.jpg 800w" sizes="(max-width:900px) 100vw, 280px" alt="Сборка у клиента" loading="lazy" decoding="async"></div><b>Доставка и сборка</b><span>Бесплатно по Борисову, по Минской области 0,8 р./км. Сборка за 1 день.</span></li>
   </ol>
   <div class="pw">
     <div><h3>Оплата</h3><ul><li>Предоплата 50% после договора, остаток после сборки</li><li>Картой онлайн, через ЕРИП или наличными в салоне</li><li>Рассрочка 0% до 8 месяцев по карте «Халва» и «Карта покупок»</li></ul></div>
@@ -283,19 +295,14 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
 const rub=n=>(Math.round(n/10)*10).toLocaleString('ru-RU')+' р.';
-/* изделия каталога рисуются SVG по типу */
-const art=(k,c,a)=>({
- coupe:`<rect x="10" y="8" width="180" height="134" fill="${c}"/><rect x="16" y="14" width="56" height="122" fill="${a}"/><rect x="72" y="14" width="56" height="122" fill="#dfe7ea"/><rect x="128" y="14" width="56" height="122" fill="${a}"/><path d="M10 142h180" stroke="#3a2a1e" stroke-width="3"/>`,
- swing:`<rect x="30" y="8" width="140" height="134" fill="${c}"/><path d="M100 8v134M65 8v134M135 8v134" stroke="rgba(0,0,0,.18)" stroke-width="2"/><g fill="#3a2a1e"><rect x="92" y="70" width="3" height="16"/><rect x="105" y="70" width="3" height="16"/><rect x="57" y="70" width="3" height="16"/><rect x="140" y="70" width="3" height="16"/></g>`,
- kitchen:`<rect x="10" y="20" width="180" height="40" fill="${a}"/><rect x="10" y="62" width="180" height="20" fill="#f4efe6"/><rect x="10" y="84" width="180" height="56" fill="${c}"/><rect x="8" y="82" width="184" height="5" fill="#8a6a4a"/><path d="M55 20v40M100 20v40M145 20v40M55 87v53M100 87v53M145 87v53" stroke="rgba(0,0,0,.15)" stroke-width="2"/><rect x="110" y="70" width="30" height="12" fill="#9aa0a5"/>`,
- ward:`<rect x="10" y="8" width="180" height="134" fill="#f4efe6"/><path d="M70 8v134M130 8v134" stroke="${c}" stroke-width="6"/><path d="M14 40h52M74 30h52M134 40h52" stroke="#8a8f94" stroke-width="3"/><g fill="${a}"><rect x="20" y="44" width="10" height="50"/><rect x="34" y="44" width="10" height="58"/><rect x="48" y="44" width="10" height="44"/></g><g fill="${c}"><rect x="74" y="80" width="52" height="16"/><rect x="74" y="100" width="52" height="16"/><rect x="74" y="120" width="52" height="16"/></g><g fill="#c9b18e"><rect x="136" y="44" width="12" height="40"/><rect x="152" y="44" width="12" height="34"/></g>`,
- kids:`<rect x="10" y="60" width="120" height="80" fill="${c}"/><rect x="14" y="40" width="112" height="22" fill="${a}"/><rect x="20" y="66" width="108" height="34" fill="#fff" stroke="#e0d2bb"/><rect x="140" y="20" width="50" height="120" fill="${a}"/><path d="M140 60h50M140 100h50" stroke="#fff" stroke-width="3"/><circle cx="165" cy="40" r="5" fill="#fff"/>`,
- hall:`<rect x="10" y="8" width="70" height="134" fill="${c}"/><rect x="86" y="8" width="60" height="100" fill="#dfe7ea" stroke="${c}" stroke-width="5"/><rect x="86" y="112" width="104" height="30" fill="${c}"/><path d="M150 30h40" stroke="#3a2a1e" stroke-width="3"/><g stroke="#3a2a1e" stroke-width="3"><path d="M160 30v12M175 30v12"/></g><rect x="88" y="104" width="100" height="6" fill="${a}"/>`})[k];
-const ITEMS=[['coupe','Шкаф-купе «Тихий ход»','2400×2600×600, зеркало','#c9a27a','#e6d3b8',1890,2400,2600,600,'combo'],['kitchen','Кухня «Бабушкины пироги»','3,2 м, массив дуба на фасадах','#5d7a63','#efe7da',5600],['ward','Гардеробная «Всё на виду»','П-образная, 6 м²','#8a6a4a','#d98c4a',3200],['swing','Распашной шкаф «Классика»','1600×2400×580, 4 двери','#f1eee8','#e0d2bb',1350,1600,2400,580,'ldsp'],['kids','Детская «Второй этаж»','кровать-чердак и шкаф','#f1eee8','#9cc0a8',2100],['hall','Прихожая «Ключи на месте»','1800×2400, с зеркалом','#5a4232','#c9a27a',1240,1800,2400,400,'combo'],['coupe','Шкаф-купе в нишу','3000×2700×650, без боковин','#6f7378','#b9bec2',2050,3000,2700,650,'ldsp'],['kitchen','Угловая кухня «Скандинавия»','2,6 + 1,8 м, белая','#f1eee8','#c9a27a',4800],['swing','Шкаф в спальню','2000×2300×600, матовое стекло','#c9a27a','#e6d3b8',1580,2000,2300,600,'glass'],['ward','Гардеробная в нише','2,8 м, открытые полки','#f1eee8','#5a4232',1750],['hall','Узкая прихожая','1200×2200, для хрущёвки','#c9a27a','#5a4232',890,1200,2200,350,'mirror'],['kids','Шкаф-домик','1200×2000, с окошками','#f2d26b','#d98c4a',1150]];
+/* фото изделий: img/furn-NN.jpg, NN = номер изделия в ITEMS; детали: furn-NN-2 */
+const DET={1:1,2:1,3:1,5:1,7:1};
+const fp=(i,sz,alt,lazy,d)=>{const n='furn-'+String(i+1).padStart(2,'0')+(d?'-2':'');return `<img src="img/${n}-s.jpg" srcset="img/${n}-t.jpg 400w, img/${n}-s.jpg 800w${d?'':', img/'+n+'.jpg 1600w'}" sizes="${sz}" alt="${alt}"${lazy?' loading="lazy"':''} decoding="async">`};
+const ITEMS=[['coupe','Шкаф-купе «Тихий ход»','2400×2600×600, зеркало','#c9a27a','#e6d3b8',1890,2400,2600,600,'combo'],['kitchen','Кухня «Бабушкины пироги»','3,2 м, массив дуба на фасадах','#5d7a63','#efe7da',5600],['ward','Гардеробная «Всё на виду»','П-образная, 6 м²','#8a6a4a','#d98c4a',3200],['swing','Распашной шкаф «Классика»','1600×2400×580, 3 двери','#f1eee8','#e0d2bb',1350,1600,2400,580,'ldsp'],['kids','Детская «Второй этаж»','кровать-чердак и шкаф','#f1eee8','#9cc0a8',2100],['hall','Прихожая «Ключи на месте»','1800×2400, с зеркалом','#5a4232','#c9a27a',1240,1800,2400,400,'combo'],['coupe','Шкаф-купе в нишу','3000×2700×650, без боковин','#6f7378','#b9bec2',2050,3000,2700,650,'ldsp'],['kitchen','Угловая кухня «Скандинавия»','2,6 + 1,8 м, белая','#f1eee8','#c9a27a',4800],['swing','Шкаф в спальню','2000×2300×600, матовое стекло','#c9a27a','#e6d3b8',1580,2000,2300,600,'glass'],['ward','Гардеробная в нише','2,8 м, открытые полки','#f1eee8','#5a4232',1750],['hall','Узкая прихожая','1200×2200, для хрущёвки','#c9a27a','#5a4232',890,1200,2200,350,'mirror'],['kids','Шкаф-домик','1200×2000, с окошками','#f2d26b','#d98c4a',1150]];
 const KN={all:'Всё',coupe:'Шкафы-купе',swing:'Распашные',kitchen:'Кухни',ward:'Гардеробные',kids:'Детские',hall:'Прихожие'};
 let kf='all';
 $('#chips').innerHTML=Object.entries(KN).map(([k,v],i)=>`<button type="button" aria-pressed="${!i}" data-k="${k}">${v}<small>${k==='all'?ITEMS.length:ITEMS.filter(x=>x[0]===k).length}</small></button>`).join('');
-const card=(x,i)=>`<article class="it"><div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true">${art(x[0],x[3],x[4])}</svg><span>${{coupe:'Шкаф-купе',swing:'Распашной',kitchen:'Кухня',ward:'Гардеробная',kids:'Детская',hall:'Прихожая'}[x[0]]}</span></div><div class="bd"><h3>${x[1]}</h3><small>${x[2]}</small><div class="ft"><b>от ${x[5].toLocaleString('ru-RU')} р.</b><button type="button" data-i="${i}">Подробнее</button></div></div></article>`;
+const card=(x,i)=>`<article class="it"><div class="pic">${fp(i,'(max-width:900px) 50vw, 300px',x[1],i>2)}<span>${{coupe:'Шкаф-купе',swing:'Распашной',kitchen:'Кухня',ward:'Гардеробная',kids:'Детская',hall:'Прихожая'}[x[0]]}</span></div><div class="bd"><h3>${x[1]}</h3><small>${x[2]}</small><div class="ft"><b>от ${x[5].toLocaleString('ru-RU')} р.</b><button type="button" data-i="${i}">Подробнее</button></div></div></article>`;
 const drawCat=()=>{$('#cat').innerHTML=ITEMS.map((x,i)=>[x,i]).filter(([x])=>kf==='all'||x[0]===kf).map(([x,i])=>card(x,i)).join('')};
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kf=b.dataset.k;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCat()});
 const toCalc=x=>{$('#dW').value=x[6];$('#dH').value=x[7];$('#dD').value=x[8];$(`[name=k][value=${x[0]==='hall'?'hall':x[0]}]`).checked=true;$(`[name=f][value=${x[9]}]`).checked=true;$(`[name=c][value="${x[3]}"]`)&&($(`[name=c][value="${x[3]}"]`).checked=true);S.sec=autoSec();draw();$('#raschet').scrollIntoView({behavior:'smooth'})};
@@ -304,12 +311,13 @@ const COLS=[['#c9a27a','Дуб сонома'],['#f1eee8','Белый'],['#5a4232
 window.shkafName=id=>{const x=ITEMS[+id-1];return x?x[1]:''};
 const renderI=id=>{const W=$('#izW'),x=ITEMS[+id-1];if(!W)return;if(!x){W.innerHTML='<p>Изделие не найдено. <a href="#katalog">Весь каталог</a></p>';return}let c=x[3];
  const sp=[['Тип',KT[x[0]]],['Размеры',x[6]?`${x[6]}×${x[7]}×${x[8]} мм`:x[2]],['Корпус','ЛДСП Egger 16 мм, кромка ПВХ 2 мм'],['Фурнитура',x[0]==='kitchen'?'Blum, доводчики на всех ящиках':'Hettich, доводчики'],['Срок изготовления','14–21 рабочий день'],['Гарантия','2 года, фурнитура 5 лет']];
- W.innerHTML=`<div class="iz"><div class="big"><svg viewBox="0 0 200 150" aria-hidden="true" id="izA">${art(x[0],c,x[4])}</svg></div><div><h1>${x[1]}</h1><p class="sub">${x[2]}</p><p class="pr">от ${x[5].toLocaleString('ru-RU')} р. <small>в этих размерах</small></p><p style="color:var(--mut);font-size:15px">или от ${Math.ceil(x[5]/8).toLocaleString('ru-RU')} р. в месяц в рассрочку 0% на 8 месяцев</p>
- <div class="sw" role="group" aria-label="Цвет корпуса">${COLS.map(([v,n])=>`<button type="button" style="background:${v}" aria-label="${n}" title="${n}" data-c="${v}" aria-pressed="${v===c}"></button>`).join('')}</div>
+ W.innerHTML=`<div class="iz"><div><div class="big" id="izA">${fp(+id-1,'(max-width:900px) 100vw, 640px',x[1])}</div>${DET[+id-1]?`<div class="tb" role="group" aria-label="Фото изделия"><button type="button" data-ph="0" aria-pressed="true">${fp(+id-1,'76px','Общий вид',1)}</button><button type="button" data-ph="1" aria-pressed="false">${fp(+id-1,'76px','Деталь',1,1)}</button></div>`:''}</div><div><h1>${x[1]}</h1><p class="sub">${x[2]}</p><p class="pr">от ${x[5].toLocaleString('ru-RU')} р. <small>в этих размерах</small></p><p style="color:var(--mut);font-size:15px">или от ${Math.ceil(x[5]/8).toLocaleString('ru-RU')} р. в месяц в рассрочку 0% на 8 месяцев</p>
+ <p class="clab">Цвет корпуса: <b id="cn">${(COLS.find(v=>v[0]===c)||COLS[0])[1]}</b></p><div class="sw" role="group" aria-label="Цвет корпуса">${COLS.map(([v,n])=>`<button type="button" style="background:${v}" aria-label="${n}" title="${n}" data-c="${v}" aria-pressed="${v===c}"></button>`).join('')}</div>
  <div class="ctas">${x[6]?'<button class="btn" type="button" data-calc>Рассчитать в моих размерах</button>':'<button class="btn" type="button" data-zam>Заказать замер</button>'}<a class="btn line" href="tel:+375296008090">Позвонить</a></div>
  <div class="spec2">${sp.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div><p class="note2">Цвет на экране может отличаться. Образцы ЛДСП и фасадов замерщик привезёт с собой.</p></div></div>
  <div class="rel2"><h2>Похожие работы</h2><div class="cat">${ITEMS.map((y,i)=>[y,i]).filter(([y,i])=>i!==+id-1).sort((a,b)=>(b[0][0]===x[0])-(a[0][0]===x[0])).slice(0,4).map(([y,i])=>card(y,i)).join('')}</div></div>`;
- W.querySelector('.sw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;c=b.dataset.c;W.querySelector('#izA').innerHTML=art(x[0],c,x[4]);W.querySelectorAll('.sw button').forEach(y=>y.setAttribute('aria-pressed',y===b))});
+ const tb=W.querySelector('.tb');if(tb)tb.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;const d=+b.dataset.ph;W.querySelector('#izA').innerHTML=fp(+id-1,'(max-width:900px) 100vw, 640px',x[1],0,d);tb.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b))});
+ W.querySelector('.sw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;c=b.dataset.c;W.querySelector('#cn').textContent=b.title;W.querySelectorAll('.sw button').forEach(y=>y.setAttribute('aria-pressed',y===b))});
  const cb=W.querySelector('[data-calc]');cb&&cb.addEventListener('click',()=>toCalc(x));
  const zb=W.querySelector('[data-zam]');zb&&zb.addEventListener('click',()=>{$('#raschet').scrollIntoView({behavior:'smooth'});setTimeout(()=>{const n=$('#cf input[type=text]');n&&n.focus({preventScroll:true})},500)})};
 document.addEventListener('kit:page',e=>{if(e.detail.page==='izdelie')renderI(e.detail.q.id)});
@@ -371,7 +379,7 @@ $('#cf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.c
  kit.modal(`<div class="ap" style="text-align:center;display:grid;gap:12px;justify-items:center"><h3>Заявка ${no}</h3><p style="color:var(--mut)">${fi.files[0]?'Эскиз и размеры':'Размеры'} получил мастер Александр. Перезвонит сегодня до 18:00 и договорится о замере. Предварительная цена ${tot.toLocaleString('ru-RU')} р.</p>${kit.user()?'<a class="btn" href="#kabinet" data-kit-close>Заявка в личном кабинете</a>':'<button class="btn" type="button" data-kit-close>Хорошо</button>'}</div>`);
  e.target.querySelectorAll('input[type=text],input[type=tel]').forEach(i=>i.value='')});
 window.shkafProj=el=>{const x={w:2400,h:2600,d:600};el.innerHTML=`<p class="kit-note">Проект по договору ШС-2026-0207 утверждён ${new Date(Date.now()-15*864e5).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}. Изменения возможны до начала раскроя.</p>
- <div class="kit-card" style="margin-top:12px"><svg viewBox="0 0 220 170" style="width:100%;max-height:300px;background:#efe4d2;border-radius:8px" aria-label="Чертёж шкафа"><g transform="translate(20 12)">${art('coupe','#c9a27a','#d6b688')}</g><text x="110" y="166" text-anchor="middle" font-size="9" fill="#4a4440">${x.w} мм</text><text x="12" y="86" font-size="9" fill="#4a4440" transform="rotate(-90 12 86)" text-anchor="middle">${x.h} мм</text></svg></div>
+ <div class="kit-card" style="margin-top:12px"><svg viewBox="0 0 220 170" style="width:100%;max-height:300px;background:#efe4d2;border-radius:8px" aria-label="Чертёж шкафа"><image href="img/furn-01-s.jpg" x="20" y="12" width="180" height="135" preserveAspectRatio="xMidYMid slice"/><text x="110" y="166" text-anchor="middle" font-size="9" fill="#4a4440">${x.w} мм</text><text x="12" y="86" font-size="9" fill="#4a4440" transform="rotate(-90 12 86)" text-anchor="middle">${x.h} мм</text></svg></div>
  <div class="kit-card">${kit.ui.kv([['Изделие','Шкаф-купе, 3 двери'],['Размеры',x.w+'×'+x.h+'×'+x.d+' мм'],['Корпус','ЛДСП Egger, дуб сонома'],['Фасады','ЛДСП + зеркало серебро'],['Наполнение','4 полки, 2 штанги, 3 ящика с доводчиками'],['Сборка',new Date(Date.now()+9*864e5).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', с 10:00']])}</div>`};
 
 draw();
