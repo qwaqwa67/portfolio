@@ -52,7 +52,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 /* первый экран */
 .hero{position:relative;background:var(--esp);color:var(--cream);min-height:min(86vh,820px);display:flex;align-items:flex-end;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(28px,4vw,52px);overflow:hidden}
 .hero .bg{position:absolute;inset:0}
-.hero .bg svg{width:100%;height:100%;display:block}
+.hero .bg img{width:100%;height:100%;display:block;object-fit:cover;object-position:46% 50%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,37,34,0) 35%,rgba(42,37,34,.55) 70%,rgba(30,23,20,.9));pointer-events:none}
 .hero .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
 .hero h1{font-size:clamp(56px,10vw,150px);line-height:.86;font-weight:500;letter-spacing:-.02em}
@@ -75,9 +75,12 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 .gtabs button[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
 .gtabs button small{font-weight:500;color:var(--gold-d);letter-spacing:0;margin-left:4px}
 .gal{columns:3 260px;column-gap:14px}
+.kit-gal button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.kit-gal button span{z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.kit-gal button::after{z-index:1;text-shadow:0 1px 4px rgba(0,0,0,.5)}
 .ph{break-inside:avoid;margin:0 0 14px;position:relative;cursor:zoom-in;overflow:hidden;background:var(--esp);display:block;width:100%;border:0;padding:0}
-.ph svg{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
-.ph:hover svg{transform:scale(1.04);filter:brightness(1.05)}
+.ph img{width:100%;height:auto;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
+.ph:hover img{transform:scale(1.04);filter:brightness(1.05)}
 .ph span{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(23,20,18,.75));color:#fff;font:italic 500 20px Cormorant,serif;text-align:left;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
 .ph:hover span,.ph:focus-visible span{opacity:1;transform:none}
 /* лайтбокс */
@@ -85,7 +88,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 .lb.on{opacity:1;pointer-events:auto}
 .lb .top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#c9b8a4;font-size:13px;letter-spacing:.1em}
 .lb .stage{display:grid;place-items:center;padding:0 64px;min-height:0}
-.lb .stage svg{max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.lb .stage img{max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;box-shadow:0 30px 60px rgba(0,0,0,.6)}
 .lb .cap{padding:14px 18px 20px;text-align:center;color:var(--cream);font:italic 500 22px Cormorant,serif}
 .lb button{border:0;background:rgba(255,255,255,.08);color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background .2s}
 .lb button:hover{background:rgba(255,255,255,.18)}
@@ -156,6 +159,7 @@ footer a{color:var(--gold);text-decoration:none}
 @media(max-width:600px){.nb{display:none}.cta{flex-direction:column}.gal{columns:2;column-gap:8px}.ph{margin-bottom:8px}.lb .stage{padding:0 8px}.lb .pv,.lb .nx{top:auto;bottom:14px;margin:0}.lb .cap{padding-bottom:76px}.days button{font-size:14px}.days button small{font-size:9px}.mh h3{font-size:24px}.gtabs button{padding:10px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
+<!--фото: photo-01 photo-02 photo-03 photo-04 photo-05 photo-06 photo-07 photo-08 photo-09 photo-10 photo-11 photo-12 photo-13 photo-14-1 photo-14-10 photo-14-11 photo-14-12 photo-14-13 photo-14-14 photo-14-15 photo-14-16 photo-14-17 photo-14-18 photo-14-19 photo-14-2 photo-14-20 photo-14-21 photo-14-22 photo-14-23 photo-14-24 photo-14-3 photo-14-4 photo-14-5 photo-14-6 photo-14-7 photo-14-8 photo-14-9 -->
 </head>
 <body>
 <div class="demo">Демо-сайт из портфолио. Алина Вспышкина придумана, а моргнувший на общем фото дядя есть на каждой свадьбе. <a href="../index.html">Вернуться в портфолио</a></div>
@@ -224,7 +228,7 @@ window.SITE={type:'landing',name:'Алина Вспышкина, фотогра�
   cab:[{id:'semka',t:'Моя съёмка',draw(el){const x=kit.db('shoot'),ui=kit.ui;if(!x||!x.date){el.innerHTML=ui.empty('Съёмка пока не забронирована','',ui.go('home','Выбрать дату'));return}
       el.innerHTML=`<div class="kit-card"><header><b>${ui.esc(x.t)}</b>${ui.badge(x.st,'info')}</header><p class="kit-when">${ui.dt(x.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>${ui.steps(['Бронь','Договор','Съёмка','Отбор фото','Готовая галерея'],x.at)}${ui.kv([['Пакет',x.pack],['Длительность',x.len],['Место сбора',x.place]])}</div><h3 class="kit-h3">План дня</h3><ul class="kit-log">${x.plan.map(p=>`<li><span>${ui.esc(p[1])}</span><em>${p[0]}</em></li>`).join('')}</ul>`}},
     {id:'galereya',t:'Галерея',draw(el){const g=kit.db('gal'),ui=kit.ui;const sel=g.sel||[];const N=24;
-      el.innerHTML=`<p class="kit-note">Отметьте сердечком до 60 кадров для ретуши. Выбрано: <b>${sel.length}</b> из 60.</p><div class="kit-gal">${Array.from({length:N},(_,i)=>`<button type="button" data-g="${i}" aria-pressed="${sel.includes(i)}" aria-label="Кадр ${i+1}" style="--h:${(i*47)%360}"><span>${String(i+1).padStart(3,'0')}</span></button>`).join('')}</div><p style="margin-top:14px"><button type="button" class="btn" data-send style="width:auto">Отправить выбор на ретушь</button></p>`;
+      el.innerHTML=`<p class="kit-note">Отметьте сердечком до 60 кадров для ретуши. Выбрано: <b>${sel.length}</b> из 60.</p><div class="kit-gal">${Array.from({length:N},(_,i)=>`<button type="button" data-g="${i}" aria-pressed="${sel.includes(i)}" aria-label="Кадр ${i+1}" style="--h:${(i*47)%360}"><img src="img/photo-14-${i+1}-t.jpg" alt="" loading="lazy" decoding="async"><span>${String(i+1).padStart(3,'0')}</span></button>`).join('')}</div><p style="margin-top:14px"><button type="button" class="btn" data-send style="width:auto">Отправить выбор на ретушь</button></p>`;
       el.onclick=e=>{const b=e.target.closest('[data-g]');if(b){const g=kit.db('gal');g.sel=g.sel||[];const i=+b.dataset.g,k=g.sel.indexOf(i);k<0?g.sel.push(i):g.sel.splice(k,1);kit.db('gal',g);b.setAttribute('aria-pressed',k<0);el.querySelector('.kit-note b').textContent=g.sel.length;return}
         if(e.target.closest('[data-send]'))kit.toast('Выбор отправлен','Алина пришлёт готовые фото через 3 недели')}}},'docs','plat','profil'],
   auth:{idLabel:'Код съёмки',idShort:'съёмка',demoId:'AV-0612',idHint:'Указан в договоре и в письме после брони',lead:'daty',leadText:'Забронируйте дату'},
@@ -239,42 +243,21 @@ window.SITE={type:'landing',name:'Алина Вспышкина, фотогра�
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
 const rub=n=>Math.round(n).toLocaleString('ru-RU')+' р.';
-const rng=a=>()=>{a=a+0x6d2b79f5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-/* «фотографии» рисуются SVG: небо, солнце, холмы или вода, силуэты людей, боке */
-const SKY={gold:['#f6c98a','#e7905a','#8a4b3a'],blush:['#f4d6cf','#d9a3a0','#6c5160'],blue:['#cfe0e8','#8fb0c0','#3d5566'],night:['#3a2f4a','#1d1a2a','#0c0b12'],forest:['#e9e2c8','#9fae84','#3b4a33'],sea:['#fbe3c4','#f0a77a','#4a6a80']};
-const person=(x,y,h,c,dress)=>{const f=v=>v.toFixed(1);let g=`<g fill="${c}"><circle cx="${f(x)}" cy="${f(y-h*.88)}" r="${f(h*.07)}"/>`;
- if(dress)g+=`<path d="M${f(x-h*.055)} ${f(y-h*.79)}Q${f(x)} ${f(y-h*.82)} ${f(x+h*.055)} ${f(y-h*.79)}L${f(x+h*.035)} ${f(y-h*.55)}Q${f(x+h*.17)} ${f(y-h*.2)} ${f(x+h*.25)} ${f(y)}H${f(x-h*.25)}Q${f(x-h*.17)} ${f(y-h*.2)} ${f(x-h*.035)} ${f(y-h*.55)}z"/><path d="M${f(x+h*.02)} ${f(y-h*.93)}Q${f(x+h*.2)} ${f(y-h*.6)} ${f(x+h*.14)} ${f(y-h*.25)}L${f(x+h*.05)} ${f(y-h*.6)}z" opacity=".45"/>`;
- else g+=`<path d="M${f(x-h*.1)} ${f(y-h*.77)}Q${f(x)} ${f(y-h*.83)} ${f(x+h*.1)} ${f(y-h*.77)}L${f(x+h*.085)} ${f(y-h*.42)}H${f(x+h*.06)}L${f(x+h*.055)} ${f(y)}H${f(x+h*.008)}L${f(x)} ${f(y-h*.36)}L${f(x-h*.008)} ${f(y)}H${f(x-h*.055)}L${f(x-h*.06)} ${f(y-h*.42)}H${f(x-h*.085)}z"/>`;
- return g+'</g>'};
-const photo=(seed,kind,w,h,cap)=>{const r=rng(seed),sk=SKY[kind],id='p'+seed;let s=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset=".6" stop-color="${sk[1]}"/><stop offset="1" stop-color="${sk[2]}"/></linearGradient><radialGradient id="${id}s"><stop offset="0" stop-color="#fff6e0"/><stop offset=".4" stop-color="#ffe2b0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/>`;
- const hz=h*(.55+r()*.15),sx=w*(.2+r()*.6);
- if(kind!=='night')s+=`<circle cx="${sx}" cy="${hz-h*.06}" r="${w*.32}" fill="url(#${id}s)"/><circle cx="${sx}" cy="${hz-h*.06}" r="${w*.05}" fill="#fff4dc" opacity=".9"/>`;
- else for(let i=0;i<40;i++)s+=`<circle cx="${(r()*w).toFixed(0)}" cy="${(r()*hz).toFixed(0)}" r="${(.6+r()*1.4).toFixed(1)}" fill="#fff" opacity="${(.3+r()*.7).toFixed(2)}"/>`;
- if(kind==='sea')s+=`<rect y="${hz}" width="${w}" height="${h-hz}" fill="${sk[2]}" opacity=".85"/><path d="M${sx-w*.2} ${hz+8}h${w*.4}M${sx-w*.12} ${hz+20}h${w*.24}M${sx-w*.06} ${hz+34}h${w*.12}" stroke="#ffe9c8" stroke-width="3" opacity=".7"/>`;
- else{s+=`<path d="M0 ${hz}Q${w*.25} ${hz-h*.08} ${w*.5} ${hz}T${w} ${hz-h*.03}V${h}H0z" fill="${sk[2]}" opacity=".55"/><path d="M0 ${hz+h*.08}Q${w*.4} ${hz-h*.02} ${w} ${hz+h*.1}V${h}H0z" fill="${sk[2]}"/>`}
- if(kind==='forest')for(let i=0;i<9;i++){const tx=r()*w,th=h*(.15+r()*.2);s+=`<path d="M${tx} ${hz+h*.06-th}l${th*.22} ${th}h-${th*.44}z" fill="#2c3826" opacity=".9"/>`}
- for(let i=0;i<14;i++)s+=`<circle cx="${(r()*w).toFixed(0)}" cy="${(r()*h*.7).toFixed(0)}" r="${(4+r()*18).toFixed(0)}" fill="#fff" opacity="${(.04+r()*.1).toFixed(2)}"/>`;
- const ppl=cap[1],py=hz+h*(kind==='sea'?.12:.1),ps=h*(.3+r()*.12),dark='#1e1714';
- if(ppl==='couple'){const cx=w*(.3+r()*.4);s+=person(cx-ps*.11,py,ps,dark,1)+person(cx+ps*.1,py,ps*1.08,dark,0)}
- else if(ppl==='family'){const cx=w*(.3+r()*.4);s+=person(cx-ps*.24,py,ps,dark,1)+person(cx+ps*.24,py,ps*1.06,dark,0)+person(cx,py,ps*.55,dark,0)}
- else if(ppl==='solo'){const cx=w*(.35+r()*.3);s+=person(cx,py,ps*1.1,dark,1)}
- else if(ppl==='rings'){s+=`<g fill="none" stroke="#f3d79c" stroke-width="${w*.018}"><circle cx="${w*.45}" cy="${h*.55}" r="${w*.12}"/><circle cx="${w*.58}" cy="${h*.55}" r="${w*.12}"/></g><circle cx="${w*.45}" cy="${h*.43}" r="${w*.025}" fill="#fff"/>`}
- s+=`<rect width="${w}" height="${h}" fill="#d39b5a" opacity=".06"/>`;
- return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${cap[0]}">${s}</svg>`};
+/* фотографии лежат в img/photo-NN*.jpg (сборка делает 1600, 800 и 400 px) */
+const ph=(n,sz,alt,lazy,w,h)=>`<img src="img/${n}-s.jpg" srcset="img/${n}-t.jpg 400w, img/${n}-s.jpg 800w, img/${n}.jpg 1600w" sizes="${sz}"${w?` width="${w}" height="${h}"`:''} alt="${alt}"${lazy?' loading="lazy"':''} decoding="async">`;
 /* снимки: жанр, подпись, тип людей, небо, размеры */
 const P=[['wed','Первый танец на закате','couple','gold',400,520],['love','Нарочь, шесть утра','couple','sea',400,300],['wed','Кольца, которые чуть не забыли','rings','blush',400,400],['fam','Семья Ковалёвых, поле за домом','family','forest',400,500],['wed','Несвиж, после дождя','couple','blue',400,560],['love','Звёзды над Браславом','couple','night',400,300],['port','Невеста ждёт','solo','blush',400,540],['fam','Воскресенье в саду','family','gold',400,320],['wed','Выход из ЗАГСа','couple','blush',400,320],['love','Весна в Ботаническом','couple','forest',400,520],['port','Лето, 19:42','solo','gold',400,420],['wed','Последний танец','couple','night',400,480]];
+const PD=[[1600,2000],[2000,1333],[853,853],[960,1200],[1333,2000],[2000,1333],[853,1066],[1280,853],[2000,1333],[853,1066],[853,1066],[1600,2000]];/* размеры снимков photo-02…13 */
 const GN={all:'Все',wed:'Свадьбы',love:'Love story',fam:'Семейные',port:'Портреты'};
 let gk='all',list=[];
 $('#gtabs').innerHTML=Object.entries(GN).map(([k,v],i)=>`<button type="button" aria-pressed="${!i}" data-k="${k}">${v}<small>${k==='all'?P.length:P.filter(p=>p[0]===k).length}</small></button>`).join('');
-const drawGal=()=>{list=P.map((p,i)=>[p,i]).filter(([p])=>gk==='all'||p[0]===gk);$('#gal').innerHTML=list.map(([p,i],k)=>`<button class="ph" type="button" data-k="${k}">${photo(i+11,p[3],p[4],p[5],[p[1],p[2]])}<span>${p[1]}</span></button>`).join('')};
+const drawGal=()=>{list=P.map((p,i)=>[p,i]).filter(([p])=>gk==='all'||p[0]===gk);$('#gal').innerHTML=list.map(([p,i],k)=>`<button class="ph" type="button" data-k="${k}">${ph('photo-'+String(i+2).padStart(2,'0'),'(max-width:600px) 50vw, (max-width:960px) 33vw, 380px',p[1],i>2,PD[i][0],PD[i][1])}<span>${p[1]}</span></button>`).join('')};
 $('#gtabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;gk=b.dataset.k;$$('#gtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGal()});
 drawGal();
-$('#heroPh').innerHTML=photo(9,'gold',1600,900,['Пара на закате у озера','couple']).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
-/* на узком экране кадрирую снимок так, чтобы пара оставалась в кадре */
-const crop=()=>{const sv=$('#heroPh svg'),bx=$('#heroPh'),k=bx.clientWidth/Math.max(1,bx.clientHeight),wv=Math.min(1600,900*k),x0=Math.max(0,Math.min(1600-wv,1100-wv*.5));sv.setAttribute('viewBox',`${x0.toFixed(0)} 0 ${wv.toFixed(0)} 900`)};crop();addEventListener('resize',crop);
+$('#heroPh').innerHTML=`<img src="img/photo-01.jpg" srcset="img/photo-01-s.jpg 800w, img/photo-01.jpg 1600w" sizes="100vw" width="2400" height="1600" alt="Пара держится за руки у озера на закате" fetchpriority="high" decoding="async">`;
 /* лайтбокс */
 let li=0,lastF=null;const lb=$('#lb');
-const showLb=()=>{const [p,i]=list[li];$('#lbS').innerHTML=photo(i+11,p[3],p[4]*2,p[5]*2,[p[1],p[2]]);$('#lbC').textContent=p[1];$('#lbN').textContent=`${li+1} / ${list.length}`};
+const showLb=()=>{const [p,i]=list[li];$('#lbS').innerHTML=`<img src="img/photo-${String(i+2).padStart(2,'0')}.jpg" alt="${p[1]}" decoding="async">`;$('#lbC').textContent=p[1];$('#lbN').textContent=`${li+1} / ${list.length}`};
 const openLb=k=>{li=k;lastF=document.activeElement;showLb();lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#lbX').focus()};
 const closeLb=()=>{lb.classList.remove('on');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';lastF&&lastF.focus()};
 const step=d=>{li=(li+d+list.length)%list.length;showLb()};
