@@ -64,7 +64,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 max
 .who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px);text-align:left}
 .who button{position:relative;display:grid;gap:4px;text-align:left;border:0;border-radius:28px;background:#fff;box-shadow:0 0 0 2px var(--line);padding:14px 14px 18px;font:inherit;color:inherit;cursor:pointer;transition:transform .25s,box-shadow .25s}
 .who .ph{display:block;border-radius:20px;aspect-ratio:1;background:var(--c);margin-bottom:10px;overflow:hidden}
-.who .ph svg{width:100%;height:100%;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.who .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .who b{font:700 22px Comfortaa,sans-serif;padding:0 6px}
 .who small{font-size:14px;color:var(--mut);padding:0 54px 0 6px}
 .who i{position:absolute;right:24px;bottom:22px;width:38px;height:38px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;font-style:normal}
@@ -110,7 +110,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 max
 .rc::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,122,47,.25)}
 .rc .hint{color:#d9c4b2;position:relative}
 .rc .prod{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;background:rgba(255,255,255,.07);border-radius:20px;padding:14px}
-.rc .prod svg{width:110px;height:110px}
+.rc .prod img{width:110px;height:110px;border-radius:14px;object-fit:cover;display:block}
 .rc .prod b{display:block;font:700 18px/1.25 Comfortaa,sans-serif}
 .rc .prod small{color:#d9c4b2;font-size:13px}
 .rc .nums{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -162,7 +162,16 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 max
 .card{background:#fff;border-radius:24px;box-shadow:0 0 0 2px var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--line),0 20px 30px -20px rgba(59,37,22,.5)}
 .card .pic{aspect-ratio:1;border-radius:18px;background:var(--cream);display:grid;place-items:center;position:relative}
-.card .pic svg{width:76%;height:76%}
+.card .pic{overflow:hidden}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card .pic span{z-index:1}
+.tl .pph{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--cream)}
+.tl .pph img{width:100%;height:100%;object-fit:cover;display:block}
+.shp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+.shp figure{margin:0;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/2;background:var(--cream)}
+.shp img{width:100%;height:100%;object-fit:cover;display:block}
+.shp figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 14px;color:#fff;font:800 16px Mulish,sans-serif;background:linear-gradient(transparent,rgba(59,37,22,.7))}
+@media(max-width:700px){.shp{grid-template-columns:minmax(0,1fr)}}
 .card .pic span{position:absolute;left:10px;top:10px;font-size:12px;font-weight:800;border-radius:10px;padding:3px 8px;background:#fff}
 .card h3{font:800 15px/1.35 Mulish,sans-serif;letter-spacing:0}
 .card small{color:var(--mut);font-size:13px}
@@ -187,7 +196,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 max
 .cart{padding:28px 24px 24px;display:grid;gap:14px}
 .cart h3{font-size:24px;padding-right:40px}
 .ci{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dashed var(--line)}
-.ci svg{width:54px;height:54px;background:var(--cream);border-radius:14px}
+.ci img{width:54px;height:54px;background:var(--cream);border-radius:14px;object-fit:cover;display:block}
 .ci b{display:block;font-size:14px;line-height:1.3}
 .ci small{color:var(--mut);font-size:13px}
 .cart .tot{display:flex;justify-content:space-between;font:700 22px Comfortaa,sans-serif}
@@ -202,6 +211,7 @@ footer a{color:var(--yel);text-decoration:none}
 @media(max-width:600px){.big.three{grid-template-columns:minmax(0,1fr)}.big.three span{grid-template-columns:auto 1fr;justify-items:start;text-align:left;align-items:center}.big.three span svg{width:44px;height:44px;grid-row:1/3}.rc .nums{grid-template-columns:repeat(3,minmax(0,1fr))}.rc .nums b{font-size:19px}.rc .prod{grid-template-columns:80px minmax(0,1fr)}.rc .prod svg{width:80px;height:80px}.sc .row{grid-template-columns:minmax(0,1fr)}.ord{grid-template-columns:minmax(0,1fr)}.ord .r{justify-items:stretch;grid-template-columns:auto 1fr;align-items:center}.cards{gap:10px}.card{padding:10px}.card .buy{flex-direction:column;align-items:stretch}.cartb span{display:none}.who button{border-radius:22px;padding:10px 10px 14px}.who b{font-size:18px;padding:0 4px}.who small{font-size:13px;padding:0 4px}.who i{display:none}.tl li{grid-template-columns:46px minmax(0,1fr)}.tl li button{grid-column:2;justify-self:start;margin-top:-4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
+<!--фото: pets-01 pets-02 pets-03 pets-04 pets-05 pets-06 pets-07 pets-08 pets-09 pets-10 pets-11 pets-12 pets-13 pets-14 pets-15 pets-16 pets-17 pets-18 pets-19 pets-20 pets-21 pets-22 pets-23 pets-24 -->
 </head>
 <body>
 <div class="demo">Демо-сайт из портфолио. Зоомагазин «Миска полна» придуман, а коты, которые требуют еду в 5 утра, настоящие. <a href="../index.html">Вернуться в портфолио</a></div>
@@ -217,10 +227,10 @@ footer a{color:var(--yel);text-decoration:none}
   <h1>Кто у вас дома?</h1>
   <p class="lead">Выберите питомца: подберём корм, посчитаем порцию в граммах и привезём новый пакет до того, как закончится старый.</p>
   <div class="who" id="who">
-    <button type="button" data-pet="cat" data-age="adult" data-w="4.5"><span class="ph" style="--c:#ffe1c2"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="122" rx="40" ry="30" fill="#6b737d"/><path class="ear" d="M34 52l-4-32 26 18z" fill="#7a828d"/><path d="M86 52l4-32-26 18z" fill="#7a828d"/><path d="M37 46l-2-18 14 10z" fill="#ffb3a7"/><circle cx="60" cy="66" r="32" fill="#7a828d"/><circle cx="47" cy="64" r="7" fill="#ffd166"/><circle cx="73" cy="64" r="7" fill="#ffd166"/><ellipse cx="47" cy="64" rx="2.4" ry="5" fill="#2e1f14"/><ellipse cx="73" cy="64" rx="2.4" ry="5" fill="#2e1f14"/><path d="M55 78l5 4 5-4" stroke="#2e1f14" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M36 76H18M36 82l-16 5M84 76h18M84 82l16 5" stroke="#cfd3d8" stroke-width="2"/></svg></span><b>Кошка</b><small>взрослая, от 1 года</small><i aria-hidden="true">→</i></button>
-    <button type="button" data-pet="cat" data-age="baby" data-w="2"><span class="ph" style="--c:#fff0b8"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="124" rx="32" ry="26" fill="#e8955a"/><path d="M38 60l-2-26 22 16z" fill="#f0a35e"/><path d="M82 60l2-26-22 16z" fill="#f0a35e"/><path d="M41 54l-1-14 12 8z" fill="#ffc2b5"/><circle cx="60" cy="74" r="27" fill="#f0a35e"/><path d="M50 50q10 6 20 0" stroke="#d9823f" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="49" cy="72" r="8" fill="#2e1f14"/><circle cx="71" cy="72" r="8" fill="#2e1f14"/><circle cx="51.5" cy="69.5" r="2.6" fill="#fff"/><circle cx="73.5" cy="69.5" r="2.6" fill="#fff"/><path d="M57 84l3 3 3-3" stroke="#2e1f14" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="40" cy="84" r="4" fill="#ffb3a7" opacity=".7"/><circle cx="80" cy="84" r="4" fill="#ffb3a7" opacity=".7"/></svg></span><b>Котёнок</b><small>до 1 года</small><i aria-hidden="true">→</i></button>
-    <button type="button" data-pet="dog" data-age="adult" data-w="12"><span class="ph" style="--c:#d9f1ea"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="124" rx="42" ry="30" fill="#d08f52"/><circle cx="60" cy="62" r="32" fill="#e0a062"/><path d="M30 44q-16 26 0 48 12-6 12-34z" fill="#a8693a"/><path d="M90 44q16 26 0 48-12-6-12-34z" fill="#a8693a"/><ellipse cx="60" cy="80" rx="17" ry="13" fill="#f4d3ae"/><ellipse cx="60" cy="72" rx="7" ry="5" fill="#3b2516"/><circle cx="47" cy="56" r="4.5" fill="#3b2516"/><circle cx="73" cy="56" r="4.5" fill="#3b2516"/><path d="M53 84q7 7 14 0" stroke="#3b2516" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M60 86q0 10 6 12" stroke="#ff7d7d" stroke-width="6" stroke-linecap="round"/></svg></span><b>Собака</b><small>любого размера</small><i aria-hidden="true">→</i></button>
-    <button type="button" data-pet="dog" data-age="baby" data-w="5"><span class="ph" style="--c:#ffe0d6"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="126" rx="34" ry="26" fill="#cfd3d8"/><circle cx="60" cy="72" r="27" fill="#f4f1ec"/><path d="M36 58q-14 10-8 34 12 0 14-20z" fill="#3b2516"/><path d="M84 58q14 10 8 34-12 0-14-20z" fill="#3b2516"/><circle cx="72" cy="66" r="11" fill="#3b2516" opacity=".85"/><ellipse cx="60" cy="84" rx="12" ry="9" fill="#fff"/><ellipse cx="60" cy="79" rx="5.5" ry="4" fill="#2e1f14"/><circle cx="49" cy="67" r="4.5" fill="#2e1f14"/><circle cx="72" cy="67" r="4.5" fill="#fff"/><circle cx="72" cy="67" r="3.8" fill="#2e1f14"/><circle cx="50.5" cy="65.5" r="1.4" fill="#fff"/><circle cx="73.5" cy="65.5" r="1.4" fill="#fff"/><path d="M55 89q5 4 10 0" stroke="#2e1f14" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span><b>Щенок</b><small>до 1 года</small><i aria-hidden="true">→</i></button>
+    <button type="button" data-pet="cat" data-age="adult" data-w="4.5"><span class="ph" style="--c:#ffe1c2"><img src="img/pets-01-s.jpg" srcset="img/pets-01-t.jpg 400w, img/pets-01-s.jpg 800w" sizes="(max-width:900px) 45vw, 270px" alt="Взрослый кот" decoding="async"></span><b>Кошка</b><small>взрослая, от 1 года</small><i aria-hidden="true">→</i></button>
+    <button type="button" data-pet="cat" data-age="baby" data-w="2"><span class="ph" style="--c:#fff0b8"><img src="img/pets-02-s.jpg" srcset="img/pets-02-t.jpg 400w, img/pets-02-s.jpg 800w" sizes="(max-width:900px) 45vw, 270px" alt="Котёнок" decoding="async"></span><b>Котёнок</b><small>до 1 года</small><i aria-hidden="true">→</i></button>
+    <button type="button" data-pet="dog" data-age="adult" data-w="12"><span class="ph" style="--c:#d9f1ea"><img src="img/pets-03-s.jpg" srcset="img/pets-03-t.jpg 400w, img/pets-03-s.jpg 800w" sizes="(max-width:900px) 45vw, 270px" alt="Взрослая собака" decoding="async"></span><b>Собака</b><small>любого размера</small><i aria-hidden="true">→</i></button>
+    <button type="button" data-pet="dog" data-age="baby" data-w="5"><span class="ph" style="--c:#ffe0d6"><img src="img/pets-04-s.jpg" srcset="img/pets-04-t.jpg 400w, img/pets-04-s.jpg 800w" sizes="(max-width:900px) 45vw, 270px" alt="Щенок" decoding="async"></span><b>Щенок</b><small>до 1 года</small><i aria-hidden="true">→</i></button>
   </div>
   <p class="alt">Знаете, что нужно? <a href="#katalog">Каталог</a> <a href="#podpiska">Подписка −10%</a></p>
 </div></header>
@@ -258,7 +268,7 @@ footer a{color:var(--yel);text-decoration:none}
       <div class="save"><div><span>Цена в подписке</span><br><b id="sPr">0 р.</b> <s id="sOld"></s></div><span id="sY"></span></div>
       <button class="btn mint" type="button" id="subGo">Оформить подписку</button>
     </div>
-    <div class="tl"><h3>Ближайшие доставки</h3><ol id="tl"></ol><p class="note" id="tln"></p></div>
+    <div class="tl"><figure class="pph"><img src="img/pets-22-s.jpg" srcset="img/pets-22-t.jpg 400w, img/pets-22-s.jpg 800w" sizes="(max-width:900px) 100vw, 520px" alt="Кот ест из миски" loading="lazy" decoding="async"></figure><h3>Ближайшие доставки</h3><ol id="tl"></ol><p class="note" id="tln"></p></div>
   </div>
 </div></section>
 
@@ -266,6 +276,10 @@ footer a{color:var(--yel);text-decoration:none}
   <div class="sh"><h2>Каталог</h2><p>Всё, что нужно в миску, лоток и для игры. Цены в белорусских рублях.</p></div>
   <div class="cbar"><div class="tabs" id="ct"></div><div class="tabs" id="cp"></div></div>
   <div class="cards" id="cards"></div>
+  <div class="shp">
+    <figure><img src="img/pets-24-s.jpg" srcset="img/pets-24-t.jpg 400w, img/pets-24-s.jpg 800w" sizes="(max-width:700px) 100vw, 580px" alt="Магазин: стеллажи с кормами" loading="lazy" decoding="async"><figcaption>Магазин: приходите с питомцем</figcaption></figure>
+    <figure><img src="img/pets-23-s.jpg" srcset="img/pets-23-t.jpg 400w, img/pets-23-s.jpg 800w" sizes="(max-width:700px) 100vw, 580px" alt="Щенок в картонной коробке" loading="lazy" decoding="async"><figcaption>Доставка до двери за 1–2 дня</figcaption></figure>
+  </div>
 </div></section>
 
 </main>
@@ -291,14 +305,9 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
 const rub=n=>(Math.round(n*100)/100).toLocaleString('ru-RU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' р.';
-/* упаковки рисуем SVG по типу товара */
-const pic=(k,c,t)=>({
- bag:`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 20h60l8 86H22z" fill="${c}"/><path d="M30 20h60v10H30z" fill="rgba(0,0,0,.15)"/><rect x="36" y="50" width="48" height="24" rx="12" fill="#fff"/><text x="60" y="66.5" text-anchor="middle" font-family="Comfortaa,sans-serif" font-size="${t.length>6?9.5:t.length>4?11:13}" font-weight="700" fill="${c}">${t}</text><path d="M40 92h40" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>`,
- can:`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="32" y="34" width="56" height="64" rx="6" fill="${c}"/><ellipse cx="60" cy="34" rx="28" ry="8" fill="#d9d9d9"/><ellipse cx="60" cy="98" rx="28" ry="8" fill="${c}"/><rect x="32" y="54" width="56" height="24" fill="#fff"/><text x="60" y="71" text-anchor="middle" font-family="Comfortaa,sans-serif" font-size="13" font-weight="700" fill="${c}">${t}</text></svg>`,
- treat:`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 58q0-14 12-14 4-10 14-6h16q10-4 14 6 12 0 12 14t-12 14q-4 10-14 6H52q-10 4-14-6-12 0-12-14z" fill="${c}"/><circle cx="40" cy="52" r="4" fill="#fff" opacity=".6"/></svg>`,
- sand:`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="22" width="64" height="80" rx="10" fill="${c}"/><rect x="40" y="14" width="40" height="14" rx="5" fill="rgba(0,0,0,.2)"/><path d="M28 70q16-10 32 0t32 0v22a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z" fill="#fff" opacity=".5"/><text x="60" y="56" text-anchor="middle" font-family="Comfortaa,sans-serif" font-size="12" font-weight="700" fill="#fff">${t}</text></svg>`,
- mouse:`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M90 70q14 0 18 14" stroke="#3b2516" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 74q8-30 40-30 30 0 30 26 0 8-8 8H30q-8 0-8-4z" fill="${c}"/><circle cx="48" cy="46" r="10" fill="${c}"/><circle cx="48" cy="46" r="5" fill="#ffb3a7"/><circle cx="34" cy="62" r="3" fill="#2e1f14"/><path d="M62 44q-4-22 10-30M68 44q6-20 22-22" stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
- toy:`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="30" fill="${c}"/><path d="M34 48q26 14 52 0M34 76q26-14 52 0" stroke="#fff" stroke-width="5" fill="none"/></svg>`}[k]);
+/* фото товаров: img/pets-NN.jpg */
+const PI={c1:'06',c2:'07',c3:'08',c4:'09',d1:'10',d2:'11',d3:'12',d4:'13',w1:'14',w2:'15',t1:'16',t2:'17',s1:'18',s2:'19',y1:'20',y2:'21'};
+const pic=(id,t,sz,lazy)=>{const n='pets-'+PI[id];return `<img src="img/${n}-s.jpg" srcset="img/${n}-t.jpg 400w, img/${n}-s.jpg 800w" sizes="${sz||'(max-width:900px) 50vw, 280px'}" alt="${esc(t)}"${lazy?' loading="lazy"':''} decoding="async">`};
 /* товары: id, название, для кого, категория, вид, цвет, подпись, цена за фасовку, фасовки[кг], ккал на 100 г, особенности */
 const P=[
  ['c1','Сухой корм «Мурлыка» для взрослых кошек','cat','food','bag','#ff7a2f','кот',[[0.4,9.9],[2,39],[6,99]],380,'adult'],
@@ -309,14 +318,14 @@ const P=[
  ['d2','«Гав-Гав» для щенков','dog','food','bag','#f29e4c','щенок',[[2,38],[12,176]],400,'baby'],
  ['d3','«Гав-Гав Деликат» ягнёнок и рис','dog','food','bag','#3e8f78','ягнёнок',[[2,44],[12,199]],350,'sens'],
  ['d4','«Гав-Гав Сеньор»','dog','food','bag','#6d5fb8','7+',[[2,41],[12,186]],330,'senior'],
- ['w1','Паштет с кроликом, 100 г','cat','wet','can','#e8601a','кролик',[[0.1,2.9]],95,''],
+ ['w1','Паштет с лососем, 100 г','cat','wet','can','#e8601a','лосось',[[0.1,2.9]],95,''],
  ['w2','Консервы для собак с говядиной, 400 г','dog','wet','can','#a8402a','говядина',[[0.4,6.5]],110,''],
- ['t1','Подушечки с мятой для кошек','cat','treat','treat','#8bc48a','',[[0.06,4.2]],0,''],
+ ['t1','Мясные кусочки для кошек','cat','treat','treat','#8bc48a','',[[0.06,4.2]],0,''],
  ['t2','Жевательные косточки','dog','treat','treat','#d9a066','',[[0.2,8.9]],0,''],
  ['s1','Наполнитель древесный 10 л','cat','care','sand','#b88b5a','дерево',[[10,14.5]],0,''],
  ['s2','Наполнитель комкующийся 5 кг','cat','care','sand','#8d99a6','комки',[[5,18.9]],0,''],
  ['y1','Мяч, который не жалко','dog','care','toy','#ff7a2f','',[[0,7.5]],0,''],
- ['y2','Мышь с перьями','cat','care','mouse','#9a7bd1','',[[0,5.9]],0,'']];
+ ['y2','Мышь-игрушка','cat','care','mouse','#9a7bd1','',[[0,5.9]],0,'']];
 const CAT={all:'Всё',food:'Сухой корм',wet:'Влажный',treat:'Лакомства',care:'Лоток и игрушки'};
 const pack=w=>w>=1?w+' кг':w>0?Math.round(w*1000)+' г':'1 шт.';
 const byId=id=>P.find(p=>p[0]===id);
@@ -337,7 +346,7 @@ const grams=(a,p)=>{const k=(a.age==='baby'?2:a.age==='senior'?.85:a.pet==='dog'
 let rec=null;
 const drawRc=()=>{const rc=$('#rc');if(q<4){rc.innerHTML=`<div class="empty-rc"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 70h80l-10 28H30z" fill="#ff7a2f"/><ellipse cx="60" cy="70" rx="40" ry="8" fill="#e8601a"/><text x="60" y="52" text-anchor="middle" font-size="34">?</text></svg><b style="color:#fff;font:700 20px Comfortaa,sans-serif">Здесь появится корм</b><span>Ответьте на вопросы слева</span></div>`;return}
   const a=ans(),p=pick(a),g=grams(a,p),bi=p[7].length>1?1:0,days=Math.floor(p[7][bi][0]*1000/g);rec={id:p[0],pk:bi,g};
-  rc.innerHTML=`<p class="hint">Для ${a.pet==='cat'?'кошки':'собаки'} ${String(a.w).replace('.',',')} кг подойдёт:</p><div class="prod">${pic(p[4],p[5],p[6])}<div><b>${esc(p[1])}</b><small>${pack(p[7][bi][0])} · ${rub(p[7][bi][1])}</small></div></div>
+  rc.innerHTML=`<p class="hint">Для ${a.pet==='cat'?'кошки':'собаки'} ${String(a.w).replace('.',',')} кг подойдёт:</p><div class="prod">${pic(p[0],p[1],'110px')}<div><b>${esc(p[1])}</b><small>${pack(p[7][bi][0])} · ${rub(p[7][bi][1])}</small></div></div>
    <div class="nums"><div><b>${g} г</b><span>в день</span></div><div><b>${days}</b><span>${pl(days,['день','дня','дней'])} на ${pack(p[7][bi][0])}</span></div><div><b>${rub(p[7][bi][1]/days*30).replace(' р.','')}</b><span>р. в месяц</span></div></div>
    <p class="why">${a.sens?'Гипоаллергенный: один источник белка, без курицы и пшеницы.':a.age==='baby'?'Для малышей: больше белка и кальция, мелкие гранулы.':a.age==='senior'?'Для старших: меньше калорий, добавки для суставов.':'Сбалансированный рацион для взрослых, гранулы среднего размера.'} Порцию разделите на 2 кормления.</p>
    <div class="acts"><button class="btn" type="button" id="rcAdd">В корзину</button><button class="btn mint" type="button" id="rcSub">Подписка −10%</button></div><button type="button" id="rcAgain" style="position:relative;border:0;background:none;color:#d9c4b2;font:700 14px Mulish,sans-serif;cursor:pointer;text-decoration:underline">Пройти заново</button>`;
@@ -380,7 +389,7 @@ fillPk();auto();drawSub();
 let cat='all',pet='all';
 $('#ct').innerHTML=Object.entries(CAT).map(([k,v],i)=>`<button type="button" aria-pressed="${!i}" data-c="${k}">${v}</button>`).join('');
 $('#cp').innerHTML=[['all','Всем'],['cat','Кошкам'],['dog','Собакам']].map(([k,v],i)=>`<button type="button" aria-pressed="${!i}" data-p="${k}">${v}</button>`).join('');
-const drawCards=()=>{$('#cards').innerHTML=P.filter(p=>(cat==='all'||p[3]===cat)&&(pet==='all'||p[2]===pet)).map(p=>{const pr=p[7][p[7].length>1?1:0];return `<article class="card"><div class="pic">${pic(p[4],p[5],p[6])}<span>${p[2]==='cat'?'кошкам':'собакам'}</span></div><h3>${esc(p[1])}</h3><small>${pack(pr[0])}${p[7].length>1?' · есть '+p[7].filter(x=>x!==pr).map(x=>pack(x[0])).join(', '):''}</small><div class="buy"><b>${rub(pr[1])}</b><button class="add" type="button" data-id="${p[0]}" data-pk="${p[7].indexOf(pr)}">В корзину</button></div></article>`}).join('')};
+const drawCards=()=>{$('#cards').innerHTML=P.filter(p=>(cat==='all'||p[3]===cat)&&(pet==='all'||p[2]===pet)).map(p=>{const pr=p[7][p[7].length>1?1:0];return `<article class="card"><div class="pic">${pic(p[0],p[1],undefined,1)}<span>${p[2]==='cat'?'кошкам':'собакам'}</span></div><h3>${esc(p[1])}</h3><small>${pack(pr[0])}${p[7].length>1?' · есть '+p[7].filter(x=>x!==pr).map(x=>pack(x[0])).join(', '):''}</small><div class="buy"><b>${rub(pr[1])}</b><button class="add" type="button" data-id="${p[0]}" data-pk="${p[7].indexOf(pr)}">В корзину</button></div></article>`}).join('')};
 $('#ct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#ct button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCards()});
 $('#cp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pet=b.dataset.p;$$('#cp button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCards()});
 $('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)add(b.dataset.id,+b.dataset.pk)});
@@ -396,7 +405,7 @@ window.miskaRepeat=o=>{o.items.forEach(i=>i.id&&add(i.id,i.pk,i.q,!!i.sub,true))
 const PRp={code:null,pct:0};
 function openCart(){if(!window.kit)return;if(!cart.length){kit.toast('Корзина пуста','Подберите корм или загляните в каталог');return}
   const m=kit.modal('<div class="cart" id="cw"></div>');const draw=()=>{const w=m.querySelector('#cw');if(!cart.length){m.close();return}const sum=total(),d=sum>=60?0:5,dis=Math.round(sum*PRp.pct/100);
-    w.innerHTML=`<h3>Корзина</h3>${cart.map((it,i)=>{const p=byId(it.id);return `<div class="ci">${pic(p[4],p[5],p[6])}<span><b>${esc(p[1])}</b><small>${pack(p[7][it.pk][0])}${it.sub?' · подписка −10%':''} · ${rub(line(it))}</small></span><span class="stp"><button type="button" data-i="${i}" data-d="-1" aria-label="Меньше">−</button><output>${it.q}</output><button type="button" data-i="${i}" data-d="1" aria-label="Больше">+</button></span></div>`}).join('')}
+    w.innerHTML=`<h3>Корзина</h3>${cart.map((it,i)=>{const p=byId(it.id);return `<div class="ci">${pic(p[0],p[1],'54px')}<span><b>${esc(p[1])}</b><small>${pack(p[7][it.pk][0])}${it.sub?' · подписка −10%':''} · ${rub(line(it))}</small></span><span class="stp"><button type="button" data-i="${i}" data-d="-1" aria-label="Меньше">−</button><output>${it.q}</output><button type="button" data-i="${i}" data-d="1" aria-label="Больше">+</button></span></div>`}).join('')}
       <div style="display:flex;justify-content:space-between;color:var(--mut);font-size:14px"><span>Доставка за 2 часа</span><span>${d?rub(d)+' · бесплатно от 60 р.':'бесплатно'}</span></div><div class="pcw"></div>${dis?`<div style="display:flex;justify-content:space-between;font-size:14px"><span>Скидка по промокоду</span><span>−${rub(dis)}</span></div>`:''}<div class="tot"><span>Итого</span><span>${rub(sum-dis+d)}</span></div>
       <button class="btn" type="button" id="coGo" style="width:100%">Оформить заказ</button>`;
     kit.promo(w.querySelector('.pcw'),PRp,draw);w.querySelector('#coGo').addEventListener('click',()=>{const items=itemsOf(cart.map(x=>[x.id,x.pk,x.q,x.sub])),sub=cart.filter(x=>x.sub),wk=S.wk;m.close();
@@ -405,7 +414,7 @@ function openCart(){if(!window.kit)return;if(!cart.length){kit.toast('Корзи
         done(){if(sub.length&&kit.user()){const nx=new Date();nx.setDate(nx.getDate()+wk*7);sub.forEach(x=>{const p=byId(x.id);kit.push('subs',{t:p[1]+', '+pack(p[7][x.pk][0]),wk,next:+nx,p:line(x)})})}cart=[];PRp.code=null;PRp.pct=0;save();counts()}}),280)})};
   m.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const it=cart[+b.dataset.i];it.q+= +b.dataset.d;if(it.q<=0)cart.splice(+b.dataset.i,1);save();counts();draw()});draw()}
 $('#cartB').addEventListener('click',openCart);
-$('#srchB').addEventListener('click',()=>window.kit&&kit.search(P.map(p=>{const pr=p[7][p[7].length>1?1:0];return {id:p[0],t:esc(p[1]),s:(p[2]==='cat'?'кошкам':'собакам')+' · '+pack(pr[0]),p:rub(pr[1]),k:p[6]+' '+(p[2]==='cat'?'кошка кот котёнок':'собака пёс щенок')+' '+p[3],pic:pic(p[4],p[5],p[6])}}),id=>{cat='all';pet='all';$$('#ct button').forEach((x,j)=>x.setAttribute('aria-pressed',j===0));$$('#cp button').forEach((x,j)=>x.setAttribute('aria-pressed',j===0));drawCards();const c=$(`#cards [data-id="${id}"]`);if(c){const a=c.closest('.card');a.scrollIntoView({behavior:'smooth',block:'center'});a.classList.remove('kit-hl');void a.offsetWidth;a.classList.add('kit-hl')}},'Корм для котят, наполнитель…'));
+$('#srchB').addEventListener('click',()=>window.kit&&kit.search(P.map(p=>{const pr=p[7][p[7].length>1?1:0];return {id:p[0],t:esc(p[1]),s:(p[2]==='cat'?'кошкам':'собакам')+' · '+pack(pr[0]),p:rub(pr[1]),k:p[6]+' '+(p[2]==='cat'?'кошка кот котёнок':'собака пёс щенок')+' '+p[3],pic:pic(p[0],p[1],'60px',1)}}),id=>{cat='all';pet='all';$$('#ct button').forEach((x,j)=>x.setAttribute('aria-pressed',j===0));$$('#cp button').forEach((x,j)=>x.setAttribute('aria-pressed',j===0));drawCards();const c=$(`#cards [data-id="${id}"]`);if(c){const a=c.closest('.card');a.scrollIntoView({behavior:'smooth',block:'center'});a.classList.remove('kit-hl');void a.offsetWidth;a.classList.add('kit-hl')}},'Корм для котят, наполнитель…'));
 counts();
 }
 </script>
