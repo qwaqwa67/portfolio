@@ -1,373 +1,4 @@
 {
- "reno-01-ванная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/furniture-design-interior-bathroom-6778198/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-01-гостиная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/living-room-interior-design-6778197/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-01-кухня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/interior-design-kitchen-furniture-7132523/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-01-спальня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bedroom-interior-design-furniture-6778193/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-02-ванная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/concrete-vanity-double-sink-10524666/",
-  "author": "Jerryblessed",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-02-гостиная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/living-room-loft-high-ceilings-10524678/",
-  "author": "Jerryblessed",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-02-кухня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/kitchen-island-soapstone-10524673/",
-  "author": "Jerryblessed",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-03-ванная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/home-decor-real-estate-bathroom-3593729/",
-  "author": "jessebridgewater",
-  "size": [
-   1278,
-   852
-  ]
- },
- "reno-03-гостиная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/interiors-white-home-furnitures-5992545/",
-  "author": "ClaireRendallDesign",
-  "size": [
-   1278,
-   852
-  ]
- },
- "reno-03-кухня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/indoor-sample-room-kitchen-2398941/",
-  "author": "Frankfeng",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-03-спальня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bedroom-interior-white-inside-3857469/",
-  "author": "10901427",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-04-ванная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bathroom-toilet-shower-building-8323932/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-04-гостиная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/building-interior-design-furnitures-8323951/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-04-кухня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/kitchen-dining-area-sink-cabinet-8323940/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-04-спальня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bedroom-bed-interior-house-8323925/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-05-кухня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/office-desk-table-chairs-hardwood-2617383/",
-  "author": "StockSnap",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-05-опенспейс-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/chairs-table-wall-vase-flower-2591352/",
-  "author": "StockSnap",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-05-санузел-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bathroom-interior-modern-minimalist-10496588/",
-  "author": "DAVECTOR",
-  "size": [
-   1071,
-   714
-  ]
- },
- "reno-06-ванная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/real-estate-interior-bath-room-6900983/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-06-комната-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bedroom-interior-design-house-8501744/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-06-кухня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/kitchen-interior-design-house-8501755/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-07-ванная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bathroom-toilet-shower-building-8428429/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-07-гостиная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/building-interior-design-furnitures-8428427/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-07-кухня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/real-estate-interior-house-luxury-8589966/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-07-спальня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bedroom-bed-interior-house-8428424/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-08-ванная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/real-estate-interior-bath-room-6900998/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-08-гостиная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/building-interior-design-furnitures-8428483/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-08-кухня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/kitchen-dining-area-sink-cabinet-8428469/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-08-спальня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bedroom-bed-interior-house-8846363/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-09-ванная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bathroom-toilet-shower-building-8714843/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-09-кухня-гостиная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/living-room-sofa-table-real-estate-8620721/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-09-спальня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bedroom-pillows-real-estate-8620732/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-10-кабинет-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/chair-dentist-dental-clinic-teeth-2584260/",
-  "author": "StockSnap",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-10-санузел-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/real-estate-interior-bath-room-6900977/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-10-холл-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/clinic-front-desk-architecture-1198337/",
-  "author": "aldineiderios",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-11-ванная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bathroom-toilet-apartment-8260426/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-11-гостиная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/building-interior-design-furnitures-8714880/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-11-детская-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bedroom-interior-design-modern-8260325/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-11-кухня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/kitchen-dining-area-sink-cabinet-8714879/",
-  "author": "23555986",
-  "size": [
-   1280,
-   853
-  ]
- },
- "reno-12-кухня-гостиная-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/kitchen-modern-interior-industrial-10496590/",
-  "author": "DAVECTOR",
-  "size": [
-   1071,
-   714
-  ]
- },
- "reno-12-спальня-2": {
-  "source": "pixabay",
-  "page": "https://pixabay.com/photos/bedroom-loft-industrial-brick-10496601/",
-  "author": "DAVECTOR",
-  "size": [
-   1071,
-   714
-  ]
- },
  "reno-13-1": {
   "source": "pixabay",
   "page": "https://pixabay.com/photos/bath-renovate-wall-house-concrete-3248474/",
@@ -449,7 +80,376 @@
    1333
   ]
  },
- "reno-01-ванная-1": {
+ "reno-01-bath-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/furniture-design-interior-bathroom-6778198/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-01-living-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/living-room-interior-design-6778197/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-01-kitchen-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/interior-design-kitchen-furniture-7132523/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-01-bed-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bedroom-interior-design-furniture-6778193/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-02-bath-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/concrete-vanity-double-sink-10524666/",
+  "author": "Jerryblessed",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-02-living-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/living-room-loft-high-ceilings-10524678/",
+  "author": "Jerryblessed",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-02-kitchen-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/kitchen-island-soapstone-10524673/",
+  "author": "Jerryblessed",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-03-bath-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/home-decor-real-estate-bathroom-3593729/",
+  "author": "jessebridgewater",
+  "size": [
+   1278,
+   852
+  ]
+ },
+ "reno-03-living-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/interiors-white-home-furnitures-5992545/",
+  "author": "ClaireRendallDesign",
+  "size": [
+   1278,
+   852
+  ]
+ },
+ "reno-03-kitchen-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/indoor-sample-room-kitchen-2398941/",
+  "author": "Frankfeng",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-03-bed-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bedroom-interior-white-inside-3857469/",
+  "author": "10901427",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-04-bath-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bathroom-toilet-shower-building-8323932/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-04-living-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/building-interior-design-furnitures-8323951/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-04-kitchen-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/kitchen-dining-area-sink-cabinet-8323940/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-04-bed-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bedroom-bed-interior-house-8323925/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-05-kitchen-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/office-desk-table-chairs-hardwood-2617383/",
+  "author": "StockSnap",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-05-open-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/chairs-table-wall-vase-flower-2591352/",
+  "author": "StockSnap",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-05-wc-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bathroom-interior-modern-minimalist-10496588/",
+  "author": "DAVECTOR",
+  "size": [
+   1071,
+   714
+  ]
+ },
+ "reno-06-bath-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/real-estate-interior-bath-room-6900983/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-06-room-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bedroom-interior-design-house-8501744/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-06-kitchen-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/kitchen-interior-design-house-8501755/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-07-bath-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bathroom-toilet-shower-building-8428429/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-07-living-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/building-interior-design-furnitures-8428427/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-07-kitchen-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/real-estate-interior-house-luxury-8589966/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-07-bed-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bedroom-bed-interior-house-8428424/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-08-bath-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/real-estate-interior-bath-room-6900998/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-08-living-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/building-interior-design-furnitures-8428483/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-08-kitchen-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/kitchen-dining-area-sink-cabinet-8428469/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-08-bed-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bedroom-bed-interior-house-8846363/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-09-bath-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bathroom-toilet-shower-building-8714843/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-09-kl-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/living-room-sofa-table-real-estate-8620721/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-09-bed-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bedroom-pillows-real-estate-8620732/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-10-cab-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/chair-dentist-dental-clinic-teeth-2584260/",
+  "author": "StockSnap",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-10-wc-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/real-estate-interior-bath-room-6900977/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-10-hall-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/clinic-front-desk-architecture-1198337/",
+  "author": "aldineiderios",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-11-bath-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bathroom-toilet-apartment-8260426/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-11-living-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/building-interior-design-furnitures-8714880/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-11-kid-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bedroom-interior-design-modern-8260325/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-11-kitchen-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/kitchen-dining-area-sink-cabinet-8714879/",
+  "author": "23555986",
+  "size": [
+   1280,
+   853
+  ]
+ },
+ "reno-12-kl-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/kitchen-modern-interior-industrial-10496590/",
+  "author": "DAVECTOR",
+  "size": [
+   1071,
+   714
+  ]
+ },
+ "reno-12-bed-2": {
+  "source": "pixabay",
+  "page": "https://pixabay.com/photos/bedroom-loft-industrial-brick-10496601/",
+  "author": "DAVECTOR",
+  "size": [
+   1071,
+   714
+  ]
+ },
+ "reno-01-bath-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -458,7 +458,7 @@
    853
   ]
  },
- "reno-01-гостиная-1": {
+ "reno-01-living-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -467,7 +467,7 @@
    851
   ]
  },
- "reno-01-кухня-1": {
+ "reno-01-kitchen-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -476,7 +476,7 @@
    852
   ]
  },
- "reno-01-спальня-1": {
+ "reno-01-bed-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -485,7 +485,7 @@
    854
   ]
  },
- "reno-02-ванная-1": {
+ "reno-02-bath-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -494,7 +494,7 @@
    853
   ]
  },
- "reno-02-гостиная-1": {
+ "reno-02-living-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -503,7 +503,7 @@
    853
   ]
  },
- "reno-02-кухня-1": {
+ "reno-02-kitchen-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -512,7 +512,7 @@
    853
   ]
  },
- "reno-03-ванная-1": {
+ "reno-03-bath-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -521,7 +521,7 @@
    853
   ]
  },
- "reno-03-гостиная-1": {
+ "reno-03-living-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -530,7 +530,7 @@
    853
   ]
  },
- "reno-03-кухня-1": {
+ "reno-03-kitchen-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -539,7 +539,7 @@
    853
   ]
  },
- "reno-03-спальня-1": {
+ "reno-03-bed-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -548,7 +548,7 @@
    853
   ]
  },
- "reno-04-гостиная-1": {
+ "reno-04-living-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -557,7 +557,7 @@
    853
   ]
  },
- "reno-04-кухня-1": {
+ "reno-04-kitchen-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -566,7 +566,7 @@
    853
   ]
  },
- "reno-04-спальня-1": {
+ "reno-04-bed-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -575,7 +575,7 @@
    853
   ]
  },
- "reno-04-ванная-1": {
+ "reno-04-bath-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -584,7 +584,7 @@
    853
   ]
  },
- "reno-05-кухня-1": {
+ "reno-05-kitchen-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -593,7 +593,7 @@
    853
   ]
  },
- "reno-05-опенспейс-1": {
+ "reno-05-open-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -602,7 +602,7 @@
    853
   ]
  },
- "reno-05-санузел-1": {
+ "reno-05-wc-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -611,7 +611,7 @@
    853
   ]
  },
- "reno-06-ванная-1": {
+ "reno-06-bath-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -620,7 +620,7 @@
    853
   ]
  },
- "reno-06-комната-1": {
+ "reno-06-room-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -629,7 +629,7 @@
    853
   ]
  },
- "reno-06-кухня-1": {
+ "reno-06-kitchen-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -638,7 +638,7 @@
    853
   ]
  },
- "reno-07-спальня-1": {
+ "reno-07-bed-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -647,7 +647,7 @@
    853
   ]
  },
- "reno-07-ванная-1": {
+ "reno-07-bath-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -656,7 +656,7 @@
    853
   ]
  },
- "reno-07-кухня-1": {
+ "reno-07-kitchen-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -665,7 +665,7 @@
    853
   ]
  },
- "reno-07-гостиная-1": {
+ "reno-07-living-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -674,7 +674,7 @@
    853
   ]
  },
- "reno-08-спальня-1": {
+ "reno-08-bed-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -683,7 +683,7 @@
    853
   ]
  },
- "reno-08-гостиная-1": {
+ "reno-08-living-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -692,7 +692,7 @@
    853
   ]
  },
- "reno-08-кухня-1": {
+ "reno-08-kitchen-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -701,7 +701,7 @@
    853
   ]
  },
- "reno-08-ванная-1": {
+ "reno-08-bath-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -710,7 +710,7 @@
    853
   ]
  },
- "reno-09-кухня-гостиная-1": {
+ "reno-09-kl-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -719,7 +719,7 @@
    853
   ]
  },
- "reno-09-спальня-1": {
+ "reno-09-bed-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -728,7 +728,7 @@
    853
   ]
  },
- "reno-09-ванная-1": {
+ "reno-09-bath-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -737,7 +737,7 @@
    853
   ]
  },
- "reno-10-санузел-1": {
+ "reno-10-wc-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -746,7 +746,7 @@
    853
   ]
  },
- "reno-10-холл-1": {
+ "reno-10-hall-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -755,7 +755,7 @@
    853
   ]
  },
- "reno-10-кабинет-1": {
+ "reno-10-cab-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -764,7 +764,7 @@
    853
   ]
  },
- "reno-11-кухня-1": {
+ "reno-11-kitchen-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -773,7 +773,7 @@
    853
   ]
  },
- "reno-11-детская-1": {
+ "reno-11-kid-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -782,7 +782,7 @@
    853
   ]
  },
- "reno-11-гостиная-1": {
+ "reno-11-living-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -791,7 +791,7 @@
    853
   ]
  },
- "reno-11-ванная-1": {
+ "reno-11-bath-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -800,7 +800,7 @@
    853
   ]
  },
- "reno-12-кухня-гостиная-1": {
+ "reno-12-kl-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
@@ -809,7 +809,7 @@
    853
   ]
  },
- "reno-12-спальня-1": {
+ "reno-12-bed-1": {
   "source": "нейросеть (прислал Илья)",
   "page": "",
   "author": "",
