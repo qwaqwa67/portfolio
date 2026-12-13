@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Юристы «Статья и точка»</title>
+<!--фото: law-01 law-02 law-03 law-04 law-05 law-06 law-07 law-08 law-09 -->
 <meta name="description" content="Юридическая компания «Статья и точка»: виды дел с ценами, пошаговая форма, которая помогает описать ситуацию, проверяет сроки и говорит, какие документы взять на встречу. Демо-сайт.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%23141a2e%22/%3E%3Ctext x=%2214%22 y=%2224%22 font-family=%22Georgia%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23b8a07a%22%3E§%3C/text%3E%3Ccircle cx=%2224%22 cy=%2222%22 r=%222.4%22 fill=%22%23b8a07a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,6 +82,16 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .case{background:#fff;padding:26px;display:grid;gap:12px;align-content:start;text-align:left;border:0;font:inherit;color:inherit;cursor:pointer;transition:background .2s}
 .case:hover{background:#fbfaf6}
+.case .cph{width:auto;justify-self:stretch;max-width:none;margin:-26px -26px 4px;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--paper)}
+.uph{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;margin-top:18px;border-radius:4px}
+.ofc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:repeat(2,auto);gap:16px;margin-top:clamp(28px,4vw,48px)}
+.ofc figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:var(--paper)}
+.ofc img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:3/2}
+.ofc figure:first-child{grid-row:1/3}
+.ofc figure:first-child{min-height:340px}
+.ofc figure:first-child img{position:absolute;inset:0;aspect-ratio:auto}
+.ofc figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;color:#fff;font-size:15px;background:linear-gradient(transparent,rgba(20,26,46,.82))}
+@media(max-width:700px){.ofc{grid-template-columns:minmax(0,1fr)}.ofc figure:first-child{grid-row:auto}.ofc figure:first-child{min-height:0;aspect-ratio:3/2}}
 .case .ic{width:46px;height:46px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--nv)}
 .case ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:var(--mut)}
 .case li::before{content:"§ ";color:var(--br)}
@@ -239,6 +250,11 @@ footer a{color:var(--br);text-decoration:none}
 <section class="band" id="yuristy"><div class="wrap">
   <div class="sh"><h2>Юристы</h2><p>Каждое дело ведёт один юрист от первой встречи до решения суда.</p></div>
   <div class="team" id="team"></div>
+  <div class="ofc">
+    <figure><img src="img/law-01-s.jpg" srcset="img/law-01-t.jpg 400w, img/law-01-s.jpg 800w, img/law-01.jpg 1600w" sizes="(max-width:700px) 92vw, 50vw" alt="Переговорная офиса" loading="lazy" decoding="async"><figcaption>Переговорная: здесь вы читаете договор до подписания</figcaption></figure>
+    <figure><img src="img/law-02-s.jpg" srcset="img/law-02-t.jpg 400w, img/law-02-s.jpg 800w, img/law-02.jpg 1600w" sizes="(max-width:700px) 92vw, 33vw" alt="Подписание документов" loading="lazy" decoding="async"><figcaption>Договор с фиксированной ценой</figcaption></figure>
+    <figure><img src="img/law-03-s.jpg" srcset="img/law-03-t.jpg 400w, img/law-03-s.jpg 800w, img/law-03.jpg 1600w" sizes="(max-width:700px) 92vw, 33vw" alt="Фемида и кодексы на подоконнике" loading="lazy" decoding="async"><figcaption>Кодексы всегда под рукой</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="band" id="voprosy"><div class="wrap">
@@ -284,7 +300,8 @@ const C=[['fam','Семейные дела',['Развод и раздел им�
  ['biz','Бизнес',['Регистрация ИП и ООО','Договоры и претензии','Сопровождение проверок'],'от 200 р.',[['reg','Регистрация','ИП или ООО под ключ'],['ctr','Договор','составить или проверить'],['chk','Проверка','налоговая или другие органы'],['cp','Спор с контрагентом','не платит или нарушил договор']],0,['Свидетельство о регистрации','Устав','Договор с контрагентом','Акты и счета','Переписка'],0]];
 const L=[['Ирина Захаревич','Семейные дела и бизнес','Управляющий партнёр. Ведёт сложные разделы имущества и корпоративные споры, медиатор.',16,640,'#6b4a3a'],['Павел Гриневич','Жильё, наследство, долги','Специализируется на спорах с застройщиками и наследственных делах, в том числе с имуществом за рубежом.',11,480,'#3d3027'],['Ольга Мацкевич','Трудовые споры и ДТП','8 лет работала в страховой компании, знает практику выплат по ОСАГО изнутри.',9,390,'#a0703c']];
 const av=(hair,fem)=>`<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M30 180q6-54 70-60 64 6 70 60z" fill="#141a2e"/><path d="M84 120l16 26 16-26z" fill="#fff"/><path d="M96 124h8l-2 30h-4z" fill="#b8a07a"/><rect x="88" y="98" width="24" height="26" rx="8" fill="#e6b896"/><ellipse cx="100" cy="72" rx="34" ry="40" fill="#efc4a2"/>${fem?`<path d="M64 76q-6-52 36-54 42 2 36 54-6-30-36-32-30 2-36 32z" fill="${hair}"/><path d="M64 70q-8 40 6 60l8-50zM136 70q8 40-6 60l-8-50z" fill="${hair}"/>`:`<path d="M66 66q0-40 34-40t34 40q-8-22-34-22t-34 22z" fill="${hair}"/>`}<circle cx="86" cy="76" r="3.4" fill="#141a2e"/><circle cx="114" cy="76" r="3.4" fill="#141a2e"/><path d="M90 96q10 7 20 0" stroke="#a0604a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M76 66h18M106 66h18" stroke="${hair}" stroke-width="3" stroke-linecap="round"/></svg>`;
-$('#cases').innerHTML=C.map((c,i)=>`<button class="case" type="button" data-c="${i}"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[c[0]]}</svg></span><h3>${c[1]}</h3><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="ft"><b>${c[3]}</b><span>Цены и порядок →</span></div></button>`).join('');
+const CPH={fam:4,home:5,work:6,debt:7,auto:8,biz:9};
+$('#cases').innerHTML=C.map((c,i)=>`<button class="case" type="button" data-c="${i}"><img class="cph" src="img/law-0${CPH[c[0]]}-s.jpg" srcset="img/law-0${CPH[c[0]]}-t.jpg 400w, img/law-0${CPH[c[0]]}-s.jpg 800w" sizes="(max-width:600px) 92vw, 380px" alt="${c[1]}" loading="lazy" decoding="async"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[c[0]]}</svg></span><h3>${c[1]}</h3><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="ft"><b>${c[3]}</b><span>Цены и порядок →</span></div></button>`).join('');
 $('#team').innerHTML=L.map((l,i)=>`<article class="lw"><div class="ph">${av(l[5],i!==1)}</div><div class="bd"><small>${l[1]}</small><h3>${l[0]}</h3><p>${l[2]}</p><div class="kv"><div><b>${l[3]} лет</b><span>практики</span></div><div><b>${l[4]}</b><span>дел</span></div></div></div></article>`).join('');
 /* пошаговая форма */
 const W={step:1,c:null,sub:null,when:'m1',amt:3000,docs:new Set(),txt:'',name:'',tel:'',how:'call'};
@@ -350,6 +367,7 @@ const STEPS=[['Бесплатная консультация 20 минут','Ю�
 window.lawArea=id=>{const c=C.find(x=>x[0]===id);return c?c[1]:''};
 const renderU=id=>{const W=$('#uslW'),i=C.findIndex(x=>x[0]===id),c=C[i];if(!W)return;if(!c){W.innerHTML='<p>Направление не найдено. <a href="#dela">Все услуги</a></p>';return}const l=L[c[7]];
  W.innerHTML=`<div class="us"><div><h1>${c[1]}</h1><p class="lead2">${c[2].join('. ')}. Первые 20 минут консультации бесплатно, дальше по прайсу ниже. Цену всего дела фиксируем в договоре.</p>
+ <img class="uph" src="img/law-0${CPH[c[0]]}-s.jpg" srcset="img/law-0${CPH[c[0]]}-t.jpg 400w, img/law-0${CPH[c[0]]}-s.jpg 800w, img/law-0${CPH[c[0]]}.jpg 1600w" sizes="(max-width:960px) 92vw, 60vw" alt="${c[1]}" decoding="async">
  <table class="pt"><thead><tr><th>Услуга</th><th>Цена</th></tr></thead><tbody>${SV[c[0]].map(x=>`<tr><td>${x[0]}<small>${x[1]}</small></td><td>от ${x[2]} р.</td></tr>`).join('')}</tbody></table>
  <h2 class="sub2">Как ведём дело</h2><ol class="ord">${STEPS.map(x=>`<li><span><b>${x[0]}</b><small>${x[1]}</small></span></li>`).join('')}</ol>
  <h2 class="sub2">Частые ситуации</h2><div class="faq" style="margin-top:14px">${c[4].map(x=>`<details><summary>${x[1]}: ${x[2]}</summary><p>Опишите ситуацию в форме. Юрист посмотрит документы до звонка и скажет, ${c[5]?`укладываетесь ли вы в срок (для таких дел он ${term(c[5])}) и `:''}какие шаги нужны в первую очередь.</p></details>`).join('')}</div></div>
