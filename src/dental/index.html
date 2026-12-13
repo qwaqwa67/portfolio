@@ -123,6 +123,27 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .doc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line),0 24px 40px -26px rgba(8,65,77,.5)}
 .doc[hidden]{display:none}
 .doc svg{width:100%;height:auto;aspect-ratio:16/11;background:var(--pale)}
+.kl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,200px));gap:14px}
+.kl figure{margin:0;position:relative;border-radius:22px;overflow:hidden;background:var(--pale)}
+.kl figure:first-child{grid-column:span 2;grid-row:span 2}
+.kl img{width:100%;height:100%;object-fit:cover;display:block}
+.kl figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;color:#fff;font-weight:600;font-size:15px;background:linear-gradient(transparent,rgba(5,40,48,.7))}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(36px,5vw,64px)}
+.res .cmp{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/1;user-select:none;touch-action:pan-y;background:var(--pale)}
+.res .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.res .cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.res .cmp .ln{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.res .cmp .ln::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(8,52,62,.3);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e5e6f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");background-size:22px;background-repeat:no-repeat;background-position:center}
+.res .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.res .cmp .tg{position:absolute;top:14px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.92);font-size:13px;font-weight:700;color:var(--sea)}
+.res .cmp .tg.l{left:14px}.res .cmp .tg.r{right:14px}
+.res h3{font-size:clamp(22px,2.6vw,30px)}
+.res p{color:var(--mut);margin:10px 0 16px}
+.res .works{display:flex;gap:8px;flex-wrap:wrap}
+.res .works button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;color:var(--sea);cursor:pointer}
+.res .works button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+@media(max-width:860px){.kl{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto}.kl figure{aspect-ratio:4/3}.kl figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:3/2}.res{grid-template-columns:minmax(0,1fr)}.res .cmp{aspect-ratio:2/1}}
+
 .doc .db{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .doc .sp{font-size:13px;font-weight:500;color:var(--sea);background:var(--pale);border-radius:99px;padding:3px 10px;align-self:flex-start}
 .doc h3{margin-top:4px}
@@ -226,12 +247,13 @@ footer a{color:#fff;text-decoration:none}
 @media(max-width:600px){.docs,.row,.checks{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.near{flex-wrap:wrap}.near button{margin-left:26px}nav .tel{display:none}.yn{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
+<!--фото: dental-01 dental-02 dental-03 dental-04 dental-05 dental-06-1 dental-06-2 dental-07-1 dental-07-2 dental-08-1 dental-08-2 -->
 </head>
 <body>
 <div class="demo">Демо-сайт из портфолио. Клиника «Тридцать два» придумана, но чистить зубы дважды в день всё равно стоит. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4.5c2-1.4 4-1 6 0 2-1 4-1.4 6 0 2.2 1.6 1.8 5.2.7 8L17.4 20c-.4 1.5-2.4 1.5-2.7 0l-1.2-4.4c-.4-1.1-2.1-1.1-2.5 0L9.8 20c-.3 1.5-2.3 1.5-2.7 0L5.3 12.5C4.2 9.7 3.8 6.1 6 4.5z" fill="#fff"/></svg></i><span>Тридцать два<small>стоматология</small></span></a>
-  <div class="links"><a href="#ceny">Цены</a><a href="#vrachi">Врачи</a><a href="#zapis">Запись</a><a href="#anketa">Анкета</a><a href="#kontakty">Контакты</a></div>
+  <div class="links"><a href="#ceny">Цены</a><a href="#klinika">Клиника</a><a href="#vrachi">Врачи</a><a href="#zapis">Запись</a><a href="#anketa">Анкета</a><a href="#kontakty">Контакты</a></div>
   <a class="tel" href="tel:+375170003232">+375 (17) 000-32-32</a>
   <a class="btn" href="#zapis">Записаться</a>
 </div></nav>
@@ -257,6 +279,29 @@ footer a{color:#fff;text-decoration:none}
       <div class="psearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="pq" placeholder="Найти услугу: пломба, чистка, имплант…" aria-label="Поиск по прайсу"></div>
       <ul class="plist" id="plist" aria-live="polite"></ul>
       <p class="pnote">Точную стоимость врач называет после осмотра и фиксирует в плане лечения. Без сюрпризов в чеке.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="klinika"><div class="wrap">
+  <div class="sh"><h2>Клиника</h2><p>Светлые кабинеты, микроскоп для лечения каналов и отдельный детский кабинет.</p></div>
+  <div class="kl">
+    <figure><img src="img/dental-01-s.jpg" srcset="img/dental-01-s.jpg 800w, img/dental-01.jpg 1600w" sizes="(max-width:860px) 100vw, 600px" alt="Кабинет с современным креслом" loading="lazy" decoding="async"><figcaption>Кабинет терапии</figcaption></figure>
+    <figure><img src="img/dental-03-s.jpg" srcset="img/dental-03-t.jpg 400w, img/dental-03-s.jpg 800w" sizes="(max-width:860px) 50vw, 300px" alt="Лечение под микроскопом" loading="lazy" decoding="async"><figcaption>Микроскоп</figcaption></figure>
+    <figure><img src="img/dental-04-s.jpg" srcset="img/dental-04-t.jpg 400w, img/dental-04-s.jpg 800w" sizes="(max-width:860px) 50vw, 300px" alt="Детский кабинет" loading="lazy" decoding="async"><figcaption>Детский кабинет</figcaption></figure>
+    <figure><img src="img/dental-02-s.jpg" srcset="img/dental-02-t.jpg 400w, img/dental-02-s.jpg 800w" sizes="(max-width:860px) 50vw, 300px" alt="Коридор клиники и зона ожидания" loading="lazy" decoding="async"><figcaption>Зона ожидания</figcaption></figure>
+    <figure><img src="img/dental-05-s.jpg" srcset="img/dental-05-t.jpg 400w, img/dental-05-s.jpg 800w" sizes="(max-width:860px) 50vw, 300px" alt="Улыбка крупным планом" loading="lazy" decoding="async"><figcaption>Улыбка</figcaption></figure>
+  </div>
+  <div class="res">
+    <div class="cmp" id="rcmp" style="--x:50%">
+      <img id="rbef" alt="До" decoding="async" loading="lazy"><img id="raft" class="after" alt="После" decoding="async" loading="lazy">
+      <span class="tg l">До</span><span class="tg r">После</span><span class="ln"></span>
+      <input type="range" min="0" max="100" value="50" id="rrng" aria-label="Сравнение до и после">
+    </div>
+    <div>
+      <h3>До и после</h3>
+      <p>Потяните ползунок, чтобы сравнить. Снимки сделаны при одинаковом свете.</p>
+      <div class="works" id="rwk" role="group" aria-label="Работа"><button type="button" aria-pressed="true" data-w="0">Отбеливание</button><button type="button" aria-pressed="false" data-w="1">Виниры</button><button type="button" aria-pressed="false" data-w="2">Брекеты</button></div>
     </div>
   </div>
 </div></section>
@@ -343,9 +388,19 @@ footer a{color:#fff;text-decoration:none}
 <footer><div class="wrap"><span>© 2026 Стоматология «Тридцать два», Минск</span><a href="#zapis">Записаться на приём</a></div></footer>
 
 <script>
+{
+const R=[['dental-06','Отбеливание зубов: до и после'],['dental-07','Виниры: до и после'],['dental-08','Брекеты: до и после']];
+const c=document.getElementById('rcmp'),rg=document.getElementById('rrng'),b=document.getElementById('rbef'),a=document.getElementById('raft');
+const show=i=>{b.src='img/'+R[i][0]+'-1.jpg';a.src='img/'+R[i][0]+'-2.jpg';b.alt='До: '+R[i][1];a.alt='После: '+R[i][1]};
+rg.addEventListener('input',()=>c.style.setProperty('--x',rg.value+'%'));
+document.getElementById('rwk').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;document.querySelectorAll('#rwk button').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));show(+t.dataset.w);rg.value=50;c.style.setProperty('--x','50%')});
+show(0);
+}
+</script>
+<script>
 window.SITE={type:'booking',name:'Стоматология «Тридцать два»',
-  pages:{ceny:'Цены',vrachi:'Врачи',zapis:'Запись на приём',anketa:'Анкета до приёма',kontakty:'Контакты'},
-  home:['vrachi','kontakty'],
+  pages:{ceny:'Цены',klinika:'Клиника',vrachi:'Врачи',zapis:'Запись на приём',anketa:'Анкета до приёма',kontakty:'Контакты'},
+  home:['klinika','vrachi','kontakty'],
   cab:['zapisi',{id:'medkarta',t:'Медкарта',draw(el){const L=kit.db('med');el.innerHTML=L.length?`<h3 class="kit-h3">Лечение и рекомендации</h3>${L.map(r=>`<article class="kit-card"><header><b>${kit.ui.esc(r.t)}</b>${kit.ui.badge(kit.ui.dt(r.d,{day:'numeric',month:'long',year:'numeric'}),'mute')}</header>${kit.ui.kv([['Врач',r.doc],['Зубы',r.z],['Стоимость',r.p]])}<p class="kit-note">${kit.ui.esc(r.n)}</p></article>`).join('')}<h3 class="kit-h3">Документы</h3><ul class="kit-ul"><li>Справка для налогового вычета, 2026 (PDF)</li><li>Договор на оказание услуг № ТД-4127</li><li>Снимок ОПТГ от 12 марта</li></ul>`:kit.ui.empty('Медкарта пока пустая','После первого приёма здесь появятся план лечения, рекомендации врача и снимки.',kit.ui.go('zapis','Записаться'))}},'profil'],
   auth:{birthHint:'Нужна для медкарты',cardName:'Карта пациента'},
   foot:{about:'Терапия, гигиена, хирургия, ортопедия и ортодонтия. Лечение под микроскопом, свой рентген-кабинет.',addr:'Минск, ул. Притыцкого, 32',hours:'Пн–Пт 8:00–21:00, Сб 9:00–17:00',mail:'info@32dent.by',tel:'+375170003232',links:[['#anketa','Анкета до приёма']],reg:'Лицензия Минздрава № 02040/0000 (демо)'},
