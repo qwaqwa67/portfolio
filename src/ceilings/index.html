@@ -387,10 +387,12 @@ fillEd();all();
 const CS=[['Гостиная 24 м²','глянец, 10 светильников, 1 день','#e9f2ff'],['Кухня 11 м²','матовый, парящий профиль','#7fb3ff'],['Детская 14 м²','звёздное небо, 4 часа','#0f1a33']];
 let ck=0;$('#cases').innerHTML=CS.map((c,i)=>`<button type="button" aria-pressed="${!i}" data-k="${i}"><i style="background:${c[2]};box-shadow:inset 0 0 0 1px #d6dfec"></i><b>${c[0]}</b><small>${c[1]}</small></button>`).join('');
 const BA=['ceilings-01','ceilings-02','ceilings-03'];
-const drawBA=()=>{const n=BA[ck],b=$('#bf'),a=$('#af');b.src='img/'+n+'-1.jpg';a.src='img/'+n+'-2.jpg';b.alt='До: '+CS[ck][0];a.alt='После: '+CS[ck][0]};
+const setBA=(b,a,n)=>window.kit&&kit.ba?kit.ba(b,a,n):(b.src='img/'+n+'-1.jpg',a.src='img/'+n+'-2.jpg');
+const whenKit=f=>document.readyState==='loading'?addEventListener('DOMContentLoaded',f,{once:true}):f();
+const drawBA=()=>{const n=BA[ck],b=$('#bf'),a=$('#af');setBA(b,a,n);b.alt='До: '+CS[ck][0];a.alt='После: '+CS[ck][0]};
 $('#cases').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;ck=+b.dataset.k;$$('#cases button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBA()});
 $('#cmp input').addEventListener('input',e=>$('#cmp').style.setProperty('--x',e.target.value+'%'));
-drawBA();
+whenKit(()=>{drawBA();window.kit&&kit.preBA&&kit.preBA(BA)});
 /* замер: 7 дней, окна по 3 часа, часть занята */
 const dn=['вс','пн','вт','ср','чт','пт','сб'],mn=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const WN=[['9:00–12:00','утро'],['12:00–15:00','день'],['15:00–18:00','после обеда'],['18:00–21:00','вечер, после работы']];

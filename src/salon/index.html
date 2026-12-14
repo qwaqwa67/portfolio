@@ -392,10 +392,12 @@ draw();if(!hf.querySelector('button'))document.querySelector('.hf-day [data-d="1
 /* до и после */
 const W=[['salon-01','Окрашивание волос: до и после','4/5','50% 40%'],['salon-02','Стрижка: до и после','4/5','50% 45%'],['salon-03','Маникюр: до и после','1/1','50% 50%']];
 const cmp=document.getElementById('cmp'),rng=document.getElementById('rng');
-const showW=i=>{const w=W[i],b=document.getElementById('bef'),a=document.getElementById('aft');b.src=`img/${w[0]}-1.jpg`;a.src=`img/${w[0]}-2.jpg`;b.alt='До: '+w[1];a.alt='После: '+w[1];cmp.style.setProperty('--ar',w[2]);b.style.objectPosition=a.style.objectPosition=w[3]};
+const setBA=(b,a,n)=>window.kit&&kit.ba?kit.ba(b,a,n):(b.src='img/'+n+'-1.jpg',a.src='img/'+n+'-2.jpg');
+const whenKit=f=>document.readyState==='loading'?addEventListener('DOMContentLoaded',f,{once:true}):f();
+const showW=i=>{const w=W[i],b=document.getElementById('bef'),a=document.getElementById('aft');setBA(b,a,w[0]);b.alt='До: '+w[1];a.alt='После: '+w[1];cmp.style.setProperty('--ar',w[2]);b.style.objectPosition=a.style.objectPosition=w[3]};
 rng.addEventListener('input',()=>cmp.style.setProperty('--x',rng.value+'%'));
 document.getElementById('wk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#wk button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));showW(+b.dataset.w);rng.value=50;cmp.style.setProperty('--x','50%')});
-showW(0);
+whenKit(()=>{showW(0);window.kit&&kit.preBA&&kit.preBA(W.map(w=>w[0]))});
 /* сертификат */
 const sums=[50,100,150,200,300],cols=[['#4b2a6b','Сирень'],['#e2738c','Роза'],['#2f1846','Ночь'],['#b08a5a','Золото']];
 document.getElementById('gsum').innerHTML=sums.map((v,i)=>`<label><input type="radio" name="gs" value="${v}" ${i===1?'checked':''}><span>${v} р.</span></label>`).join('');

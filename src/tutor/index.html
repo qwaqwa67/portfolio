@@ -54,9 +54,9 @@ p{margin:0}
 /* навигация */
 nav{position:sticky;top:0;z-index:30;background:rgba(246,245,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max(5vw,16px);max-width:1280px}
-.logo{display:flex;align-items:center;gap:10px;font:700 19px/1 Ubuntu,sans-serif;text-decoration:none}
-.links{display:flex;gap:24px;margin-left:auto}
-.links a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px/1 Ubuntu,sans-serif;text-decoration:none;white-space:nowrap;flex:none}
+.links{display:flex;gap:clamp(14px,1.6vw,24px);margin-left:auto}
+.links a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut);white-space:nowrap;flex:none}
 .links a:hover{color:var(--ind)}
 .nseat{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:12px;background:#fff1ef;color:var(--red);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .nseat em{font-style:normal}
@@ -186,6 +186,52 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 footer{background:#120d4a;color:#a6a1d8;padding:28px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--amb);text-decoration:none}
+/* преподаватели */
+.tch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.tc{background:#fff;border-radius:24px;box-shadow:0 0 0 1.5px var(--line);padding:clamp(18px,2.4vw,26px);display:grid;gap:14px;scroll-margin-top:96px;transition:box-shadow .3s}
+.tc.hl{box-shadow:0 0 0 3px var(--ind)}
+.tc-top{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center}
+.tc-ava{width:92px;height:92px;border-radius:24px;overflow:hidden}
+.tc-sb{display:inline-block;background:#ecebff;color:var(--ind);border-radius:8px;padding:3px 9px;font:600 13px/1.4 "Fira Sans",sans-serif;margin-bottom:6px}
+.tc h3{font-size:21px}
+.tc .exp{font-size:14px;color:var(--mut);margin-top:5px}
+.tc .exp b{color:var(--ink);white-space:nowrap}
+.tc .ds{font-size:15px}
+.tc blockquote{margin:0;border-left:3px solid var(--amb);padding:2px 0 2px 12px;font-weight:500}
+.tc-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tc-st div{background:var(--chalk);border-radius:14px;padding:10px 12px}
+.tc-st b{display:block;font:700 22px/1.1 Ubuntu,sans-serif;color:var(--ind)}
+.tc-st span{display:block;margin-top:4px;font-size:12.5px;line-height:1.3;color:var(--mut)}
+.tc ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px;line-height:1.45}
+.tc li{position:relative;padding-left:27px}
+.tc li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:6px;background:#fff1da url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b86f00' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.tc-gr{border-top:1.5px dashed var(--line);padding-top:12px;display:grid;gap:8px;font-size:14px}
+.tc-gr>b{font:700 15px Ubuntu,sans-serif}
+.tc-gr p{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.tc-gr p span:last-child{font-weight:600;color:var(--ok)}
+.tc-gr p.hot span:last-child{color:var(--red)}
+.tc-gr p.full span:last-child{color:var(--mut)}
+.tc details{font-size:14px}
+.tc summary{cursor:pointer;font-weight:600;color:var(--ind);list-style:none;display:flex;align-items:center;gap:8px;min-height:32px}
+.tc summary::-webkit-details-marker{display:none}
+.tc summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.tc details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.tc .rv{display:grid;gap:8px;margin-top:8px}
+.tc .rv p{background:var(--chalk);border-radius:14px;padding:10px 12px}
+.tc .rv small{display:block;margin-top:4px;color:var(--mut)}
+.tc .acts{display:flex;gap:10px;flex-wrap:wrap}
+.tc .acts .btn{min-height:48px;font-size:15px;padding:0 20px;flex:1 1 auto}
+.tc-note{margin-top:22px;display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;box-shadow:0 0 0 1.5px var(--line);padding:14px 18px;font-size:15px;color:var(--mut)}
+.tc-note svg{flex:none}
+.tsel{display:grid;gap:8px}
+.tsel label{position:relative;display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;font-size:14px}
+.tsel label span:last-child{color:var(--mut)}
+.tsel input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.tsel label:has(input:checked){box-shadow:inset 0 0 0 2px var(--ind);background:#f6f5ff}
+.tsel label:has(input:focus-visible){outline:2px solid var(--ind);outline-offset:2px}
+.gr .m a{color:var(--ind);font-weight:600;text-decoration:none}
+@media(max-width:960px){.tch{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.tc-top{grid-template-columns:72px minmax(0,1fr);gap:14px}.tc-ava{width:72px;height:72px;border-radius:20px}.tc h3{font-size:19px}.tc-st{gap:6px}.tc-st div{padding:9px 9px}.tc-st b{font-size:19px}.tc-st span{font-size:12px}}
 @media(max-width:960px){.links{display:none}.hero .wrap,.qz{grid-template-columns:minmax(0,1fr)}.tars{grid-template-columns:minmax(0,1fr)}.tar.rec{transform:none}.groups{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.nseat em{display:none}.sh-ch{gap:8px}.sh-ch button{padding:12px;font-size:16px}.sh-ch small{font-size:13px}.seats{grid-template-columns:minmax(0,1fr)}.seats .big{grid-row:auto}.seats .big span{max-width:none}.ch.c3{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.grade .g{grid-template-columns:repeat(5,minmax(0,1fr))}.res3 b{font-size:22px}.seats .big b{font-size:52px}.timer b{font-size:22px}.tbar{flex-direction:column;align-items:stretch}.tog{justify-content:stretch}.tog button{flex:1}.gr{grid-template-columns:minmax(0,1fr)}.rc .kv b{font-size:18px}.rc .acts{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
@@ -195,7 +241,7 @@ footer a{color:var(--amb);text-decoration:none}
 <div class="demo">Демо-сайт из портфолио. Курсы «Без двоек» придуманы, а вот страх перед ЦТ вполне настоящий. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3b2bd1"/><text x="16" y="22.5" font-family="Ubuntu,Arial" font-weight="700" font-size="17" text-anchor="middle" fill="#ffb84d">10</text></svg>Без двоек</a>
-  <div class="links"><a href="#kviz">Подбор программы</a><a href="#tarify">Тарифы</a><a href="#gruppy">Группы</a><a href="#zanyatiya">Занятия</a></div>
+  <div class="links"><a href="#kviz">Подбор программы</a><a href="#tarify">Тарифы</a><a href="#gruppy">Группы</a><a href="#zanyatiya">Занятия</a><a href="#prepodavateli">Преподаватели</a></div>
   <a class="nseat" href="#gruppy"><i></i><span id="navSeats">Осталось 5 мест</span></a>
 </div></nav>
 <main>
@@ -274,11 +320,19 @@ footer a{color:var(--amb);text-decoration:none}
   <div class="gfil" id="gfil"></div>
   <div class="groups" id="groups"></div>
 </div></section>
+
+<section class="band" id="prepodavateli"><div class="wrap">
+  <div class="sh"><h2>Преподаватели</h2><p>Семь преподавателей, у каждого свой предмет и свои группы. Выберите, к кому идти, и сходите на пробное занятие бесплатно.</p></div>
+  <div class="gfil" id="tfil"></div>
+  <div class="tch" id="tch"></div>
+  <p class="tc-note"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b2bd1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Не сошлись с преподавателем? Переведу в группу к другому по тому же предмету без доплаты, в любой месяц.</span></p>
+</div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Курсы «Без двоек». Минск, ул. Платонова, 10</span><a href="tel:+375257770010">+375 25 777-00-10</a></div></footer>
 
 <script>
 window.SITE={type:'landing',name:'Курсы «Без двоек»',
+  pages:{prepodavateli:'Преподаватели'},
   cab:[{id:'ucheba',t:'Занятия и ДЗ',draw(el){const x=kit.db('ucheba'),ui=kit.ui;if(!x||!x.next){el.innerHTML=ui.empty('Занятий пока нет','');return}
       el.innerHTML=`<div class="kit-card"><header><b>Следующее занятие</b>${ui.badge(x.group,'info')}</header><p class="kit-when">${ui.dt(x.next,{weekday:'long',day:'numeric',month:'long'})}, ${x.time}</p>${ui.kv([['Предмет',x.subj],['Преподаватель',x.teach],['Кабинет',x.room]])}</div><h3 class="kit-h3">Домашние задания</h3>${x.hw.map((h,i)=>`<article class="kit-card" data-i="${i}"><header><b>${ui.esc(h.t)}</b>${ui.badge(h.done?'Сдано':'До '+ui.dt(h.till),h.done?'ok':'warn')}</header><p class="kit-note">${ui.esc(h.n)}</p>${h.done?'':'<footer><button type="button" class="kit-lnk" data-hw>Отметить как сделанное</button></footer>'}</article>`).join('')}`;
       el.onclick=e=>{const b=e.target.closest('[data-hw]');if(!b)return;const x=kit.db('ucheba');x.hw[+b.closest('[data-i]').dataset.i].done=true;kit.db('ucheba',x);kit.toast('Задание сдано','Преподаватель проверит до следующего занятия');this.draw(el)}}},
@@ -347,13 +401,79 @@ $('#tars').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(
 /* группы */
 let filt='all';
 const drawFil=()=>{$('#gfil').innerHTML=[['all','Все']].concat(Object.entries(SB)).map(([k,v])=>`<button type="button" aria-pressed="${k===filt}" data-f="${k}">${v}</button>`).join('')};
-const drawGroups=()=>{$('#groups').innerHTML=G.filter(g=>filt==='all'||g[1]===filt).map(g=>{const l=g[5]-g[6],cls=l<=0?'full':l<=2?'hot':'';return `<article class="gr ${cls}"><div><h3>${SB[g[1]]}, ${g[2]}</h3><p class="m">${g[3]} · ${g[4]}</p></div><button class="btn${l<=0?' ghost':''}" type="button" data-g="${g[0]}">${l<=0?'В лист ожидания':'Записаться'}</button><div class="bar" style="--n:${g[5]}">${Array.from({length:g[5]},(_,i)=>`<i class="${i>=g[6]?'f':''}"></i>`).join('')}</div><div class="st"><span class="left">${l<=0?'Мест нет':l===1?'Последнее место!':'Свободно '+l+' '+pl(l,['место','места','мест'])}</span><span style="color:var(--mut);font-weight:500">${g[6]} из ${g[5]}</span></div></article>`}).join('')||'<p style="color:var(--mut)">По этому предмету набор пока закрыт.</p>'};
+const drawGroups=()=>{$('#groups').innerHTML=G.filter(g=>filt==='all'||g[1]===filt).map(g=>{const l=g[5]-g[6],cls=l<=0?'full':l<=2?'hot':'';return `<article class="gr ${cls}"><div><h3>${SB[g[1]]}, ${g[2]}</h3><p class="m">${g[3]} · ${g[4]}${TG[g[0]]?` · <a href="#t-${TG[g[0]].id}">${sur(TG[g[0]].n)}</a>`:''}</p></div><button class="btn${l<=0?' ghost':''}" type="button" data-g="${g[0]}">${l<=0?'В лист ожидания':'Записаться'}</button><div class="bar" style="--n:${g[5]}">${Array.from({length:g[5]},(_,i)=>`<i class="${i>=g[6]?'f':''}"></i>`).join('')}</div><div class="st"><span class="left">${l<=0?'Мест нет':l===1?'Последнее место!':'Свободно '+l+' '+pl(l,['место','места','мест'])}</span><span style="color:var(--mut);font-weight:500">${g[6]} из ${g[5]}</span></div></article>`}).join('')||'<p style="color:var(--mut)">По этому предмету набор пока закрыт.</p>'};
+/* преподаватели: портреты нарисованы (живых людей на фото не ставим) */
+const ava=o=>`<svg viewBox="0 0 92 92" width="92" height="92" aria-hidden="true"><rect width="92" height="92" fill="${o.bg}"/>${o.h==='long'?`<path d="M22 46c0-19 10-30 24-30s24 11 24 30v34H22z" fill="${o.hc}"/>`:''}<path d="M12 92c2-17 15-26 34-26s32 9 34 26z" fill="${o.sh}"/><path d="M38 66h16l-8 9z" fill="#fff" opacity=".9"/><rect x="40" y="54" width="12" height="14" rx="5" fill="${o.sk}"/><ellipse cx="46" cy="42" rx="16" ry="18" fill="${o.sk}"/>${{short:`<path d="M30 40c0-13 7-20 16-20s16 7 16 20c-4-6-10-9-16-9s-12 3-16 9z" fill="${o.hc}"/>`,long:`<path d="M30 43c0-15 7-22 16-22s16 7 16 22c-3-8-9-12-16-12s-13 4-16 12z" fill="${o.hc}"/>`,bun:`<circle cx="46" cy="19" r="8" fill="${o.hc}"/><path d="M30 40c0-13 7-19 16-19s16 6 16 19c-4-5-10-8-16-8s-12 3-16 8z" fill="${o.hc}"/>`,side:`<path d="M30 42c0-6 1-9 3-11v12zM62 42c0-6-1-9-3-11v12z" fill="${o.hc}"/><path d="M33 30c3-5 8-7 13-7s10 2 13 7c-4-2-8-3-13-3s-9 1-13 3z" fill="${o.hc}" opacity=".55"/>`}[o.h]}${o.b?`<path d="M30 45c1 12 8 18 16 18s15-6 16-18c-3 5-9 8-16 8s-13-3-16-8z" fill="${o.hc}"/>`:''}${o.g?`<g fill="none" stroke="#17153a" stroke-width="2"><circle cx="39.5" cy="43" r="5.5"/><circle cx="52.5" cy="43" r="5.5"/><path d="M45 43h2"/></g>`:''}<circle cx="39.5" cy="43" r="1.7" fill="#17153a"/><circle cx="52.5" cy="43" r="1.7" fill="#17153a"/><path d="M40.5 ${o.b?52:51}q5.5 4 11 0" fill="none" stroke="${o.b?'#fff':'#a5473d'}" stroke-width="2" stroke-linecap="round"/></svg>`;
+const TT=[
+ {id:'kovaleva',n:'Ковалёва Марина Сергеевна',sb:'math',cl:'10–11 класс',y:18,g:['m11a','m11b'],a:{bg:'#ecebff',sk:'#f4c9a8',hc:'#5a3a26',h:'bun',sh:'#3b2bd1',g:1},
+  d:'Вела математику в лицее, последние восемь лет готовит только к ЦЭ и ЦТ. Объясняет тему тремя способами, пока не сработает один из них.',
+  q:'Логарифм — это просто вопрос: в какую степень возвести? Отвечаем вместе.',
+  m:['Высшая квалификационная категория','Автор пособия «Алгебра без паники»','Проверяет работы городского этапа олимпиады'],
+  st:[['18','лет стажа'],['84','средний балл ЦТ учеников'],['7','учеников со 100 баллами']],
+  rv:[['Сын боялся параметров, к маю решал их быстрее меня. 91 балл.','Мама Артёма, 11 класс'],['Объясняет спокойно, без «это же очевидно».','Вероника, выпуск 2026']]},
+ {id:'shimanskij',n:'Шиманский Андрей Петрович',sb:'math',cl:'5–9 класс и олимпиады',y:11,g:['m9'],a:{bg:'#ffe9c7',sk:'#e9b48f',hc:'#2e2622',h:'short',sh:'#17153a',b:1},
+  d:'Готовит к экзамену за 9 класс и ведёт олимпиадный кружок. Задачи на смекалку даёт с 5 класса, чтобы к 11-му ничего не пугало.',
+  q:'Нерешаемая задача просто ещё не встречала девятиклассника с карандашом.',
+  m:['Тренер сборной района на областной олимпиаде','23 призёра олимпиад за пять лет','Кружок «Задачи с подвохом» по субботам'],
+  st:[['11','лет стажа'],['9,1','средняя отметка на экзамене'],['23','призёра олимпиад']],
+  rv:[['Дочь ходит на кружок с 6 класса, теперь сама просит задачи посложнее.','Папа Милы, 8 класс'],['Экзамен за 9 класс сдал на 10, хотя в четверти была шестёрка.','Егор, 10 класс']]},
+ {id:'yarosh',n:'Ярош Олег Викторович',sb:'phys',cl:'9–11 класс',y:14,g:['p11'],a:{bg:'#dff3ea',sk:'#f1c4a0',hc:'#8a8f99',h:'side',sh:'#1f9d6b',g:1},
+  d:'Десять лет работал инженером-наладчиком, поэтому каждую формулу показывает на приборе. На занятиях маятники, магниты и тележки, а не только доска.',
+  q:'Не нравится формула? Проверим опытом.',
+  m:['Учитель-методист','Автор курса «Физика на пальцах»','Собрал в кабинете 40 приборов для опытов'],
+  st:[['14','лет стажа'],['78','средний балл ЦТ учеников'],['40','опытов за курс']],
+  rv:[['Впервые поняла электричество, когда собрали цепь своими руками.','Алина, выпуск 2026'],['Отчёт после каждого пробного теста, всё по темам.','Мама Никиты, 11 класс']]},
+ {id:'gurskaya',n:'Гурская Елена Николаевна',sb:'rus',cl:'9–11 класс',y:22,g:['r11'],a:{bg:'#ffe1dd',sk:'#f6d0b4',hc:'#b45a3c',h:'long',sh:'#e8473c'},
+  d:'Знает все ловушки тестов про «н» и «нн» и учит видеть их с первого раза. Диктанты проверяет в тот же вечер, ошибки разбирает на следующем занятии.',
+  q:'Запятые ставятся не «по ощущениям», а по правилам. Их меньше, чем кажется.',
+  m:['Высшая категория, 22 года в школе','Автор тренажёра «Запятые на своих местах»','Ученики пишут ЦТ в среднем на 17 баллов выше входного теста'],
+  st:[['22','года стажа'],['81','средний балл ЦТ учеников'],['+17','баллов к входному тесту']],
+  rv:[['С 54 баллов на входном до 83 на ЦТ. Без зубрёжки.','Даша, выпуск 2026'],['Строгая, но ни разу не повысила голос.','Мама Яны, 11 класс']]},
+ {id:'dubovik',n:'Дубовик Алеся Михайловна',sb:'bel',cl:'9–11 класс',y:9,g:['b11'],a:{bg:'#fff1d6',sk:'#f3cdb0',hc:'#c9a15e',h:'long',sh:'#3b2bd1'},
+  d:'Разницу с русским объясняет на словах, которые сразу запоминаются: «шчасце», «дзеці», «ружа». На каждом занятии десять минут живой мовы.',
+  q:'Мова — гэта не цяжка, калі на ёй размаўляць, а не завучваць.',
+  m:['Лауреат городского конкурса педагогов','Автор курса «Мова без памылак»','Ведёт клуб беларускай кнігі'],
+  st:[['9','лет стажа'],['80','средний балл ЦТ учеников'],['100%','сдали на 50+']],
+  rv:[['Думала, что белорусский не сдам вообще. Сдала на 79.','Ксения, выпуск 2026'],['Сын теперь читает Короткевича для себя.','Папа Матвея, 10 класс']]},
+ {id:'lis',n:'Лис Ирина Олеговна',sb:'eng',cl:'8–11 класс',y:10,g:['e10'],a:{bg:'#e6e4ff',sk:'#eebf9c',hc:'#1f1a17',h:'long',sh:'#ffb84d',g:1},
+  d:'Сертификат C2 и год стажировки в Ирландии. Грамматику объясняет через живые фразы, а слова даёт по темам ЦТ, чтобы не учить лишнего.',
+  q:'Grammar не страшная, если понятно, зачем она нужна.',
+  m:['Сертификат CPE, уровень C2','Стажировка в языковой школе в Дублине','Разговорный клуб по пятницам'],
+  st:[['10','лет стажа'],['86','средний балл ЦТ учеников'],['C2','уровень языка']],
+  rv:[['Наконец перестала путать Present Perfect и Past Simple.','Лиза, 11 класс'],['Онлайн ничуть не хуже очных занятий, всё в записи.','Мама Тимура, 10 класс']]},
+ {id:'korol',n:'Король Дмитрий Александрович',sb:'chem',cl:'9–11 класс',y:12,g:['c11'],a:{bg:'#ffe9c7',sk:'#e7b088',hc:'#6b4a2f',h:'short',sh:'#2a1ea3',b:1,g:1},
+  d:'Кандидат химических наук, работал в лаборатории. Цепочки превращений разбирает как детектив: кто с кем вступил в реакцию и что получилось.',
+  q:'Взрывов на занятиях не бывает. Почти.',
+  m:['Кандидат химических наук','Автор задачника «Реакции без взрывов»','Готовил призёров республиканской олимпиады'],
+  st:[['12','лет стажа'],['82','средний балл ЦТ учеников'],['5','призёров олимпиад']],
+  rv:[['Задачи на массовую долю теперь решаю за минуту.','Полина, выпуск 2026'],['Сын поступил на медицинский, химия 88.','Мама Глеба']]}];
+const TG=Object.fromEntries(TT.flatMap(t=>t.g.map(g=>[g,t])));
+const sur=n=>n.split(' ').slice(1).join(' ');
+let tfilt='all';
+const drawTF=()=>{const used=new Set(TT.map(t=>t.sb));$('#tfil').innerHTML=[['all','Все']].concat(Object.entries(SB).filter(([k])=>used.has(k))).map(([k,v])=>`<button type="button" aria-pressed="${k===tfilt}" data-f="${k}">${v}</button>`).join('')};
+const gLine=g=>{const l=g[5]-g[6],cls=l<=0?'full':l<=2?'hot':'';return `<p class="${cls}"><span>${g[2]} · ${g[3]} · ${g[4]}</span><span>${l<=0?'мест нет':l===1?'последнее место':'свободно '+l}</span></p>`};
+const drawT=()=>{$('#tch').innerHTML=TT.filter(t=>tfilt==='all'||t.sb===tfilt).map(t=>`<article class="tc" id="t-${t.id}"><div class="tc-top"><div class="tc-ava">${ava(t.a)}</div><div><span class="tc-sb">${SB[t.sb]}</span><h3>${t.n}</h3><p class="exp">${t.cl} · стаж <b>${t.y} ${pl(t.y,['год','года','лет'])}</b></p></div></div>
+ <p class="ds">${t.d}</p><blockquote>«${t.q}»</blockquote>
+ <div class="tc-st">${t.st.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+ <ul>${t.m.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="tc-gr"><b>Группы</b>${t.g.map(id=>gLine(G.find(g=>g[0]===id))).join('')}<p><span>Индивидуально, время под ваш график</span><span>есть окна</span></p></div>
+ <details><summary>Отзывы (${t.rv.length})</summary><div class="rv">${t.rv.map(r=>`<p>${r[0]}<small>${r[1]}</small></p>`).join('')}</div></details>
+ <div class="acts"><button class="btn" type="button" data-tc="${t.id}">Выбрать преподавателя</button></div></article>`).join('')};
+$('#tfil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;tfilt=b.dataset.f;drawTF();drawT()});
+$('#tch').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(b)pickT(TT.find(t=>t.id===b.dataset.tc))});
+function pickT(t){if(!window.kit)return;const gs=t.g.map(id=>G.find(g=>g[0]===id));const first=gs.findIndex(g=>g[5]-g[6]>0);
+ const m=kit.modal(`<div class="sg"><h3>Пробное занятие</h3><div class="sm"><b>${t.n}</b><br>${SB[t.sb]}, ${t.cl}</div><form novalidate><div class="tsel" role="radiogroup" aria-label="Группа">${gs.map((g,i)=>{const l=g[5]-g[6];return `<label><input type="radio" name="g" value="${g[0]}"${i===(first<0?-1:first)?' checked':''}><span>${g[2]}, ${g[3]}, ${g[4]}</span><span>${l<=0?'лист ожидания':'свободно '+l}</span></label>`}).join('')}<label><input type="radio" name="g" value="solo"${first<0?' checked':''}><span>Индивидуально</span><span>время подберу</span></label></div><input type="text" placeholder="Имя ученика" required data-err="Как зовут ученика?" aria-label="Имя ученика"><input type="tel" placeholder="Телефон родителя" required data-err="Нужен номер, чтобы подтвердить" aria-label="Телефон родителя"><button class="btn" type="submit">Записаться</button></form></div>`);
+ kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;const f=e.target,n=f.querySelector('input[type=text]').value.trim(),v=(f.querySelector('[name=g]:checked')||{}).value||'solo',g=G.find(x=>x[0]===v),full=g&&g[5]-g[6]<=0;
+  if(g&&!full){g[6]++;saveG();drawGroups();drawSeats();drawT()}m.close();
+  kit.toast(full?'Вы в листе ожидания':'Записали на пробное',full?`${sur(t.n)} напишет, когда освободится место`:g?`${esc(n)}, ${sur(t.n)} ждёт вас: ${g[3]}`:`${sur(t.n)} позвонит и предложит время`)})}
 $('#gfil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;drawFil();drawGroups()});
 $('#groups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;signup(G.find(g=>g[0]===b.dataset.g))});
 function signup(g,tar){if(!window.kit)return;const full=g&&g[5]-g[6]<=0;
  const m=kit.modal(`<div class="sg"><h3>${full?'Лист ожидания':'Бесплатное пробное занятие'}</h3><div class="sm">${g?`<b>${SB[g[1]]}, ${g[2]}</b><br>${g[3]} · ${g[4]}${full?'<br>Напишу, как только освободится место':''}`:`Тариф <b>${esc(tar)}</b>. Подберу группу по расписанию и позвоню.`}</div><form novalidate><input type="text" placeholder="Имя ученика" required data-err="Как зовут ученика?" aria-label="Имя ученика"><input type="tel" placeholder="Телефон родителя" required data-err="Нужен номер, чтобы подтвердить" aria-label="Телефон родителя"><button class="btn" type="submit">${full?'Встать в очередь':'Записаться'}</button></form></div>`);
- kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;const n=e.target.querySelector('input').value.trim();if(g&&!full){g[6]++;saveG();drawGroups();drawSeats()}m.close();kit.toast(full?'Вы в листе ожидания':'Записали на пробное',full?'Сообщу, когда освободится место':`${esc(n)}, ждём на первом занятии${g?': '+g[3].split(',')[0]:''}`)})}
-drawSeats();drawFil();drawGroups();showQ();drawTars();
+ kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;const n=e.target.querySelector('input').value.trim();if(g&&!full){g[6]++;saveG();drawGroups();drawSeats();drawT()}m.close();kit.toast(full?'Вы в листе ожидания':'Записали на пробное',full?'Сообщу, когда освободится место':`${esc(n)}, ждём на первом занятии${g?': '+g[3].split(',')[0]:''}`)})}
+drawSeats();drawFil();drawGroups();showQ();drawTars();drawTF();drawT();
+const hlT=()=>{const id=location.hash.slice(1);const el=id.startsWith('t-')&&document.getElementById(id);if(el){el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1600)}};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#t-"]');if(a){const el=document.getElementById(a.getAttribute('href').slice(1));if(el){el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1600)}}});hlT();
 }
 </script>
 </body>

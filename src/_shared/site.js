@@ -59,6 +59,9 @@ const pagesOf=n=>{if(n.dataset.page)return n.dataset.page.split(/\s+/);const id=
   if(!r.length||(S.home||[]).includes(id))r.unshift('home');return r};
 const ROOT=(()=>{const a=location.pathname.split('/'),i=a.indexOf(SLUG);return i<0?null:a.slice(0,i+1).join('/')+'/'})();
 const URLOK=location.protocol!=='file:'&&!!ROOT&&!!history.pushState;
+/* адрес меняется через History API без перезагрузки: без <base> относительные пути (img/…, ../<демо>/) после перехода
+   считались бы от новой страницы и давали 404. Закрепляем базу на корне демо (у запечённых страниц она уже есть). */
+if(URLOK&&!document.querySelector('base')){const e=document.createElement('base');e.href=ROOT;document.head.prepend(e)}
 const qs=q=>{const k=Object.keys(q||{}).filter(x=>q[x]!=null&&q[x]!=='');return k.length?'?'+k.map(x=>x+'='+encodeURIComponent(q[x])).join('&'):''};
 const href=(p,q)=>(ROOT||'')+(p==='home'?'':p+'/')+qs(q);
 const fromURL=()=>{let p='home';if(ROOT&&location.pathname.startsWith(ROOT)){const s=location.pathname.slice(ROOT.length).split('/')[0];if(s&&s!=='index.html'&&has(s))p=s}

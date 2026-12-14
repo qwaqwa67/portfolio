@@ -294,7 +294,7 @@ footer a{color:#fff;text-decoration:none}
   </div>
   <div class="res">
     <div class="cmp" id="rcmp" style="--x:50%">
-      <img id="rbef" alt="До" decoding="async" loading="lazy"><img id="raft" class="after" alt="После" decoding="async" loading="lazy">
+      <img id="rbef" alt="До" decoding="async"><img id="raft" class="after" alt="После" decoding="async">
       <span class="tg l">До</span><span class="tg r">После</span><span class="ln"></span>
       <input type="range" min="0" max="100" value="50" id="rrng" aria-label="Сравнение до и после">
     </div>
@@ -391,10 +391,12 @@ footer a{color:#fff;text-decoration:none}
 {
 const R=[['dental-06','Отбеливание зубов: до и после'],['dental-07','Виниры: до и после'],['dental-08','Брекеты: до и после']];
 const c=document.getElementById('rcmp'),rg=document.getElementById('rrng'),b=document.getElementById('rbef'),a=document.getElementById('raft');
-const show=i=>{b.src='img/'+R[i][0]+'-1.jpg';a.src='img/'+R[i][0]+'-2.jpg';b.alt='До: '+R[i][1];a.alt='После: '+R[i][1]};
+const setBA=(b,a,n)=>window.kit&&kit.ba?kit.ba(b,a,n):(b.src='img/'+n+'-1.jpg',a.src='img/'+n+'-2.jpg');
+const whenKit=f=>document.readyState==='loading'?addEventListener('DOMContentLoaded',f,{once:true}):f();
+const show=i=>{setBA(b,a,R[i][0]);b.alt='До: '+R[i][1];a.alt='После: '+R[i][1]};
 rg.addEventListener('input',()=>c.style.setProperty('--x',rg.value+'%'));
 document.getElementById('rwk').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;document.querySelectorAll('#rwk button').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));show(+t.dataset.w);rg.value=50;c.style.setProperty('--x','50%')});
-show(0);
+whenKit(()=>{show(0);window.kit&&kit.preBA&&kit.preBA(R.map(r=>r[0]))});
 }
 </script>
 <script>

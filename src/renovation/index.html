@@ -330,6 +330,10 @@ const RM={living:'Гостиная',kitchen:'Кухня',bed:'Спальня',ba
 /* фото: объект i (0…11), комната k, after — «после»; три размера делает сборка (-t 400, -s 800, без суффикса 1600) */
 const pic=(i,k,after,cls='',sz='(max-width:900px) 100vw, 420px',lazy=true)=>{const f=`reno-${String(i+1).padStart(2,'0')}-${k}-${after?2:1}`;
  return `<img${cls?` class="${cls}"`:''} src="img/${f}-s.jpg" srcset="img/${f}-t.jpg 400w, img/${f}-s.jpg 800w, img/${f}.jpg 1600w" sizes="${sz}" alt="${O[i][0]}, ${RM[k].toLowerCase()}, ${after?'после':'до'} ремонта"${lazy?' loading="lazy"':''} decoding="async">`};
+/* пары «до/после»: следующую комнату подменяем только когда обе картинки загружены, остальные комнаты греем заранее */
+const warm=html=>{const t=document.createElement('template');t.innerHTML=html;return Promise.race([Promise.all([...t.content.querySelectorAll('img')].map(m=>{const i=new Image();i.sizes=m.getAttribute('sizes')||'';i.srcset=m.getAttribute('srcset')||'';i.src=m.getAttribute('src');return new Promise(r=>{i.onload=i.onerror=r;if(i.complete)r()}).then(()=>i.decode&&i.decode().catch(()=>{}))})),new Promise(r=>setTimeout(r,5000))])};
+const swap=(el,html,now)=>{const t=(el._t=(el._t||0)+1);if(now){el.innerHTML=html;return}el.classList.add('kit-ba-wait');warm(html).then(()=>{if(el._t!==t)return;el.innerHTML=html;el.classList.remove('kit-ba-wait')})};
+const idle=f=>setTimeout(f,400);
 const ph=(f,sz,alt,lazy=true)=>`<img src="img/${f}-s.jpg" srcset="img/${f}-t.jpg 400w, img/${f}-s.jpg 800w, img/${f}.jpg 1600w" sizes="${sz}" alt="${alt}"${lazy?' loading="lazy"':''} decoding="async">`;
 const O=[['Двушка у Каменной Горки','flat',2,'scandi',54,62,7300,'Фрунзенский район','2025',['living','kitchen','bed','bath'],'Сдали на 3 дня раньше графика. Соседи даже не жаловались.'],
  ['Лофт для двоих на Октябрьской','flat',1,'loft',41,48,6400,'Октябрьская улица','2025',['living','kitchen','bath'],'Кирпич оставили настоящий, только почистили и покрыли лаком.'],
@@ -370,7 +374,8 @@ const renderO=id=>{const W=$('#obektW'),o=O[+id-1];if(!W)return;if(!o){W.innerHT
   <div class="ob2"><div class="box"><h2>Смета по работам</h2><table class="est"><thead><tr><th>Работа</th><th>Сумма</th></tr></thead><tbody>${EST.map(([n,u,k])=>`<tr><td>${n}<small>ед.: ${u}</small></td><td>${num(o[6]*k)} р.</td></tr>`).join('')}</tbody><tfoot><tr><td>Итого работы</td><td>${num(o[6])} р.</td></tr></tfoot></table></div>
   <div class="box"><h2>Как шёл ремонт</h2><ul class="tl">${STG.map(([n,k,f,a],i)=>`<li><span><b>${n}</b><small>${i?'с '+(Math.round(o[5]*STG.slice(0,i).reduce((x,y)=>x+y[1],0))+1)+'-го дня':'старт'}, ${Math.round(o[5]*k)} ${pl(Math.round(o[5]*k),['день','дня','дней'])}</small>${ph(f,'300px',a)}</span></li>`).join('')}<li><span><b>Приёмка по акту</b><small>гарантийный талон на 3 года</small>${ph('reno-14-2','300px','Проверка плиточной раскладки уровнем')}</span></li></ul></div></div>
   <div class="rel"><h2>Похожие объекты</h2><div class="objs">${O.map((x,i)=>[x,i]).filter(([x,i])=>i!==+id-1).sort((a,b)=>(b[0][1]===o[1])-(a[0][1]===o[1])||(b[0][3]===o[3])-(a[0][3]===o[3])).slice(0,3).map(([,i])=>card(i)).join('')}</div></div>`;
- const cmp=W.querySelector('#cmp'),drawC=()=>{const oi=+id-1,z='(max-width:900px) 100vw, 780px';W.querySelector('#cb').innerHTML=pic(oi,rk,false,'',z,false)+pic(oi,rk,true,'af',z,false)};drawC();
+ const oi=+id-1,z='(max-width:900px) 100vw, 780px',pair=k=>pic(oi,k,false,'',z,false)+pic(oi,k,true,'af',z,false);
+ const cmp=W.querySelector('#cmp'),drawC=now=>swap(W.querySelector('#cb'),pair(rk),now);drawC(true);idle(()=>o[9].forEach(k=>warm(pair(k))));
  cmp.querySelector('input').addEventListener('input',e=>cmp.style.setProperty('--x',e.target.value+'%'));
  W.querySelector('#rms').addEventListener('click',e=>{const x=e.target.closest('[data-r]');if(!x)return;rk=x.dataset.r;W.querySelectorAll('#rms button').forEach(y=>y.setAttribute('aria-pressed',y===x));drawC()});
  W.querySelector('#odGo').addEventListener('click',()=>{const t=$('#zT');t.value=o[6]/o[4]>160?'Под ключ с дизайном':'Капитальный ремонт';t.dispatchEvent(new Event('change'));$('#zf input[inputmode]').value=o[4]})};
@@ -380,11 +385,12 @@ document.addEventListener('kit:page',e=>{if(e.detail.page==='obekt')renderO(e.de
 draw();
 /* первый экран: до и после на реальном объекте */
 {const o=O[0],hc=$('#hcmp'),hi=hc.querySelector('input');let rk=o[9][0];
- const drawH=()=>{$('#hcb').innerHTML=pic(0,rk,false,'','100vw',false)+pic(0,rk,true,'af','100vw',false);$('#hcap').innerHTML=`<b>${o[0]}</b> · ${RM[rk].toLowerCase()} · ${o[4]} м², ${o[5]} ${pl(o[5],['день','дня','дней'])}, ${num(o[6])} р.`;$$('#hrm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rk))};
+ const hp=k=>pic(0,k,false,'','100vw',false)+pic(0,k,true,'af','100vw',false);addEventListener('load',()=>idle(()=>o[9].forEach(k=>warm(hp(k)))),{once:true});
+ const drawH=now=>{swap($('#hcb'),hp(rk),now);$('#hcap').innerHTML=`<b>${o[0]}</b> · ${RM[rk].toLowerCase()} · ${o[4]} м², ${o[5]} ${pl(o[5],['день','дня','дней'])}, ${num(o[6])} р.`;$$('#hrm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rk))};
  $('#hrm').innerHTML=o[9].map(k=>`<button type="button" data-r="${k}">${RM[k]}</button>`).join('');
  $('#hrm').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;rk=b.dataset.r;drawH()});
  const setX=v=>{hi.value=v;hc.style.setProperty('--x',v+'%')};hi.addEventListener('input',()=>setX(hi.value));
- drawH();setX(50);
+ drawH(true);setX(50);
  /* один раз показываю, что ползунок двигается */
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){let done=false;const io=new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=true;io.disconnect();const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1800);setX(Math.round(50-22*Math.sin(k*Math.PI)));if(k<1&&!hc.matches(':active'))requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),600)});io.observe(hc)}}
 $('#zf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(e.target))return;const f=e.target,no=2600+Math.floor(Math.random()*400);

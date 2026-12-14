@@ -306,7 +306,7 @@ nav .links .kit-acc-l{display:none!important}nav.kit-m1 .kit-acc{display:none!im
 @media(max-width:480px){.kit-tbl th,.kit-tbl td{padding:10px 12px;font-size:14px}}
 /* подвал */
 footer.kit-ft{padding:0!important;display:block!important;text-align:left!important}
-footer .wrap.kit-foot{display:block!important;padding-top:clamp(40px,6vw,64px)!important;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;text-align:left;font-size:15px;line-height:1.5}
+footer .wrap.kit-foot{box-sizing:border-box!important;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:max(5vw,18px,calc((100% - 1240px)/2),env(safe-area-inset-left,0px))!important;padding-right:max(5vw,18px,calc((100% - 1240px)/2),env(safe-area-inset-right,0px))!important;display:block!important;padding-top:clamp(40px,6vw,64px)!important;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;text-align:left;font-size:15px;line-height:1.5}
 .kit-fcols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:28px 32px}
 .kit-flogo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-size:clamp(20px,2vw,24px)!important;line-height:1.1;white-space:nowrap}
 .kit-fbrand p{margin:14px 0 16px;opacity:.7;font-size:14.5px;max-width:320px}

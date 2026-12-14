@@ -372,10 +372,13 @@ cards.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){bs
 drawCards();
 $('#srchB').addEventListener('click',()=>window.kit&&kit.search(B.map((b,i)=>({id:i,t:b[0],s:b[1].map(([id,n])=>F.find(f=>f[0]===id)[1].toLowerCase()+' '+n).join(', '),p:sp(price(b[1],b[2])),k:b[3].map(o=>(OCC.find(x=>x[0]===o)||['',''])[1]).join(' ')+' '+b[1].map(([id])=>F.find(f=>f[0]===id)[1]).join(' ')+' '+(W.find(w=>w[0]===b[2])||W[0])[1],pic:`<img src="img/${b[6]}-t.jpg" alt="" loading="lazy">`})),id=>{occ='all';$$('#occ button').forEach((x,j)=>x.setAttribute('aria-pressed',j===0));drawCards();const c=$(`[data-add="${id}"]`);if(c){const a=c.closest('.card');a.scrollIntoView({behavior:'smooth',block:'center'});a.classList.remove('kit-hl');void a.offsetWidth;a.classList.add('kit-hl')}},'Пионы, маме, в коробке…'));
 /* витрина на первом экране */
+/* следующий букет грузим заранее и показываем только загруженным: без пустого круга при переключении */
+const svW={};const warmSv=j=>{const n=B[svBy[j]][6];return svW[n]||(svW[n]=Promise.race([new Promise(r=>{const i=new Image();i.sizes='(max-width:900px) 380px, 540px';i.srcset='img/'+n+'-s.jpg 800w, img/'+n+'.jpg 1600w';i.src='img/'+n+'-s.jpg';i.onload=()=>{(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(r)};i.onerror=r}),new Promise(r=>setTimeout(r,4000))]))};
 let sv=0,svs=1;const svBy=B.map((b,i)=>i).sort((a,b)=>B[b][5]-B[a][5]);
 const drawSv=anim=>{const i=svBy[sv],b=B[i],c=sizeComp(b[1],SZ[svs][1]),n=c.reduce((t,x)=>t+x[1],0),w=W.find(x=>x[0]===b[2]),hs=$('#heroSvg');
   const put=()=>{hs.src='img/'+b[6]+'-s.jpg';hs.srcset='img/'+b[6]+'-s.jpg 800w, img/'+b[6]+'.jpg 1600w';hs.sizes='(max-width:900px) 380px, 540px';hs.alt='Букет «'+b[0]+'»';hs.classList.remove('sw')};
-  if(anim){hs.classList.add('sw');setTimeout(put,180)}else put();
+  const tk=(drawSv.t=(drawSv.t||0)+1);if(anim){hs.classList.add('sw');Promise.all([warmSv(sv),new Promise(r=>setTimeout(r,180))]).then(()=>{if(drawSv.t===tk)put()})}else put();
+  [1,-1].forEach(d=>warmSv((sv+d+B.length)%B.length));
   $('#svName').textContent=b[0];$('#svB').textContent=b[4]||'В наличии';$('#svN').textContent=(sv+1)+' / '+B.length;
   $('#svC').textContent=c.map(([id,m])=>F.find(f=>f[0]===id)[1].toLowerCase()+' '+m).join(', ')+' · '+n+' '+pl(n,['стебель','стебля','стеблей'])+' · упаковка: '+w[1].toLowerCase();
   $('#svP').textContent=sp(price(c,b[2]));

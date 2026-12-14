@@ -95,3 +95,6 @@ nav .kit-tel{color:inherit;text-decoration:none;font-weight:600;white-space:nowr
 .kit-bk-pay:disabled{opacity:.7;cursor:progress}
 @media(max-width:480px){.kit-bk{padding:26px 20px 20px}.kit-bk-dl{grid-template-columns:minmax(0,1fr)}.kit-bk-dl dd{text-align:left;margin-top:-6px}}
 [hidden]{display:none!important}
+.kit-ba-wait img{transition:opacity .2s}.kit-ba-wait::after{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:50%;border:3px solid rgba(255,255,255,.55);border-top-color:transparent;animation:kitspin .8s linear infinite;z-index:3;pointer-events:none}@keyframes kitspin{to{transform:rotate(360deg)}}
+
+nav.kit-notel .kit-tel{display:none!important}
