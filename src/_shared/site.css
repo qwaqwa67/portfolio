@@ -358,3 +358,8 @@ footer .wrap.kit-foot{box-sizing:border-box!important;width:100%!important;max-w
 .kit-gal button[aria-pressed=true]::after{opacity:1;color:#ff5a6e;transform:scale(1.15)}
 
 @media(max-width:560px){.kit-tbl thead{display:none}.kit-tbl,.kit-tbl tbody,.kit-tbl tr,.kit-tbl td{display:block}.kit-tbl tr{padding:12px 14px;border-bottom:1px solid #eef0f2}.kit-tbl tr:last-child{border-bottom:0}.kit-tbl td,.kit-tbl tr:last-child td{padding:1px 0;border:0;white-space:normal}.kit-tbl td:first-child{font-weight:700}.kit-tbl td:last-child{white-space:normal;color:#3a3f47}}
+
+/* узкие экраны: длинные слова в подвале переносим по слогам, подпись логотипа — отдельной строкой */
+.kit-fcols a{-webkit-hyphens:auto;hyphens:auto}
+.kit-flogo small{display:block;font-size:.5em;opacity:.7;letter-spacing:.04em;margin-top:2px}
+@media(max-width:360px){.kit-fcols{grid-template-columns:minmax(0,1fr)!important}}

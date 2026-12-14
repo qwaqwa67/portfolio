@@ -129,7 +129,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .sum .ln span:last-child{font-weight:600;white-space:nowrap}
 .sum .ln.dis{color:#1f8a5b;font-weight:600}
 .sum .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-top:12px;margin-top:4px;border-top:1.5px solid var(--ink)}
-.sum .tot b{font:400 clamp(28px,3vw,36px) "Days One",sans-serif;color:var(--navy)}
+.sum .tot b{font:400 clamp(26px,3vw,36px) "Days One",sans-serif;color:var(--navy);white-space:nowrap;flex:none}
 .sum .note{font-size:13px;color:var(--mut)}
 .sum .btn{margin-top:6px}
 /* до и после */
@@ -384,7 +384,7 @@ fillEd();all();
  $('#cgo').addEventListener('click',()=>{R[cur].t=ht;const a=+$('#carea').value,L=Math.round(Math.sqrt(a*1.25)*10)/10;R[cur].L=L;R[cur].W=Math.round(a/L*10)/10;fillEd();all()});
  draw()}
 /* до и после: три объекта, фото ceilings-01…03 */
-const CS=[['Гостиная 24 м²','глянец, 10 светильников, 1 день','#e9f2ff'],['Кухня 11 м²','матовый, парящий профиль','#7fb3ff'],['Детская 14 м²','звёздное небо, 4 часа','#0f1a33']];
+const CS=[['Гостиная 24 м²','глянец, 7 светильников, 1 день','#e9f2ff'],['Кухня 11 м²','матовый, парящий профиль','#7fb3ff'],['Детская 14 м²','звёздное небо, 4 часа','#0f1a33']];
 let ck=0;$('#cases').innerHTML=CS.map((c,i)=>`<button type="button" aria-pressed="${!i}" data-k="${i}"><i style="background:${c[2]};box-shadow:inset 0 0 0 1px #d6dfec"></i><b>${c[0]}</b><small>${c[1]}</small></button>`).join('');
 const BA=['ceilings-01','ceilings-02','ceilings-03'];
 const setBA=(b,a,n)=>window.kit&&kit.ba?kit.ba(b,a,n):(b.src='img/'+n+'-1.jpg',a.src='img/'+n+'-2.jpg');
