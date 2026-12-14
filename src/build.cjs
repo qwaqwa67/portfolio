@@ -84,7 +84,7 @@ async function main(){
   console.log('страниц:',2+DEMOS.length+SUB.length,'из них внутренних:',SUB.length,'всего KB:',Math.round(tot/1024))
   /* 4. в корень репозитория: заменяем собранные файлы, src/ и служебные не трогаем */
   if(process.argv.includes('--deploy')){
-    const keep=new Set(['.git','.build','src','CLAUDE.md','README.md','.nojekyll','.gitignore']);
+    const keep=new Set(['.git','.build','src','CLAUDE.md','README.md','.nojekyll','.gitignore','.github']);
     for(const e of fs.readdirSync(ROOT))if(!keep.has(e))fs.rmSync(path.join(ROOT,e),{recursive:true,force:true});
     for(const e of fs.readdirSync(OUT))fs.cpSync(path.join(OUT,e),path.join(ROOT,e),{recursive:true});
     console.log('скопировано в корень')}
