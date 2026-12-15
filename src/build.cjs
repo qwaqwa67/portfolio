@@ -4,11 +4,11 @@
    Нужно: npm i (html-minifier-terser) и Playwright с Chromium (require('playwright')). */
 const fs=require('fs'),path=require('path');
 const SRC=__dirname,ROOT=path.resolve(SRC,'..'),OUT=path.join(ROOT,'.build');
-const SKIP=new Set(['_shared','_foto','node_modules','build.cjs','package.json','package-lock.json','img']);
+const SKIP=new Set(['_shared','_foto','_seo','node_modules','build.cjs','package.json','package-lock.json','img']);
 const ONLY=((process.argv.find(a=>a.startsWith('--only='))||'').slice(7)).split(',').filter(Boolean); /* node build.cjs --only=tiles,renovation: быстрая проверка, без --deploy */
 if(process.argv.includes('--deploy')){console.error('--deploy отключён: сайт публикует GitHub Actions, достаточно запушить src/ в main');process.exit(1)}
 if(ONLY.length&&process.argv.includes('--deploy')){console.error('--only нельзя вместе с --deploy');process.exit(1)}
-const DEMOS=fs.readdirSync(SRC).filter(d=>!d.startsWith('_')&&!['img','node_modules'].includes(d)&&fs.existsSync(path.join(SRC,d,'index.html'))&&(!ONLY.length||ONLY.includes(d)));
+const DEMOS=fs.readdirSync(SRC).filter(d=>!d.startsWith('_')&&!['img','node_modules','sajt'].includes(d)&&fs.existsSync(path.join(SRC,d,'index.html'))&&(!ONLY.length||ONLY.includes(d)));
 const rd=f=>fs.readFileSync(f,'utf8');
 
 /* admin.css: к каждому селектору префикс :not(#\#) — +1 id к специфичности, чтобы правила демо (nav{…}, button{…}) не перебивали кабинет.
@@ -20,6 +20,8 @@ const boostCss=css=>{css=css.replace(/\/\*[\s\S]*?\*\//g,'');let o='',cur='';con
     else if(ch==='}'){o+=cur.trim()+'}';cur='';st.pop()}else cur+=ch}
   if(st.length)throw new Error('admin.css: несбалансированные скобки');return (o+cur).replace(/\s*\n\s*/g,' ')};
 async function main(){
+  /* 0. страницы под поиск по сферам: src/sajt/** собирает _seo/gen.cjs из _seo/niches.cjs (тексты править там) */
+  const NICHE=require('./_seo/gen.cjs')(SRC);console.log('страницы по сферам:',NICHE.length);
   fs.rmSync(OUT,{recursive:true,force:true});
   fs.cpSync(SRC,OUT,{recursive:true,filter:s=>{const r=path.relative(SRC,s);return !r||!(SKIP.has(r.split(path.sep)[0])||/^_.*\.py$/.test(r))}});
   fs.mkdirSync(path.join(OUT,'img'),{recursive:true});
@@ -78,7 +80,7 @@ async function main(){
     for(const f of fs.readdirSync(path.join(OUT,'img')))fs.copyFileSync(path.join(OUT,'img',f),path.join(SRC,'img',f))}
   /* 3. SEO: canonical и Open Graph на каждой странице, sitemap.xml, robots.txt */
   const BASE='https://qwaqwa67.github.io/portfolio/';
-  for(const [rel,img,sub] of [['','og'],...DEMOS.map(d=>[d+'/',d]),...SUB.map(x=>[x.d+'/'+x.p+'/',x.d,x])]){const f=path.join(OUT,rel,'index.html');let t=rd(f);
+  for(const [rel,img,sub] of [['','og'],...DEMOS.map(d=>[d+'/',d]),...SUB.map(x=>[x.d+'/'+x.p+'/',x.d,x]),...NICHE.map(x=>[x.rel,x.img])]){const f=path.join(OUT,rel,'index.html');let t=rd(f);
     if(sub)t=t.replace(/<meta name="description" content="([^"]*)"/,(m,c)=>`<meta name="description" content="${sub.t}. ${c}"`);
     const ti=(t.match(/<title>([^<]*)<\/title>/)||[])[1],de=(t.match(/<meta name="description" content="([^"]*)"/)||[])[1];
     if(!ti||!de)throw new Error(rel+': нужны <title> и description');
@@ -89,14 +91,14 @@ async function main(){
     fs.writeFileSync(f,t.replace('</title>',()=>'</title>'+m))}
   const day=new Date().toISOString().slice(0,10);
   fs.writeFileSync(path.join(OUT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-    ['',...DEMOS.map(d=>d+'/'),...SUB.filter(x=>!x.hidden).map(x=>x.d+'/'+x.p+'/')].map(r=>`<url><loc>${BASE+r}</loc><lastmod>${day}</lastmod><priority>${!r?'1.0':r.split('/').length>2?'0.4':'0.6'}</priority></url>`).join('\n')+'\n</urlset>\n');
+    ['',...NICHE.map(x=>x.rel),...DEMOS.map(d=>d+'/'),...SUB.filter(x=>!x.hidden).map(x=>x.d+'/'+x.p+'/')].map(r=>`<url><loc>${BASE+r}</loc><lastmod>${day}</lastmod><priority>${!r?'1.0':r.startsWith('sajt/')?(r==='sajt/'?'0.8':'0.7'):r.split('/').length>2?'0.4':'0.6'}</priority></url>`).join('\n')+'\n</urlset>\n');
   fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nDisallow: /portfolio/src/\nSitemap: ${BASE}sitemap.xml\n`);
   /* 3. минификация HTML */
   const {minify}=require('html-minifier-terser');let tot=0;
-  for(const f of [path.join(OUT,'index.html'),path.join(OUT,'404.html'),...DEMOS.map(d=>path.join(OUT,d,'index.html')),...SUB.map(x=>path.join(OUT,x.d,x.p,'index.html'))]){const a=rd(f);
+  for(const f of [path.join(OUT,'index.html'),path.join(OUT,'404.html'),...DEMOS.map(d=>path.join(OUT,d,'index.html')),...SUB.map(x=>path.join(OUT,x.d,x.p,'index.html')),...NICHE.map(x=>path.join(OUT,x.rel,'index.html'))]){const a=rd(f);
     const m=await minify(a,{collapseWhitespace:true,conservativeCollapse:true,removeComments:true,minifyCSS:true,minifyJS:{module:false},removeRedundantAttributes:true,useShortDoctype:true});
     fs.writeFileSync(f,m);tot+=m.length;if(f.split(path.sep).length-OUT.split(path.sep).length<3)console.log(path.relative(OUT,f),a.length,'->',m.length)}
-  console.log('страниц:',2+DEMOS.length+SUB.length,'из них внутренних:',SUB.length,'всего KB:',Math.round(tot/1024))
+  console.log('страниц:',2+DEMOS.length+SUB.length+NICHE.length,'из них внутренних:',SUB.length,'по сферам:',NICHE.length,'всего KB:',Math.round(tot/1024))
   /* 4. в корень репозитория: заменяем собранные файлы, src/ и служебные не трогаем */
   if(process.argv.includes('--deploy')){
     const keep=new Set(['.git','.build','src','CLAUDE.md','README.md','.nojekyll','.gitignore','.github']);

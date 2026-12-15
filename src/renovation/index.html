@@ -294,7 +294,7 @@ footer a{color:var(--mus);text-decoration:none}
   <form id="zf" novalidate>
     <div class="row"><input type="text" placeholder="Имя" required data-err="Как к вам обращаться?" aria-label="Имя"><input type="tel" placeholder="Телефон" required data-err="Перезвоню в течение часа" aria-label="Телефон"></div>
     <input type="text" placeholder="Адрес объекта" aria-label="Адрес объекта">
-    <div class="row"><select data-cs aria-label="Тип ремонта" id="zT"><option>Капитальный ремонт</option><option>Косметический ремонт</option><option>Под ключ с дизайном</option><option>Пока не знаю</option></select><input type="text" inputmode="numeric" placeholder="Площадь, м²" aria-label="Площадь, м²"></div>
+    <div class="row"><select data-cs aria-label="Тип ремонта" id="zT"><option>Капитальный ремонт</option><option>Косметический ремонт</option><option>Под ключ с дизайном</option><option>Пока не знаю</option></select><input type="text" inputmode="decimal" maxlength="6" placeholder="Площадь, м²" aria-label="Площадь, м²" oninput="this.value=this.value.replace(/[^\d.,]/g,'')"></div>
     <button class="btn pine" type="submit">Записаться на замер</button>
     <small style="color:var(--mut);font-size:14px">Перезвоню в течение часа в рабочее время, пн–сб 9–19.</small>
   </form>
