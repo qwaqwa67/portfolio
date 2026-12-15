@@ -268,6 +268,7 @@ footer a{color:var(--br);text-decoration:none}
     <div><b>Телефон</b><a href="tel:+375173001010">+375 17 300-10-10</a><span>отвечаем в рабочее время</span></div>
     <div><b>Почта</b><a href="mailto:info@statya.by">info@statya.by</a><span>ответ в течение 24 часов</span></div>
   </div>
+  <div data-kit-map style="margin-top:28px"></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 ООО «Статья и точка», юридические услуги</span><a href="#forma">Описать ситуацию</a></div></footer>
@@ -387,6 +388,8 @@ window.lawChat=el=>{let M=kit.db('chat');if(!M.length){const t=Date.now();M=[{me
   const f=el.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();const v=f.elements.m.value.trim();if(!v)return;M.push({me:1,t:v,d:Date.now()});kit.db('chat',M);draw();
    setTimeout(()=>{if(!el.isConnected)return;M.push({me:0,t:'Получила, отвечу подробно сегодня до 19:00.',d:Date.now()});kit.db('chat',M);draw()},1400)})};draw()};
 pane.addEventListener('submit',()=>{if(W.step===5&&window.kit&&kit.user()){const no=$('#pane .no');no&&kit.push('req',{t:C[W.c][1]+': '+C[W.c][4][W.sub][1],no:no.textContent.replace('Обращение ','')})}});
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get C(){return C},get L(){return L},get SV(){return SV},get STEPS(){return STEPS}};
 }
 </script>
 </body>

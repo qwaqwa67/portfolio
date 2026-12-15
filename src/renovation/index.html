@@ -415,6 +415,8 @@ window.renoFoto=el=>{const W=[['Неделя 4','Штукатурка в спа�
  el.querySelectorAll('img').forEach(v=>{v.style.position='absolute';v.style.inset='0';v.style.width='100%';v.style.height='100%';v.style.objectFit='cover'})};
 window.renoSmeta=el=>{const tot=8260,done=[1,1,1,.6,.2,0,0,0,0,0];el.innerHTML=`<p class="kit-note">Смета зафиксирована в договоре № РС-2026-118. Отметка показывает, сколько выполнено по каждой позиции.</p><table class="est" style="margin-top:12px"><thead><tr><th>Работа</th><th>Выполнено</th><th>Сумма</th></tr></thead><tbody>${EST.map(([n,u,k],i)=>`<tr><td>${n}</td><td><span class="kit-badge${done[i]===1?' ok':''}">${Math.round(done[i]*100)}%</span></td><td>${num(tot*k)} р.</td></tr>`).join('')}</tbody><tfoot><tr><td>Итого по договору</td><td></td><td>${num(tot)} р.</td></tr></tfoot></table>`};
 
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get STG(){return STG}};
 }
 </script>
 </body>

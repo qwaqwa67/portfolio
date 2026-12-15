@@ -341,7 +341,7 @@ footer a{color:var(--amb);text-decoration:none}
         <label><input type="radio" name="gl" value="olymp"><span>Олимпиада<small>задачи выше программы</small></span></label></div></div>
       <div class="qs" data-q="5"><h3>Как удобнее заниматься?</h3><div class="ch c3">
         <label><input type="radio" name="fm" value="online"><span>Онлайн в группе<small>из дома, с записью урока</small></span></label>
-        <label><input type="radio" name="fm" value="group" checked><span>Очно в группе<small>Минск, у метро Немига</small></span></label>
+        <label><input type="radio" name="fm" value="group" checked><span>Очно в группе<small>Минск, ул. Платонова, 10</small></span></label>
         <label><input type="radio" name="fm" value="solo"><span>Индивидуально<small>свой темп и расписание</small></span></label></div></div>
       <div class="qnav"><button class="btn ghost" type="button" id="qBack" disabled>Назад</button><button class="btn" type="button" id="qNext">Дальше</button></div>
     </form>
@@ -442,7 +442,7 @@ $('#shCh').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if
 $('#qBack').addEventListener('click',()=>{q=Math.max(1,Math.min(q,QN)-1);showQ()});
 $('#qf').addEventListener('change',()=>{if(q>QN)drawRc()});
 /* тарифы */
-const T=[['online','Онлайн-группа','из дома, урок в записи',45,['8 занятий в месяц','Запись каждого урока','Пробный тест раз в месяц','Чат с преподавателем'],['Тетради и распечатки']],['group','Очная группа','Минск, 5 минут от метро',60,['8 занятий в месяц','Группа до 8 человек','Пробный тест раз в месяц','Тетради и распечатки','Отчёт родителям'],[]],['solo','Индивидуально','свой темп и расписание',24,['Время под ваш график','План под пробелы ученика','Пробный тест раз в месяц','Отчёт после каждого урока'],[]]];
+const T=[['online','Онлайн-группа','из дома, урок в записи',45,['8 занятий в месяц','Запись каждого урока','Пробный тест раз в месяц','Чат с преподавателем'],['Тетради и распечатки']],['group','Очная группа','Минск, ул. Платонова, 10',60,['8 занятий в месяц','Группа до 8 человек','Пробный тест раз в месяц','Тетради и распечатки','Отчёт родителям'],[]],['solo','Индивидуально','свой темп и расписание',24,['Время под ваш график','План под пробелы ученика','Пробный тест раз в месяц','Отчёт после каждого урока'],[]]];
 let per='m',subs=1;
 const drawTars=()=>{const months=5;$('#tars').innerHTML=T.map(t=>{const solo=t[0]==='solo',base=solo?t[3]*8:t[3];const k=1+(subs-1)*.8;const m=base*k,course=m*months*.85;const val=per==='m'?m:course;
  return `<article class="tar${t[0]===recT?' rec':''}"><span class="flag">Подходит по ответам</span><h3>${t[1]}</h3><p class="who">${t[2]}</p><div class="pr"><b>${Math.round(val)} р.</b><span>${per==='m'?'в месяц':'за 5 месяцев'}</span>${per==='c'?`<s>${Math.round(m*months)} р.</s>`:''}</div><p class="per">${(val/(per==='m'?8:40)/subs).toFixed(2).replace('.',',')} р. за занятие${subs>1?' по предмету':''}</p><ul>${t[4].map(x=>`<li>${x}</li>`).join('')}${t[5].map(x=>`<li class="no">${x}</li>`).join('')}</ul><button class="btn${t[0]===recT?'':' ghost'}" type="button" data-t="${t[0]}">Записаться</button></article>`}).join('')};
@@ -546,6 +546,8 @@ function signup(g,tar){if(!window.kit)return;const full=g&&g[5]-g[6]<=0;
  kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;const n=e.target.querySelector('input').value.trim();if(g&&!full){g[6]++;saveG();drawGroups();drawSeats();drawT();drawTP()}m.close();kit.toast(full?'Вы в листе ожидания':'Записали на пробное',full?'Сообщу, когда освободится место':`${esc(n)}, ждём на первом занятии${g?': '+g[3].split(',')[0]:''}`)})}
 drawSeats();drawFil();drawGroups();showQ();drawTars();drawTF();drawT();
 
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get G(){return G},get SB(){return SB},get TT(){return TT},get T(){return T},get saveG(){return saveG},get drawGroups(){return drawGroups},get drawSeats(){return drawSeats},get drawT(){return drawT},get drawTP(){return drawTP}};
 }
 </script>
 </body>

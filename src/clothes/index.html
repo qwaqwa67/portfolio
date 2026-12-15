@@ -275,7 +275,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="band" id="dostavka"><div class="wrap dv">
   <div style="background:var(--bg);padding:28px;display:grid;gap:8px"><h3>Курьер по Минску</h3><p style="color:var(--mut)">На следующий день, 9 р. Бесплатно от 150 р. Примерка 15 минут.</p></div>
   <div style="background:var(--bg);padding:28px;display:grid;gap:8px"><h3>Европочта и Белпочта</h3><p style="color:var(--mut)">1–3 дня по Беларуси, от 5 р. Оплата при получении.</p></div>
-  <div style="background:var(--bg);padding:28px;display:grid;gap:8px"><h3>Шоурум</h3><p style="color:var(--mut)">Минск, ул. Швейная, 14. Каждый день 11:00–20:00, кофе за счёт заведения.</p></div>
+  <div style="background:var(--bg);padding:28px;display:grid;gap:8px"><h3>Шоурум</h3><p style="color:var(--mut)">Минск, ул. Октябрьская, 19. Каждый день 11:00–21:00, кофе за счёт заведения.</p></div>
 </div></section>
 <section class="band" id="tovar"><div class="wrap" id="tovarW"></div></section>
 </main>
@@ -435,6 +435,8 @@ $('#nw').addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(
 $('#nw').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pr')){e.preventDefault();openP(e.target.dataset.id)}});
 $$('[data-h]').forEach(a=>a.addEventListener('click',()=>{const h=a.dataset.h;reset();if(h==='new'){st.news=true;$('#fNew').checked=true}else if(h==='sale'){st.sale=true;$('#fSale').checked=true}else{st.types.add(h);$(`#fType input[value="${h}"]`).checked=true}draw()}));
 counts();draw();
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get P(){return P},get TYPES(){return TYPES},get COL(){return COL},get sizesOf(){return sizesOf}};
 }
 </script>
 </body>

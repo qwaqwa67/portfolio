@@ -221,7 +221,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div>
       <h1>Пышка и&nbsp;Чашка</h1>
       <span class="open" id="open"><i></i><span>Открыто до 21:00</span></span>
-      <p>Пекарня-кофейня у метро «Академия наук». Печём на месте с семи утра, зерно обжариваем сами.</p>
+      <p>Пекарня-кофейня на Сурганова, 43. Печём на месте с семи утра, зерно обжариваем сами.</p>
       <div class="cta"><a class="btn" href="#menu">Меню и предзаказ</a><a class="btn alt" href="#tort">Торт на заказ</a></div>
     </div>
     <section class="oven" aria-labelledby="ovT">
@@ -292,10 +292,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="band visit" id="kak-dojti"><div class="wrap">
   <div>
     <h2>Адрес и часы</h2>
-    <p style="font-size:18px">Минск, ул. Сурганова, 43, вход с улицы. 3 минуты пешком от метро «Академия наук».<br>Телефон: <a href="tel:+375297000007" style="color:inherit">+375 (29) 700-00-07</a><br>Instagram: @pyshka.chashka</p>
+    <p style="font-size:18px">Минск, ул. Сурганова, 43, вход с улицы.<br>Телефон: <a href="tel:+375297000007" style="color:inherit">+375 (29) 700-00-07</a><br>Instagram: @pyshka.chashka</p>
     <a class="btn" href="#menu">Заказать заранее</a>
   </div>
   <div class="hours"><h3 style="font-size:20px">Часы работы</h3><table id="hrs"></table></div>
+  <div data-kit-map style="grid-column:1/-1"></div>
 </div></section>
 
 </main>
@@ -309,7 +310,7 @@ window.SITE={type:'company',name:'«Пышка и Чашка»',
   demoUser:{name:'Марина Лисовская'},
   shopPage:'menu',
   reorder(o){window.pyshkaAgain&&pyshkaAgain(o)},
-  foot:{about:'Пекарня-кофейня у метро «Академия наук»: круассаны, хлеб на закваске, торты на заказ и кофе собственной обжарки.',addr:'Минск, ул. Сурганова, 43',hours:'Пн–Чт 7:00–21:00, Пт 7:00–22:00, Сб 8:00–22:00, Вс 8:00–20:00',mail:'hello@pyshka.by',tel:'+375297000007',pay:1},
+  foot:{about:'Пекарня-кофейня на Сурганова, 43: круассаны, хлеб на закваске, торты на заказ и кофе собственной обжарки.',addr:'Минск, ул. Сурганова, 43',hours:'Пн–Чт 7:00–21:00, Пт 7:00–22:00, Сб 8:00–22:00, Вс 8:00–20:00',mail:'hello@pyshka.by',tel:'+375297000007',pay:1},
   sample(){const d=n=>Date.now()+n*864e5;return{
     orders:[{no:'4112',date:d(-2),sum:14.6,st:'done',step:3,flow:['Принят','Готовим','Готов к выдаче','Получен'],items:[{t:'Круассан классический',q:2,p:3.2},{t:'Капучино M',q:2,p:4.1}],ship:'Самовывоз, ул. Сурганова, 43',pay:'Картой онлайн'},
       {no:'3970',date:d(-16),sum:92,st:'done',step:3,flow:['Заявка','Подтверждён','Готовим','Готов к выдаче'],items:[{t:'Торт «Медовик», 2,5 кг, надпись',q:1,p:92}],ship:'Самовывоз к субботе, 12:00',pay:'Предоплата 50% картой'}],
@@ -415,6 +416,8 @@ const today=(new Date().getDay()+6)%7;
  draw();setInterval(draw,60000);
  document.getElementById('ov').addEventListener('click',e=>{const b=e.target.closest('[data-hold]');if(!b||b.disabled)return;const n=b.dataset.hold;held[n]=(held[n]||0)+1;cart[n]=(cart[n]||0)+1;drawCart();draw();window.kit&&kit.toast('Отложили: '+n,'Добавили в заказ. Оформить можно в разделе «Меню».')})}
 document.getElementById('hrs').innerHTML=hrs.map((h,i)=>`<tr class="${i===today?'now':''}"><td>${h[0]}${i===today?' (сегодня)':''}</td><td>${h[1]}</td></tr>`).join('');
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get menu(){return menu},get fills(){return fills},get decs(){return decs}};
 }
 </script>
 </body>

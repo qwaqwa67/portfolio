@@ -294,6 +294,7 @@ footer a{color:var(--lime);text-decoration:none}
 <section class="band" id="kontakty" style="padding-top:0"><div class="wrap">
   <div class="sh"><h2>Контакты</h2></div>
   <div class="ct"><div><small>Адрес</small><b>Минск, пр. Дзержинского, 104, 2 этаж</b></div><div><small>Часы</small><b>Пн–Пт 7:00–22:00, Сб–Вс 9:00–20:00</b></div><div><small>Телефон</small><b><a href="tel:+375290001212" style="text-decoration:none">+375 (29) 000-12-12</a></b></div></div>
+  <div data-kit-map style="margin-top:14px"></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Фитнес-студия «Планка», Минск</span><a href="#raspisanie">Расписание на неделю</a></div></footer>
@@ -425,6 +426,8 @@ $('#rB').addEventListener('click',()=>{if(!window.kit)return;const t=$('#rT').te
     kit.toast(r.paid?'Абонемент оформлен':'Счёт выставлен',r.paid?'Действует до '+till+'. Он уже в личном кабинете':'Оплатите в ЕРИП в течение 3 дней')});
   kit.auth.require('Абонемент привяжем к вашему профилю').then(u=>{if(u)buy()})});
 refresh();
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get G(){return G},get CO(){return CO},get DIR(){return DIR},get FQ(){return FQ},get PD(){return PD}};
 }
 </script>
 </body>

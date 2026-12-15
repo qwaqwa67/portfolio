@@ -416,6 +416,8 @@ function openCart(){if(!window.kit)return;if(!cart.length){kit.toast('Корзи
 $('#cartB').addEventListener('click',openCart);
 $('#srchB').addEventListener('click',()=>window.kit&&kit.search(P.map(p=>{const pr=p[7][p[7].length>1?1:0];return {id:p[0],t:esc(p[1]),s:(p[2]==='cat'?'кошкам':'собакам')+' · '+pack(pr[0]),p:rub(pr[1]),k:p[6]+' '+(p[2]==='cat'?'кошка кот котёнок':'собака пёс щенок')+' '+p[3],pic:pic(p[0],p[1],'60px',1)}}),id=>{cat='all';pet='all';$$('#ct button').forEach((x,j)=>x.setAttribute('aria-pressed',j===0));$$('#cp button').forEach((x,j)=>x.setAttribute('aria-pressed',j===0));drawCards();const c=$(`#cards [data-id="${id}"]`);if(c){const a=c.closest('.card');a.scrollIntoView({behavior:'smooth',block:'center'});a.classList.remove('kit-hl');void a.offsetWidth;a.classList.add('kit-hl')}},'Корм для котят, наполнитель…'));
 counts();
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get P(){return P},get CAT(){return CAT},get pack(){return pack}};
 }
 </script>
 </body>

@@ -304,9 +304,10 @@ footer a{color:var(--sand);text-decoration:none}
   </div>
   <div class="addr">
     <div><b>Минск, Уручье</b><span>пр. Независимости, 186 · салон и склад</span><span>пн–сб 9–20, вс 10–18</span><a href="tel:+375296667788">+375 29 666-77-88</a></div>
-    <div><b>Минск, Шабаны</b><span>ул. Ташкентская, 20 · склад-магазин</span><span>пн–пт 8–19, сб 9–15</span><a href="tel:+375296667789">+375 29 666-77-89</a></div>
+    <div><b>Минск, Шабаны</b><span>ул. Селицкого, 21, корп. 1 · склад-магазин</span><span>пн–пт 8–19, сб 9–15</span><a href="tel:+375296667789">+375 29 666-77-89</a></div>
     <div><b>Гродно</b><span>ул. Победы, 31 · салон и склад</span><span>пн–сб 10–19</span><a href="tel:+375296667790">+375 29 666-77-90</a></div>
   </div>
+  <div data-kit-map style="margin-top:28px"></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 «Шов в шов», плитка и керамогранит</span><a href="#raschet">Калькулятор плитки</a></div></footer>
@@ -351,7 +352,7 @@ const T=[
  ['sky','Терраццо «Морская галька»','terrazzo',['#dfe6e6','#5d7f74','#3d4448','#c8a27a'],40,40,0.96,55,['bath','floor'],[22,16,4],5],
  ['sand','Песчаник','stone',['#d8c4a6','#c7b192'],30,60,1.26,31,['facade','floor'],[200,140,90],7]];
 const RM={all:'Все',bath:'Ванная',kitchen:'Фартук',floor:'Пол',facade:'Фасад'};
-const WH=[['Уручье','Минск, пр. Независимости, 186','заберите сегодня до 20:00'],['Шабаны','Минск, ул. Ташкентская, 20','заберите сегодня до 19:00'],['Гродно','ул. Победы, 31','доставка по Минску послезавтра']];
+const WH=[['Уручье','Минск, пр. Независимости, 186','заберите сегодня до 20:00'],['Шабаны','Минск, ул. Селицкого, 21, корп. 1','заберите сегодня до 19:00'],['Гродно','ул. Победы, 31','доставка по Минску послезавтра']];
 const byId=id=>T.find(t=>t[0]===id);
 /* фото коллекций: tiles-NN-1 интерьер, tiles-NN-2 крупный план; три размера делает сборка (-t 400, -s 800, без суффикса 1600) */
 const IM={car:'01',oak:'02',bet:'03',ter:'04',zel:'05',cem:'06',grf:'07',bor:'08',nef:'09',clk:'10',sky:'11',sand:'12'};
@@ -463,6 +464,8 @@ $('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 ['#dL','#dW','#dH'].forEach(id=>$(id).addEventListener('input',calc));
 $('#lay').addEventListener('change',calc);$('#door').addEventListener('change',calc);$('#mix').addEventListener('change',calc);
 calc();
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get T(){return T},get WH(){return WH},get tSize(){return tSize}};
 }
 </script>
 </body>

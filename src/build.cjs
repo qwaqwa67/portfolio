@@ -18,7 +18,12 @@ async function main(){
   /* 1. общие компоненты в каждый демо-сайт */
   const sh=n=>rd(path.join(SRC,'_shared',n));
   const css=`<style id="cs-css">\n${sh('cselect.css')}</style>\n<style id="kit-css">\n${sh('kit.css')}</style>\n<style id="site-css">\n${sh('site.css')}</style>\n</head>`;
-  const js=`<script id="cs-js">\n${sh('cselect.js')}</script>\n<script id="kit-js">\n${sh('kit.js')}</script>\n<script id="site-js">\n${sh('site.js')}</script>\n</body>`;
+  /* кабинет владельца: отдельные файлы assets/admin.css|js, грузятся только на странице <демо>/admin/; версия в адресе сбрасывает кэш */
+  const admJs=sh('admin.js'),admCss=sh('admin.css'),ADMV=require('crypto').createHash('md5').update(admJs+admCss).digest('hex').slice(0,8);
+  fs.mkdirSync(path.join(OUT,'assets'),{recursive:true});
+  fs.writeFileSync(path.join(OUT,'assets','admin.js'),(await require('terser').minify(admJs,{compress:{passes:2},mangle:true,format:{comments:false}})).code);
+  fs.writeFileSync(path.join(OUT,'assets','admin.css'),admCss.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s*\n\s*/g,'\n'));
+  const js=`<script id="cs-js">\n${sh('cselect.js')}</script>\n<script id="kit-js">\n${sh('kit.js')}</script>\n<script id="site-js">\n${sh('site.js').replace("'__ADMV__'",JSON.stringify(ADMV))}</script>\n</body>`;
   for(const d of DEMOS){const f=path.join(OUT,d,'index.html');let t=rd(f);
     if(t.split('</head>').length!==2||t.split('</body>').length!==2)throw new Error(d+': нужен ровно один </head> и </body>');
     fs.writeFileSync(f,t.replace('</head>',()=>css).replace('</body>',()=>js))}
@@ -26,6 +31,7 @@ async function main(){
   const SUB=[];
   const {chromium}=require('playwright');const b=await chromium.launch();
   const pd=await (await b.newContext({viewport:{width:1360,height:900}})).newPage();
+  await pd.addInitScript(()=>{window.__kitBake=1}); /* при запекании кабинет владельца не грузится: страница admin/ остаётся пустой оболочкой */
   const enc=await (await b.newContext()).newPage();
   const jpg=async(png,w,h,out)=>{const data=await enc.evaluate(async([src,w,h])=>{const i=new Image();i.src=src;await i.decode();
       const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,w,h);return c.toDataURL('image/jpeg',.84)},['data:image/png;base64,'+png.toString('base64'),w,h]);
@@ -68,7 +74,7 @@ async function main(){
     if(sub)t=t.replace(/<meta name="description" content="([^"]*)"/,(m,c)=>`<meta name="description" content="${sub.t}. ${c}"`);
     const ti=(t.match(/<title>([^<]*)<\/title>/)||[])[1],de=(t.match(/<meta name="description" content="([^"]*)"/)||[])[1];
     if(!ti||!de)throw new Error(rel+': нужны <title> и description');
-    const m=[`<link rel="canonical" href="${BASE+rel}">`,'<meta property="og:type" content="website">','<meta property="og:locale" content="ru_RU">',
+    const m=[...(sub&&sub.p==='admin'?['<meta name="robots" content="noindex, nofollow">']:[]),`<link rel="canonical" href="${BASE+rel}">`,'<meta property="og:type" content="website">','<meta property="og:locale" content="ru_RU">',
       `<meta property="og:url" content="${BASE+rel}">`,`<meta property="og:title" content="${ti}">`,`<meta property="og:description" content="${de}">`,
       `<meta property="og:image" content="${BASE}img/${img}.jpg">`,`<meta property="og:image:width" content="${img==='og'?1200:1088}">`,`<meta property="og:image:height" content="${img==='og'?630:680}">`,
       '<meta name="twitter:card" content="summary_large_image">'].join('');

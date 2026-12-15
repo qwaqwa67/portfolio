@@ -406,6 +406,8 @@ $('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(
 $('#wins').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b.disabled)return;sw=+b.dataset.w;drawDays()});
 sw=WN.findIndex((w,k)=>!busy(D[0],k));drawDays();
 $('#zf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit)return;if(!kit.check(e.target))return;kit.toast('Замер назначен',`${D[sd].getDate()} ${mn[D[sd].getMonth()]}, ${WN[sw][0]}. Цена из расчёта: ${rub(window.__tot)}`);e.target.reset();drawDays()});
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get TY(){return TY},get WN(){return WN}};
 }
 </script>
 </body>

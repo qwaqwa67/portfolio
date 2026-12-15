@@ -269,7 +269,7 @@ footer a{color:#f2c79c;text-decoration:none}
   <div class="jobs" id="jobs"></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 «Шкаф и сын». Борисов, ул. Чапаева, 38. Доставка и сборка по Минской области.</span><a href="tel:+375296008090">+375 29 600-80-90</a></div></footer>
+<footer><div class="wrap"><span>© 2026 «Шкаф и сын». Борисов, ул. Дёмина, 5. Доставка и сборка по Минской области.</span><a href="tel:+375296008090">+375 29 600-80-90</a></div></footer>
 <script>
 window.SITE={type:'company',name:'«Шкаф и сын»',
   pages:{katalog:'Каталог',izdelie:{t:'Изделие',hidden:true,parent:'katalog',label:q=>window.shkafName?shkafName(q.id):''},raschet:'Расчёт по чертежу','kak-zakazat':'Как заказать',vakansii:'Вакансии'},
@@ -278,7 +278,7 @@ window.SITE={type:'company',name:'«Шкаф и сын»',
   cab:['zakazy',{id:'proekt',t:'Проект',draw(el){window.shkafProj?shkafProj(el):el.innerHTML=''}},'docs','plat','profil'],
   auth:{idLabel:'Номер заказа',demoId:'ШС-2026-0207',idShort:'заказ',idOptional:true,idHint:'Если заказ уже оформлен, он появится в кабинете',upSub:'Сохраняйте расчёты и следите за заказом',bonus:false,perks:['Сохранённые расчёты и чертежи','Статус производства и дата сборки','Документы и оплата онлайн, в том числе рассрочка']},
   demoUser:{name:'Елена Бурак'},
-  foot:{about:'Мебельная мастерская в Борисове: шкафы-купе, кухни, гардеробные и прихожие по индивидуальным размерам. Замер бесплатно, гарантия 2 года.',addr:'Борисов, ул. Чапаева, 38',hours:'Пн–Пт 9:00–18:00, Сб 10:00–15:00',mail:'zakaz@shkafison.by',tel:'+375296008090',pay:1},
+  foot:{about:'Мебельная мастерская в Борисове: шкафы-купе, кухни, гардеробные и прихожие по индивидуальным размерам. Замер бесплатно, гарантия 2 года.',addr:'Борисов, ул. Дёмина, 5',hours:'Пн–Пт 9:00–18:00, Сб 10:00–15:00',mail:'zakaz@shkafison.by',tel:'+375296008090',pay:1},
   sample(){const d=n=>Date.now()+n*864e5;return{
     orders:[{no:'ШС-2026-0207',date:d(-18),sum:2140,st:'paid',step:2,flow:['Замер','Проект','Производство','Доставка и сборка'],items:[{t:'Шкаф-купе 2400×2600×600, ЛДСП + зеркало, дуб сонома',q:1,p:2140}],ship:'Сборка '+new Date(d(9)).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', Борисов, ул. Гагарина, 52',pay:'Предоплата 50% через ЕРИП'}],
     docs:[{t:'Договор № ШС-2026-0207',s:'подписан',d:d(-15)},{t:'Чертёж и спецификация',s:'утверждено',d:d(-15)},{t:'Чек предоплаты',s:'ЕРИП',d:d(-15)}],
@@ -388,6 +388,8 @@ $('#jobs').innerHTML=J.map((j,i)=>`<div class="job"><button type="button" aria-e
 $('#jobs').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){const o=b.parentElement,on=!o.hasAttribute('open');o.toggleAttribute('open',on);b.setAttribute('aria-expanded',on);return}
  const a=e.target.closest('[data-ap]');if(!a||!window.kit)return;const j=J[+a.dataset.ap];const m=kit.modal(`<div class="ap"><h3>${j[0]}</h3><p style="color:var(--mut)">${j[2]}. Резюме не обязательно: расскажите о себе в двух словах, и я перезвоню.</p><form novalidate><input type="text" placeholder="Имя" required data-err="Как вас зовут?" aria-label="Имя"><input type="tel" placeholder="Телефон" required data-err="Нужен телефон для связи" aria-label="Телефон"><input type="text" placeholder="Опыт, например «5 лет собирал кухни»" aria-label="Опыт"><button class="btn" type="submit">Отправить отклик</button></form></div>`);
  kit.init();m.querySelector('form').addEventListener('submit',ev=>{ev.preventDefault();if(!kit.check(ev.target))return;m.close();kit.toast('Отклик отправлен','Михаил Петрович перезвонит в течение двух дней')})});
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get ITEMS(){return ITEMS},get KT(){return KT},get J(){return J},get COLS(){return COLS}};
 }
 </script>
 </body>

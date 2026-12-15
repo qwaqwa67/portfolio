@@ -470,6 +470,8 @@ const tick=()=>{const n=new Date(),h=n.getHours()+n.getMinutes()/60;const lim=20
   if(h<lim&&h>=8){const left=(lim-h)*3600-n.getSeconds();const hh=Math.floor(left/3600),mm=Math.floor(left%3600/60);t=hh+':'+String(mm).padStart(2,'0');txt=`<b>до 20:00</b>: закажите готовый букет, и доставим сегодня`}
   else{t='завтра';txt=`<b>с 9:00</b>: сегодня приём на ближайшую доставку закрыт, но можно заказать на утро`}
   $('#clk').textContent=t;$('#clkT').innerHTML=txt};tick();setInterval(tick,30000);
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get B(){return B},get FA(){return FA},get SL(){return SL},get price(){return price}};
 }
 </script>
 </body>

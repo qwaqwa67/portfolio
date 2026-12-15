@@ -289,23 +289,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="cinfo">
     <h2>Как нас найти</h2>
     <dl>
-      <dt>Адрес</dt><dd>г. Минск, ул. Кальварийская, 17. Вход со двора, 2 этаж. Метро «Фрунзенская», 7 минут пешком</dd>
+      <dt>Адрес</dt><dd>г. Минск, ул. Кальварийская, 17. Вход со двора, 2 этаж. 260 м от метро «Молодёжная»</dd>
       <dt>Телефон</dt><dd><a href="tel:+375290000001">+375 (29) 000-00-01</a></dd>
       <dt>Часы</dt><dd>Ежедневно 9:00–21:00</dd>
       <dt>Соцсети</dt><dd>Instagram и Telegram: @chelka.studio</dd>
     </dl>
   </div>
-  <div class="map"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема проезда">
-    <rect width="600" height="340" fill="#f6f1fb"/>
-    <path d="M-10 230C120 210 240 250 360 220S560 160 620 170" stroke="#bcd7ee" stroke-width="34" fill="none"/>
-    <g stroke="#fff" stroke-width="18"><path d="M0 110H600M180 0V340M420 0V340"/></g>
-    <g fill="#e6dcf0"><rect x="30" y="20" width="120" height="70" rx="8"/><rect x="210" y="20" width="180" height="70" rx="8"/><rect x="450" y="20" width="130" height="70" rx="8"/><rect x="210" y="130" width="80" height="60" rx="8"/><rect x="450" y="130" width="130" height="50" rx="8"/></g>
-    <rect x="300" y="130" width="90" height="60" rx="8" fill="#4b2a6b"/>
-    <circle cx="345" cy="160" r="10" fill="#e2738c"/>
-    <text x="345" y="214" text-anchor="middle" font-size="15" font-family="Manrope" fill="#2f1846" font-weight="700">Чёлка и Ко</text>
-    <circle cx="180" cy="110" r="14" fill="#2f6fd0"/><text x="180" y="115" text-anchor="middle" font-size="14" fill="#fff" font-family="Manrope" font-weight="700">А</text>
-    <path d="M196 116q60 14 100 24" stroke="#4b2a6b" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
-  </svg></div>
+  <div data-kit-map></div>
 </div></section>
 
 </main>
@@ -318,7 +308,7 @@ window.SITE={type:'booking',name:'Студия «Чёлка и Ко»',
   home:['uslugi','raboty','kontakty'],
   cab:['zapisi','bonusy','profil'],
   auth:{birthHint:'Скидка 15% в неделю дня рождения',cardName:'Карта гостя',levels:[['Гость',0,3],['Постоянный',400,5],['Свой человек',1000,7]]},
-  foot:{about:'Студия красоты рядом с метро «Фрунзенская»: стрижки и окрашивание, маникюр и педикюр, брови и уход за лицом.',addr:'Минск, ул. Кальварийская, 17',hours:'Ежедневно 9:00–21:00',mail:'hello@chelka.by',tel:'+375290000001'},
+  foot:{about:'Студия красоты рядом с метро «Молодёжная»: стрижки и окрашивание, маникюр и педикюр, брови и уход за лицом.',addr:'Минск, ул. Кальварийская, 17',hours:'Ежедневно 9:00–21:00',mail:'hello@chelka.by',tel:'+375290000001'},
   sample(){const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return t},at=(n,h,m=0)=>{const t=d(n);t.setHours(h,m,0,0);return+t};
     return{book:[
       {no:4127,title:'Маникюр с покрытием',rows:[['Мастер','Ольга'],['Стоимость','50 р.']],start:at(3,15),min:90,st:'soon'},
@@ -406,6 +396,8 @@ const gf=document.getElementById('gf'),gcard=document.getElementById('gcard');
 const gup=()=>{const v=gf.querySelector('[name=gs]:checked').value,c=gf.querySelector('[name=gc]:checked').value,to=document.getElementById('gto').value.trim();document.getElementById('gs').textContent=v+' р.';document.getElementById('gt').textContent=to?'Для '+to:'Для самого красивого человека';gcard.style.setProperty('--gc',c)};
 gf.addEventListener('input',gup);gf.addEventListener('change',gup);gup();
 gf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(gf))return;const n='CK-'+(1000+Math.floor(Math.random()*8999));document.getElementById('gn').textContent='№ '+n+' · действует 6 месяцев';kit.toast('Сертификат '+n+' оформлен','Администратор пришлёт ссылку на оплату. Это демо, оплата не нужна.',6000)});
+/* данные для кабинета владельца (_shared/admin.js) */
+window.ADM={get ppl(){return ppl},get svc(){return svc},get times(){return times}};
 }
 </script>
 </body>
