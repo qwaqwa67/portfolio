@@ -378,7 +378,7 @@ const find=k=>{const [dk,t,n]=k.split('|');const di=D.findIndex(d=>ds(d)===dk);r
 const when=di=>di===0?'сегодня':di===1?'завтра':dnf[D[di].getDay()]+', '+D[di].getDate()+'.'+String(D[di].getMonth()+1).padStart(2,'0');
 const commit=(k,s)=>{const {di,g}=find(k);my[k]={s};save();refresh();kit.toast(s==='in'?'Вы записаны':'Вы в листе ожидания',`${g.n}, ${when(di)} в ${g.t}`+(s==='wait'?'. Напишем, если место освободится':''))};
 const ask=(k,s)=>{const {di,g}=find(k);const m=kit.modal(`<div class="bk"><h3>${esc(g.n)}</h3><p>${when(di)} в ${g.t} · ${CO[g.c][0]} · ${g.m} мин</p><form novalidate><label>Имя<input type="text" id="bn" autocomplete="given-name" required data-err="Как к вам обращаться?"></label><label>Телефон<input type="tel" id="bp" autocomplete="tel" required data-err="Нужен для подтверждения"></label><div class="first">★ Первое занятие бесплатно. Возьмите воду и удобную обувь</div><button class="btn dark" type="submit">${s==='in'?'Записаться':'Встать в лист ожидания'}</button></form></div>`);
-  kit.init();const f=m.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(f))return;user={n:f.querySelector('#bn').value.trim()};try{localStorage.setItem(LSU,JSON.stringify(user))}catch(e){}m.close();commit(k,s)})};
+  kit.init();const f=m.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(f))return;user={n:f.querySelector('#bn').value.trim(),p:f.querySelector('#bp').value.trim()};try{localStorage.setItem(LSU,JSON.stringify(user))}catch(e){}m.close();commit(k,s)})};
 sched.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!window.kit)return;const k=b.dataset.k,a=b.dataset.a;
   if(a==='cancel'){delete my[k];save();refresh();kit.toast('Запись отменена','Место вернулось в расписание');return}
   const s=a==='book'?'in':'wait';if(known())commit(k,s);else ask(k,s)});
@@ -427,7 +427,7 @@ $('#rB').addEventListener('click',()=>{if(!window.kit)return;const t=$('#rT').te
   kit.auth.require('Абонемент привяжем к вашему профилю').then(u=>{if(u)buy()})});
 refresh();
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={get G(){return G},get CO(){return CO},get DIR(){return DIR},get FQ(){return FQ},get PD(){return PD}};
+window.ADM={lead(x){if(x.querySelector('#bn'))return false},get G(){return G},get CO(){return CO},get DIR(){return DIR},get FQ(){return FQ},get PD(){return PD}};
 }
 </script>
 </body>

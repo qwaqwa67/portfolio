@@ -389,7 +389,7 @@ $('#jobs').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(
  const a=e.target.closest('[data-ap]');if(!a||!window.kit)return;const j=J[+a.dataset.ap];const m=kit.modal(`<div class="ap"><h3>${j[0]}</h3><p style="color:var(--mut)">${j[2]}. Резюме не обязательно: расскажите о себе в двух словах, и я перезвоню.</p><form novalidate><input type="text" placeholder="Имя" required data-err="Как вас зовут?" aria-label="Имя"><input type="tel" placeholder="Телефон" required data-err="Нужен телефон для связи" aria-label="Телефон"><input type="text" placeholder="Опыт, например «5 лет собирал кухни»" aria-label="Опыт"><button class="btn" type="submit">Отправить отклик</button></form></div>`);
  kit.init();m.querySelector('form').addEventListener('submit',ev=>{ev.preventDefault();if(!kit.check(ev.target))return;m.close();kit.toast('Отклик отправлен','Михаил Петрович перезвонит в течение двух дней')})});
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={get ITEMS(){return ITEMS},get KT(){return KT},get J(){return J},get COLS(){return COLS}};
+window.ADM={lead(x){if(x.id==='cf'){const o=[...x.querySelectorAll('input[type=radio]:checked')].map(r=>{const l=r.closest('label');return l?l.innerText.split('\n')[0].trim():''}).filter(Boolean);const fl=x.querySelector('#file');return{only:1,replace:1,rows:[['Параметры',o.join(', ')]].concat(fl&&fl.files&&fl.files.length?[['Чертёж',fl.files[0].name]]:[])}}},get ITEMS(){return ITEMS},get KT(){return KT},get J(){return J},get COLS(){return COLS}};
 }
 </script>
 </body>

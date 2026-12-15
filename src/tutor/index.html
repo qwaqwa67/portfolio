@@ -542,12 +542,12 @@ document.addEventListener('kit:page',e=>{if(e.detail.page==='prepodavatel'){tpCu
 $('#gfil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;drawFil();drawGroups()});
 $('#groups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;signup(G.find(g=>g[0]===b.dataset.g))});
 function signup(g,tar){if(!window.kit)return;const full=g&&g[5]-g[6]<=0;
- const m=kit.modal(`<div class="sg"><h3>${full?'Лист ожидания':'Бесплатное пробное занятие'}</h3><div class="sm">${g?`<b>${SB[g[1]]}, ${g[2]}</b><br>${g[3]} · ${g[4]}${full?'<br>Напишу, как только освободится место':''}`:`Тариф <b>${esc(tar)}</b>. Подберу группу по расписанию и позвоню.`}</div><form novalidate><input type="text" placeholder="Имя ученика" required data-err="Как зовут ученика?" aria-label="Имя ученика"><input type="tel" placeholder="Телефон родителя" required data-err="Нужен номер, чтобы подтвердить" aria-label="Телефон родителя"><button class="btn" type="submit">${full?'Встать в очередь':'Записаться'}</button></form></div>`);
+ const m=kit.modal(`<div class="sg"><h3>${full?'Лист ожидания':'Бесплатное пробное занятие'}</h3><div class="sm">${g?`<b>${SB[g[1]]}, ${g[2]}</b><br>${g[3]} · ${g[4]}${full?'<br>Напишу, как только освободится место':''}`:`Тариф <b>${esc(tar)}</b>. Подберу группу по расписанию и позвоню.`}</div><form novalidate data-g="${g?g[0]:''}"><input type="text" placeholder="Имя ученика" required data-err="Как зовут ученика?" aria-label="Имя ученика"><input type="tel" placeholder="Телефон родителя" required data-err="Нужен номер, чтобы подтвердить" aria-label="Телефон родителя"><button class="btn" type="submit">${full?'Встать в очередь':'Записаться'}</button></form></div>`);
  kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;const n=e.target.querySelector('input').value.trim();if(g&&!full){g[6]++;saveG();drawGroups();drawSeats();drawT();drawTP()}m.close();kit.toast(full?'Вы в листе ожидания':'Записали на пробное',full?'Сообщу, когда освободится место':`${esc(n)}, ждём на первом занятии${g?': '+g[3].split(',')[0]:''}`)})}
 drawSeats();drawFil();drawGroups();showQ();drawTars();drawTF();drawT();
 
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={get G(){return G},get SB(){return SB},get TT(){return TT},get T(){return T},get saveG(){return saveG},get drawGroups(){return drawGroups},get drawSeats(){return drawSeats},get drawT(){return drawT},get drawTP(){return drawTP}};
+window.ADM={lead(x){const v=x.dataset.g||(x.querySelector('[name=g]:checked')||{}).value;if(v&&v!=='solo')return{gid:v}},get G(){return G},get SB(){return SB},get TT(){return TT},get T(){return T},get saveG(){return saveG},get drawGroups(){return drawGroups},get drawSeats(){return drawSeats},get drawT(){return drawT},get drawTP(){return drawTP}};
 }
 </script>
 </body>

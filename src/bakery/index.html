@@ -417,7 +417,7 @@ const today=(new Date().getDay()+6)%7;
  document.getElementById('ov').addEventListener('click',e=>{const b=e.target.closest('[data-hold]');if(!b||b.disabled)return;const n=b.dataset.hold;held[n]=(held[n]||0)+1;cart[n]=(cart[n]||0)+1;drawCart();draw();window.kit&&kit.toast('Отложили: '+n,'Добавили в заказ. Оформить можно в разделе «Меню».')})}
 document.getElementById('hrs').innerHTML=hrs.map((h,i)=>`<tr class="${i===today?'now':''}"><td>${h[0]}${i===today?' (сегодня)':''}</td><td>${h[1]}</td></tr>`).join('');
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={get menu(){return menu},get fills(){return fills},get decs(){return decs}};
+window.ADM={lead(x){if(x.id==='cb'||x.querySelector('[name=op]'))return{only:1}},get menu(){return menu},get fills(){return fills},get decs(){return decs}};
 }
 </script>
 </body>

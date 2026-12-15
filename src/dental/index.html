@@ -538,7 +538,7 @@ $('#hours').innerHTML=H.map((h,i)=>`<li class="${i===wd?'now':''}"><span>${h[0]}
 const [o,c]=H[wd][1].split('–').map(x=>{const [h,m]=x.split(':');return +h*60+ +m}),mm=now.getHours()*60+now.getMinutes(),op=$('#open');
 if(mm>=o&&mm<c){op.textContent='Открыто до '+H[wd][1].split('–')[1]}else{op.textContent='Сейчас закрыто, онлайн-запись работает';op.style.setProperty('--c','#ff7d5c')}
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={get D(){return D},get P(){return P},get SP(){return SP},get T(){return T},get HR(){return HR}};
+window.ADM={lead(x){if(x.id==='bf')return{only:1}},get D(){return D},get P(){return P},get SP(){return SP},get T(){return T},get HR(){return HR}};
 }
 </script>
 </body>

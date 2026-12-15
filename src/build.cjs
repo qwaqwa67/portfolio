@@ -11,6 +11,14 @@ if(ONLY.length&&process.argv.includes('--deploy')){console.error('--only нел�
 const DEMOS=fs.readdirSync(SRC).filter(d=>!d.startsWith('_')&&!['img','node_modules'].includes(d)&&fs.existsSync(path.join(SRC,d,'index.html'))&&(!ONLY.length||ONLY.includes(d)));
 const rd=f=>fs.readFileSync(f,'utf8');
 
+/* admin.css: к каждому селектору префикс :not(#\#) — +1 id к специфичности, чтобы правила демо (nav{…}, button{…}) не перебивали кабинет.
+   Запятые внутри :is()/:where()/:not() не делят селектор; @media обрабатываются внутри, @keyframes не трогаем. */
+const splitSel=s=>{const r=[];let d=0,c='';for(const ch of s){if(ch==='('||ch==='[')d++;else if(ch===')'||ch===']')d--;if(ch===','&&!d){r.push(c);c=''}else c+=ch}r.push(c);return r.map(x=>x.trim()).filter(Boolean)};
+const boostCss=css=>{css=css.replace(/\/\*[\s\S]*?\*\//g,'');let o='',cur='';const st=[];
+  for(const ch of css){if(ch==='{'){const sel=cur.trim();cur='';const raw=sel.startsWith('@')||st.some(x=>/^@(-webkit-)?keyframes/.test(x));
+      o+=(raw?sel:splitSel(sel).map(x=>/^(html|:root)\b/.test(x)?x:':not(#\\#) '+x).join(','))+'{';st.push(sel)}
+    else if(ch==='}'){o+=cur.trim()+'}';cur='';st.pop()}else cur+=ch}
+  if(st.length)throw new Error('admin.css: несбалансированные скобки');return (o+cur).replace(/\s*\n\s*/g,' ')};
 async function main(){
   fs.rmSync(OUT,{recursive:true,force:true});
   fs.cpSync(SRC,OUT,{recursive:true,filter:s=>{const r=path.relative(SRC,s);return !r||!(SKIP.has(r.split(path.sep)[0])||/^_.*\.py$/.test(r))}});
@@ -22,7 +30,7 @@ async function main(){
   const admJs=sh('admin.js'),admCss=sh('admin.css'),ADMV=require('crypto').createHash('md5').update(admJs+admCss).digest('hex').slice(0,8);
   fs.mkdirSync(path.join(OUT,'assets'),{recursive:true});
   fs.writeFileSync(path.join(OUT,'assets','admin.js'),(await require('terser').minify(admJs,{compress:{passes:2},mangle:true,format:{comments:false}})).code);
-  fs.writeFileSync(path.join(OUT,'assets','admin.css'),admCss.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s*\n\s*/g,'\n'));
+  fs.writeFileSync(path.join(OUT,'assets','admin.css'),boostCss(admCss));
   const js=`<script id="cs-js">\n${sh('cselect.js')}</script>\n<script id="kit-js">\n${sh('kit.js')}</script>\n<script id="site-js">\n${sh('site.js').replace("'__ADMV__'",JSON.stringify(ADMV))}</script>\n</body>`;
   for(const d of DEMOS){const f=path.join(OUT,d,'index.html');let t=rd(f);
     if(t.split('</head>').length!==2||t.split('</body>').length!==2)throw new Error(d+': нужен ровно один </head> и </body>');

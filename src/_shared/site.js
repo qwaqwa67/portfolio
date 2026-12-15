@@ -39,7 +39,7 @@ const bar=()=>{const me=DEMOS[SLUG];if(!me)return;
   const b=D.createElement('div');b.className='kit-bar';b.dataset.kitGen='';
   b.innerHTML=`<div class="kit-bar-in"><a class="kit-bar-me" href="../" title="Портфолио Ильи: разработка сайтов"><i>И</i><span>Илья<small>разработка сайтов</small></span></a>
 <p class="kit-bar-t"><b>Демо-сайт</b><span> Компания вымышлена, функции работают по-настоящему</span></p>
-<div class="kit-bar-a"><a class="kit-bar-b kit-bar-adm" href="${URLOK?href('admin'):'#admin'}" data-kit-go="admin" title="Кабинет владельца: заявки, записи, заказы, отчёты">${I.key}<span>Кабинет владельца</span></a><div class="kit-dd"><button type="button" class="kit-bar-b" aria-expanded="false" aria-controls="kit-dd-all">Все демо${I.down}</button>
+<div class="kit-bar-a"><a class="kit-bar-b kit-bar-adm" href="${URLOK?href('admin'):'#admin'}" data-kit-go="admin" title="Кабинет владельца: заявки, записи, заказы, отчёты">${I.key}<span>Кабинет<i> владельца</i></span></a><div class="kit-dd"><button type="button" class="kit-bar-b" aria-expanded="false" aria-controls="kit-dd-all">Все демо${I.down}</button>
 <div class="kit-dd-p kit-dd-all" id="kit-dd-all" hidden>${GROUPS.map(([g,t])=>`<div><p>${t}</p>${Object.entries(DEMOS).filter(x=>x[1][2]===g).map(([k,v])=>`<a href="../${k}/"${k===SLUG?' aria-current="page"':''}><b>${esc(v[0])}</b><small>${v[1]}</small></a>`).join('')}</div>`).join('')}<a class="kit-dd-home" href="../">Все сайты и цены в портфолио →</a></div></div>
 <div class="kit-dd"><button type="button" class="kit-bar-cta" aria-expanded="false" aria-controls="kit-dd-want">Хочу такой сайт</button>
 <div class="kit-dd-p kit-dd-want" id="kit-dd-want" hidden><p class="kit-dd-h">Сделаю похожий сайт для вашего бизнеса</p><p class="kit-dd-s">Напишите, текст сообщения уже готов. Отвечаю в течение часа, обсудим задачу и цену.</p>
@@ -539,6 +539,7 @@ const KIN='kit-adm-in-'+SLUG,SENT=new Set();let pendL=null,pendT=0,pendN=0;
 const take=()=>{const p=pendL;pendL=null;clearTimeout(pendT);return p};
 const admIn=(kind,o)=>{if(!SLUG||!DEMOS[SLUG]||!o)return;
   const p=kind==='book'||kind==='order'?take():null;
+  if(kind==='reg'){const k='r-'+(o.phone||'')+'|'+(o.email||'');if(SENT.has(k))return;SENT.add(k)}/* одна регистрация — одна запись */
   const id=kind[0]+'-'+(o.no||Date.now().toString(36)+Math.random().toString(36).slice(2,6));if(SENT.has(id))return;SENT.add(id);
   const r=Object.assign({},o,{id,kind,t:Date.now()});
   if(p){for(const k of ['name','phone','email'])if(!r[k]&&p[k])r[k]=p[k];
@@ -552,10 +553,10 @@ kit.admIn=admIn;
 const flush=()=>{if(!pendL)return;if(pendL.only){if(pendN++<400)pendT=setTimeout(flush,1500);else take();return}
   if($('.kit-pay')&&pendN++<200){pendT=setTimeout(flush,1500);return}const p=take();delete p.only;admIn('lead',p)};
 const lbl=el=>{let t=el.getAttribute('aria-label')||'';
-  if(!t&&el.labels&&el.labels[0]){const c=el.labels[0].cloneNode(true);$$('input,select,textarea,.cs,small,output,button',c).forEach(n=>n.remove());t=c.textContent}
+  if(!t&&el.labels&&el.labels[0]){const c=el.labels[0].cloneNode(true);$$('input,select,textarea,.cs,small,output,button',c).forEach(n=>n.remove());$$('*',c).forEach(n=>n.before(' '));t=c.textContent}
   if(!t)t=el.placeholder||el.name||'';t=t.replace(/\s+/g,' ').replace(/[:*]\s*$/,'').trim();return t.length>48?t.slice(0,46)+'…':t};
-const optT=el=>{const l=el.labels&&el.labels[0];if(!l)return el.value;const c=l.cloneNode(true);$$('input,small',c).forEach(n=>n.remove());const t=c.textContent.replace(/\s+/g,' ').trim();return t||el.value};
-const snap=f=>{if(!f||!f.elements||!SLUG||!DEMOS[SLUG]||f.closest('#kabinet,#admin,.kit-noadm,.kit-cab'))return;
+const optT=el=>{const l=el.labels&&el.labels[0];if(!l)return el.value;const c=l.cloneNode(true);$$('input,small',c).forEach(n=>n.remove());$$('*',c).forEach(n=>n.before(' '));const t=c.textContent.replace(/\s+/g,' ').trim();return t||el.value};
+const snap=f=>{if(!f||!f.elements||!SLUG||!DEMOS[SLUG]||f.closest('#kabinet,#admin,.kit-adm-dr,.kit-adm-dlg,.kit-noadm,.kit-cab,.kit-au'))return;
   const ex=window.ADM&&typeof window.ADM.lead==='function'?(()=>{try{return window.ADM.lead(f)}catch(e){return undefined}})():undefined;if(ex===false)return;
   const r={rows:[],txt:[]},opt=[],grp={};
   for(const el of f.elements){const ty=(el.type||'').toLowerCase(),v=(el.value||'').trim();if(el.disabled||el.closest('.kit-consent'))continue;
@@ -569,14 +570,15 @@ const snap=f=>{if(!f||!f.elements||!SLUG||!DEMOS[SLUG]||f.closest('#kabinet,#adm
     if(el.tagName==='SELECT'){const o=el.options[el.selectedIndex];if(o&&o.value!=='')r.rows.push([lbl(el)||'Выбор',o.textContent.trim()]);continue}
     if(!v)continue;const k=lbl(el);
     if(!r.name&&/имя|имена|как вас|фио|ученик|контактное лицо/i.test(k)&&!/питом|клички|собак|кошк/i.test(k)){r.name=v;continue}
-    const row=[k||'Поле',v.length>400?v.slice(0,398)+'…':v];r.rows.push(row);if(el.tagName==='TEXTAREA'||ty==='text'||ty==='')r.txt.push(row)}
+    if(!k&&(ty==='range'||ty==='number'||!(el.placeholder||'').trim()))continue;/* поле без подписи (ползунок, дубль выбора) — не шум в заявке */
+    const row=[k||el.placeholder.trim(),v.length>400?v.slice(0,398)+'…':v];r.rows.push(row);if(el.tagName==='TEXTAREA'||ty==='text'||ty==='')r.txt.push(row)}
   if(opt.length)r.rows.push(['Отмечено',opt.filter(Boolean).join(', ')]);
   if(!r.phone&&!r.email&&!(ex&&ex.only))return;
   const m=f.closest('.kit-modal'),sec=f.closest('main>*');
   const h=f.dataset.admT||(m&&$('h3,h2',m)&&$('h3,h2',m).textContent)||(sec&&$('h2,h1',sec)&&$('h2,h1',sec).textContent)||'Заявка с сайта';
   r.title=h.replace(/\s+/g,' ').trim().slice(0,90);
   if(f.hasAttribute('data-adm-only'))r.only=1;
-  if(ex&&typeof ex==='object'){if(ex.rows){r.rows=ex.rows.concat(r.rows.filter(x=>!ex.rows.some(y=>y[0]===x[0])));}Object.assign(r,Object.assign({},ex,{rows:r.rows}))}
+  if(ex&&typeof ex==='object'){if(ex.rows&&ex.replace)r.rows=ex.rows;else if(ex.rows){r.rows=ex.rows.concat(r.rows.filter(x=>!ex.rows.some(y=>y[0]===x[0])));}Object.assign(r,Object.assign({},ex,{rows:r.rows}))}
   take();pendL=r;pendN=0;pendT=setTimeout(flush,1500)};
 {const chk=kit.check;kit.check=f=>{const ok=chk(f);if(ok)try{snap(f)}catch(e){}return ok}}
 /* страница кабинета: скрыта от поиска и из меню, файлы грузятся только при открытии */
@@ -590,7 +592,7 @@ const adminPage=()=>{if(!main||!DEMOS[SLUG])return;S.pages.admin={t:'Кабин�
     const add=(tag,a)=>new Promise((ok,no)=>{const e=D.createElement(tag);Object.assign(e,a);e.dataset.kitGen='';e.onload=ok;e.onerror=no;D.head.appendChild(e)});
     const v='?v='+ADMV;
     add('link',{rel:'stylesheet',href:'../assets/admin.css'+v}).then(()=>add('script',{src:'../assets/admin.js'+v})).catch(fail)};
-  D.addEventListener('kit:page',e=>{const on=e.detail.page==='admin';$$('.kit-bar-adm').forEach(a=>{a.classList.toggle('on',on);a.dataset.kitGo=on?'home':'admin';a.setAttribute('href',on?(URLOK?href('home'):'#top'):(URLOK?href('admin'):'#admin'));$('span',a).textContent=on?'Открыть сайт':'Кабинет владельца'});
+  D.addEventListener('kit:page',e=>{const on=e.detail.page==='admin';$$('.kit-bar-adm').forEach(a=>{a.classList.toggle('on',on);a.dataset.kitGo=on?'home':'admin';a.setAttribute('href',on?(URLOK?href('home'):'#top'):(URLOK?href('admin'):'#admin'));$('span',a).innerHTML=on?'Открыть<i> сайт</i>':'Кабинет<i> владельца</i>'});
     if(on)open()})};
 /* ===== 10. Запуск ===== */
 const theme=()=>{const h=$('main h2')||$('h2'),r=D.documentElement;if(!h)return;const c=getComputedStyle(h);

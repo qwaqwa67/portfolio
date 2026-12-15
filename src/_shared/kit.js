@@ -131,7 +131,7 @@ kit.privacyHTML=()=>`<p><b>${esc(LG[0])}</b>, УНП ${LG[1]}, ${esc(LG[2])} (д
 kit.privacy=()=>kit.modal(`<div class="kit-doc"><h3>Политика обработки персональных данных</h3>${kit.privacyHTML()}</div>`,'kit-wide');
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#privacy"]');if(!a)return;e.preventDefault();kit.privacy()});
 /* согласие на обработку данных в формах с телефоном или почтой */
-const consent=()=>document.querySelectorAll('form').forEach(f=>{if(f.querySelector('.kit-consent')||f.classList.contains('kit-noconsent')||!f.querySelector('input[type=tel],input[type=email]'))return;
+const consent=()=>document.querySelectorAll('form').forEach(f=>{if(f.querySelector('.kit-consent')||f.classList.contains('kit-noconsent')||f.closest('#admin,.kit-adm-dr,.kit-adm-dlg')||!f.querySelector('input[type=tel],input[type=email]'))return;
   const l=document.createElement('label');l.className='kit-consent';const id='kc'+Math.random().toString(36).slice(2,7);l.innerHTML=`<input type="checkbox" id="${id}" required data-err="Нужно согласие, чтобы отправить заявку"><span>Согласен на обработку персональных данных по <a href="#privacy">политике</a></span>`;
   const b=[...f.querySelectorAll('button[type=submit],button:not([type])')].pop();if(b){const row=b.parentElement!==f&&b.parentElement.children.length>1?b.parentElement:b;row.before(l)}else f.appendChild(l)});
 /* подвал: реквизиты и политика */

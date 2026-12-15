@@ -405,9 +405,9 @@ const drawDays=()=>{$('#days').innerHTML=D.map((d,i)=>`<button type="button" ari
 $('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;sd=+b.dataset.d;if(sw>=0&&busy(D[sd],sw))sw=-1;drawDays()});
 $('#wins').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b.disabled)return;sw=+b.dataset.w;drawDays()});
 sw=WN.findIndex((w,k)=>!busy(D[0],k));drawDays();
-$('#zf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit)return;if(!kit.check(e.target))return;kit.toast('Замер назначен',`${D[sd].getDate()} ${mn[D[sd].getMonth()]}, ${WN[sw][0]}. Цена из расчёта: ${rub(window.__tot)}`);e.target.reset();drawDays()});
+$('#zf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit)return;if(sw<0){kit.toast('Выберите время','Отметьте удобное окно для замера');return}if(!kit.check(e.target))return;kit.toast('Замер назначен',`${D[sd].getDate()} ${mn[D[sd].getMonth()]}, ${WN[sw][0]}. Цена из расчёта: ${rub(window.__tot)}`);e.target.reset();drawDays()});
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={get TY(){return TY},get WN(){return WN}};
+window.ADM={lead(){if(sw<0)return;const d=new Date(D[sd]);d.setHours(9+3*sw,0,0,0);const a=Math.round(R.reduce((s,r)=>s+r.L*r.W,0)*10)/10,t=Math.round(window.__tot||0);return{start:+d,area:a.toLocaleString('ru-RU')+' м²',sum:t,rows:[['Замер',D[sd].toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'short'})+', '+WN[sw][0]],['Помещения',R.map(r=>r.n+' '+(Math.round(r.L*r.W*10)/10).toLocaleString('ru-RU')+' м²').join(', ')],['Расчёт на сайте',t.toLocaleString('ru-RU')+' р.']]}},get TY(){return TY},get WN(){return WN}};
 }
 </script>
 </body>

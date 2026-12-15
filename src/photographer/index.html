@@ -305,7 +305,7 @@ const nearest=()=>{const d=new Date(today),out=[];for(let i=1;i<400&&out.length<
 $('#near').addEventListener('click',e=>{const b=e.target.closest('[data-near]');if(!b)return;const [y,m,dd]=b.dataset.near.split('-').map(Number);sel=new Date(y,m-1,dd);vm=new Date(y,m-1,1);drawCal();drawBk();$('#daty').scrollIntoView({behavior:'smooth',block:'start'})});
 nearest();drawCal();drawBk();
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={get PK(){return PK},get EX(){return EX},get mine(){return mine},get drawCal(){return drawCal},get nearest(){return nearest}};
+window.ADM={lead(x){if(!sel)return;const pk=PK.find(p=>p[0]===(document.querySelector('[name=pk]:checked')||{}).value)||PK[1],i=x.querySelectorAll('input[type=text]');return{start:+sel,hold:status(sel)==='hold',pk:pk[1],sum:total,place:i[1]?i[1].value.trim():'',rows:[['Дата',sel.toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'long'})],['Пакет',pk[1]+', '+pk[2]],['Стоимость',total.toLocaleString('ru-RU')+' р.']]}},get PK(){return PK},get EX(){return EX},get mine(){return mine},get drawCal(){return drawCal},get nearest(){return nearest}};
 }
 </script>
 </body>

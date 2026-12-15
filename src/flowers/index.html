@@ -437,7 +437,7 @@ const drawD=()=>{if(!cart.length){step='cart';dBody.innerHTML=`<div class="cempt
   $('#dT').textContent='Доставка';
   if(dv.slot<0||!slotOk(dv.day,dv.slot)){dv.slot=SL.findIndex((s,i)=>slotOk(dv.day,i));if(dv.slot<0){dv.day=1;dv.slot=0}}
   dBody.innerHTML=`<form class="dl" id="df" novalidate><h4>Когда</h4><label>День<select id="dd" data-cs data-ic="calendar">${DAYS.map((d,i)=>`<option value="${i}" ${i===dv.day?'selected':''}>${i===0?'Сегодня':i===1?'Завтра':dn[d.getDay()]+', '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')}</option>`).join('')}</select></label>
-    <div class="slots">${SL.map((s,i)=>`<label><input type="radio" name="sl" value="${i}" ${slotOk(dv.day,i)?'':'disabled'} ${i===dv.slot?'checked':''}><span>${s}</span></label>`).join('')}</div>
+    <div class="slots" role="radiogroup" aria-label="Интервал доставки">${SL.map((s,i)=>`<label><input type="radio" name="sl" value="${i}" ${slotOk(dv.day,i)?'':'disabled'} ${i===dv.slot?'checked':''}><span>${s}</span></label>`).join('')}</div>
     <label class="exact"><input type="checkbox" id="ex" ${dv.exact?'checked':''}>К точному времени ±15 минут, +10 р.</label>
     ${dv.exact?`<label>Время<input type="text" id="tm" value="${dv.time}" inputmode="numeric" aria-describedby="tmh"></label><small id="tmh" style="color:var(--mut);font-size:12px;margin-top:-6px">Внутри выбранного окна, например ${SL[dv.slot].split('–')[0]}:30</small>`:''}
     <h4>Кому</h4><label>Имя получателя<input type="text" id="rn" required data-err="Кому вручить букет?"></label><label>Телефон получателя<input type="tel" id="rp" required data-err="Курьер позвонит перед приездом"></label><label>Адрес<input type="text" id="ra" required data-err="Куда везти?" placeholder="Улица, дом, квартира"></label>
@@ -471,7 +471,7 @@ const tick=()=>{const n=new Date(),h=n.getHours()+n.getMinutes()/60;const lim=20
   else{t='завтра';txt=`<b>с 9:00</b>: сегодня приём на ближайшую доставку закрыт, но можно заказать на утро`}
   $('#clk').textContent=t;$('#clkT').innerHTML=txt};tick();setInterval(tick,30000);
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={get B(){return B},get FA(){return FA},get SL(){return SL},get price(){return price}};
+window.ADM={lead(x){if(x.id==='df')return{only:1}},get B(){return B},get FA(){return FA},get SL(){return SL},get price(){return price}};
 }
 </script>
 </body>

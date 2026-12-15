@@ -397,7 +397,7 @@ const gup=()=>{const v=gf.querySelector('[name=gs]:checked').value,c=gf.querySel
 gf.addEventListener('input',gup);gf.addEventListener('change',gup);gup();
 gf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(gf))return;const n='CK-'+(1000+Math.floor(Math.random()*8999));document.getElementById('gn').textContent='№ '+n+' · действует 6 месяцев';kit.toast('Сертификат '+n+' оформлен','Администратор пришлёт ссылку на оплату. Это демо, оплата не нужна.',6000)});
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={get ppl(){return ppl},get svc(){return svc},get times(){return times}};
+window.ADM={lead(x){if(x.id==='f')return{only:1}},get ppl(){return ppl},get svc(){return svc},get times(){return times}};
 }
 </script>
 </body>
