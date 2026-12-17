@@ -471,7 +471,7 @@ const tick=()=>{const n=new Date(),h=n.getHours()+n.getMinutes()/60;const lim=20
   else{t='завтра';txt=`<b>с 9:00</b>: сегодня приём на ближайшую доставку закрыт, но можно заказать на утро`}
   $('#clk').textContent=t;$('#clkT').innerHTML=txt};tick();setInterval(tick,30000);
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={lead(x){if(x.id==='df')return{only:1}},get B(){return B},get FA(){return FA},get SL(){return SL},get price(){return price}};
+window.ADM={lead(x){if(x.id==='df')return{only:1}},get B(){return B},get FA(){return FA},get SL(){return SL},get price(){return price},get SZ(){return SZ},get sizeComp(){return sizeComp}};
 }
 </script>
 </body>

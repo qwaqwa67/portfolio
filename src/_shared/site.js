@@ -598,6 +598,94 @@ const adminPage=()=>{if(!main||!DEMOS[SLUG])return;S.pages.admin={t:'Кабин�
 /* ===== 10. Запуск ===== */
 const theme=()=>{const h=$('main h2')||$('h2'),r=D.documentElement;if(!h)return;const c=getComputedStyle(h);
   r.style.setProperty('--kit-hf',c.fontFamily);r.style.setProperty('--kit-hw',c.fontWeight);r.style.setProperty('--kit-htt',c.textTransform);r.style.setProperty('--kit-hls',c.letterSpacing)};
+/* ===== Микроразметка schema.org (JSON-LD) =====
+   Один <script type="application/ld+json" id="kit-ld"> в <head>, обновляется на каждой странице (сборка его запекает).
+   Организация (тип по сфере, адрес, координаты, часы, телефон, реквизиты) есть на всех страницах; каталог услуг или товаров
+   с ценами — только там, где этот прайс виден (LDC[демо].on); карточка товара — на своей странице; «хлебные крошки» и вопросы.
+   Данные берутся из тех же массивов, что рисуют страницу, поэтому цены в разметке совпадают с видимыми.
+   Отзывы со звёздами не размечаю: Google не разрешает компании размечать отзывы о себе на своём сайте. */
+const gvx=n=>{const A=window.ADM;try{if(A&&n in A){const v=A[n];if(v!==undefined)return v}}catch(e){}try{return Function('return typeof '+n+'!=="undefined"?'+n+':undefined')()}catch(e){return undefined}};
+const LDT={salon:'BeautySalon',dental:'Dentist',fitness:'ExerciseGym',autoservice:'AutoRepair',flowers:'Florist',clothes:'ClothingStore',pets:'PetStore',
+  tiles:'HomeGoodsStore',ceilings:'HomeAndConstructionBusiness',tutor:['EducationalOrganization','LocalBusiness'],photographer:'ProfessionalService',
+  renovation:'GeneralContractor',bakery:'Bakery',law:'LegalService',furniture:'FurnitureStore'};
+const SITEURL=LIVE+SLUG+'/',ORGID=SITEURL+'#org';
+const pnum=s=>{if(typeof s==='number')return s;const m=String(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.').match(/\d+(\.\d+)?/);return m?+m[0]:null};
+const abs=u=>{try{return new URL(u,ROOT?location.origin+ROOT:location.href).href.replace(location.origin+(ROOT||'/'),SITEURL)}catch(e){return u}};
+/* Offer: from — цена «от», unit — [код UN/CEFACT, подпись] за единицу */
+const offer=(p,o={})=>{if(p==null||isNaN(p))return null;const x={'@type':'Offer',price:String(Math.round(p*100)/100),priceCurrency:'BYN'};
+  if(o.name)x.name=o.name;if(o.url)x.url=o.url;if(o.av!=null)x.availability='https://schema.org/'+(o.av?'InStock':'OutOfStock');
+  if(o.from||o.unit){const ps={'@type':o.unit?'UnitPriceSpecification':'PriceSpecification',priceCurrency:'BYN'};if(o.from)ps.minPrice=x.price;else ps.price=x.price;
+    if(o.unit){ps.unitCode=o.unit[0];ps.unitText=o.unit[1]}x.priceSpecification=ps}
+  x.seller={'@id':ORGID};return x};
+const svcItem=(n,d,p,o={})=>{const s={'@type':'Service',name:n};if(d)s.description=d;s.provider={'@id':ORGID};const of=offer(p,o);if(of)of.itemOffered=s;return of||{'@type':'Offer',itemOffered:s}};
+const prod=(n,o)=>{const x={'@type':'Product',name:n};if(o.d)x.description=o.d;if(o.img)x.image=o.img;if(o.sku)x.sku=o.sku;if(o.cat)x.category=o.cat;if(o.url)x.url=o.url;
+  const of=(o.offers||[]).filter(Boolean);if(of.length)x.offers=of.length===1?of[0]:of;return x};
+const grp=(name,items)=>({'@type':'OfferCatalog',name,itemListElement:items.filter(Boolean)});
+const tovURL=(pg,id)=>SITEURL+pg+'/?id='+encodeURIComponent(id);
+/* каталоги по демо: on — страницы, где прайс виден; list() — [[группа,[Offer|Product]]]; one(id) — товар для страницы карточки */
+const LDC={
+  salon:{on:['home','uslugi'],list:()=>(gvx('svc')||[]).map(g=>[g.t,g.p.map(([n,p,m])=>svcItem(n,m?m+' мин':'',pnum(p),{from:/от/.test(p)}))])},
+  dental:{on:['ceny'],list:()=>(gvx('P')||[]).map(([c,,a])=>[c,a.map(([n,d,p])=>svcItem(n,d,p))])},
+  autoservice:{on:['home','uslugi'],list:()=>[['Услуги',(gvx('svc')||[]).map(([,n,d,p])=>svcItem(n,d,pnum(p),{from:/от/.test(p)}))]]},
+  flowers:{on:['home','katalog'],list:()=>{const B=gvx('B')||[],FA=gvx('FA')||[],pr=gvx('price'),SZ=gvx('SZ'),sc=gvx('sizeComp');if(typeof pr!=='function'||!SZ||!sc)return[];
+    return[['Букеты',B.map(b=>prod(b[0],{d:b[1].map(([id,n])=>{const f=FA.find(x=>x[0]===id);return (f?f[1].toLowerCase():id)+' '+n}).join(', '),
+      img:SITEURL+'img/'+b[6]+'-s.jpg',offers:SZ.map(([z,k])=>offer(Math.round(pr(sc(b[1],k),b[2])),{name:'Размер '+z,av:true}) /* на карточке цена округлена до рубля */)}))]]}},
+  clothes:{on:['home','katalog'],page:'tovar',list:()=>{const P=gvx('P')||[],TY=gvx('TYPES')||{};
+    return Object.keys(TY).map(t=>[TY[t],P.filter(x=>x[2]===t).map(x=>prod(x[1],{d:x[9],sku:x[0],cat:TY[t],url:tovURL('tovar',x[0]),offers:[offer(x[3],{av:(x[6]||[]).some(v=>v>0),url:tovURL('tovar',x[0])})]}))]).filter(g=>g[1].length)},
+    one:id=>{const x=(gvx('P')||[]).find(y=>y[0]===id);return x&&{n:x[1],d:x[9],sku:x[0],cat:(gvx('TYPES')||{})[x[2]],offers:[offer(x[3],{av:(x[6]||[]).some(v=>v>0),url:tovURL('tovar',x[0])})]}}},
+  pets:{on:['home','katalog'],list:()=>{const P=gvx('P')||[],CAT=gvx('CAT')||{};
+    return Object.keys(CAT).filter(c=>c!=='all').map(c=>[CAT[c],P.filter(x=>x[3]===c).map(x=>prod(x[1],{sku:x[0],cat:CAT[c],offers:(x[7]||[]).map(([,p])=>offer(p,{av:true}))}))]).filter(g=>g[1].length)}},
+  tiles:{on:['home','kollekcii'],page:'plitka',list:()=>[['Плитка и керамогранит',(gvx('T')||[]).map(x=>prod(x[1],{sku:x[0],d:x[4]+'×'+x[5]+' см',url:tovURL('plitka',x[0]),
+      offers:[offer(x[7],{unit:['MTK','м²'],av:(x[9]||[]).some(v=>v>0),url:tovURL('plitka',x[0])})]}))]],
+    one:id=>{const x=(gvx('T')||[]).find(y=>y[0]===id);return x&&{n:x[1],d:x[4]+'×'+x[5]+' см',sku:x[0],offers:[offer(x[7],{unit:['MTK','м²'],av:(x[9]||[]).some(v=>v>0),url:tovURL('plitka',x[0])})]}}},
+  ceilings:{on:['home'],list:()=>[['Натяжные потолки с монтажом',(gvx('TY')||[]).map(([,n,p])=>svcItem('Натяжной потолок: '+n.toLowerCase(),'полотно, профиль, монтаж и уборка',p,{unit:['MTK','м²']}))]]},
+  tutor:{on:['home'],list:()=>[['Тарифы',(gvx('T')||[]).map(([id,n,d,p])=>svcItem(n,d,id==='solo'?p*8:p,{unit:['MON','месяц']}))]]},
+  photographer:{on:['home'],list:()=>[['Свадебная съёмка',(gvx('PK')||[]).map(([,n,d,p])=>svcItem(n,d,p))],['Дополнительно',(gvx('EX')||[]).map(([,n,p])=>svcItem(n,'',p))]]},
+  renovation:{on:['home','ceny'],list:()=>[['Ремонт квартир, цена работ за м²',$$('#ceny .pr').map(c=>{const h=$('h3',c),pp=$('.p',c);if(!h||!pp)return null;
+    return svcItem('Ремонт: '+h.textContent.trim().toLowerCase(),$$('li',c).map(l=>l.textContent.trim()).join(', '),pnum(pp.textContent),{from:/от/.test(pp.textContent),unit:['MTK','м²']})})]]},
+  law:{on:['home','dela'],page:'usluga',list:()=>[['Направления',(gvx('C')||[]).map(c=>svcItem(c[1],(c[2]||[]).join(', '),pnum(c[3]),{from:/от/.test(c[3]),url:tovURL('usluga',c[0])}))]],
+    svc:id=>{const c=(gvx('C')||[]).find(x=>x[0]===id),sv=(gvx('SV')||{})[id];return c&&sv&&grp(c[1],sv.map(([n,d,p])=>svcItem(n,d,p)))}},
+  furniture:{on:['home','katalog'],page:'izdelie',list:()=>[['Мебель на заказ',(gvx('ITEMS')||[]).map((x,i)=>prod(x[1],{d:x[2],cat:(gvx('KT')||{})[x[0]],url:tovURL('izdelie',i+1),offers:[offer(x[5],{from:true,url:tovURL('izdelie',i+1)})]}))]],
+    one:id=>{const x=(gvx('ITEMS')||[])[+id-1];return x&&{n:x[1],d:x[2],cat:(gvx('KT')||{})[x[0]],offers:[offer(x[5],{from:true,url:tovURL('izdelie',id)})]}}}};
+/* меню пекарни — отдельной схемой Menu */
+const bakeryMenu=()=>{const m=gvx('menu');if(!m)return null;return{'@type':'Menu',name:'Меню',hasMenuSection:Object.keys(m).map(k=>({'@type':'MenuSection',name:k,
+  hasMenuItem:m[k].map(([n,d,p])=>({'@type':'MenuItem',name:n,description:d,offers:offer(p)}))}))}};
+/* часы: «Пн–Пт 8:00–21:00, Сб 9:00–18:00», «Ежедневно 9:00–21:00»; «Сб по записи» пропускается (это не часы работы);
+   если что-то другое не разобрано — часов в разметке нет. Вопросы для FAQPage — только из блоков .faq (не фильтры и не отзывы) */
+const DW=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],DWE=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const hoursLD=h=>{if(!h)return null;const out=[];for(const part of String(h).split(/,\s*/)){if(/по записи/.test(part))continue;const m=part.trim().match(/^(Ежедневно|[А-Я][а-я](?:\s*[–-]\s*[А-Я][а-я])?)\s+(\d{1,2}):(\d\d)\s*[–-]\s*(\d{1,2}):(\d\d)$/);if(!m)return null;
+  let days;if(m[1]==='Ежедневно')days=DWE.slice();else{const [a,b]=m[1].split(/\s*[–-]\s*/).map(x=>DW.indexOf(x));if(a<0||(b!=null&&b<0))return null;days=b==null?[DWE[a]]:DWE.slice(a,b+1)}
+  out.push({'@type':'OpeningHoursSpecification',dayOfWeek:days.map(d=>'https://schema.org/'+d),opens:m[2].padStart(2,'0')+':'+m[3],closes:m[4].padStart(2,'0')+':'+m[5]})}return out.length?out:null};
+const addrLD=a=>{const i=a.indexOf(', ');return{'@type':'PostalAddress',streetAddress:i<0?'':a.slice(i+2),addressLocality:i<0?a:a.slice(0,i),addressCountry:'BY'}};
+const org=()=>{const F=S.foot||{},o={'@type':LDT[SLUG]||'LocalBusiness','@id':ORGID,name:NAME,url:SITEURL,image:LIVE+'img/'+SLUG+'.jpg'};
+  if(F.about)o.description=F.about;if(F.tel)o.telephone=F.tel;if(F.mail)o.email=F.mail;
+  const p=G&&G.pts[0];if(p){o.address=addrLD(p.a);o.geo={'@type':'GeoCoordinates',latitude:p.ll[1],longitude:p.ll[0]};o.hasMap='https://yandex.by/maps/?ll='+p.ll[0]+','+p.ll[1]+'&z=17&pt='+p.ll[0]+','+p.ll[1]}
+  else{o.address={'@type':'PostalAddress',addressLocality:'Минск',addressCountry:'BY'};o.areaServed={'@type':'Country',name:'Беларусь'}}
+  const hh=hoursLD(F.hours);if(hh)o.openingHoursSpecification=hh;
+  if(kit.lg){o.legalName=kit.lg[0];o.taxID=kit.lg[1]}
+  o.currenciesAccepted='BYN';
+  if(G&&G.pts.length>1)o.department=G.pts.slice(1).map((q,i)=>{const d={'@type':LDT[SLUG]||'LocalBusiness','@id':SITEURL+'#point'+(i+2),name:NAME+(q.t?', '+q.t:''),address:addrLD(q.a),geo:{'@type':'GeoCoordinates',latitude:q.ll[1],longitude:q.ll[0]}};
+    if(q.tel)d.telephone=q.tel;const h=hoursLD(q.h);if(h)d.openingHoursSpecification=h;return d});
+  if(G&&G.pts[0].h&&!hh){const h=hoursLD(G.pts[0].h);if(h)o.openingHoursSpecification=h}
+  return o};
+const vis=n=>{const s=n.closest('main>*');return !s||!s.hasAttribute('data-kit-off')};
+const faqLD=()=>{const qa=$$('main .faq details').filter(d=>vis(d)&&$('summary',d)).map(d=>{const q=$('summary',d).textContent.trim(),c=d.cloneNode(true);$('summary',c).remove();return[q,c.textContent.replace(/\s+/g,' ').trim()]}).filter(([q,a])=>q&&a);
+  return qa.length>=2?{'@type':'FAQPage',mainEntity:qa.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}:null};
+const ld=(p,q)=>{if(!SLUG||p==='admin')return;let el=$('#kit-ld');if(!el){el=D.createElement('script');el.type='application/ld+json';el.id='kit-ld';D.head.appendChild(el)}
+  const graph=[],o=org(),C=LDC[SLUG];
+  try{if(C&&C.on.includes(p)){const g=C.list().filter(x=>x[1].length);if(g.length)o.hasOfferCatalog=grp('Цены',g.map(([n,i])=>grp(n,i)))}
+    if(SLUG==='bakery'&&['home','menu'].includes(p)){const m=bakeryMenu();if(m)o.hasMenu=m}}catch(e){}
+  graph.push(o);
+  const url=p==='home'?SITEURL:SITEURL+p+'/'+qs(q);
+  if(p!=='home'&&pg(p)){const v=pg(p),it=[[NAME,SITEURL]];if(v.parent&&has(v.parent))it.push([label(v.parent),SITEURL+v.parent+'/']);it.push([label(p,q)||v.t,url]);
+    graph.push({'@type':'BreadcrumbList',itemListElement:it.map(([n,u],i)=>({'@type':'ListItem',position:i+1,name:n,item:u}))})}
+  try{if(C&&C.page===p&&q&&q.id){if(C.one){const x=C.one(q.id);if(x){const im=$$('main>*:not([data-kit-off]) img').find(i=>i.offsetParent&&/\/img\//.test(i.currentSrc||i.src));
+      graph.push(prod(x.n,{d:x.d,sku:x.sku,cat:x.cat,url,img:im?abs(im.currentSrc||im.src).replace(/-(s|t)\.jpg$/,'.jpg'):undefined,offers:x.offers}))}}
+    if(C.svc){const s=C.svc(q.id);if(s)graph.push(Object.assign({'@type':'Service',name:label(p,q),provider:{'@id':ORGID},url,hasOfferCatalog:s}))}}}catch(e){}
+  const f=faqLD();if(f)graph.push(f);
+  el.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')};
+D.addEventListener('kit:page',e=>{const {page,q}=e.detail;setTimeout(()=>ld(page,q),0)});
+kit.ld=()=>ld(cur.p,cur.q);
 const init=()=>{$$('[data-kit-gen]').forEach(n=>{if(n.tagName!=='SECTION')n.remove()});$$('main>[data-kit-gen]').forEach(n=>{n.innerHTML=n.id==='kabinet'?'<div class="wrap"></div>':'';delete n.dataset.done});$$('[data-kit-off]').forEach(n=>n.removeAttribute('data-kit-off'));
   if(TYPE&&S.auth!==false&&!pg('kabinet'))S.pages.kabinet={t:AU.kind==='contract'?'Кабинет клиента':'Личный кабинет',nostub:0};
   theme();bar();cab();infoPages();contacts();adminPage();foot();accBtn();

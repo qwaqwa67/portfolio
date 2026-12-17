@@ -230,7 +230,26 @@ ${JS}
   const block=`<!--сферы--><div class="wrap fsf"><b><a href="sajt/" style="color:inherit">Сайты по сферам</a></b><nav aria-label="Сайты по сферам">${N.map(n=>`<a href="sajt/${n.slug}/">${esc(n.k)}</a>`).join('')}</nav></div><!--/сферы-->`;
   const fresh=main.replace(/<!--сферы-->[\s\S]*?<!--\/сферы-->/,()=>block);
   if(fresh===main&&!main.includes(block))throw new Error('index.html: нет меток <!--сферы--><!--/сферы--> в подвале');
-  if(fresh!==main)fs.writeFileSync(path.join(SRC,'index.html'),fresh);
+  /* микроразметка главной (между метками <!--ld--> в <head>): Илья, услуга «Разработка сайтов» с прайсом и «Частые вопросы» —
+     всё разбирается из самой главной, поэтому цены и ответы в разметке всегда совпадают с видимыми */
+  const strip=h=>h.replace(/<\/span><b>/g,' — ').replace(/<\/li>/g,'. ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').replace(/\s+([.,])/g,'$1').trim();
+  const pl=[...fresh.match(/<ul class="plist"[\s\S]*?<\/ul>/)[0].matchAll(/<li><b>([^<]+)<\/b><span>([^<]+)<\/span><em><small>от<\/small>([\d\s ]+)<small/g)].map(m=>[m[1],m[2],+m[3].replace(/\D/g,'')]);
+  const qa=[...fresh.match(/<div class="qa[^"]*"[^>]*id="qa">[\s\S]*?\n  <\/div>/)[0].matchAll(/<button[^>]*>([^<]+)<span[\s\S]*?<div class="qb"[^>]*><div>([\s\S]*?)<\/div><\/div><\/div>/g)].map(m=>[m[1].trim(),strip(m[2])]);
+  if(pl.length!==5||qa.length<3)throw new Error('index.html: не разобраны прайс ('+pl.length+') или вопросы ('+qa.length+') для микроразметки');
+  const me={'@type':'Person','@id':BASE+'#ilya',name:'Илья',jobTitle:'Разработчик сайтов',url:BASE,telephone:'+375257419434',email:'qwaqwawork@gmail.com',
+    address:{'@type':'PostalAddress',addressCountry:'BY'},knowsLanguage:'ru',sameAs:['https://t.me/qwaqwatg','https://wa.me/375257419434']};
+  const ldMain={'@context':'https://schema.org','@graph':[
+    {'@type':'WebSite','@id':BASE+'#site',url:BASE,name:'Илья — разработка сайтов',inLanguage:'ru',publisher:{'@id':BASE+'#ilya'}},
+    me,
+    {'@type':'Service','@id':BASE+'#service',name:'Разработка сайтов для малого бизнеса',serviceType:'Разработка сайта',provider:{'@id':BASE+'#ilya'},
+      areaServed:{'@type':'Country',name:'Беларусь'},url:BASE,
+      hasOfferCatalog:{'@type':'OfferCatalog',name:'Стоимость',itemListElement:pl.map(([n,d,p])=>({'@type':'Offer',name:n,description:d,price:String(p),priceCurrency:'BYN',
+        priceSpecification:{'@type':'PriceSpecification',minPrice:String(p),priceCurrency:'BYN'},itemOffered:{'@type':'Service',name:n,description:d}}))}},
+    {'@type':'FAQPage',mainEntity:qa.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
+  const ldTag=`<!--ld--><script type="application/ld+json">${JSON.stringify(ldMain).replace(/</g,'\\u003c')}</script><!--/ld-->`;
+  if(!/<!--ld-->[\s\S]*?<!--\/ld-->/.test(fresh))throw new Error('index.html: нет меток <!--ld--><!--/ld--> в <head>');
+  const fresh2=fresh.replace(/<!--ld-->[\s\S]*?<!--\/ld-->/,()=>ldTag);
+  if(fresh2!==main)fs.writeFileSync(path.join(SRC,'index.html'),fresh2);
   return files.map(f=>({rel:f,img:f==='sajt/'?'og':N.find(n=>f==='sajt/'+n.slug+'/').demo}));
 }
 module.exports=gen;

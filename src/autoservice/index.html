@@ -387,7 +387,7 @@ const carIn=()=>{const u=window.kit&&kit.user&&kit.user(),c=document.getElementB
 bf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(bf))return;if(!tm){kit.toast('Выберите время','На выбранный день нет свободных мест.');return}const n=document.getElementById('bn').value.trim(),sel=[...cf.querySelectorAll('#jobs input:checked')].map(x=>jobs[+x.value][0]),st=new Date(dl[di]);st.setHours(parseInt(tm),0,0,0);
   kit.book({title:`${n}, вы записаны`,rows:[['Работы',sel.length?sel.join(', ').toLowerCase():'плановое ТО'],['Стоимость',sel.length?'от '+document.getElementById('tot').textContent:'по осмотру'],['В боксе',`около ${hfmt(bhrs())}`],['Когда',`${dl[di].getDate()} ${mn[dl[di].getMonth()]}, ${tm}`]].concat(document.getElementById('bc').value.trim()?[['Машина',document.getElementById('bc').value.trim()]]:[]),start:st,min:Math.round(bhrs()*60),what:'Подкапотье: '+(sel[0]||'плановое ТО'),note:'Мастер-приёмщик позвонит накануне. Пока машина в боксе, можно подождать в зоне с кофе. Это демо: заявка никуда не отправлена.'});bf.reset();setJobs();drawSlots()});
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={lead(x){if(x.id==='bf')return{only:1}},get jobs(){return jobs},get hrs(){return hrs}};
+window.ADM={lead(x){if(x.id==='bf')return{only:1}},get jobs(){return jobs},get svc(){return svc},get hrs(){return hrs}};
 }
 </script>
 </body>
