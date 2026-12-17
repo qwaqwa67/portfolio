@@ -95,7 +95,9 @@ async function main(){
   fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nDisallow: /portfolio/src/\nSitemap: ${BASE}sitemap.xml\n`);
   /* 3. минификация HTML */
   const {minify}=require('html-minifier-terser');let tot=0;
-  for(const f of [path.join(OUT,'index.html'),path.join(OUT,'404.html'),...DEMOS.map(d=>path.join(OUT,d,'index.html')),...SUB.map(x=>path.join(OUT,x.d,x.p,'index.html')),...NICHE.map(x=>path.join(OUT,x.rel,'index.html'))]){const a=rd(f);
+  /* Яндекс Метрика и согласие на cookie (_shared/metrika.js) — в <head> каждой страницы */
+  const METRIKA='<script>'+(await require('terser').minify(sh('metrika.js'),{compress:{passes:2},mangle:true,format:{comments:false}})).code+'</script>';
+  for(const f of [path.join(OUT,'index.html'),path.join(OUT,'404.html'),...DEMOS.map(d=>path.join(OUT,d,'index.html')),...SUB.map(x=>path.join(OUT,x.d,x.p,'index.html')),...NICHE.map(x=>path.join(OUT,x.rel,'index.html'))]){let a=rd(f);if(!a.includes('</head>'))throw new Error('нет </head>: '+f);a=a.replace('</head>',()=>METRIKA+'</head>');
     const m=await minify(a,{collapseWhitespace:true,conservativeCollapse:true,removeComments:true,minifyCSS:true,minifyJS:{module:false},removeRedundantAttributes:true,useShortDoctype:true});
     fs.writeFileSync(f,m);tot+=m.length;if(f.split(path.sep).length-OUT.split(path.sep).length<3)console.log(path.relative(OUT,f),a.length,'->',m.length)}
   console.log('страниц:',2+DEMOS.length+SUB.length+NICHE.length,'из них внутренних:',SUB.length,'по сферам:',NICHE.length,'всего KB:',Math.round(tot/1024))

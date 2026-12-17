@@ -140,12 +140,9 @@ const legal=()=>{const ft=document.querySelector('body>footer')||[...document.qu
 const navTel=()=>{const nav=document.querySelector('nav'),w=nav&&nav.querySelector('.wrap'),links=nav&&nav.querySelector('.links');if(!w||!links||/\+375/.test(nav.textContent))return;
   const t=document.querySelector('main a[href^="tel:"],footer a[href^="tel:"]');if(!t)return;const a=document.createElement('a');a.className='kit-tel';a.href=t.getAttribute('href');a.textContent=t.textContent.trim().startsWith('+375')?t.textContent.trim():t.getAttribute('href').slice(4).replace(/^\+375(\d\d)(\d{3})(\d\d)(\d\d)$/,'+375 ($1) $2-$3-$4');
   links.after(a)};
-/* уведомление о cookie */
-const cookie=()=>{let ok=navigator.webdriver;try{ok=ok||localStorage.getItem('kit-cookie')==='1'}catch(e){}if(ok||document.querySelector('.kit-cookie'))return;
-  const c=document.createElement('div');c.className='kit-cookie';c.setAttribute('role','region');c.setAttribute('aria-label','Cookie');c.innerHTML='<p>Сайт использует cookie, чтобы считать посещения. Подробнее в <a href="#privacy">политике</a>.</p><button type="button">Хорошо</button>';
-  c.querySelector('button').addEventListener('click',()=>{try{localStorage.setItem('kit-cookie','1')}catch(e){}c.classList.add('out');setTimeout(()=>c.remove(),300)});setTimeout(()=>document.body.appendChild(c),1200)};
+/* уведомление о cookie и Яндекс Метрика — общие для всего сайта: _shared/metrika.js (сборка вставляет на каждую страницу) */
 const init=()=>{consent();burger();fit();document.querySelectorAll('input[type=tel]').forEach(mask)};
-legal();navTel();cookie();
+legal();navTel();
 /* формы, которые появляются позже (корзина, модальные окна, шаги форм), тоже получают согласие и маску */
 let moT=0;new MutationObserver(()=>{clearTimeout(moT);moT=setTimeout(()=>{consent();document.querySelectorAll('input[type=tel]').forEach(mask)},30)}).observe(document.body,{childList:true,subtree:true});
 init();kit.init=init;
