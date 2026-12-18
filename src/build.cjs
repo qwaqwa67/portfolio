@@ -4,7 +4,7 @@
    Нужно: npm i (html-minifier-terser) и Playwright с Chromium (require('playwright')). */
 const fs=require('fs'),path=require('path');
 const SRC=__dirname,ROOT=path.resolve(SRC,'..'),OUT=path.join(ROOT,'.build');
-const SKIP=new Set(['_shared','_foto','_seo','_kp','node_modules','build.cjs','package.json','package-lock.json','img']);
+const SKIP=new Set(['_shared','_fonts','_foto','_seo','_kp','node_modules','build.cjs','package.json','package-lock.json','img']);
 const ONLY=((process.argv.find(a=>a.startsWith('--only='))||'').slice(7)).split(',').filter(Boolean); /* node build.cjs --only=tiles,renovation: быстрая проверка, без --deploy */
 if(process.argv.includes('--deploy')){console.error('--deploy отключён: сайт публикует GitHub Actions, достаточно запушить src/ в main');process.exit(1)}
 if(ONLY.length&&process.argv.includes('--deploy')){console.error('--only нельзя вместе с --deploy');process.exit(1)}
@@ -28,16 +28,29 @@ async function main(){
   fs.mkdirSync(path.join(OUT,'img'),{recursive:true});
   /* 1. общие компоненты в каждый демо-сайт */
   const sh=n=>rd(path.join(SRC,'_shared',n));
-  const css=`<style id="cs-css">\n${sh('cselect.css')}</style>\n<style id="kit-css">\n${sh('kit.css')}</style>\n<style id="site-css">\n${sh('site.css')}</style>\n</head>`;
   /* кабинет владельца: отдельные файлы assets/admin.css|js, грузятся только на странице <демо>/admin/; версия в адресе сбрасывает кэш */
   const admJs=sh('admin.js'),admCss=sh('admin.css'),ADMV=require('crypto').createHash('md5').update(admJs+admCss).digest('hex').slice(0,8);
   fs.mkdirSync(path.join(OUT,'assets'),{recursive:true});
   fs.writeFileSync(path.join(OUT,'assets','admin.js'),(await require('terser').minify(admJs,{compress:{passes:2},mangle:true,format:{comments:false}})).code);
   fs.writeFileSync(path.join(OUT,'assets','admin.css'),boostCss(admCss));
-  const js=`<script id="cs-js">\n${sh('cselect.js')}</script>\n<script id="kit-js">\n${sh('kit.js')}</script>\n<script id="site-js">\n${sh('site.js').replace("'__ADMV__'",JSON.stringify(ADMV))}</script>\n</body>`;
+  /* общие стили и скрипты (cselect, kit, site) — отдельными файлами assets/kit.<хэш>.css|js: один раз в кэш браузера на все 160 страниц,
+     вместо ~180 КБ в каждой странице; порядок прежний — стили перед </head>, скрипты перед </body> после скриптов демо */
+  const md5=x=>require('crypto').createHash('md5').update(x).digest('hex').slice(0,8);
+  const shCss=new (require('clean-css'))({level:1}).minify(['cselect.css','kit.css','site.css'].map(sh).join('\n')).styles;
+  const shJs=(await require('terser').minify(['cselect.js','kit.js','site.js'].map(sh).join(';\n').replace("'__ADMV__'",JSON.stringify(ADMV)),{compress:{passes:2},mangle:true,format:{comments:false}})).code;
+  const KC='kit.'+md5(shCss)+'.css',KJ='kit.'+md5(shJs)+'.js';
+  fs.writeFileSync(path.join(OUT,'assets',KC),shCss);fs.writeFileSync(path.join(OUT,'assets',KJ),shJs);
+  const css=`<link rel="stylesheet" href="../assets/${KC}">\n</head>`,js=`<script src="../assets/${KJ}"></script>\n</body>`;
   for(const d of DEMOS){const f=path.join(OUT,d,'index.html');let t=rd(f);
     if(t.split('</head>').length!==2||t.split('</body>').length!==2)throw new Error(d+': нужен ровно один </head> и </body>');
     fs.writeFileSync(f,t.replace('</head>',()=>css).replace('</body>',()=>js))}
+  /* шрифты Google — со своего адреса (_seo/fonts.cjs): во всех страницах .build до запекания */
+  {const F=require('./_seo/fonts.cjs'),used=new Set(),FD=path.join(OUT,'assets','f');
+    const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):e.name.endsWith('.html')?[path.join(d,e.name)]:[]);
+    for(const f of walk(OUT)){const t=rd(f);if(!t.includes('fonts.googleapis.com'))continue;
+      const pre=path.relative(OUT,f)==='404.html'?'/portfolio/assets/f/':path.relative(path.dirname(f),FD).split(path.sep).join('/')+'/';
+      fs.writeFileSync(f,F.localize(t,pre,used))}
+    F.copy(used,FD);console.log('шрифты:',used.size,'файлов')}
   /* 2. скриншоты (JPEG кодирует сам Chromium через canvas: формат открывается везде) и «запекание» DOM */
   const SUB=[];
   const {chromium}=require('playwright');const b=await chromium.launch();
@@ -65,10 +78,10 @@ async function main(){
     await ps.goto(u,{waitUntil:'networkidle'});await ps.waitForTimeout(1500);
     const nt=await ps.evaluate(()=>document.querySelector('nav').getBoundingClientRect().top);
     const shot=await ps.screenshot({clip:{x:0,y:nt,width:1360,height:850}});
-    await jpg(shot,2176,1360,path.join(OUT,'img',d+'@2.jpg'),.78);await jpg(shot,1088,680,path.join(OUT,'img',d+'.jpg'));await jpg(shot,272,170,path.join(OUT,'img','t-'+d+'.jpg'));
+    await jpg(shot,2176,1360,path.join(OUT,'img',d+'@2.jpg'),.78);await jpg(shot,1088,680,path.join(OUT,'img',d+'.jpg'));await jpg(shot,272,170,path.join(OUT,'img','t-'+d+'.jpg'));await jpg(shot,680,425,path.join(OUT,'img','s-'+d+'.jpg'),.8);
     await pmob.goto(u,{waitUntil:'networkidle'});await pmob.waitForTimeout(1300);
     const mt=await pmob.evaluate(()=>{const n=document.querySelector('header,nav');return n?Math.max(0,n.getBoundingClientRect().top):0});
-    await jpg(await pmob.screenshot({clip:{x:0,y:mt,width:390,height:780}}),780,1560,path.join(OUT,'img','m-'+d+'.jpg'),.8);
+    await jpg(await pmob.screenshot({clip:{x:0,y:mt,width:390,height:780}}),780,1560,path.join(OUT,'img','m-'+d+'.jpg'),.76);
     await pd.goto(u,{waitUntil:'networkidle'});await pd.waitForTimeout(1200);
     const html=()=>pd.evaluate(()=>'<!DOCTYPE html>\n'+document.documentElement.outerHTML);
     fs.writeFileSync(path.join(OUT,d,'index.html'),await html());

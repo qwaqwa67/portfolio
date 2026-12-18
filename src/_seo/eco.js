@@ -43,7 +43,7 @@ $$('[data-gal]').forEach(nav=>{const g=D.getElementById(nav.dataset.gal);if(!g)r
 /* заявки на экране блокировки */
 const box=$('#zayavki');
 if(box){const stack=box.querySelector('.stack'),seg=[...box.querySelectorAll('.seg button')];
-  const CH={tg:['linear-gradient(#37aee2,#1e96c8)','tg'],wa:['linear-gradient(#5ff777,#27b43e)','wa'],vb:['linear-gradient(#8f6ff0,#665cac)','vb'],ml:['linear-gradient(#1e9bff,#0a6cff)','mail']};
+  const CH={tg:['linear-gradient(#37aee2,#1e96c8)','ntg'],wa:['linear-gradient(#5ff777,#27b43e)','nwa'],vb:['linear-gradient(#8f6ff0,#665cac)','nvb'],ml:['linear-gradient(#5fc5ff,#1a7cf5)','nml']};
   const L=[['Чёлка и Ко','Новая запись: стрижка и укладка к Марине, пт 14:30','Анна, +375 29 •••-••-31'],['Пышка и Чашка','Предзаказ: 6 круассанов к 8:30, самовывоз','Ольга, +375 33 •••-••-48'],
     ['Подкапотье','Запись на ТО-2: бокс 2, сб 10:00','Дмитрий, +375 44 •••-••-12'],['Тридцать два','Запись к терапевту, вт 9:00. Анкета заполнена','Игорь, +375 29 •••-••-85'],
     ['Стебелёк','Заказ: букет «Утро» и открытка, доставка 18:00–19:00','Кирилл, +375 25 •••-••-07'],['Планка','Пробная тренировка, ср 19:00','Мария, +375 33 •••-••-60'],
@@ -104,3 +104,7 @@ D.addEventListener('touchstart',()=>{},{passive:true});
 /* подвал: разделы раскрываются на телефоне */
 $$('.ft-c .fh').forEach(b=>b.addEventListener('click',()=>{const c=b.parentElement,o=!c.classList.contains('op');c.classList.toggle('op',o);b.setAttribute('aria-expanded',o)}));
 })();
+/* предзагрузка: страница портфолио или демо начинает грузиться при наведении или касании ссылки, переход открывается почти сразу */
+(()=>{const done=new Set([location.pathname]);const go=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||a.target||a.hasAttribute('download')||done.has(a.pathname))return;
+  done.add(a.pathname);const l=document.createElement('link');l.rel='prefetch';l.href=a.origin+a.pathname;document.head.appendChild(l)};
+  addEventListener('pointerover',go,{passive:true});addEventListener('touchstart',go,{passive:true})})();

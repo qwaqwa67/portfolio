@@ -27,6 +27,10 @@ const I={
  win:'<rect x="3" y="4.5" width="18" height="15" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="6.8" r=".9" fill="currentColor"/><circle cx="8.8" cy="6.8" r=".9" fill="currentColor"/>',
  tag:'<path d="M3.5 12.6V5a1.5 1.5 0 011.5-1.5h7.6l8 8a1.5 1.5 0 010 2.1l-7 7a1.5 1.5 0 01-2.1 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.3" cy="8.3" r="1.6" fill="currentColor"/>',
  chat:'<path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ ntg:'<path fill="#fff" d="M3.1 11.3l16.6-6.5c.8-.3 1.5.2 1.2 1.4l-2.8 13.3c-.2 1-.8 1.2-1.6.7l-4.4-3.2-2.1 2c-.2.2-.4.4-.9.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.5-.2L7.1 13.7l-4.3-1.4c-.9-.3-1-.9.3-1z"/>',
+ nwa:'<path d="M12 3.2a8.8 8.8 0 00-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1012 3.2z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path fill="#fff" d="M9.1 7.6c.3-.4.9-.4 1.1 0l1 1.9c.2.3.1.7-.1 1l-.6.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.3-.3.7-.3 1-.1l1.9 1c.4.2.4.8 0 1.1l-.6.6c-.7.7-1.8.8-2.8.3-2-1-3.6-2.6-4.6-4.6-.5-1-.4-2.1.3-2.8z"/>',
+ nvb:'<path d="M12 2.9c5.3 0 8.8 2.4 8.8 8.1 0 5.8-3.5 8-8.8 8-.9 0-1.8-.1-2.6-.2L6.5 21v-2.9c-2.4-1.2-3.4-3.5-3.4-7.1 0-5.7 3.6-8.1 8.9-8.1z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path fill="#fff" d="M8.9 7.4c.3-.3.8-.3 1.1 0l1.1 1.6c.2.3.1.7-.1.9l-.6.6c.5 1.1 1.4 2 2.5 2.5l.6-.6c.2-.2.6-.3.9-.1l1.6 1.1c.3.2.3.8 0 1.1l-.6.6c-.6.6-1.7.7-2.6.2-1.9-1-3.4-2.5-4.4-4.4-.5-.9-.4-2 .2-2.6z"/><path d="M13.3 6.2a4.7 4.7 0 014.4 4.4M13.3 8.3a2.6 2.6 0 012.3 2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>',
+ nml:'<rect x="2.5" y="5.5" width="19" height="13" rx="2.4" fill="#fff"/><path d="M3.4 6.8l8.6 6.6 8.6-6.6" fill="none" stroke="#1a7cf5" stroke-width="1.6" stroke-linejoin="round"/>',
  torch:'<path d="M8 3h8v4l-2 3v10a2 2 0 01-4 0V10L8 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="14" r="1.3" fill="currentColor"/>',
  cam:'<path d="M3.5 8.5A2 2 0 015.5 6.5h2l1.5-2h6l1.5 2h2a2 2 0 012 2v9a2 2 0 01-2 2h-13a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>',
  phone:'<path d="M6.6 3.8l2.4-.3 1.6 4-1.9 1.4a11 11 0 006.4 6.4l1.4-1.9 4 1.6-.3 2.4a2 2 0 01-2.1 1.8C10.4 18.6 5.4 13.6 4.8 5.9a2 2 0 011.8-2.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'};
@@ -110,7 +114,8 @@ ${sprite}`;
     hasOfferCatalog:{'@type':'OfferCatalog',name:'Стоимость',itemListElement:PRICES.map(([n,d,p])=>({'@type':'Offer',name:n,description:d,price:String(p),priceCurrency:'BYN',
       priceSpecification:{'@type':'PriceSpecification',minPrice:String(p),priceCurrency:'BYN'},itemOffered:{'@type':'Service',name:n,description:d}}))}};
   const faqLd=FAQ.map(([q,a],i)=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:i?a:PRICES.map(([n,,p])=>`${n} — от ${nb(p)} BYN`).join('. ')+'. '+a}}));
-  const write=(rel,html)=>{const f=path.join(SRC,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html)};
+  /* к каждому srcset со скриншотом 1088 добавляем вариант 680 (s-<демо>.jpg): карточкам на телефоне хватает его */
+  const write=(rel,html)=>{const f=path.join(SRC,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html.replace(/srcset="([^"]*?)img\/([a-z]+)\.jpg 1088w/g,'srcset="$1img/s-$2.jpg 680w, $1img/$2.jpg 1088w'))};
   const made=[];
 
   /* ---------- главная ---------- */
