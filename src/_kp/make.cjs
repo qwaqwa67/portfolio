@@ -4,7 +4,7 @@
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const {chromium}=require('playwright');
 const SRC=path.join(__dirname,'..'),OUT=path.join(__dirname,'Илья-сайты-КП.pdf');
-const SITE='https://qwaqwa67.github.io/portfolio/';
+const SITE='https://ilyaweb.by/';
 const esc=s=>String(s).replace(/&nbsp;/g,'\u00a0').replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const S=require('../_seo/site.cjs');
 const demos=S.DIRS.flatMap(d=>d.demos.map(id=>{const [sphere,brand,desc,tags]=S.DEMO[id];return {id,sphere,brand,desc,tags,price:'от '+S.nb(d.price)+'\u00a0BYN'}}));

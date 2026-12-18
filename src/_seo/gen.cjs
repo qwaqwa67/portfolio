@@ -4,7 +4,7 @@
 const fs=require('fs'),path=require('path');
 const {TYPES,GROUPS,N}=require('./niches.cjs');
 const S=require('./site.cjs'),{DEMO,NAMES,DIRS,PRICES,INCL,EXTRA,ABOUT,TERMS,STEPS,FAQ,nb}=S;
-const BASE='https://qwaqwa67.github.io/portfolio/';
+const BASE='https://ilyaweb.by/';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const typo=s=>String(s).replace(/(^|[\s(«])([А-Яа-яЁё]{1,2}) /g,'$1$2\u00a0');
 const nbsp=s=>String(s).replace(/(\d) (BYN|%|мин|минут|мес)/g,'$1&nbsp;$2').replace(/от (\d)/g,'от&nbsp;$1');
@@ -426,7 +426,7 @@ ${cta('Не нашли свою сферу?','Сделаю сайт и для д
   made.push({rel:'sajt/',img:'og'})}
 
   /* ---------- 404 (адреса от корня сайта) ---------- */
-  {const root='/portfolio/';
+  {const root='/';
   write('404.html',head('Страница не найдена | Илья, разработка сайтов','Такой страницы нет. Портфолио, цены и контакты Ильи.',null,'\n<meta name="robots" content="noindex">')+gnav(root,'',true)+`
 <main id="top">
 <section class="ph-hero solo e404"><div class="in">

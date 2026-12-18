@@ -11,7 +11,7 @@
   if(navigator.webdriver)return;
   var get=function(){try{return localStorage.getItem(K)}catch(e){return null}};
   var set=function(v){try{localStorage.setItem(K,v)}catch(e){}};
-  /* где мы: слаг демо из адреса /portfolio/<демо>/… */
+  /* где мы: слаг демо из адреса /<демо>/… (раньше /portfolio/<демо>/…) */
   var where=function(){var a=location.pathname.split('/').filter(Boolean),i=a.indexOf('portfolio'),s=a[i<0?0:i+1]||'';
     return !s||/\.html$/.test(s)||/^(raboty|ceny|kalkulyator|obo-mne|voprosy|zapis|magaziny|lendingi|kompanii)$/.test(s)?'главная':s==='sajt'?'сферы':s};
   var start=function(){if(on)return;on=true;

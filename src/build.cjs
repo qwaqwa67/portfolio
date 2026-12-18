@@ -48,7 +48,7 @@ async function main(){
   {const F=require('./_seo/fonts.cjs'),used=new Set(),FD=path.join(OUT,'assets','f');
     const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):e.name.endsWith('.html')?[path.join(d,e.name)]:[]);
     for(const f of walk(OUT)){const t=rd(f);if(!t.includes('fonts.googleapis.com'))continue;
-      const pre=path.relative(OUT,f)==='404.html'?'/portfolio/assets/f/':path.relative(path.dirname(f),FD).split(path.sep).join('/')+'/';
+      const pre=path.relative(OUT,f)==='404.html'?'/assets/f/':path.relative(path.dirname(f),FD).split(path.sep).join('/')+'/';
       fs.writeFileSync(f,F.localize(t,pre,used))}
     F.copy(used,FD);console.log('шрифты:',used.size,'файлов')}
   /* 2. скриншоты (JPEG кодирует сам Chromium через canvas: формат открывается везде) и «запекание» DOM */
@@ -99,7 +99,7 @@ async function main(){
   if(!ONLY.length){fs.rmSync(path.join(SRC,'img'),{recursive:true,force:true});fs.mkdirSync(path.join(SRC,'img'),{recursive:true});
     for(const f of fs.readdirSync(path.join(OUT,'img')))fs.copyFileSync(path.join(OUT,'img',f),path.join(SRC,'img',f))}
   /* 3. SEO: canonical и Open Graph на каждой странице, sitemap.xml, robots.txt */
-  const BASE='https://qwaqwa67.github.io/portfolio/';
+  const BASE='https://ilyaweb.by/';
   for(const [rel,img,sub] of [['','og'],...DEMOS.map(d=>[d+'/',d]),...SUB.map(x=>[x.d+'/'+x.p+'/',x.d,x]),...NICHE.map(x=>[x.rel,x.img])]){const f=path.join(OUT,rel,'index.html');let t=rd(f);
     if(sub)t=t.replace(/<meta name="description" content="([^"]*)"/,(m,c)=>`<meta name="description" content="${sub.t}. ${c}"`);
     const ti=(t.match(/<title>([^<]*)<\/title>/)||[])[1],de=(t.match(/<meta name="description" content="([^"]*)"/)||[])[1];
@@ -112,7 +112,7 @@ async function main(){
   const day=new Date().toISOString().slice(0,10);
   fs.writeFileSync(path.join(OUT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     ['',...NICHE.map(x=>x.rel),...DEMOS.map(d=>d+'/'),...SUB.filter(x=>!x.hidden).map(x=>x.d+'/'+x.p+'/')].map(r=>`<url><loc>${BASE+r}</loc><lastmod>${day}</lastmod><priority>${!r?'1.0':PAGES.includes(r.slice(0,-1))?'0.9':r.startsWith('sajt/')?(r==='sajt/'?'0.8':'0.7'):r.split('/').length>2?'0.4':'0.6'}</priority></url>`).join('\n')+'\n</urlset>\n');
-  fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nDisallow: /portfolio/src/\nSitemap: ${BASE}sitemap.xml\n`);
+  fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
   /* 3. минификация HTML */
   const {minify}=require('html-minifier-terser');let tot=0;
   /* Яндекс Метрика и согласие на cookie (_shared/metrika.js) — в <head> каждой страницы */

@@ -6,7 +6,7 @@ const S=window.SITE||{};S.pages=S.pages||{};
 const D=document,$=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SLUG=kit.slug||'';const TYPE=S.type||'company';const NAME=S.name||D.title;
-const LIVE='https://qwaqwa67.github.io/portfolio/';
+const LIVE='https://ilyaweb.by/';
 const ADMV='__ADMV__';
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
