@@ -53,6 +53,7 @@ function gen(SRC){
 ${FAV}${extra}
 <meta name="theme-color" content="#ffffff">
 <meta name="yandex-verification" content="d43b07e1ee509b4a">
+<meta name="google-site-verification" content="FjbjLzDJ57k_BDq1wINC8a1EXYaOtbDAi8IX2ONLUOw">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="${FONT}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="${FONT}"></noscript>
