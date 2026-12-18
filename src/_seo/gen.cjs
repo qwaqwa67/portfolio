@@ -269,7 +269,7 @@ ${JS}
     html=html.replace(/href="#([^"]+)"/g,(m,id)=>{if(id.startsWith('i-')||id==='top'||id==='kontakty'||!(id in owner)||owner[id]===p)return m;
       const q=owner[id];return `href="${root}${q?q+'/':''}${first[q]===id?'':'#'+id}"`});
     /* относительные адреса на внутренних страницах — от корня сайта */
-    if(p){const b=html.indexOf('<body>');html=html.slice(0,b)+html.slice(b).replace(/(\s(?:href|src))="(?!https?:|#|mailto:|tel:|viber:|data:|\/|javascript:)([^"]*)"/g,(m,a,u)=>`${a}="${root}${u}"`)}
+    if(p){const b=html.indexOf('<body>');html=html.slice(0,b)+html.slice(b).replace(/(\s(?:href|src))="(?!https?:|#|mailto:|tel:|viber:|data:|\/|javascript:|\.\.\/)([^"]*)"/g,(m,a,u)=>`${a}="${root}${u}"`)}
     /* заголовок, описание и микроразметка страницы */
     if(cfg)html=html.replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(cfg.title)}</title>`).replace(/<meta name="description" content="[^"]*">/,()=>`<meta name="description" content="${esc(cfg.desc)}">`);
     const graph=p===''?[site,me]:p==='ceny'?[svc,crumbs('ceny/',t)]:p==='voprosy'?[{'@type':'FAQPage',mainEntity:qa.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))},crumbs('voprosy/',t)]
