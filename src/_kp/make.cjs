@@ -61,6 +61,7 @@ h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
 .lead{font-size:11.5pt;color:#4b5059;line-height:1.55}
 .top{display:flex;align-items:center;gap:4mm;margin-bottom:8mm}
 .av{width:13mm;height:13mm;border-radius:50%;background:#0d1016;color:#fff;display:grid;place-items:center;font-weight:600;font-size:17pt;letter-spacing:-.04em}
+.top .geo{margin-left:auto;font-size:10pt;font-weight:500;color:#4b5059}
 .top b{font-size:12pt;display:block}.top small{color:#8a8e95;font-size:9pt}
 .top .site{margin-left:auto;text-align:right;font-size:9pt;color:#4b5059}
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:10mm;align-items:end;margin-bottom:7mm}
@@ -109,7 +110,7 @@ h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
 </style></head><body>
 
 <section class="page">
-  <div class="top"><span class="av">И</span><div><b>Илья</b><small>Разработка сайтов для малого бизнеса</small></div></div>
+  <div class="top"><span class="av">И</span><div><b>Илья</b><small>Разработка сайтов для малого бизнеса</small></div><span class="geo">Работаю по всей Беларуси и России</span></div>
   <div class="hero"><h1>Делаю сайты, которые приводят <em>клиентов</em></h1>
     <p class="lead">Интернет-магазины, сайты с онлайн-записью, лендинги и сайты компаний. С рабочими функциями и заявками в удобный вам мессенджер.</p></div>
   <div class="feat">
