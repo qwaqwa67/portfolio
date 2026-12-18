@@ -51,7 +51,7 @@ const html=`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>И
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:400 10pt/1.5 "Inter Tight",sans-serif;color:#0d1016;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 a{color:inherit;text-decoration:none}
-.page{position:relative;width:210mm;height:297mm;padding:12mm 14mm 15mm;background:#f5f4f1;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+.page{position:relative;width:210mm;height:297mm;padding:12mm 14mm 12mm;background:#f5f4f1;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
 .page:last-child{page-break-after:auto}
 .pfoot{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#8a8e95}
 h1{font-weight:600;font-size:31pt;line-height:1;letter-spacing:-.045em}
@@ -109,8 +109,7 @@ h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
 </style></head><body>
 
 <section class="page">
-  <div class="top"><span class="av">И</span><div><b>Илья</b><small>Разработка сайтов для малого бизнеса</small></div>
-    <a class="site" href="${SITE}">Работаю по всей Беларуси и России<br><b>${SITE.replace('https://','').replace(/\/$/,'')}</b></a></div>
+  <div class="top"><span class="av">И</span><div><b>Илья</b><small>Разработка сайтов для малого бизнеса</small></div></div>
   <div class="hero"><h1>Делаю сайты, которые приводят <em>клиентов</em></h1>
     <p class="lead">Интернет-магазины, сайты с онлайн-записью, лендинги и сайты компаний. С рабочими функциями и заявками в удобный вам мессенджер.</p></div>
   <div class="feat">
@@ -124,13 +123,11 @@ h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
   <h3>Дополнительно</h3>
   <div class="extra">${EXTRA.map(([t,d,p])=>`<div class="ex"><b>${t}</b><span>${d}</span><i>${p}</i></div>`).join('')}</div>
   <p class="note">Точная цена зависит от функций. Опишите задачу, и я рассчитаю стоимость бесплатно и без обязательств. Домен и хостинг — по тарифу регистратора, оформляются на вас.</p>
-  ${foot(1)}
 </section>
 
 <section class="page">
   <h2>Рабочие демо-сайты <em>— откройте и попробуйте</em></h2>
   ${GROUPS.map(([g,ids])=>`<div class="grp"><h3>${g}</h3><div class="dg">${ids.map(id=>card(demos.find(d=>d.id===id))).join('')}${ids.length===3?`<a class="qrbox" href="${SITE}#sajty">${qr(SITE+'#sajty')}<div><b>Все демо онлайн</b><span>Наведите камеру телефона или нажмите на карточку: запись, корзина, оплата и кабинет работают по-настоящему. Бренды и адреса вымышлены.</span></div></a>`:''}</div></div>`).join('')}
-  ${foot(2)}
 </section>
 
 <section class="page">
@@ -143,7 +140,6 @@ h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
   <div class="cta"><div><h2>Обсудим ваш сайт? <em>Отвечаю сам</em></h2><p>В рабочее время обычно за 5 минут. Работаю один: вы общаетесь напрямую с тем, кто делает сайт.</p>
     <div class="cts">${contactsHtml}</div></div>
     <a class="qr" href="https://t.me/qwaqwatg">${qr('https://t.me/qwaqwatg')}Написать в Telegram</a></div>
-  ${foot(3)}
 </section>
 </body></html>`;
 
