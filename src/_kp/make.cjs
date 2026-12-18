@@ -32,7 +32,7 @@ const STEPS=[['Бриф','Обсуждаем задачи бизнеса, усл
 const TERMS=[['Оплата','50 % предоплата, остальное после запуска, когда сайт работает на вашем домене.'],['Цена','Фиксирую после брифа и называю до начала работы, без доплат по ходу.'],
   ['Правки','Входят в цену: вношу на каждом этапе, пока вы не согласуете результат.'],['Гарантия','Месяц после запуска: ошибки в работе сайта исправляю бесплатно.'],
   ['Поддержка','Неделя бесплатно, дальше от 50 BYN в месяц, по желанию.'],['Сайт ваш','Домен оформляется на вас, все пароли и доступы передаю после запуска.']];
-const CONTACTS=[['Telegram','@qwaqwatg','https://t.me/qwaqwatg'],['WhatsApp','+375 25 741-94-34','https://wa.me/375257419434'],
+const CONTACTS=[['Портфолио','15 рабочих сайтов →',SITE],['Telegram','@qwaqwatg','https://t.me/qwaqwatg'],['WhatsApp','+375 25 741-94-34','https://wa.me/375257419434'],
   ['Viber','+375 25 741-94-34','viber://chat?number=%2B375257419434'],['Телефон','+375 (25) 741-94-34','tel:+375257419434'],['Почта','qwaqwawork@gmail.com','mailto:qwaqwawork@gmail.com']];
 
 const qr=url=>execFileSync('python3',['-c',`import qrcode,qrcode.image.svg,sys
@@ -59,20 +59,27 @@ h1 em,h2 em{font-style:normal;color:#8a8e95}
 h2{font-weight:600;font-size:18pt;letter-spacing:-.035em;line-height:1.05;margin-bottom:3.5mm}
 h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
 .lead{font-size:11.5pt;color:#4b5059;line-height:1.55}
-.top{display:flex;align-items:center;gap:4mm;margin-bottom:8mm}
+.top{display:flex;align-items:center;gap:4mm;margin-bottom:6mm}
 .av{width:13mm;height:13mm;border-radius:50%;background:#0d1016;color:#fff;display:grid;place-items:center;font-weight:600;font-size:17pt;letter-spacing:-.04em}
 .top .geo{margin-left:auto;font-size:10pt;font-weight:500;color:#4b5059}
 .top b{font-size:12pt;display:block}.top small{color:#8a8e95;font-size:9pt}
 .top .site{margin-left:auto;text-align:right;font-size:9pt;color:#4b5059}
-.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:10mm;align-items:end;margin-bottom:7mm}
-.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:7mm}
-.feat div{background:#fff;border-radius:3mm;padding:3.2mm;box-shadow:0 .3mm 1mm rgba(13,16,22,.06)}
-.feat b{display:block;font-size:10pt;margin-bottom:1.5mm;letter-spacing:-.01em}.feat span{color:#4b5059;font-size:8.5pt;line-height:1.45;display:block}
-.prices{background:#fff;border-radius:4mm;padding:1mm 6mm;margin-bottom:6mm}
-.pr-r{display:grid;grid-template-columns:1fr auto;gap:.4mm 8mm;align-items:center;padding:2.2mm 0;border-bottom:.2mm solid rgba(13,16,22,.09)}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:10mm;align-items:end;margin-bottom:6mm}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:5mm}
+.pf{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center;background:#24375a;color:#fff;border-radius:4mm;padding:4.5mm 6mm;margin-bottom:5mm}
+.pf b{display:block;font-size:15pt;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:1.5mm}
+.pf p{font-size:9pt;color:#c9d3e6;line-height:1.45;max-width:118mm}
+.pf .btn{display:inline-block;margin-top:3mm;background:#fff;color:#0d1016;border-radius:10mm;padding:2mm 5mm;font-size:9.5pt;font-weight:600}
+.pf .btn small{font-weight:500;color:#4b5059;margin-left:2mm}
+.pf svg{width:24mm;height:24mm;background:#fff;padding:1.6mm;border-radius:2mm;display:block}
+.pf .q{text-align:center;font-size:7.5pt;color:#c9d3e6}.pf .q svg{margin-bottom:1.5mm}
+.feat div{background:#fff;border-radius:3mm;padding:2.6mm 3mm;box-shadow:0 .3mm 1mm rgba(13,16,22,.06)}
+.feat b{display:block;font-size:10pt;margin-bottom:.6mm;letter-spacing:-.01em}.feat span{color:#4b5059;font-size:8.5pt;line-height:1.45;display:block}
+.prices{background:#fff;border-radius:4mm;padding:.5mm 6mm;margin-bottom:5mm}
+.pr-r{display:grid;grid-template-columns:48mm 1fr auto;gap:0 5mm;align-items:center;padding:2.4mm 0;border-bottom:.2mm solid rgba(13,16,22,.09)}
 .pr-r:last-child{border:0}
-.pr-r b{font-size:11.5pt;letter-spacing:-.015em}.pr-r span{color:#4b5059;font-size:9pt;grid-column:1}
-.pr-r i{font-style:normal;grid-row:1/3;grid-column:2;font-weight:600;font-size:15pt;letter-spacing:-.03em;color:#24375a;white-space:nowrap}
+.pr-r b{font-size:11pt;letter-spacing:-.015em}.pr-r span{color:#4b5059;font-size:8.8pt;line-height:1.35}
+.pr-r i{font-style:normal;text-align:right;font-weight:600;font-size:15pt;letter-spacing:-.03em;color:#24375a;white-space:nowrap}
 .pr-r i small{font-size:9pt;color:#8a8e95;font-weight:500;letter-spacing:0}
 .extra{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
 .ex{display:grid;grid-template-columns:1fr auto;gap:0 4mm;padding:1.8mm 0;border-top:.2mm solid rgba(13,16,22,.12)}
@@ -114,11 +121,15 @@ h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
   <div class="hero"><h1>Делаю сайты, которые приводят <em>клиентов</em></h1>
     <p class="lead">Интернет-магазины, сайты с онлайн-записью, лендинги и сайты компаний. С рабочими функциями и заявками в удобный вам мессенджер.</p></div>
   <div class="feat">
-    <div><b>Заявки в телефон</b><span>Записи и заказы приходят в Telegram, WhatsApp, Viber или на почту.</span></div>
-    <div><b>Онлайн-запись и оплата</b><span>Клиент сам выбирает время, оплачивает картой, через ЕРИП или в рассрочку.</span></div>
-    <div><b>Калькуляторы и каталоги</b><span>Клиент видит цену сразу: по размерам, объёму или набору услуг.</span></div>
-    <div><b>Кабинет владельца</b><span>Записи, заказы, заявки и клиенты в одном месте.</span></div>
+    <div><b>Заявки в телефон</b><span>Telegram, WhatsApp, Viber или почта</span></div>
+    <div><b>Запись и оплата</b><span>Картой, через ЕРИП или в рассрочку</span></div>
+    <div><b>Калькуляторы</b><span>Клиент видит цену сразу</span></div>
+    <div><b>Кабинет владельца</b><span>Заказы и клиенты в одном месте</span></div>
   </div>
+  <a class="pf" href="${SITE}"><div><b>Посмотрите портфолио: 15 рабочих сайтов</b>
+    <p>Салоны, клиники, магазины, лендинги и сайты компаний. Это не картинки: на каждом можно записаться, собрать заказ, оплатить тестовой картой и зайти в кабинет владельца.</p>
+    <span class="btn">Открыть портфолио →<small>${SITE.replace('https://','').replace(/\/$/,'')}</small></span></div>
+    <span class="q">${qr(SITE)}Наведите камеру</span></a>
   <h2>Стоимость</h2>
   <div class="prices">${PRICES.map(([t,d,p])=>`<div class="pr-r"><b>${t}</b><span>${d}</span><i><small>от </small>${p}<small> BYN</small></i></div>`).join('')}</div>
   <h3>Дополнительно</h3>
@@ -127,8 +138,8 @@ h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
 </section>
 
 <section class="page">
-  <h2>Рабочие демо-сайты <em>— откройте и попробуйте</em></h2>
-  ${GROUPS.map(([g,ids])=>`<div class="grp"><h3>${g}</h3><div class="dg">${ids.map(id=>card(demos.find(d=>d.id===id))).join('')}${ids.length===3?`<a class="qrbox" href="${SITE}#sajty">${qr(SITE+'#sajty')}<div><b>Все демо онлайн</b><span>Наведите камеру телефона или нажмите на карточку: запись, корзина, оплата и кабинет работают по-настоящему. Бренды и адреса вымышлены.</span></div></a>`:''}</div></div>`).join('')}
+  <h2>Портфолио: 15 рабочих сайтов <em>— откройте и попробуйте</em></h2>
+  ${GROUPS.map(([g,ids])=>`<div class="grp"><h3>${g}</h3><div class="dg">${ids.map(id=>card(demos.find(d=>d.id===id))).join('')}${ids.length===3?`<a class="qrbox" href="${SITE}#sajty">${qr(SITE+'#sajty')}<div><b>Открыть портфолио</b><span>Наведите камеру телефона или нажмите на карточку: запись, корзина, оплата и кабинет работают по-настоящему. Бренды и адреса вымышлены.</span></div></a>`:''}</div></div>`).join('')}
 </section>
 
 <section class="page">
