@@ -131,7 +131,7 @@ ${sprite}`;
     const faq=[[`Сколько стоит сайт для ${n.gen}?`,`${T.t} — ${price(n.type)}. Точная цена зависит от функций и количества страниц. Опишите задачу, и я рассчитаю стоимость и сроки.`],...n.faq,
       ['Куда будут приходить заявки?','В любой удобный вам канал: Telegram, Viber, WhatsApp или на электронную почту. Можно подключить несколько сразу.']];
     const ld={'@context':'https://schema.org','@graph':[
-      {'@type':'Service','@id':url+'#service',name:n.h1,serviceType:'Разработка сайта',description:n.desc,url,provider:person,areaServed:{'@type':'Country',name:'Беларусь'},
+      {'@type':'Service','@id':url+'#service',name:n.h1,serviceType:'Разработка сайта',description:n.desc,url,provider:person,areaServed:[{'@type':'Country',name:'Беларусь'},{'@type':'Country',name:'Россия'}],
         offers:{'@type':'Offer',priceCurrency:'BYN',price:T.p,priceSpecification:{'@type':'PriceSpecification',minPrice:T.p,priceCurrency:'BYN'},url}},
       {'@type':'FAQPage',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))},
       {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Главная',item:BASE},{'@type':'ListItem',position:2,name:'Сайты по сферам',item:BASE+'sajt/'},{'@type':'ListItem',position:3,name:n.k,item:url}]}]};
@@ -212,7 +212,7 @@ ${header('../',GROUPS.map(([t,l])=>['#'+t,l]).concat([['#kontakty','Контак
 <main id="top">
 <section class="nh" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap">
   <h1>Сайты для бизнеса <em style="font-style:normal;color:var(--ink-3)">по&nbsp;сферам</em></h1>
-  <p class="lead">Выберите свою сферу: на странице функции сайта, рабочее демо, кабинет владельца и цена. Работаю удалённо с бизнесом из любого города Беларуси.</p>
+  <p class="lead">Выберите свою сферу: на странице функции сайта, рабочее демо, кабинет владельца и цена. Работаю удалённо с бизнесом из любого города Беларуси и России.</p>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap">
 ${GROUPS.map(([t,l])=>`  <div class="hg rv" id="${t}"><div class="hg-h"><h2>${l}</h2><span>${esc(TYPES[t].t)} ${price(t)}</span></div>
@@ -242,7 +242,7 @@ ${JS}
     {'@type':'WebSite','@id':BASE+'#site',url:BASE,name:'Илья — разработка сайтов',inLanguage:'ru',publisher:{'@id':BASE+'#ilya'}},
     me,
     {'@type':'Service','@id':BASE+'#service',name:'Разработка сайтов для малого бизнеса',serviceType:'Разработка сайта',provider:{'@id':BASE+'#ilya'},
-      areaServed:{'@type':'Country',name:'Беларусь'},url:BASE,
+      areaServed:[{'@type':'Country',name:'Беларусь'},{'@type':'Country',name:'Россия'}],url:BASE,
       hasOfferCatalog:{'@type':'OfferCatalog',name:'Стоимость',itemListElement:pl.map(([n,d,p])=>({'@type':'Offer',name:n,description:d,price:String(p),priceCurrency:'BYN',
         priceSpecification:{'@type':'PriceSpecification',minPrice:String(p),priceCurrency:'BYN'},itemOffered:{'@type':'Service',name:n,description:d}}))}},
     {'@type':'FAQPage',mainEntity:qa.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
