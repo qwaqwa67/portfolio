@@ -13,7 +13,7 @@
   var set=function(v){try{localStorage.setItem(K,v)}catch(e){}};
   /* где мы: слаг демо из адреса /portfolio/<демо>/… */
   var where=function(){var a=location.pathname.split('/').filter(Boolean),i=a.indexOf('portfolio'),s=a[i<0?0:i+1]||'';
-    return !s||/\.html$/.test(s)||/^(raboty|ceny|obo-mne|voprosy)$/.test(s)?'главная':s==='sajt'?'сферы':s};
+    return !s||/\.html$/.test(s)||/^(raboty|ceny|obo-mne|voprosy|zapis|magaziny|lendingi|kompanii)$/.test(s)?'главная':s==='sajt'?'сферы':s};
   var start=function(){if(on)return;on=true;
     W.ym=W.ym||function(){(W.ym.a=W.ym.a||[]).push(arguments)};W.ym.l=1*new Date();
     var s=D.createElement('script');s.async=1;s.src='https://mc.yandex.ru/metrika/tag.js?id='+ID;(D.head||D.documentElement).appendChild(s);

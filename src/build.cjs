@@ -8,7 +8,7 @@ const SKIP=new Set(['_shared','_foto','_seo','_kp','node_modules','build.cjs','p
 const ONLY=((process.argv.find(a=>a.startsWith('--only='))||'').slice(7)).split(',').filter(Boolean); /* node build.cjs --only=tiles,renovation: быстрая проверка, без --deploy */
 if(process.argv.includes('--deploy')){console.error('--deploy отключён: сайт публикует GitHub Actions, достаточно запушить src/ в main');process.exit(1)}
 if(ONLY.length&&process.argv.includes('--deploy')){console.error('--only нельзя вместе с --deploy');process.exit(1)}
-const PAGES=require('./_seo/gen.cjs').PAGES.map(x=>x.p);
+const PAGES=require('./_seo/gen.cjs').PAGES;
 const DEMOS=fs.readdirSync(SRC).filter(d=>!d.startsWith('_')&&!['img','node_modules','sajt',...PAGES].includes(d)&&fs.existsSync(path.join(SRC,d,'index.html'))&&(!ONLY.length||ONLY.includes(d)));
 const rd=f=>fs.readFileSync(f,'utf8');
 
@@ -21,8 +21,8 @@ const boostCss=css=>{css=css.replace(/\/\*[\s\S]*?\*\//g,'');let o='',cur='';con
     else if(ch==='}'){o+=cur.trim()+'}';cur='';st.pop()}else cur+=ch}
   if(st.length)throw new Error('admin.css: несбалансированные скобки');return (o+cur).replace(/\s*\n\s*/g,' ')};
 async function main(){
-  /* 0. главная и её страницы (raboty/, ceny/, obo-mne/, voprosy/) из _seo/glavnaya.html и страницы по сферам src/sajt/** из _seo/niches.cjs — всё делает _seo/gen.cjs */
-  const NICHE=require('./_seo/gen.cjs')(SRC);console.log('страницы по сферам:',NICHE.length);
+  /* 0. страницы Ильи (главная, raboty/, zapis/, magaziny/, lendingi/, kompanii/, ceny/, obo-mne/, voprosy/, 404) из _seo/site.cjs и по сферам src/sajt/** из _seo/niches.cjs — всё делает _seo/gen.cjs */
+  const NICHE=require('./_seo/gen.cjs')(SRC);console.log('страницы портфолио и по сферам:',NICHE.length);
   fs.rmSync(OUT,{recursive:true,force:true});
   fs.cpSync(SRC,OUT,{recursive:true,filter:s=>{const r=path.relative(SRC,s);return !r||!(SKIP.has(r.split(path.sep)[0])||/^_.*\.py$/.test(r))}});
   fs.mkdirSync(path.join(OUT,'img'),{recursive:true});
@@ -42,10 +42,13 @@ async function main(){
   const SUB=[];
   const {chromium}=require('playwright');const b=await chromium.launch();
   const pd=await (await b.newContext({viewport:{width:1360,height:900}})).newPage();
-  await pd.addInitScript(()=>{window.__kitBake=1}); /* при запекании кабинет владельца не грузится: страница admin/ остаётся пустой оболочкой */
+  await pd.addInitScript(()=>{window.__kitBake=1});
+  /* скриншоты для страниц портфолио: ПК с плотностью 2 (img/<демо>.jpg 1088, @2 2176, t- 272) и телефон 390 px (img/m-<демо>.jpg 780×1560) */
+  const ps=await (await b.newContext({viewport:{width:1360,height:900},deviceScaleFactor:2})).newPage();
+  const pmob=await (await b.newContext({viewport:{width:390,height:900},deviceScaleFactor:2,isMobile:true,hasTouch:true})).newPage(); /* при запекании кабинет владельца не грузится: страница admin/ остаётся пустой оболочкой */
   const enc=await (await b.newContext()).newPage();
-  const jpg=async(png,w,h,out)=>{const data=await enc.evaluate(async([src,w,h])=>{const i=new Image();i.src=src;await i.decode();
-      const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,w,h);return c.toDataURL('image/jpeg',.84)},['data:image/png;base64,'+png.toString('base64'),w,h]);
+  const jpg=async(png,w,h,out,q=.84)=>{const data=await enc.evaluate(async([src,w,h,q])=>{const i=new Image();i.src=src;await i.decode();
+      const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,w,h);return c.toDataURL('image/jpeg',q)},['data:image/png;base64,'+png.toString('base64'),w,h,q]);
     fs.writeFileSync(out,Buffer.from(data.split(',')[1],'base64'))};
   /* 2a. фото демо: src/_foto/<демо>/<имя>.jpg → <демо>/img/<имя>.jpg (1600), -s (800), -t (400) по ширине; JPEG .70 / .74 / .78.
      Берём только те файлы, чьё имя встречается в исходнике демо (в разметке, в данных или в комментарии <!--фото: …-->). Больше исходника не растягиваем. */
@@ -59,10 +62,13 @@ async function main(){
     for(const f of names){const src=fs.readFileSync(path.join(dir,f+'.jpg'));for(const [suf,w,q] of PV){const o=await resize(src,w,q);fs.writeFileSync(path.join(OUT,d,'img',f+suf+'.jpg'),o);kb+=o.length/1024}n++}
     console.log('фото',d,n,'шт.',Math.round(kb/1024)+' МБ')}
   for(const d of DEMOS){const u='file://'+path.join(OUT,d,'index.html');
-    await pd.goto(u,{waitUntil:'networkidle'});await pd.waitForTimeout(1500);
-    const nt=await pd.evaluate(()=>document.querySelector('nav').getBoundingClientRect().top);
-    const shot=await pd.screenshot({clip:{x:0,y:nt,width:1360,height:850}});
-    await jpg(shot,1088,680,path.join(OUT,'img',d+'.jpg'));await jpg(shot,272,170,path.join(OUT,'img','t-'+d+'.jpg'));
+    await ps.goto(u,{waitUntil:'networkidle'});await ps.waitForTimeout(1500);
+    const nt=await ps.evaluate(()=>document.querySelector('nav').getBoundingClientRect().top);
+    const shot=await ps.screenshot({clip:{x:0,y:nt,width:1360,height:850}});
+    await jpg(shot,2176,1360,path.join(OUT,'img',d+'@2.jpg'),.78);await jpg(shot,1088,680,path.join(OUT,'img',d+'.jpg'));await jpg(shot,272,170,path.join(OUT,'img','t-'+d+'.jpg'));
+    await pmob.goto(u,{waitUntil:'networkidle'});await pmob.waitForTimeout(1300);
+    const mt=await pmob.evaluate(()=>{const n=document.querySelector('header,nav');return n?Math.max(0,n.getBoundingClientRect().top):0});
+    await jpg(await pmob.screenshot({clip:{x:0,y:mt,width:390,height:780}}),780,1560,path.join(OUT,'img','m-'+d+'.jpg'),.8);
     await pd.goto(u,{waitUntil:'networkidle'});await pd.waitForTimeout(1200);
     const html=()=>pd.evaluate(()=>'<!DOCTYPE html>\n'+document.documentElement.outerHTML);
     fs.writeFileSync(path.join(OUT,d,'index.html'),await html());
