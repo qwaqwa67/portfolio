@@ -471,4 +471,5 @@ WebP не используем: на части iPhone картинки не п�
   в поле «Домен» пишется `@` или `www`). В GitHub: Settings → Pages → Custom domain = ilyaweb.by, Enforce HTTPS.
 - Сайт теперь от корня: адрес `https://ilyaweb.by/` в `gen.cjs` (BASE), `build.cjs` (BASE, шрифты 404 `/assets/f/`, robots), `_shared/site.js` (LIVE),
   `_kp/make.cjs` (SITE, PDF пересобран); 404 со ссылками от `/`. Роутер демо и Метрика берут слаг из адреса сами, `/portfolio/` нигде не нужен.
+- Яндекс Вебмастер: мета-тег `yandex-verification` d43b07e1ee509b4a в `head()` gen.cjs (на всех страницах портфолио).
 - Метрика: в настройках счётчика Илье нужно добавить адрес `ilyaweb.by` (стоит «только с указанных адресов»). Вебмастер и Search Console — на новый адрес.
