@@ -8,7 +8,8 @@ const SKIP=new Set(['_shared','_foto','_seo','_kp','node_modules','build.cjs','p
 const ONLY=((process.argv.find(a=>a.startsWith('--only='))||'').slice(7)).split(',').filter(Boolean); /* node build.cjs --only=tiles,renovation: быстрая проверка, без --deploy */
 if(process.argv.includes('--deploy')){console.error('--deploy отключён: сайт публикует GitHub Actions, достаточно запушить src/ в main');process.exit(1)}
 if(ONLY.length&&process.argv.includes('--deploy')){console.error('--only нельзя вместе с --deploy');process.exit(1)}
-const DEMOS=fs.readdirSync(SRC).filter(d=>!d.startsWith('_')&&!['img','node_modules','sajt'].includes(d)&&fs.existsSync(path.join(SRC,d,'index.html'))&&(!ONLY.length||ONLY.includes(d)));
+const PAGES=require('./_seo/gen.cjs').PAGES.map(x=>x.p);
+const DEMOS=fs.readdirSync(SRC).filter(d=>!d.startsWith('_')&&!['img','node_modules','sajt',...PAGES].includes(d)&&fs.existsSync(path.join(SRC,d,'index.html'))&&(!ONLY.length||ONLY.includes(d)));
 const rd=f=>fs.readFileSync(f,'utf8');
 
 /* admin.css: к каждому селектору префикс :not(#\#) — +1 id к специфичности, чтобы правила демо (nav{…}, button{…}) не перебивали кабинет.
@@ -20,7 +21,7 @@ const boostCss=css=>{css=css.replace(/\/\*[\s\S]*?\*\//g,'');let o='',cur='';con
     else if(ch==='}'){o+=cur.trim()+'}';cur='';st.pop()}else cur+=ch}
   if(st.length)throw new Error('admin.css: несбалансированные скобки');return (o+cur).replace(/\s*\n\s*/g,' ')};
 async function main(){
-  /* 0. страницы под поиск по сферам: src/sajt/** собирает _seo/gen.cjs из _seo/niches.cjs (тексты править там) */
+  /* 0. главная и её страницы (raboty/, ceny/, obo-mne/, voprosy/) из _seo/glavnaya.html и страницы по сферам src/sajt/** из _seo/niches.cjs — всё делает _seo/gen.cjs */
   const NICHE=require('./_seo/gen.cjs')(SRC);console.log('страницы по сферам:',NICHE.length);
   fs.rmSync(OUT,{recursive:true,force:true});
   fs.cpSync(SRC,OUT,{recursive:true,filter:s=>{const r=path.relative(SRC,s);return !r||!(SKIP.has(r.split(path.sep)[0])||/^_.*\.py$/.test(r))}});
@@ -91,7 +92,7 @@ async function main(){
     fs.writeFileSync(f,t.replace('</title>',()=>'</title>'+m))}
   const day=new Date().toISOString().slice(0,10);
   fs.writeFileSync(path.join(OUT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-    ['',...NICHE.map(x=>x.rel),...DEMOS.map(d=>d+'/'),...SUB.filter(x=>!x.hidden).map(x=>x.d+'/'+x.p+'/')].map(r=>`<url><loc>${BASE+r}</loc><lastmod>${day}</lastmod><priority>${!r?'1.0':r.startsWith('sajt/')?(r==='sajt/'?'0.8':'0.7'):r.split('/').length>2?'0.4':'0.6'}</priority></url>`).join('\n')+'\n</urlset>\n');
+    ['',...NICHE.map(x=>x.rel),...DEMOS.map(d=>d+'/'),...SUB.filter(x=>!x.hidden).map(x=>x.d+'/'+x.p+'/')].map(r=>`<url><loc>${BASE+r}</loc><lastmod>${day}</lastmod><priority>${!r?'1.0':PAGES.includes(r.slice(0,-1))?'0.9':r.startsWith('sajt/')?(r==='sajt/'?'0.8':'0.7'):r.split('/').length>2?'0.4':'0.6'}</priority></url>`).join('\n')+'\n</urlset>\n');
   fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nDisallow: /portfolio/src/\nSitemap: ${BASE}sitemap.xml\n`);
   /* 3. минификация HTML */
   const {minify}=require('html-minifier-terser');let tot=0;

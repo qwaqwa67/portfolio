@@ -1,12 +1,12 @@
 // Коммерческое предложение Ильи: node _kp/make.cjs → src/_kp/Илья-сайты-КП.pdf (3 листа A4).
-// Тексты и цены должны совпадать с главной (src/index.html): прайс, «Дополнительно», «Входит в любой сайт», этапы, условия.
-// Карточки демо берутся из разметки главной (article.dc), скриншоты — src/img/<демо>.jpg (обновляет полная сборка).
+// Тексты и цены должны совпадать с главной (исходник _seo/glavnaya.html): прайс, «Дополнительно», «Входит в любой сайт», этапы, условия.
+// Карточки демо берутся из разметки исходника главной (article.dc), скриншоты — src/img/<демо>.jpg (обновляет полная сборка).
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const {chromium}=require('playwright');
 const SRC=path.join(__dirname,'..'),OUT=path.join(__dirname,'Илья-сайты-КП.pdf');
 const SITE='https://qwaqwa67.github.io/portfolio/';
 const esc=s=>String(s).replace(/&nbsp;/g,'\u00a0').replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const home=fs.readFileSync(path.join(SRC,'index.html'),'utf8');
+const home=fs.readFileSync(path.join(SRC,'_seo','glavnaya.html'),'utf8');
 
 const demos=[...home.matchAll(/<article class="dc"[^>]*data-demo="([^"]+)"[\s\S]*?<\/article>/g)].map(m=>{
   const a=m[0].replace(/<svg[\s\S]*?<\/svg>/g,''),txt=a.replace(/<[^>]+>/g,'|').split('|').map(s=>s.trim()).filter(Boolean);

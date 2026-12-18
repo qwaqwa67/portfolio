@@ -44,7 +44,7 @@ const bar=()=>{const me=DEMOS[SLUG];if(!me)return;
 <div class="kit-dd"><button type="button" class="kit-bar-cta" aria-expanded="false" aria-controls="kit-dd-want">Хочу такой сайт</button>
 <div class="kit-dd-p kit-dd-want" id="kit-dd-want" hidden><p class="kit-dd-h">Сделаю похожий сайт для вашего бизнеса</p><p class="kit-dd-s">Напишите, текст сообщения уже готов. Отвечаю в течение часа, обсудим задачу и цену.</p>
 <a class="kit-w wa" href="https://wa.me/${ME.wa}?text=${m}" target="_blank" rel="noopener">${I.wa}WhatsApp</a><a class="kit-w tg" href="https://t.me/${ME.tg}?text=${m}" target="_blank" rel="noopener">${I.tg}Telegram</a><a class="kit-w vb" href="viber://chat?number=%2B${ME.wa}&amp;draft=${m}">${I.vb}Viber</a><a class="kit-w ph" href="tel:${ME.tel}">${I.ph}${ME.telH}</a>
-<a class="kit-dd-home" href="../#stoimost">Цены на сайты →</a></div></div></div></div>`;
+<a class="kit-dd-home" href="../ceny/">Цены на сайты →</a></div></div></div></div>`;
   const old=$('body>.demo');old?old.replaceWith(b):D.body.prepend(b);
   const dds=$$('.kit-dd',b);const set=(d,o)=>{const p=$('.kit-dd-p',d),t=$('button',d);p.hidden=!o;t.setAttribute('aria-expanded',String(o));d.classList.toggle('on',o)};
   dds.forEach(d=>$('button',d).addEventListener('click',()=>{const o=$('.kit-dd-p',d).hidden;dds.forEach(x=>set(x,false));set(d,o);if(o){const f=$('a',$('.kit-dd-p',d));f&&f.focus({preventScroll:true})}}));

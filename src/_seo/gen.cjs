@@ -1,5 +1,5 @@
-/* Генератор страниц под поиск по нишам: src/sajt/index.html (все сферы) и src/sajt/<slug>/index.html.
-   Стили и иконки берутся из src/index.html, поэтому страницы выглядят как главная и меняются вместе с ней.
+/* Генератор: главная и её страницы (src/index.html, raboty/, ceny/, obo-mne/, voprosy/) из _seo/glavnaya.html и страницы под поиск по нишам: src/sajt/index.html (все сферы) и src/sajt/<slug>/index.html.
+   Стили и иконки берутся из _seo/glavnaya.html, поэтому страницы выглядят как главная и меняются вместе с ней.
    Запуск: node _seo/gen.cjs (сборка build.cjs вызывает его сама). Править тексты — в _seo/niches.cjs, не в src/sajt. */
 const fs=require('fs'),path=require('path');
 const {TYPES,GROUPS,N}=require('./niches.cjs');
@@ -11,7 +11,7 @@ const PHONE='+375 (25) <span style="white-space:nowrap">741-94-34</span>';
 const ic=(id,c='ico')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
 function gen(SRC){
-  const main=fs.readFileSync(path.join(SRC,'index.html'),'utf8');
+  const MASTER=path.join(SRC,'_seo','glavnaya.html'),main=fs.readFileSync(MASTER,'utf8');
   const css=main.slice(main.indexOf('<style>')+7,main.indexOf('</style>'));
   const sprite=main.match(/<svg width="0" height="0"[\s\S]*?<\/svg>\n/)[0];
   const fav=main.match(/<link rel="icon"[^>]*>/)[0];
@@ -229,28 +229,62 @@ ${JS}
   /* ссылки на сферы в подвале главной (между метками), чтобы список совпадал с niches.cjs */
   const block=`<!--сферы--><div class="wrap fsf"><b><a href="sajt/" style="color:inherit">Сайты по сферам</a></b><nav aria-label="Сайты по сферам">${N.map(n=>`<a href="sajt/${n.slug}/">${esc(n.k)}</a>`).join('')}</nav></div><!--/сферы-->`;
   const fresh=main.replace(/<!--сферы-->[\s\S]*?<!--\/сферы-->/,()=>block);
-  if(fresh===main&&!main.includes(block))throw new Error('index.html: нет меток <!--сферы--><!--/сферы--> в подвале');
+  if(fresh===main&&!main.includes(block))throw new Error('glavnaya.html: нет меток <!--сферы--><!--/сферы--> в подвале');
   /* микроразметка главной (между метками <!--ld--> в <head>): Илья, услуга «Разработка сайтов» с прайсом и «Частые вопросы» —
      всё разбирается из самой главной, поэтому цены и ответы в разметке всегда совпадают с видимыми */
   const strip=h=>h.replace(/<\/span><b>/g,' — ').replace(/<\/li>/g,'. ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').replace(/\s+([.,])/g,'$1').trim();
   const pl=[...fresh.match(/<ul class="plist"[\s\S]*?<\/ul>/)[0].matchAll(/<li><b>([^<]+)<\/b><span>([^<]+)<\/span><em><small>от<\/small>([\d\s ]+)<small/g)].map(m=>[m[1],m[2],+m[3].replace(/\D/g,'')]);
   const qa=[...fresh.match(/<div class="qa[^"]*"[^>]*id="qa">[\s\S]*?\n  <\/div>/)[0].matchAll(/<button[^>]*>([^<]+)<span[\s\S]*?<div class="qb"[^>]*><div>([\s\S]*?)<\/div><\/div><\/div>/g)].map(m=>[m[1].trim(),strip(m[2])]);
-  if(pl.length!==5||qa.length<3)throw new Error('index.html: не разобраны прайс ('+pl.length+') или вопросы ('+qa.length+') для микроразметки');
+  if(pl.length!==5||qa.length<3)throw new Error('glavnaya.html: не разобраны прайс ('+pl.length+') или вопросы ('+qa.length+') для микроразметки');
   const me={'@type':'Person','@id':BASE+'#ilya',name:'Илья',jobTitle:'Разработчик сайтов',url:BASE,telephone:'+375257419434',email:'qwaqwawork@gmail.com',
     address:{'@type':'PostalAddress',addressCountry:'BY'},knowsLanguage:'ru',sameAs:['https://t.me/qwaqwatg','https://wa.me/375257419434']};
-  const ldMain={'@context':'https://schema.org','@graph':[
-    {'@type':'WebSite','@id':BASE+'#site',url:BASE,name:'Илья — разработка сайтов',inLanguage:'ru',publisher:{'@id':BASE+'#ilya'}},
-    me,
-    {'@type':'Service','@id':BASE+'#service',name:'Разработка сайтов для малого бизнеса',serviceType:'Разработка сайта',provider:{'@id':BASE+'#ilya'},
-      areaServed:[{'@type':'Country',name:'Беларусь'},{'@type':'Country',name:'Россия'}],url:BASE,
+  const svc={'@type':'Service','@id':BASE+'#service',name:'Разработка сайтов для малого бизнеса',serviceType:'Разработка сайта',provider:{'@id':BASE+'#ilya'},
+      areaServed:[{'@type':'Country',name:'Беларусь'},{'@type':'Country',name:'Россия'}],url:BASE+'ceny/',
       hasOfferCatalog:{'@type':'OfferCatalog',name:'Стоимость',itemListElement:pl.map(([n,d,p])=>({'@type':'Offer',name:n,description:d,price:String(p),priceCurrency:'BYN',
-        priceSpecification:{'@type':'PriceSpecification',minPrice:String(p),priceCurrency:'BYN'},itemOffered:{'@type':'Service',name:n,description:d}}))}},
-    {'@type':'FAQPage',mainEntity:qa.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
-  const ldTag=`<!--ld--><script type="application/ld+json">${JSON.stringify(ldMain).replace(/</g,'\\u003c')}</script><!--/ld-->`;
-  if(!/<!--ld-->[\s\S]*?<!--\/ld-->/.test(fresh))throw new Error('index.html: нет меток <!--ld--><!--/ld--> в <head>');
-  const fresh2=fresh.replace(/<!--ld-->[\s\S]*?<!--\/ld-->/,()=>ldTag);
-  if(fresh2!==main)fs.writeFileSync(path.join(SRC,'index.html'),fresh2);
-  return files.map(f=>({rel:f,img:f==='sajt/'?'og':N.find(n=>f==='sajt/'+n.slug+'/').demo}));
+        priceSpecification:{'@type':'PriceSpecification',minPrice:String(p),priceCurrency:'BYN'},itemOffered:{'@type':'Service',name:n,description:d}}))}};
+  const site={'@type':'WebSite','@id':BASE+'#site',url:BASE,name:'Илья — разработка сайтов',inLanguage:'ru',publisher:{'@id':BASE+'#ilya'}};
+  const crumbs=(u,t)=>({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Главная',item:BASE},{'@type':'ListItem',position:2,name:t,item:BASE+u}]});
+  if(fresh!==main)fs.writeFileSync(MASTER,fresh);
+
+  /* Главная разрезана на страницы: исходник один — _seo/glavnaya.html, у секций data-p="<страница>" (без него — главная,
+     "*" — на всех страницах). Генератор пишет src/index.html и src/<страница>/index.html; руками их не править. */
+  const PG=gen.PAGES;
+  const sections=[...fresh.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>\n*/g)].map(m=>({h:m[0],id:(m[0].match(/^<section[^>]*\bid="([^"]+)"/)||[])[1],p:(m[0].match(/^<section[^>]*\bdata-p="([^"]*)"/)||[,''])[1]}));
+  const owner={};for(const s of sections)if(s.p!=='*')for(const m of s.h.matchAll(/\bid="([^"]+)"/g))owner[m[1]]=s.p;
+  const first={};for(const s of sections)if(s.p!=='*'&&!(s.p in first))first[s.p]=s.id;
+  const top=fresh.slice(0,fresh.indexOf('<main id="top">')+'<main id="top">'.length),tail=fresh.slice(fresh.indexOf('</main>'));
+  const made=[];
+  for(const [p,t] of [['','']].concat(PG.map(x=>[x.p,x.t]))){
+    const cfg=PG.find(x=>x.p===p),root=p?'../':'';
+    let secs=sections.filter(s=>s.p===p||s.p==='*').map(s=>s.h);
+    if(p){secs[0]=secs[0].replace(/^<section class="([^"]*)"([^>]*?) style="padding-top:0"/,'<section class="$1"$2').replace(/^<section class="/,'<section class="pg1 ')
+      .replace(/<h2>([\s\S]*?)<\/h2>/,'<h1>$1</h1>')}
+    let html=top+'\n'+secs.join('')+tail;
+    /* меню: ссылки на страницы, текущая отмечена */
+    html=html.replace(/<nav class="menu" aria-label="Разделы">[\s\S]*?<\/nav>/,()=>'<nav class="menu" aria-label="Разделы">'+PG.filter(x=>x.menu).map(x=>`<a href="${root}${x.p}/"${x.p===p?' aria-current="page"':''}>${x.menu}</a>`).join('')+'<a href="#kontakty">Контакты</a></nav>')
+      .replace('<a class="logo" href="#top"',`<a class="logo" href="${root||'./'}"`);
+    /* превью направлений на главной ведут на вкладку портфолио */
+    html=html.replace(/href="#sajty" data-tab="([^"]+)"/g,(m,tab)=>p==='raboty'?m:`href="${root}raboty/#${tab}"`);
+    /* якоря на секции других страниц */
+    html=html.replace(/href="#([^"]+)"/g,(m,id)=>{if(id.startsWith('i-')||id==='top'||id==='kontakty'||!(id in owner)||owner[id]===p)return m;
+      const q=owner[id];return `href="${root}${q?q+'/':''}${first[q]===id?'':'#'+id}"`});
+    /* относительные адреса на внутренних страницах — от корня сайта */
+    if(p){const b=html.indexOf('<body>');html=html.slice(0,b)+html.slice(b).replace(/(\s(?:href|src))="(?!https?:|#|mailto:|tel:|viber:|data:|\/|javascript:)([^"]*)"/g,(m,a,u)=>`${a}="${root}${u}"`)}
+    /* заголовок, описание и микроразметка страницы */
+    if(cfg)html=html.replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(cfg.title)}</title>`).replace(/<meta name="description" content="[^"]*">/,()=>`<meta name="description" content="${esc(cfg.desc)}">`);
+    const graph=p===''?[site,me]:p==='ceny'?[svc,crumbs('ceny/',t)]:p==='voprosy'?[{'@type':'FAQPage',mainEntity:qa.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))},crumbs('voprosy/',t)]
+      :p==='obo-mne'?[me,crumbs('obo-mne/',t)]:[crumbs(p+'/',t)];
+    html=html.replace(/<!--ld-->[\s\S]*?<!--\/ld-->/,()=>`<!--ld--><script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script><!--/ld-->`);
+    if(/data-p="/.test(html))html=html.replace(/ data-p="[^"]*"/g,'');
+    const dir=path.join(SRC,p);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);if(p)made.push({rel:p+'/',img:'og'});
+  }
+  for(const x of PG)if(!made.find(o=>o.rel===x.p+'/'))throw new Error('пустая страница: '+x.p);
+  return made.concat(files.map(f=>({rel:f,img:f==='sajt/'?'og':N.find(n=>f==='sajt/'+n.slug+'/').demo})));
 }
+gen.PAGES=[
+  {p:'raboty',menu:'Портфолио',t:'Портфолио',title:'Портфолио: 15 рабочих сайтов для бизнеса | Илья',desc:'Демо-сайты с онлайн-записью, интернет-магазины, лендинги и сайты компаний. Всё работает: запись, корзина, оплата и кабинет владельца.'},
+  {p:'ceny',menu:'Цены',t:'Цены',title:'Стоимость сайта: цены от 450 BYN | Илья',desc:'Цены на сайты: визитка от 450 BYN, лендинг от 550, сайт с онлайн-записью от 650, сайт компании от 950, интернет-магазин от 1 250 BYN. Что входит и дополнительные функции.'},
+  {p:'obo-mne',menu:'Обо мне',t:'Обо мне и условия',title:'Обо мне и условия работы | Илья',desc:'Работаю один, по всей Беларуси и России. Предоплата 50 %, цена фиксируется после брифа, гарантия месяц. Как проходит работа: бриф, концепция, разработка, запуск.'},
+  {p:'voprosy',menu:'Вопросы',t:'Частые вопросы',title:'Частые вопросы о разработке сайта | Илья',desc:'Сколько стоит сайт, куда приходят заявки, что делать без текстов и фото, правки после запуска и оплата.'}];
 module.exports=gen;
-if(require.main===module)console.log(gen(path.resolve(__dirname,'..')).length+' страниц в src/sajt');
+if(require.main===module)console.log(gen(path.resolve(__dirname,'..')).length+' страниц: главная разрезана и src/sajt');
