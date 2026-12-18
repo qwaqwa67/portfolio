@@ -4,7 +4,7 @@
    Нужно: npm i (html-minifier-terser) и Playwright с Chromium (require('playwright')). */
 const fs=require('fs'),path=require('path');
 const SRC=__dirname,ROOT=path.resolve(SRC,'..'),OUT=path.join(ROOT,'.build');
-const SKIP=new Set(['_shared','_foto','_seo','node_modules','build.cjs','package.json','package-lock.json','img']);
+const SKIP=new Set(['_shared','_foto','_seo','_kp','node_modules','build.cjs','package.json','package-lock.json','img']);
 const ONLY=((process.argv.find(a=>a.startsWith('--only='))||'').slice(7)).split(',').filter(Boolean); /* node build.cjs --only=tiles,renovation: быстрая проверка, без --deploy */
 if(process.argv.includes('--deploy')){console.error('--deploy отключён: сайт публикует GitHub Actions, достаточно запушить src/ в main');process.exit(1)}
 if(ONLY.length&&process.argv.includes('--deploy')){console.error('--only нельзя вместе с --deploy');process.exit(1)}
