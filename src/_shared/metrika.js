@@ -4,7 +4,7 @@
    Под автотестами и при сборке (navigator.webdriver) ни плашки, ни Метрики нет.
    Цели (JavaScript-события, их нужно один раз завести в интерфейсе Метрики): contact_tg, contact_wa, contact_viber,
    contact_tel, contact_mail (только контакты Ильи), want (кнопка «Хочу такой сайт» в плашке демо), demo_open (переход в демо
-   с главной или со страницы по сфере), admin_open (кабинет владельца), test_zayavka (тестовая заявка на главной).
+   с главной или со страницы по сфере), admin_open (кабинет владельца), test_zayavka (тестовая заявка на главной), quiz_done (калькулятор стоимости дошёл до цены).
    У целей параметр demo — с какого демо (или «главная», «сферы»). Переходы внутри демо (History API) — отдельные просмотры. */
 (function(){
   var ID=115173793,K='kit-cookie',W=window,D=document,on=false;
@@ -13,7 +13,7 @@
   var set=function(v){try{localStorage.setItem(K,v)}catch(e){}};
   /* где мы: слаг демо из адреса /portfolio/<демо>/… */
   var where=function(){var a=location.pathname.split('/').filter(Boolean),i=a.indexOf('portfolio'),s=a[i<0?0:i+1]||'';
-    return !s||/\.html$/.test(s)||/^(raboty|ceny|obo-mne|voprosy|zapis|magaziny|lendingi|kompanii)$/.test(s)?'главная':s==='sajt'?'сферы':s};
+    return !s||/\.html$/.test(s)||/^(raboty|ceny|kalkulyator|obo-mne|voprosy|zapis|magaziny|lendingi|kompanii)$/.test(s)?'главная':s==='sajt'?'сферы':s};
   var start=function(){if(on)return;on=true;
     W.ym=W.ym||function(){(W.ym.a=W.ym.a||[]).push(arguments)};W.ym.l=1*new Date();
     var s=D.createElement('script');s.async=1;s.src='https://mc.yandex.ru/metrika/tag.js?id='+ID;(D.head||D.documentElement).appendChild(s);
@@ -21,6 +21,7 @@
   W.pfMetrika={start:start,id:ID};
   /* цели */
   var goal=function(g){if(on)W.ym(ID,'reachGoal',g,{demo:where()})};
+  W.pfMetrika.goal=goal;
   D.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('a,button'):null;if(!t)return;
     var h=t.getAttribute('href')||'';
     if(/t\.me\/qwaqwatg/.test(h))goal('contact_tg');

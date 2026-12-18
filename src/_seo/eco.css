@@ -193,6 +193,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.013em;text-wrap:balance}
 .cta h2{font-size:clamp(40px,5.6vw,72px);line-height:1.04}
 .cta p{margin:16px auto 0;max-width:560px;font-size:clamp(19px,1.8vw,22px);color:var(--ink2);letter-spacing:-.007em}
 .cta .links{margin-top:30px}
+.cta .calc{margin-top:22px;font-size:17px}
 .cta .ch{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}
 .cta .ch a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:980px;background:var(--bg2);color:var(--ink);font-size:15px;font-weight:500;transition:background .25s,transform .35s var(--spring)}
 @media(hover:hover){.cta .ch a:hover{background:#e8e8ed;text-decoration:none}}

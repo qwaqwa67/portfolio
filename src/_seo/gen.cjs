@@ -74,9 +74,10 @@ ${sprite}`;
   const lnav=(title,items,cta='Обсудить')=>`<nav class="ln" aria-label="${esc(title)}"><div class="in"><a class="ln-t" href="#top">${esc(title)}</a>
   <ul class="ln-l">${items.map(([h,t])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul>
   <a class="pill s" href="#kontakty">${cta}</a></div></nav>`;
-  const cta=(h,p,wa)=>`<section class="cta" id="kontakty"><div class="in rv">
+  const cta=(h,p,wa,root='../')=>`<section class="cta" id="kontakty"><div class="in rv">
   <h2>${h}</h2><p>${p}</p>
   <div class="links"><a class="pill" href="https://t.me/qwaqwatg">Написать в Telegram</a><a class="more" href="https://wa.me/375257419434${wa?'?text='+encodeURIComponent(wa):''}">Написать в WhatsApp</a></div>
+  <p class="calc"><a class="more" href="${root}kalkulyator/">Посчитать стоимость за минуту</a></p>
   <div class="ch"><a href="viber://chat?number=%2B375257419434">${ic('vb')}Viber</a><a href="tel:+375257419434">${ic('phone')}+375 (25) 741-94-34</a><a href="mailto:qwaqwawork@gmail.com">${ic('mail')}qwaqwawork@gmail.com</a></div>
 </div></section>`;
   const fcol=(t,links,c='')=>`<div${c?` class="${c}"`:''}><button class="fh" type="button" aria-expanded="false">${t}</button><b>${t}</b><div class="fl">${links.map(([h,x])=>`<a href="${h}">${x}</a>`).join('')}</div></div>`;
@@ -85,7 +86,7 @@ ${sprite}`;
   <div class="ft-c">
     ${fcol('Портфолио',[[root+'raboty/','Все сайты'],...DIRS.map(d=>[root+d.p+'/',d.t])])}
     ${fcol('Сайты по сферам',[[root+'sajt/','Все сферы'],...N.map(n=>[root+'sajt/'+n.slug+'/',n.k])],'col2')}
-    ${fcol('Услуги',[[root+'ceny/','Цены'],[root+'ceny/#vhodit','Что входит в сайт'],[root+'ceny/#dop','Дополнительно'],[root+'obo-mne/','Обо мне и условия'],[root+'voprosy/','Частые вопросы']])}
+    ${fcol('Услуги',[[root+'ceny/','Цены'],[root+'kalkulyator/','Калькулятор стоимости'],[root+'ceny/#vhodit','Что входит в сайт'],[root+'ceny/#dop','Дополнительно'],[root+'obo-mne/','Обо мне и условия'],[root+'voprosy/','Частые вопросы']])}
     ${fcol('Связаться',[['https://t.me/qwaqwatg','Telegram'],['https://wa.me/375257419434','WhatsApp'],['viber://chat?number=%2B375257419434','Viber'],['tel:+375257419434','+375 (25) 741-94-34'],['mailto:qwaqwawork@gmail.com','qwaqwawork@gmail.com']])}
   </div>
   <div class="ft-b"><span>© 2026 Илья. Разработка сайтов для малого бизнеса. Беларусь и Россия.</span><span>${crumb.map(([h,t])=>h!=null?`<a href="${h}">${t}</a>`:t).join(' › ')}</span></div>
@@ -162,7 +163,7 @@ ${[[2,' white','tutor'],[3,'','renovation']].map(([i,c,d])=>`    <section class=
   </div></section>
   <div class="row2">
     <section class="tile half white txt"><div class="rv"><h2>Цены</h2><p class="sub">Понятно заранее. Без доплат по ходу.</p>
-      <div class="links"><a class="pill" href="ceny/">Смотреть цены</a><a class="more" href="ceny/#vhodit">Что входит</a></div></div>
+      <div class="links"><a class="pill" href="ceny/">Смотреть цены</a><a class="more" href="kalkulyator/">Посчитать за минуту</a></div></div>
       <div class="pic rv" style="--d:.1s">${mp(priceRows)}</div></section>
     <section class="tile half txt"><div class="rv"><h2>Обо мне</h2><p class="sub">Работаю один. Вы общаетесь с тем, кто делает сайт.</p>
       <div class="links"><a class="pill" href="obo-mne/">Подробнее</a><a class="more" href="obo-mne/#usloviya">Условия</a></div></div>
@@ -170,7 +171,7 @@ ${[[2,' white','tutor'],[3,'','renovation']].map(([i,c,d])=>`    <section class=
   </div>
 </div>
 
-${cta('Обсудим ваш сайт?','Расскажите о бизнесе и задаче. В ответ предложу структуру, сроки и стоимость. Консультация ни к чему не обязывает.')}
+${cta('Обсудим ваш сайт?','Расскажите о бизнесе и задаче. В ответ предложу структуру, сроки и стоимость. Консультация ни к чему не обязывает.',null,root)}
 </main>
 `+footer(root,[['Главная']].map(([t])=>[null,t])))}
 
@@ -205,7 +206,7 @@ ${cta('Обсудим ваш сайт?','Расскажите о бизнесе 
 <section class="sec gray" id="cena"><div class="in buy">
   <div class="rv"><h2>${d.type}</h2><p class="big"><small>от</small>${nb(d.price)} <small style="vertical-align:0;margin:0 0 0 .2em">BYN</small></p>
     <p>Точная цена зависит от функций. Опишите задачу, и я рассчитаю стоимость бесплатно и без обязательств.</p>
-    <div class="links"><a class="pill" href="#kontakty">Обсудить проект</a><a class="more" href="${root}ceny/">Все цены</a></div></div>
+    <div class="links"><a class="pill" href="#kontakty">Обсудить проект</a><a class="more" href="${root}kalkulyator/">Посчитать стоимость</a></div></div>
   <ul class="rv" style="--d:.1s">${INCL.filter((x,i)=>[0,1,2,3,6,7].includes(i)).map(([a,b])=>`<li>${ic('check')}<span>${a}<small>${b}</small></span></li>`).join('')}</ul>
 </div></section>
 
@@ -213,7 +214,7 @@ ${cta('Обсудим ваш сайт?','Расскажите о бизнесе 
   <div class="oth">${others.map((x,i)=>`<a class="oc rv" style="--d:${i*.06}s" href="${root}${x.p}/"><b>${x.t}</b><span>от&nbsp;${nb(x.price)}&nbsp;BYN</span><em>Подробнее ›</em>${shot(x.demos[1],root,'flat')}</a>`).join('')}</div>
 </div></section>
 
-${cta(d.ctaH,d.ctaP)}
+${cta(d.ctaH,d.ctaP,null,root)}
 </main>
 `+footer(root,[['../','Главная'],[null,d.t]]));
     made.push({rel:d.p+'/',img:d.demos[0]})}
@@ -234,7 +235,7 @@ ${DIRS.map((d,i)=>`<section class="sec${i%2?'':' gray'}" id="t-${d.p}"><div clas
   <div class="hd st rv"><h2>${d.t}</h2><div class="hd-r"><p>${d.tile}</p><span class="pr">${d.type} от&nbsp;${nb(d.price)}&nbsp;BYN</span><a class="more" href="${root}${d.p}/">Подробнее о направлении</a></div></div>
   <div class="dgr n${d.demos.length}">${d.demos.map(x=>dcard(x,root)).join('')}</div>
 </div></section>`).join('\n')}
-${cta('Хотите такой же сайт?','Выберите демо, которое ближе к вашему бизнесу, и напишите мне. Предложу структуру и функции под вашу задачу.')}
+${cta('Хотите такой же сайт?','Выберите демо, которое ближе к вашему бизнесу, и напишите мне. Предложу структуру и функции под вашу задачу.',null,root)}
 </main>
 `+footer(root,[['../','Главная'],[null,'Портфолио']]));
   made.push({rel:'raboty/',img:'og'})}
@@ -242,12 +243,13 @@ ${cta('Хотите такой же сайт?','Выберите демо, ко�
   /* ---------- цены ---------- */
   {const root='../';
   write('ceny/index.html',head('Стоимость сайта: цены от 450 BYN | Илья','Цены на сайты: визитка от 450 BYN, лендинг от 550, сайт с онлайн-записью от 650, сайт компании от 950, интернет-магазин от 1 250 BYN. Что входит и дополнительные функции.',
-    [svc,crumbs('ceny/','Цены')])+gnav(root,'ceny',false)+lnav('Цены',[['#ceny','Цены'],['#vhodit','Что входит'],['#dop','Дополнительно']])+`
+    [svc,crumbs('ceny/','Цены')])+gnav(root,'ceny',false)+lnav('Цены',[['#ceny','Цены'],['#vhodit','Что входит'],['#dop','Дополнительно'],['../kalkulyator/','Калькулятор']])+`
 <main id="top">
 <section class="ph-hero solo"><div class="in">
   <h1 class="rv">Цены.</h1>
   <p class="sub rv" style="--d:.08s">Понятно заранее. Без доплат по ходу.</p>
   <p class="lead rv" style="--d:.14s">Ориентировочные цены по основным типам сайтов. Точную сумму фиксирую после брифа и не меняю её по ходу работы.</p>
+  <div class="links rv" style="--d:.2s"><a class="pill" href="${root}kalkulyator/">Посчитать стоимость за минуту</a></div>
 </div></section>
 <section class="sec" id="ceny" style="padding-top:0"><div class="in rv">
   <ul class="prl">${PRICES.map(([a,b,p,dir])=>`<li><b>${a}</b><span>${b}</span><em><small>от</small>${nb(p)}<small style="margin:0 0 0 .3em">BYN</small>${dir?`<a class="more" href="${root}${dir}/">Примеры</a>`:''}</em></li>`).join('')}</ul>
@@ -259,10 +261,47 @@ ${cta('Хотите такой же сайт?','Выберите демо, ко�
 <section class="sec" id="dop"><div class="in"><div class="hd rv"><h2>Дополнительно.</h2><p>Подключаю, если нужно вашему бизнесу. Каждую функцию можно попробовать в демо.</p></div>
   <ul class="exl rv">${EXTRA.map(([a,b,p,ex])=>`<li><em>${nbsp(p)}</em><b>${a}</b><span>${b}</span>${ex?`<a class="more" href="${root}${ex[0]}/">${ex[1]}</a>`:''}</li>`).join('')}</ul>
 </div></section>
-${cta('Рассчитаем ваш сайт?','Расскажите, что нужно сайту уметь. Назову точную стоимость до начала работы.')}
+${cta('Рассчитаем ваш сайт?','Расскажите, что нужно сайту уметь. Назову точную стоимость до начала работы.',null,root)}
 </main>
 `+footer(root,[['../','Главная'],[null,'Цены']]));
   made.push({rel:'ceny/',img:'og'})}
+
+  /* ---------- калькулятор стоимости (квиз) ---------- */
+  {const root='../';
+  /* сфера = слаг демо: подпись, примеры; тип сайта берётся из DIRS (в каком направлении демо), имя демо — из NAMES */
+  const SPH=[['salon','Салон красоты, барбершоп','стрижки, ногти, брови'],['dental','Стоматология, клиника','врачи, приём, анкета'],
+    ['fitness','Фитнес, йога, танцы','группы, расписание, абонементы'],['autoservice','Автосервис, ремонт техники','запись в бокс, расчёт работ'],
+    ['flowers','Цветы и подарки','букеты, доставка ко времени'],['clothes','Одежда и обувь','каталог, размеры, избранное'],['pets','Зоотовары','корма, подписка, повтор заказа'],
+    ['tiles','Стройматериалы, интерьер','плитка, обои, сантехника'],['ceilings','Одна услуга с расчётом','потолки, окна, клининг'],
+    ['tutor','Обучение, репетиторы','курсы, группы, пробный урок'],['photographer','Фото, видео, мероприятия','съёмки, бронь дат'],
+    ['renovation','Ремонт и строительство','объекты, сметы, до и после'],['bakery','Пекарня, кафе, торты','меню, предзаказ'],
+    ['law','Юристы, бухгалтерия, услуги','консультации, документы'],['furniture','Мебель, производство','каталог, расчёт, вакансии']];
+  for(const [d] of SPH)if(!DEMO[d]||!DIRS.some(x=>x.demos.includes(d)))throw new Error('калькулятор: нет демо '+d);
+  const num=t=>+(String(t).match(/\d[\d\s]*/)||['0'])[0].replace(/\s/g,'');
+  const ex=k=>{const r=EXTRA.find(x=>x[0].startsWith(k));if(!r)throw new Error('калькулятор: нет допуслуги '+k);return r};
+  const QZ={root,page:num(ex('Дополнительная страница')[2]),sup:ex('Поддержка')[2].replace(/\s*\/\s*мес/,'\u00a0/\u00a0мес').replace(/ BYN/,'\u00a0BYN'),
+    types:PRICES.map(([n,d,p,dir])=>[dir||'viz',n,d,p]),
+    add:[['pay','Онлайн-оплата'],['cab','Регистрация и личный кабинет'],['int','Интеграции'],['lang','Дополнительный язык']].map(([id,k])=>{const r=ex(k);return [id,r[0],r[1].replace(/^./,c=>c.toUpperCase()),num(r[2])]}),
+    sph:[...SPH.map(([d,t,s])=>[d,t,s,DIRS.find(x=>x.demos.includes(d)).p,NAMES[d]]),['other','Другое','расскажу в сообщении','viz','']],
+    inc:INCL.map(([a,b])=>[a,b])};
+  const QCSS=fs.readFileSync(path.join(__dirname,'quiz.css'),'utf8'),QJS=fs.readFileSync(path.join(__dirname,'quiz.js'),'utf8');
+  write('kalkulyator/index.html',head('Калькулятор стоимости сайта: цена за минуту | Илья','Ответьте на 5 вопросов о бизнесе и функциях — калькулятор сразу покажет цену сайта в BYN: визитка от 450, лендинг от 550, запись от 650, сайт компании от 950, магазин от 1 250.',
+    [crumbs('kalkulyator/','Калькулятор стоимости')],`<style>${QCSS}</style>`)+gnav(root,'',false)+`
+<main id="top">
+<section class="ph-hero solo qzh"><div class="in">
+  <h1 class="rv">Сколько стоит ваш сайт.</h1>
+  <p class="lead rv" style="--d:.08s">Пять коротких вопросов, около минуты. Цена видна сразу, без звонков и почты.</p>
+</div></section>
+<section class="sec gray" id="kalkulyator" style="padding-top:clamp(32px,4vw,56px)"><div class="in">
+  <div class="qz" id="qz"><noscript><p class="lead">Калькулятор работает с включённым JavaScript. Цены — на странице <a href="${root}ceny/">«Цены»</a>.</p></noscript></div>
+</div></section>
+<div class="qz-live off" id="qz-live" aria-hidden="true">Сейчас: <b>от 650 BYN</b></div>
+<script>window.QZ=${JSON.stringify(QZ).replace(/</g,'\\u003c')}</script>
+<script>${QJS}</script>
+${cta('Остались вопросы?','Напишите, чем занимается ваш бизнес. Отвечу сам и подскажу, что нужно сайту.',null,root).replace(/<p class="calc">.*?<\/p>\s*/,'')}
+</main>
+`+footer(root,[['../','Главная'],[null,'Калькулятор стоимости']]));
+  made.push({rel:'kalkulyator/',img:'og'})}
 
   /* ---------- обо мне ---------- */
   {const root='../';
@@ -283,7 +322,7 @@ ${cta('Рассчитаем ваш сайт?','Расскажите, что ну
 <section class="sec" id="etapy"><div class="in"><div class="hd rv"><h2>Как проходит работа.</h2><p>Четыре этапа с понятным результатом на каждом. Вы согласуете решения до того, как начнётся следующий шаг.</p></div>
   <ol class="stp">${STEPS.map(([b,t],n)=>`<li class="rv" style="--d:${n*.06}s"><i>${n+1}</i><b>${b}</b><span>${t}</span></li>`).join('')}</ol>
 </div></section>
-${cta('Начнём с брифа?','Напишите, чем занимается ваш бизнес и что должен уметь сайт. Отвечу сам.')}
+${cta('Начнём с брифа?','Напишите, чем занимается ваш бизнес и что должен уметь сайт. Отвечу сам.',null,root)}
 </main>
 `+footer(root,[['../','Главная'],[null,'Обо мне']]));
   made.push({rel:'obo-mne/',img:'og'})}
@@ -300,7 +339,7 @@ ${cta('Начнём с брифа?','Напишите, чем занимаетс
 <section class="sec" style="padding-top:0"><div class="in"><div class="faq rv">
 ${FAQ.map(([q,a],i)=>`  <details${i?'':' open'}><summary>${q}</summary><div class="a">${i?'':mp(priceRows)}<p>${nbsp(a)}</p></div></details>`).join('\n')}
 </div></div></section>
-${cta('Не нашли ответ?','Спросите меня напрямую. В рабочее время обычно отвечаю за 5&nbsp;минут.')}
+${cta('Не нашли ответ?','Спросите меня напрямую. В рабочее время обычно отвечаю за 5&nbsp;минут.',null,root)}
 </main>
 `+footer(root,[['../','Главная'],[null,'Частые вопросы']]));
   made.push({rel:'voprosy/',img:'og'})}
@@ -343,7 +382,7 @@ ${cta('Не нашли ответ?','Спросите меня напрямую.
 <section class="sec gray" id="cena"><div class="in buy">
   <div class="rv"><h2>${esc(T.t)}</h2><p class="big"><small>от</small>${nb(T.p)} <small style="vertical-align:0;margin:0 0 0 .2em">BYN</small></p>
     <p>${esc(T.s)}. Опишите задачу, и я рассчитаю точную стоимость и сроки. Это бесплатно и ни к чему не обязывает.</p>
-    <div class="links"><a class="pill" href="#kontakty">Рассчитать стоимость</a><a class="more" href="${root}ceny/">Все цены</a></div></div>
+    <div class="links"><a class="pill" href="${root}kalkulyator/?s=${n.demo}">Рассчитать стоимость</a><a class="more" href="${root}ceny/">Все цены</a></div></div>
   <ul class="rv" style="--d:.1s">${INCL.map(([a,b])=>`<li>${ic('check')}<span>${a}<small>${b}</small></span></li>`).join('')}</ul>
 </div></section>
 
@@ -359,7 +398,7 @@ ${faq.map(([q,a],i)=>`  <details${i?'':' open'}><summary>${esc(q)}</summary><div
   <nav class="chips2 rv" aria-label="Другие сферы">${N.filter(x=>x!==n).map(x=>`<a href="../${x.slug}/">${esc(x.k)}<small>${price(x.type)}</small></a>`).join('')}</nav>
 </div></section>
 
-${cta(`Обсудим сайт для ${esc(n.gen)}?`,'Расскажите о бизнесе и задаче сайта. В ответ предложу структуру, сроки и стоимость. Консультация ни к чему не обязывает.',n.wa)}
+${cta(`Обсудим сайт для ${esc(n.gen)}?`,'Расскажите о бизнесе и задаче сайта. В ответ предложу структуру, сроки и стоимость. Консультация ни к чему не обязывает.',n.wa,root)}
 </main>
 `+footer(root,[['../../','Главная'],['../','Сайты по сферам'],[null,esc(n.k)]]));
     made.push({rel:'sajt/'+n.slug+'/',img:n.demo})}
@@ -381,7 +420,7 @@ ${GROUPS.map(([t,l],i)=>`<section class="sec${i%2?'':' gray'}" id="${t}"><div cl
   <div class="dgr n${N.filter(n=>n.type===t).length}">${N.filter(n=>n.type===t).map(n=>`<a class="card rv" href="${n.slug}/"><div class="shot"><img src="../img/${n.demo}.jpg" srcset="../img/${n.demo}.jpg 1088w, ../img/${n.demo}@2.jpg 2176w" sizes="(max-width:600px) 92vw, 372px" alt="Демо-сайт: ${esc(DEMO[n.demo][1])}" width="1088" height="680" loading="lazy" decoding="async"></div>
     <div class="tx"><span class="k">${esc(n.k)}</span><h3>Сайт для ${esc(n.gen)}</h3><p>${esc(n.feats.slice(0,3).map(f=>f[0]).join(' · '))}</p><span class="more">${price(n.type)}</span></div></a>`).join('')}</div>
 </div></section>`).join('\n')}
-${cta('Не нашли свою сферу?','Сделаю сайт и для другого бизнеса. Расскажите, чем вы занимаетесь.','Здравствуйте! Хочу обсудить сайт')}
+${cta('Не нашли свою сферу?','Сделаю сайт и для другого бизнеса. Расскажите, чем вы занимаетесь.','Здравствуйте! Хочу обсудить сайт',root)}
 </main>
 `+footer(root,[['../','Главная'],[null,'Сайты по сферам']]));
   made.push({rel:'sajt/',img:'og'})}
@@ -396,12 +435,12 @@ ${cta('Не нашли свою сферу?','Сделаю сайт и для д
   <p class="lead rv" style="--d:.08s">Скорее всего, ссылка устарела. Ниже то, что есть на сайте. Если искали что-то конкретное, напишите мне: отвечу и пришлю нужную ссылку.</p>
   <div class="links rv" style="--d:.14s"><a class="pill" href="${root}">На главную</a><a class="more" href="${root}raboty/">Портфолио</a><a class="more" href="${root}ceny/">Цены</a></div>
 </div></section>
-${cta('Напишите мне','Telegram, WhatsApp, Viber, телефон или почта — как удобнее.')}
+${cta('Напишите мне','Telegram, WhatsApp, Viber, телефон или почта — как удобнее.',null,root)}
 </main>
 `+footer(root,[[root,'Главная'],[null,'404']]))}
 
   return made;
 }
-gen.PAGES=['raboty','ceny','obo-mne','voprosy',...DIRS.map(d=>d.p)];
+gen.PAGES=['raboty','ceny','kalkulyator','obo-mne','voprosy',...DIRS.map(d=>d.p)];
 module.exports=gen;
 if(require.main===module)console.log(gen(path.resolve(__dirname,'..')).length+' страниц');
