@@ -124,7 +124,7 @@ ${sprite}`;
 
   /* ---------- главная ---------- */
   {const root='';
-  write('index.html',head('Илья — сайты для малого бизнеса в Беларуси','Разрабатываю сайты с онлайн-записью, интернет-магазины, лендинги и сайты компаний. 15 рабочих демо, цены от 450 BYN. Работаю по всей Беларуси и России.',
+  write('index.html',head('Илья — сайты для малого бизнеса в Беларуси','Разрабатываю сайты с онлайн-записью, интернет-магазины, лендинги и сайты компаний. 15 рабочих демо, цены от 250 BYN. Работаю по всей Беларуси и России.',
     [{'@type':'WebSite','@id':BASE+'#site',url:BASE,name:'Илья — разработка сайтов',inLanguage:'ru',publisher:{'@id':BASE+'#ilya'}},me])+gnav(root,'',true)+`
 <main id="top">
 <section class="hero"><div class="in">
@@ -138,7 +138,7 @@ ${sprite}`;
 <section class="why"><div class="wide">
   <h2 class="rv">Почему со мной удобно.</h2>
   <div class="why-g">${[['win','15 рабочих демо','Запишитесь, оформите заказ или зайдите в кабинет владельца — всё работает как на настоящем сайте.'],
-    ['tag','Цена известна заранее','Фиксирую стоимость после брифа и не меняю её по ходу работы. Сайт — от&nbsp;450&nbsp;BYN.'],
+    ['tag','Цена известна заранее','Фиксирую стоимость после брифа и не меняю её по ходу работы. Сайт — от&nbsp;250&nbsp;BYN.'],
     ['chat','Отвечаю лично','Работаю один, без менеджеров. В рабочее время обычно отвечаю в течение 5&nbsp;минут.'],
     ['bell','Заявки сразу в телефон','Каждая запись и заказ приходят в Telegram, WhatsApp, Viber или на почту.']].map(([i,b,t],n)=>`<div class="wc rv" style="--d:${n*.06}s"><span class="ic">${ic(i)}</span><b>${b}</b><p>${t}</p></div>`).join('')}</div>
 </div></section>
@@ -245,7 +245,7 @@ ${cta('Хотите такой же сайт?','Выберите демо, ко�
 
   /* ---------- цены ---------- */
   {const root='../';
-  write('ceny/index.html',head('Стоимость сайта: цены от 450 BYN | Илья','Цены на сайты: визитка от 450 BYN, лендинг от 550, сайт с онлайн-записью от 650, сайт компании от 950, интернет-магазин от 1 250 BYN. Что входит и дополнительные функции.',
+  write('ceny/index.html',head('Стоимость сайта: цены от 250 BYN | Илья','Цены на сайты: визитка от 250 BYN, лендинг от 400, сайт с онлайн-записью от 500, сайт компании от 700, интернет-магазин от 800 BYN. Что входит и дополнительные функции.',
     [svc,crumbs('ceny/','Цены')])+gnav(root,'ceny',false)+lnav('Цены',[['#ceny','Цены'],['#vhodit','Что входит'],['#dop','Дополнительно'],['../kalkulyator/','Калькулятор']])+`
 <main id="top">
 <section class="ph-hero solo"><div class="in">
@@ -288,7 +288,7 @@ ${cta('Рассчитаем ваш сайт?','Расскажите, что ну
     sph:[...SPH.map(([d,t,s])=>[d,t,s,DIRS.find(x=>x.demos.includes(d)).p,NAMES[d]]),['other','Другое','расскажу в сообщении','viz','']],
     inc:INCL.map(([a,b])=>[a,b])};
   const QCSS=fs.readFileSync(path.join(__dirname,'quiz.css'),'utf8'),QJS=fs.readFileSync(path.join(__dirname,'quiz.js'),'utf8');
-  write('kalkulyator/index.html',head('Калькулятор стоимости сайта: цена за минуту | Илья','Ответьте на 5 вопросов о бизнесе и функциях — калькулятор сразу покажет цену сайта в BYN: визитка от 450, лендинг от 550, запись от 650, сайт компании от 950, магазин от 1 250.',
+  write('kalkulyator/index.html',head('Калькулятор стоимости сайта: цена за минуту | Илья','Ответьте на 5 вопросов о бизнесе и функциях — калькулятор сразу покажет цену сайта в BYN: визитка от 250, лендинг от 400, запись от 500, сайт компании от 700, магазин от 800.',
     [crumbs('kalkulyator/','Калькулятор стоимости')],`<style>${QCSS}</style>`)+gnav(root,'',false)+`
 <main id="top">
 <section class="ph-hero solo qzh"><div class="in">
@@ -298,7 +298,7 @@ ${cta('Рассчитаем ваш сайт?','Расскажите, что ну
 <section class="sec gray" id="kalkulyator" style="padding-top:clamp(32px,4vw,56px)"><div class="in">
   <div class="qz" id="qz"><noscript><p class="lead">Калькулятор работает с включённым JavaScript. Цены — на странице <a href="${root}ceny/">«Цены»</a>.</p></noscript></div>
 </div></section>
-<div class="qz-live off" id="qz-live" aria-hidden="true">Сейчас: <b>от 650 BYN</b></div>
+<div class="qz-live off" id="qz-live" aria-hidden="true">Сейчас: <b>от 500 BYN</b></div>
 <script>window.QZ=${JSON.stringify(QZ).replace(/</g,'\\u003c')}</script>
 <script>${QJS}</script>
 ${cta('Остались вопросы?','Напишите, чем занимается ваш бизнес. Отвечу сам и подскажу, что нужно сайту.',null,root).replace(/<p class="calc">.*?<\/p>\s*/,'')}
