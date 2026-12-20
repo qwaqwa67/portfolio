@@ -597,7 +597,7 @@ const adminPage=()=>{if(!main||!DEMOS[SLUG])return;S.pages.admin={t:'Кабин�
     if(on)open()})};
 /* ===== 10. Запуск ===== */
 const theme=()=>{const h=$('main h2')||$('h2'),r=D.documentElement;if(!h)return;const c=getComputedStyle(h);
-  r.style.setProperty('--kit-hf',c.fontFamily);r.style.setProperty('--kit-hw',c.fontWeight);r.style.setProperty('--kit-htt',c.textTransform);r.style.setProperty('--kit-hls',c.letterSpacing)};
+  r.style.setProperty('--kit-hf',c.fontFamily);r.style.setProperty('--kit-hw',c.fontWeight);r.style.setProperty('--kit-htt',c.textTransform);const ls=parseFloat(c.letterSpacing)/parseFloat(c.fontSize);r.style.setProperty('--kit-hls',isFinite(ls)&&ls?Math.max(-.025,Math.min(.1,ls)).toFixed(3)+'em':'normal')};
 /* ===== Микроразметка schema.org (JSON-LD) =====
    Один <script type="application/ld+json" id="kit-ld"> в <head>, обновляется на каждой странице (сборка его запекает).
    Организация (тип по сфере, адрес, координаты, часы, телефон, реквизиты) есть на всех страницах; каталог услуг или товаров

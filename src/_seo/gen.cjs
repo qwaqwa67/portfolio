@@ -97,9 +97,10 @@ ${sprite}`;
 </body>
 </html>
 `;
-  const shot=(d,root,c='',lazy=true)=>`<div class="shot${c?' '+c:''}"><picture><source media="(max-width:600px)" srcset="${root}img/m-${d}.jpg"><img src="${root}img/${d}.jpg" srcset="${root}img/${d}.jpg 1088w, ${root}img/${d}@2.jpg 2176w" sizes="(max-width:1060px) 92vw, 980px" alt="Первый экран сайта: ${esc(NAMES[d])}" width="1088" height="680"${lazy?' loading="lazy"':' fetchpriority="high"'} decoding="async"></picture></div>`;
+  /* later=true: слайд витрины, который ещё не виден, — адреса в data-*, eco.js подставляет их после загрузки страницы (не отнимают канал у первого скриншота) */
+  const shot=(d,root,c='',lazy=true,later=false)=>{const a=later?'data-':'';return `<div class="shot${c?' '+c:''}"><picture><source media="(max-width:600px)" ${a}srcset="${root}img/m-${d}.jpg"><img ${later?'src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-':''}src="${root}img/${d}.jpg" ${a}srcset="${root}img/${d}.jpg 1088w, ${root}img/${d}@2.jpg 2176w" sizes="(max-width:1060px) 92vw, 980px" alt="Первый экран сайта: ${esc(NAMES[d])}" width="1088" height="680"${lazy?' loading="lazy"':' fetchpriority="high"'} decoding="async"></picture></div>`};
   const show=(items,root,label)=>`<div class="show" data-show data-sc aria-roledescription="карусель" aria-label="${label}">
-  <div class="show-f">${items.map(([d],i)=>`<a class="show-i${i?'':' cur'}" href="${root}${d}/"${i?' tabindex="-1" aria-hidden="true"':''} aria-label="${esc(NAMES[d])}: открыть сайт">${shot(d,root,'',i>0)}</a>`).join('')}</div>
+  <div class="show-f">${items.map(([d],i)=>`<a class="show-i${i?'':' cur'}" href="${root}${d}/"${i?' tabindex="-1" aria-hidden="true"':''} aria-label="${esc(NAMES[d])}: открыть сайт">${shot(d,root,'',i>0,i>0)}</a>`).join('')}</div>
   <div class="show-c">${items.map(([d],i)=>`<p${i?' hidden':''}>${esc(NAMES[d])}<a class="more" href="${root}${d}/">Открыть сайт</a></p>`).join('')}</div>
   <div class="show-n"><div class="seg" role="group" aria-label="${label}">${items.map(([d,t],i)=>`<button type="button" aria-pressed="${i?'false':'true'}">${t}<i></i></button>`).join('')}</div>
   <button class="show-p" type="button" aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 6v12M16 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="pl" d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div>
@@ -206,7 +207,7 @@ ${cta('Обсудим ваш сайт?','Расскажите о бизнесе 
 </div></section>
 
 <section class="sec gray" id="cena"><div class="in buy">
-  <div class="rv"><h2>${d.type}</h2><p class="big"><small>от</small>${nb(d.price)} <small style="vertical-align:0;margin:0 0 0 .2em">BYN</small></p>
+  <div class="rv"><h2>${d.type}</h2><p class="big"><small>от </small>${nb(d.price)}<small style="vertical-align:0;margin:0 0 0 .1em"> BYN</small></p>
     <p>Точная цена зависит от функций. Опишите задачу, и я рассчитаю стоимость бесплатно и без обязательств.</p>
     <div class="links"><a class="pill" href="#kontakty">Обсудить проект</a><a class="more" href="${root}kalkulyator/">Посчитать стоимость</a></div></div>
   <ul class="rv" style="--d:.1s">${INCL.filter((x,i)=>[0,1,2,3,6,7].includes(i)).map(([a,b])=>`<li>${ic('check')}<span>${a}<small>${b}</small></span></li>`).join('')}</ul>
@@ -254,7 +255,7 @@ ${cta('Хотите такой же сайт?','Выберите демо, ко�
   <div class="links rv" style="--d:.2s"><a class="pill" href="${root}kalkulyator/">Посчитать стоимость за минуту</a></div>
 </div></section>
 <section class="sec" id="ceny" style="padding-top:0"><div class="in rv">
-  <ul class="prl">${PRICES.map(([a,b,p,dir])=>`<li><b>${a}</b><span>${b}</span><em><small>от</small>${nb(p)}<small style="margin:0 0 0 .3em">BYN</small>${dir?`<a class="more" href="${root}${dir}/">Примеры</a>`:''}</em></li>`).join('')}</ul>
+  <ul class="prl">${PRICES.map(([a,b,p,dir])=>`<li><b>${a}</b><span>${b}</span><em><small>от </small>${nb(p)}<small style="margin:0 0 0 .15em"> BYN</small>${dir?`<a class="more" href="${root}${dir}/">Примеры</a>`:''}</em></li>`).join('')}</ul>
   <p class="note">Опишите задачу, и я рассчитаю точную стоимость и сроки. Это бесплатно и ни к чему не обязывает.</p>
 </div></section>
 <section class="sec gray" id="vhodit"><div class="in"><div class="hd rv"><h2>Входит в любой сайт.</h2><p>Без этого сайт не запускаю — поэтому это не доплата, а часть цены.</p></div>
@@ -382,7 +383,7 @@ ${cta('Не нашли ответ?','Спросите меня напрямую.
 </div></section>
 
 <section class="sec gray" id="cena"><div class="in buy">
-  <div class="rv"><h2>${esc(T.t)}</h2><p class="big"><small>от</small>${nb(T.p)} <small style="vertical-align:0;margin:0 0 0 .2em">BYN</small></p>
+  <div class="rv"><h2>${esc(T.t)}</h2><p class="big"><small>от </small>${nb(T.p)}<small style="vertical-align:0;margin:0 0 0 .1em"> BYN</small></p>
     <p>${esc(T.s)}. Опишите задачу, и я рассчитаю точную стоимость и сроки. Это бесплатно и ни к чему не обязывает.</p>
     <div class="links"><a class="pill" href="${root}kalkulyator/?s=${n.demo}">Рассчитать стоимость</a><a class="more" href="${root}ceny/">Все цены</a></div></div>
   <ul class="rv" style="--d:.1s">${INCL.map(([a,b])=>`<li>${ic('check')}<span>${a}<small>${b}</small></span></li>`).join('')}</ul>

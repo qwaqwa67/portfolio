@@ -91,6 +91,12 @@ h1,h2,h3{font-weight:600;letter-spacing:-.013em;text-wrap:balance}
 .js .rv{opacity:0;transform:translate3d(0,48px,0);transition:opacity 1.1s var(--soft),transform 1.5s var(--out);transition-delay:var(--d,0s)}
 .js .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+/* первый экран: появляется сам по CSS, не дожидаясь скрипта; витрина (самая крупная картинка) только приподнимается, без прозрачности */
+@keyframes rvIn{from{opacity:0;transform:translate3d(0,32px,0)}to{opacity:1;transform:none}}
+@keyframes rvUp{from{transform:translate3d(0,40px,0)}to{transform:none}}
+.js .hero .rv,.js .ph-hero .rv{opacity:1;transform:none;transition:none;animation:rvIn 1s var(--out) var(--d,0s) both}
+.js .hero .in.rv,.js .ph-hero .rv:has(.show){animation-name:rvUp}
+@media(prefers-reduced-motion:reduce){.js .hero .rv,.js .ph-hero .rv{animation:none}}
 
 
 /* главная: первый экран */
@@ -380,6 +386,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.013em;text-wrap:balance}
 /* картинки проявляются, а не «выпрыгивают» */
 .js .shot img,.js .card .shot img,.js .oc img{opacity:0;transition:opacity .8s var(--soft)}
 .js .shot img.ld,.js .card .shot img.ld,.js .oc img.ld{opacity:1}
+.js .shot img[fetchpriority=high]{opacity:1;transition:none}
 /* наведение — мягкое */
 .card,.oc,.wc{transition:transform .7s var(--out),box-shadow .7s var(--out)}
 @media(hover:hover){.wc:hover{transform:scale(1.02)}}
@@ -524,7 +531,7 @@ a.card .more{margin-top:auto;padding-top:14px;font-size:15px}
   <div class="links rv" style="--d:.2s"><a class="pill" href="../kalkulyator/">Посчитать стоимость за минуту</a></div>
 </div></section>
 <section class="sec" id="ceny" style="padding-top:0"><div class="in rv">
-  <ul class="prl"><li><b>Сайт-визитка</b><span>Одна страница с услугами, ценами, контактами и картой</span><em><small>от</small>450<small style="margin:0 0 0 .3em">BYN</small></em></li><li><b>Лендинг</b><span>Продающая страница под одну услугу или акцию</span><em><small>от</small>550<small style="margin:0 0 0 .3em">BYN</small><a class="more" href="../lendingi/">Примеры</a></em></li><li><b>Сайт с онлайн-записью</b><span>Выбор услуги, мастера и удобного времени</span><em><small>от</small>650<small style="margin:0 0 0 .3em">BYN</small><a class="more" href="../zapis/">Примеры</a></em></li><li><b>Сайт компании</b><span>Несколько страниц: услуги, работы, отзывы и контакты</span><em><small>от</small>950<small style="margin:0 0 0 .3em">BYN</small><a class="more" href="../kompanii/">Примеры</a></em></li><li><b>Интернет-магазин</b><span>Каталог, корзина и оформление заказа</span><em><small>от</small>1 250<small style="margin:0 0 0 .3em">BYN</small><a class="more" href="../magaziny/">Примеры</a></em></li></ul>
+  <ul class="prl"><li><b>Сайт-визитка</b><span>Одна страница с услугами, ценами, контактами и картой</span><em><small>от </small>450<small style="margin:0 0 0 .15em"> BYN</small></em></li><li><b>Лендинг</b><span>Продающая страница под одну услугу или акцию</span><em><small>от </small>550<small style="margin:0 0 0 .15em"> BYN</small><a class="more" href="../lendingi/">Примеры</a></em></li><li><b>Сайт с онлайн-записью</b><span>Выбор услуги, мастера и удобного времени</span><em><small>от </small>650<small style="margin:0 0 0 .15em"> BYN</small><a class="more" href="../zapis/">Примеры</a></em></li><li><b>Сайт компании</b><span>Несколько страниц: услуги, работы, отзывы и контакты</span><em><small>от </small>950<small style="margin:0 0 0 .15em"> BYN</small><a class="more" href="../kompanii/">Примеры</a></em></li><li><b>Интернет-магазин</b><span>Каталог, корзина и оформление заказа</span><em><small>от </small>1 250<small style="margin:0 0 0 .15em"> BYN</small><a class="more" href="../magaziny/">Примеры</a></em></li></ul>
   <p class="note">Опишите задачу, и я рассчитаю точную стоимость и сроки. Это бесплатно и ни к чему не обязывает.</p>
 </div></section>
 <section class="sec gray" id="vhodit"><div class="in"><div class="hd rv"><h2>Входит в любой сайт.</h2><p>Без этого сайт не запускаю — поэтому это не доплата, а часть цены.</p></div>
@@ -606,14 +613,17 @@ if(box){const stack=box.querySelector('.stack'),seg=[...box.querySelectorAll('.s
   const ago=()=>stack.querySelectorAll('.nt').forEach(n=>{const m=Math.floor((Date.now()-n.dataset.t)/60000);n.querySelector('em').textContent=m<1?'сейчас':m+' мин назад'});
   clock();setInterval(()=>{clock();ago()},15000);
   let ch='tg',k=0,vis=false,pause=0;
+  /* сколько уведомлений помещается над кнопками фонарика и камеры (на узком телефоне — 2) */
+  const lkb=box.querySelector('.lk-b'),fits=()=>{if(!lkb)return 3;let room=lkb.offsetTop-stack.offsetTop-10,n=0;
+    for(const x of stack.querySelectorAll('.nt:not(.out)')){room-=x.offsetHeight+(n?8:0);if(room<0)break;n++}return Math.max(1,Math.min(3,n))};
   const push=(back=0)=>{const [n,t,who]=L[k++%L.length],[g,icn]=CH[ch],a=D.createElement('div');a.className='nt';a.dataset.t=Date.now()-back;
     a.innerHTML=`<i style="background:${g}"><svg aria-hidden="true"><use href="#i-${icn}"/></svg></i><b>${ch==='ml'?'Заявка с сайта «'+n+'»':n}</b><em></em><span>${t}. ${who}</span>`;
     const old=[...stack.children],r0=old.map(x=>x.getBoundingClientRect().top);
     stack.prepend(a);ago();
-    if(calm||!a.animate){[...stack.querySelectorAll('.nt:not(.out)')].slice(3).forEach(x=>x.remove());return}
+    if(calm||!a.animate){[...stack.querySelectorAll('.nt:not(.out)')].slice(fits()).forEach(x=>x.remove());return}
     old.forEach((x,i)=>{const dy=r0[i]-x.getBoundingClientRect().top;if(dy)x.animate([{transform:`translate3d(0,${dy}px,0)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.9,.25,1)'})});
     a.animate([{opacity:0,transform:'translate3d(0,-28px,0) scale(.9)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.32,1.25,.5,1)'});
-    [...stack.querySelectorAll('.nt:not(.out)')].slice(3).forEach(x=>{x.classList.add('out');x.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.92)'}],{duration:450,easing:'ease',fill:'forwards'}).onfinish=()=>x.remove()})};
+    [...stack.querySelectorAll('.nt:not(.out)')].slice(fits()).forEach(x=>{x.classList.add('out');x.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.92)'}],{duration:450,easing:'ease',fill:'forwards'}).onfinish=()=>x.remove()})};
   const hold=()=>{pause=Date.now()+9000};
   seg.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.ch===ch)return;ch=b.dataset.ch;seg.forEach(x=>x.setAttribute('aria-pressed',x===b));push();hold()}));
   box.querySelector('.ib-go').addEventListener('click',()=>{push();hold()});
@@ -621,15 +631,24 @@ if(box){const stack=box.querySelector('.stack'),seg=[...box.querySelectorAll('.s
   if(IO&&!calm){new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3}).observe(box);setInterval(()=>{if(vis&&!D.hidden&&Date.now()>pause)push()},4000)}}
 
 /* витрина: сайты сменяются сами, пока блок на экране; кнопка паузы; без анимаций — только вручную */
+/* отложенные слайды витрины: адреса из data-* подставляются после загрузки страницы или перед показом */
+const wake=x=>x.querySelectorAll('[data-srcset],[data-src]').forEach(e=>{const im=e.tagName==='IMG';if(im){e.classList.remove('ld');e.loading='eager'}
+  if(e.dataset.srcset){e.srcset=e.dataset.srcset;e.removeAttribute('data-srcset')}if(e.dataset.src){e.src=e.dataset.src;e.removeAttribute('data-src')}});
+const wakeAll=()=>$$('.show-i').forEach(wake);
+D.readyState==='complete'?setTimeout(wakeAll,300):addEventListener('load',()=>setTimeout(wakeAll,300),{once:true});
 $$('[data-show]').forEach(sh=>{const it=[...sh.querySelectorAll('.show-i')],cap=[...sh.querySelectorAll('.show-c p')],bt=[...sh.querySelectorAll('.seg button')],pb=sh.querySelector('.show-p');
   const T=5000;let cur=0,vis=false,paused=calm,timer=0;sh.style.setProperty('--t',T/1000+'s');
   const go=n=>{cur=(n+it.length)%it.length;
     it.forEach((x,i)=>{const on=i===cur;x.classList.toggle('cur',on);x.tabIndex=on?0:-1;if(on)x.removeAttribute('aria-hidden');else x.setAttribute('aria-hidden','true');
-      if(i===(cur+1)%it.length){const im=x.querySelector('img');if(im)im.loading='eager'}});
+      if(i===(cur+1)%it.length)wake(x)});
     cap.forEach((p,i)=>p.hidden=i!==cur);bt.forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
     restart()};
   const restart=()=>{clearTimeout(timer);sh.classList.remove('run');void sh.offsetWidth;
-    if(vis&&!paused&&!D.hidden){sh.classList.add('run');timer=setTimeout(()=>go(cur+1),T)}};
+    if(vis&&!paused&&!D.hidden){sh.classList.add('run');timer=setTimeout(next,T)}};
+  /* автопрокрутка ждёт, пока следующая картинка загрузится (медленный интернет) — без пустых кадров */
+  const next=()=>{const x=it[(cur+1)%it.length],im=x.querySelector('img'),n=cur;wake(x);
+    if(im&&!(im.complete&&im.naturalWidth>1)){const f=()=>{im.removeEventListener('load',f);im.removeEventListener('error',f);if(cur===n&&vis&&!paused&&!D.hidden)go(cur+1)};im.addEventListener('load',f);im.addEventListener('error',f);return}
+    go(cur+1)};
   const setP=p=>{paused=p;pb.classList.toggle('paused',p);pb.setAttribute('aria-label',p?'Воспроизвести':'Пауза');restart()};
   bt.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
   pb.addEventListener('click',()=>setP(!paused));
@@ -647,7 +666,7 @@ $$('.seg').forEach(sg=>{const th=D.createElement('span');th.className='thumb';th
   if(D.fonts&&D.fonts.ready)D.fonts.ready.then(place)});
 
 /* картинки проявляются после загрузки */
-$$('.shot img,.oc img').forEach(im=>{const ok=()=>im.classList.add('ld');if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',ok)}});
+$$('.shot img,.oc img').forEach(im=>{const ok=()=>im.classList.add('ld');im.addEventListener('load',ok);im.addEventListener('error',ok);if(im.complete&&im.naturalWidth)ok()});
 setTimeout(()=>$$('.shot img,.oc img').forEach(im=>{if(im.complete)im.classList.add('ld')}),4000);
 
 /* чтобы :active срабатывал на iPhone */
