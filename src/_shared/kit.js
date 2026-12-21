@@ -118,14 +118,21 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 /* политика обработки персональных данных */
 /* картинки заранее: kit.pre(urls) — промис, когда все загружены и раскодированы (не дольше 6 с).
    kit.ba(до, после, имя) — пара «до/после»: подменяет обе картинки только когда готовы обе (без пустого кадра и
-   несовпадающей пары); версия 1600 px, как в запечённой разметке, чтобы телефон не качал пару дважды. kit.preBA(имена) — греет все пары, когда страница загрузилась. */
+   несовпадающей пары); версия 1600 px, как в запечённой разметке, чтобы телефон не качал пару дважды. kit.preBA(имена) — греет все пары после загрузки страницы, когда блок с первой парой подходит к экрану. */
 const _pc={};
 kit.pre=urls=>Promise.race([Promise.all(urls.map(u=>_pc[u]||(_pc[u]=new Promise(r=>{const i=new Image();i.decoding='async';i.onload=()=>{(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>r(i))};i.onerror=()=>r(i);i.src=u})))),new Promise(r=>setTimeout(r,6000))]);
 kit.baSrc=(n,s)=>'img/'+n+'-'+s+'.jpg';
 kit.ba=(b,a,n)=>{const t=(b._t=(b._t||0)+1),u1=kit.baSrc(n,1),u2=kit.baSrc(n,2);if(b.getAttribute('src')===u1&&a.getAttribute('src')===u2)return Promise.resolve();
+  /* первая пара в пустых картинках: обычная ленивая загрузка (блок ниже первого экрана не качается сразу) */
+  if(t===1&&!b.getAttribute('src')&&b.loading==='lazy'){b.src=u1;a.src=u2;return Promise.resolve()}
   b.removeAttribute('loading');a.removeAttribute('loading');const box=b.parentElement;box&&box.classList.add('kit-ba-wait');
   return kit.pre([u1,u2]).then(()=>{if(b._t!==t)return;b.src=u1;a.src=u2;box&&box.classList.remove('kit-ba-wait')})};
-kit.preBA=ns=>{const go=()=>setTimeout(()=>kit.pre(ns.flatMap(n=>[kit.baSrc(n,1),kit.baSrc(n,2)])),300);document.readyState==='complete'?go():addEventListener('load',go,{once:true})};
+kit.preBA=ns=>{const run=()=>kit.pre(ns.flatMap(n=>[kit.baSrc(n,1),kit.baSrc(n,2)]));
+  /* греем, только когда блок «до/после» подходит к экрану (за ~1200 px): кто до него не долистал, не качает лишние ~400 КБ */
+  const go=()=>setTimeout(()=>{const im=ns.length&&document.querySelector('img[src*="'+ns[0]+'-"]'),el=im&&(im.parentElement||im);
+    if(!el||!('IntersectionObserver' in window))return run();
+    const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();run()}},{rootMargin:'1200px 0px'});o.observe(el)},300);
+  document.readyState==='complete'?go():addEventListener('load',go,{once:true})};
 kit.LG=LG;kit.slug=slug;
 kit.privacyHTML=()=>`<p><b>${esc(LG[0])}</b>, УНП ${LG[1]}, ${esc(LG[2])} (далее оператор) обрабатывает данные, которые вы оставляете в формах сайта.</p><h4>Какие данные</h4><p>Имя, номер телефона, адрес электронной почты, адрес доставки и комментарий к заявке.</p><h4>Зачем</h4><p>Чтобы связаться с вами, подтвердить запись или заказ и выполнить его. Рассылки без вашего отдельного согласия не отправляем.</p><h4>Сколько храним</h4><p>Пока это нужно для выполнения заявки, и не дольше 3 лет, если иное не требует закон.</p><h4>Ваши права</h4><p>Вы можете узнать, какие данные хранятся, исправить их или отозвать согласие, написав оператору. Обработка ведётся по Закону Республики Беларусь «О защите персональных данных».</p><h4>Cookie</h4><p>Сайт использует cookie и счётчик посещений, чтобы понимать, какие страницы полезны. Отключить cookie можно в настройках браузера.</p><p class="kit-muted">Это демо-сайт из портфолио: компания и реквизиты вымышлены, данные из форм никуда не отправляются.</p></div>`;
 kit.privacy=()=>kit.modal(`<div class="kit-doc"><h3>Политика обработки персональных данных</h3>${kit.privacyHTML()}</div>`,'kit-wide');

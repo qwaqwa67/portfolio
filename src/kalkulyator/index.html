@@ -713,6 +713,8 @@ view();
 const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IO='IntersectionObserver' in window;
+/* тяжёлое (расчёт раскладки, Intl) запускается, только когда блок подходит к экрану: первая отрисовка не ждёт */
+const near=(el,fn,m='700px 0px')=>{if(!IO)return fn();const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();fn()}},{rootMargin:m});o.observe(el)};
 
 /* меню на телефоне: отдельный слой, закрывается крестиком, по Esc, по ссылке и при расширении окна */
 const gb=$('.gn-b'),gm=$('#gn-m');
@@ -740,7 +742,7 @@ const frame=()=>{tick=false;const vh=innerHeight;
   for(const s of st){const r=s.getBoundingClientRect(),k=Math.min(1,Math.max(0,(vh-r.top)/(vh*.7)));s.style.setProperty('--s',(.94+.06*k).toFixed(4))}
   for(const {p,s} of says){const r=p.getBoundingClientRect(),k=Math.min(1,Math.max(0,(vh*.78-r.top)/(r.height+vh*.3)));const n=Math.round(k*s.length);s.forEach((x,i)=>x.classList.toggle('lit',i<n))}};
 if(calm){st.forEach(s=>s.style.setProperty('--s',1));says.forEach(({s})=>s.forEach(x=>x.classList.add('lit')))}
-else if(st.length||says.length){addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame()}
+else if(st.length||says.length){addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);requestAnimationFrame(frame)}
 
 /* галерея: стрелки */
 $$('[data-gal]').forEach(nav=>{const g=D.getElementById(nav.dataset.gal);if(!g)return;const [prev,next]=nav.querySelectorAll('button');
@@ -752,7 +754,7 @@ $$('[data-gal]').forEach(nav=>{const g=D.getElementById(nav.dataset.gal);if(!g)r
 
 /* заявки на экране блокировки */
 const box=$('#zayavki');
-if(box){const stack=box.querySelector('.stack'),seg=[...box.querySelectorAll('.seg button')];
+if(box)near(box,()=>{const stack=box.querySelector('.stack'),seg=[...box.querySelectorAll('.seg button')];
   const CH={tg:['linear-gradient(#37aee2,#1e96c8)','ntg'],wa:['linear-gradient(#5ff777,#27b43e)','nwa'],vb:['linear-gradient(#8f6ff0,#665cac)','nvb'],ml:['linear-gradient(#5fc5ff,#1a7cf5)','nml']};
   const L=[['Чёлка и Ко','Новая запись: стрижка и укладка к Марине, пт 14:30','Анна, +375 29 •••-••-31'],['Пышка и Чашка','Предзаказ: 6 круассанов к 8:30, самовывоз','Ольга, +375 33 •••-••-48'],
     ['Подкапотье','Запись на ТО-2: бокс 2, сб 10:00','Дмитрий, +375 44 •••-••-12'],['Тридцать два','Запись к терапевту, вт 9:00. Анкета заполнена','Игорь, +375 29 •••-••-85'],
@@ -779,14 +781,15 @@ if(box){const stack=box.querySelector('.stack'),seg=[...box.querySelectorAll('.s
   seg.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.ch===ch)return;ch=b.dataset.ch;seg.forEach(x=>x.setAttribute('aria-pressed',x===b));push();hold()}));
   box.querySelector('.ib-go').addEventListener('click',()=>{push();hold()});
   push(7*60000);push(0);
-  if(IO&&!calm){new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3}).observe(box);setInterval(()=>{if(vis&&!D.hidden&&Date.now()>pause)push()},4000)}}
+  if(IO&&!calm){new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3}).observe(box);setInterval(()=>{if(vis&&!D.hidden&&Date.now()>pause)push()},4000)}});
 
 /* витрина: сайты сменяются сами, пока блок на экране; кнопка паузы; без анимаций — только вручную */
 /* отложенные слайды витрины: адреса из data-* подставляются после загрузки страницы или перед показом */
 const wake=x=>x.querySelectorAll('[data-srcset],[data-src]').forEach(e=>{const im=e.tagName==='IMG';if(im){e.classList.remove('ld');e.loading='eager'}
   if(e.dataset.srcset){e.srcset=e.dataset.srcset;e.removeAttribute('data-srcset')}if(e.dataset.src){e.src=e.dataset.src;e.removeAttribute('data-src')}});
-const wakeAll=()=>$$('.show-i').forEach(wake);
-D.readyState==='complete'?setTimeout(wakeAll,300):addEventListener('load',()=>setTimeout(wakeAll,300),{once:true});
+/* после загрузки страницы — только следующий слайд (раньше все сразу: ~600 КБ лишнего на телефоне) */
+const wakeNext=()=>$$('[data-show]').forEach(sh=>{const x=sh.querySelectorAll('.show-i')[1];x&&wake(x)});
+D.readyState==='complete'?setTimeout(wakeNext,300):addEventListener('load',()=>setTimeout(wakeNext,300),{once:true});
 $$('[data-show]').forEach(sh=>{const it=[...sh.querySelectorAll('.show-i')],cap=[...sh.querySelectorAll('.show-c p')],bt=[...sh.querySelectorAll('.seg button')],pb=sh.querySelector('.show-p');
   const T=5000;let cur=0,vis=false,paused=calm,timer=0;sh.style.setProperty('--t',T/1000+'s');
   const go=n=>{cur=(n+it.length)%it.length;
@@ -794,14 +797,15 @@ $$('[data-show]').forEach(sh=>{const it=[...sh.querySelectorAll('.show-i')],cap=
       if(i===(cur+1)%it.length)wake(x)});
     cap.forEach((p,i)=>p.hidden=i!==cur);bt.forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
     restart()};
-  const restart=()=>{clearTimeout(timer);sh.classList.remove('run');void sh.offsetWidth;
+  const restart=()=>{clearTimeout(timer);/* перезапуск полоски: принудительный пересчёт раскладки только если она уже шла (при загрузке — без него) */
+    if(sh.classList.contains('run')){sh.classList.remove('run');void sh.offsetWidth}
     if(vis&&!paused&&!D.hidden){sh.classList.add('run');timer=setTimeout(next,T)}};
   /* автопрокрутка ждёт, пока следующая картинка загрузится (медленный интернет) — без пустых кадров */
   const next=()=>{const x=it[(cur+1)%it.length],im=x.querySelector('img'),n=cur;wake(x);
     if(im&&!(im.complete&&im.naturalWidth>1)){const f=()=>{im.removeEventListener('load',f);im.removeEventListener('error',f);if(cur===n&&vis&&!paused&&!D.hidden)go(cur+1)};im.addEventListener('load',f);im.addEventListener('error',f);return}
     go(cur+1)};
   const setP=p=>{paused=p;pb.classList.toggle('paused',p);pb.setAttribute('aria-label',p?'Воспроизвести':'Пауза');restart()};
-  bt.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+  bt.forEach((b,i)=>{b.addEventListener('click',()=>go(i));['pointerenter','focus','touchstart'].forEach(ev=>b.addEventListener(ev,()=>wake(it[i]),{once:true,passive:true}))});
   pb.addEventListener('click',()=>setP(!paused));
   if(calm){pb.hidden=true}
   else if(IO){new IntersectionObserver(es=>{vis=es[0].isIntersecting;restart()},{threshold:.2}).observe(sh)}
@@ -809,9 +813,10 @@ $$('[data-show]').forEach(sh=>{const it=[...sh.querySelectorAll('.show-i')],cap=
   setP(paused)});
 
 /* переключатели: бегунок скользит к выбранной кнопке */
-$$('.seg').forEach(sg=>{const th=D.createElement('span');th.className='thumb';th.setAttribute('aria-hidden','true');sg.prepend(th);sg.classList.add('th','noanim');
+$$('.seg').forEach(sg=>{const th=D.createElement('span');th.className='thumb';th.setAttribute('aria-hidden','true');sg.prepend(th);sg.classList.add('noanim');
   const place=()=>{const b=sg.querySelector('button[aria-pressed=true]');if(!b)return;sg.style.setProperty('--tx',b.offsetLeft+'px');sg.style.setProperty('--tw',b.offsetWidth+'px')};
-  place();requestAnimationFrame(()=>requestAnimationFrame(()=>sg.classList.remove('noanim')));
+  /* первая расстановка — в кадре отрисовки, а не во время загрузки скрипта (без лишнего пересчёта раскладки) */
+  requestAnimationFrame(()=>{place();sg.classList.add('th');requestAnimationFrame(()=>sg.classList.remove('noanim'))});
   new MutationObserver(place).observe(sg,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
   addEventListener('resize',()=>{sg.classList.add('noanim');place();requestAnimationFrame(()=>sg.classList.remove('noanim'))});
   if(D.fonts&&D.fonts.ready)D.fonts.ready.then(place)});
