@@ -172,7 +172,11 @@ async function tg(text, url) {
 
 /* ---------- запуск ---------- */
 async function main() {
-  if (!DRY && (!TOKEN || !CHAT)) { console.log('Нет секретов TG_TOKEN и TG_CHAT_ID — бот не настроен, выхожу.'); return; }
+  if (!DRY && (!TOKEN || !CHAT)) {   // бот не настроен: только проверяем, что источники читаются
+    console.log('Нет секретов TG_TOKEN и TG_CHAT_ID — проверяю источники и выхожу.');
+    for (const [name, fn] of Object.entries(SOURCES)) try { console.log(`${name}: ${(await fn()).length}`); } catch (e) { console.log(`${name}: ошибка ${e.message}`); }
+    return;
+  }
   let st = {seen: {}, src: {}};
   try { st = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch {}
   const first = !st.started && !DRY;
