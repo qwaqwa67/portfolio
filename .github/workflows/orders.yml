@@ -1,0 +1,43 @@
+name: Заказы на сайты в Telegram
+
+# Каждые 10 минут бот (.github/orders/orders.mjs) смотрит новые заказы на сайты на Onliner Услугах, FL.ru и Kwork
+# и присылает их в Telegram. Нужны секреты репозитория TG_TOKEN и TG_CHAT_ID; без них запуск ничего не делает.
+# Сайт этот workflow не пересобирает и в репозиторий ничего не пишет: что уже отправлено, хранится в кэше Actions.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orders
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/orders
+            src/_seo/site.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: .orders-state
+          key: orders-state-${{ github.run_id }}
+          restore-keys: orders-state-
+      - run: node .github/orders/orders.mjs
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .orders-state
+          key: orders-state-${{ github.run_id }}
