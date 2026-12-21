@@ -1,5 +1,5 @@
 /* Бот заказов: раз в 10 минут (GitHub Actions, .github/workflows/orders.yml) смотрит новые заказы на сайты
-   на Onliner Услугах, FL.ru и Kwork и присылает их Илье в Telegram с ценой, похожим демо и готовым откликом.
+   на Onliner Услугах, FL.ru, freelance.ru и Kwork и присылает их Илье в Telegram с ценой, похожим демо и готовым откликом.
    Цены берутся из src/_seo/site.cjs (PRICES), поэтому совпадают с сайтом.
    Секреты репозитория: TG_TOKEN (токен бота от @BotFather), TG_CHAT_ID (id Ильи, его даёт @userinfobot).
    Что уже отправлено — в .orders-state/state.json (между запусками хранится в кэше Actions).
@@ -18,6 +18,8 @@ const CHAT = process.env.TG_CHAT_ID || '';
 const STATE_FILE = path.join(ROOT, '.orders-state/state.json');
 const MAX_AGE_H = DRY ? 48 : 6;      // старше — не присылаем (если кэш потерялся, не завалит старьём)
 const MAX_SEND = 8;                  // не больше сообщений за один запуск
+const VER = 2;                       // версия набора источников: при росте один раз пишем Илье, что добавилось
+const NEWS = {2: '➕ Добавил источники: биржу freelance.ru и рубрики Kwork «Вёрстка» и «Веб-дизайн». Заказы оттуда приходят так же, с ценой и готовым откликом.'};
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 
 /* ---------- что считаем заказом на сайт ---------- */
@@ -26,6 +28,7 @@ const CREATE = new RegExp(
   `(созда|сдела|разраб|нуж[еан]|требуе|изготов|запуст|собрат|ищу|под ключ|с нуля)[^.!?\\n]{0,50}(${SITE_W})` +
   `|(${SITE_W})[^.!?\\n]{0,40}(под ключ|с нуля|для|нуж)|^\\s*(${SITE_W})`, 'i');
 const SKIP = /1с[- ]?битрикс|bitrix|битрикс|(?<![\wа-яё])1[сc](?![\wа-яё])|laravel|django|react native|мобильн\S* приложени|\bios\b|android|telegram[- ]?бот|чат[- ]?бот|парсер|маркетплейс|ozon|wildberries|отзыв|регистрац\S* на сайте|контент[- ]?менеджер|копирайт|наполнени|smm|таргет/i;
+const DESIGN = /баннер|логотип|иконк|обложк|аватар|ролик|презентац|инфографик|креатив/i;   // в названии — нужна картинка, а не сайт
 const FIX = /доработ|исправ|перенес|перенос|поддержк|правк|ускор|обнов/i;
 
 /* направление по тексту заказа → строка PRICES (визитка, лендинг, запись, компания, магазин) */
@@ -97,8 +100,28 @@ async function fl() {
       time: Date.parse(f('pubDate')), offers: null, cat, budget: b ? {amount: +b[1].replace(/\s/g, ''), cur: 'RUB'} : null, siteSection: OK.test(cat)};
   }).filter(x => x.siteSection);
 }
+async function freelanceRu() {   // 4 — «Веб-разработка и IT», 40 — «Дизайн и Брендинг»
+  const s = await get('https://freelance.ru/task?c%5B%5D=4&c%5B%5D=40');
+  return [...s.matchAll(/<article class="task-card">([\s\S]*?)<\/article>/g)].map(([, a]) => {
+    const t = a.match(/task-card__title-link" href="\/task\/view\/(\d+)" title="([^"]*)"/);
+    if (!t) return null;
+    const d = a.match(/title="(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)"/);     // время публикации, Москва
+    const com = a.match(/fa-comments[\s\S]*?<strong>(\d+)/);
+    const b = clean((a.match(/task-card__budget[^"]*">([\s\S]*?)<\/div>/) || [])[1]).match(/(\d[\d\s]*)\s*₽/);
+    return {src: 'freelance.ru', by: false, id: 'fr' + t[1], url: `https://freelance.ru/task/view/${t[1]}`, title: clean(t[2]),
+      desc: clean((a.match(/task-card__desc">([\s\S]*?)<\/p>/) || [])[1]).replace(/\.\.\.$/, '…'),
+      time: d ? Date.parse(`${d[3]}-${d[2]}-${d[1]}T${d[4]}:${d[5]}:00+03:00`) : 0,
+      offers: com ? +com[1] : null, budget: b ? {amount: +b[1].replace(/\s/g, ''), cur: 'RUB'} : null, siteSection: false};
+  }).filter(Boolean);
+}
+/* Kwork: 37 — «Создание сайта», 79 — «Вёрстка» (весь раздел про сайты), 24 — «Веб и мобильный дизайн» (только если просят сайт) */
 async function kwork() {
-  const s = await get('https://kwork.ru/projects?c=37');
+  const out = new Map();
+  for (const [c, siteSection] of [[37, true], [79, true], [24, false]]) for (const o of await kworkCat(c, siteSection)) out.set(o.id, o);
+  return [...out.values()];
+}
+async function kworkCat(c, siteSection) {
+  const s = await get(`https://kwork.ru/projects?c=${c}`);
   const i = s.indexOf('window.stateData'); const j = s.indexOf('=', i) + 1;
   let depth = 0, k = j, start = -1;      // вырезаем JSON-объект по скобкам
   for (; k < s.length; k++) {
@@ -109,9 +132,9 @@ async function kwork() {
   const d = JSON.parse(s.slice(start, k + 1));
   return (d.wantsListData?.wants || []).map(w => ({src: 'Kwork', by: false, id: 'kw' + w.id, url: `https://kwork.ru/projects/${w.id}`,
     title: clean(w.name), desc: clean(w.description), time: Date.parse((w.date_create || '').replace(' ', 'T') + '+03:00'),
-    offers: +w.kwork_count || 0, budget: w.priceLimit ? {amount: +w.priceLimit, max: +w.possiblePriceLimit || 0, cur: 'RUB'} : null, siteSection: true}));
+    offers: +w.kwork_count || 0, budget: w.priceLimit ? {amount: +w.priceLimit, max: +w.possiblePriceLimit || 0, cur: 'RUB'} : null, siteSection}));
 }
-const SOURCES = {Onliner: onliner, 'FL.ru': fl, Kwork: kwork};
+const SOURCES = {Onliner: onliner, 'FL.ru': fl, 'freelance.ru': freelanceRu, Kwork: kwork};
 
 /* ---------- разбор заказа и текст отклика ---------- */
 let RUB = 0;   // сколько RUB в 1 BYN (курс НБРБ)
@@ -123,6 +146,7 @@ function analyse(o) {
   const create = CREATE.test(text);
   if (o.offers > 40) return null;                                  // уже разобрали
   if (FIX.test(o.title) && !CREATE.test(o.title)) return null;     // доработка, перенос, правки — не новый сайт
+  if (DESIGN.test(o.title)) return null;
   if (!create && !o.siteSection) return null;
   if (!create && !new RegExp(SITE_W, 'i').test(text)) return null;
   const kind = (KIND.find(([, re]) => re.test(text)) || [null])[0];
@@ -184,11 +208,11 @@ async function main() {
 
   const now = Date.now(); let all = [];
   for (const [name, fn] of Object.entries(SOURCES)) {
-    const s = st.src[name] ||= {};
+    const s = st.src[name] ||= {}; s.since ||= now;
     try { const l = await fn(); all = all.concat(l); s.ok = now; console.log(`${name}: ${l.length}`); }
     catch (e) {
       console.log(`${name}: ошибка ${e.message}`);
-      if (!DRY && now - (s.ok || now) > 12 * 3600e3 && now - (s.warn || 0) > 24 * 3600e3) {
+      if (!DRY && now - (s.ok || s.since) > 12 * 3600e3 && now - (s.warn || 0) > 24 * 3600e3) {
         await tg(`⚠️ Уже больше 12 часов не получается прочитать заказы с ${esc(name)} (${esc(e.message.slice(0, 120))}). Остальные источники работают.`); s.warn = now;
       }
     }
@@ -197,11 +221,13 @@ async function main() {
     .sort((x, y) => y.o.time - x.o.time);
 
   if (first) {   // первый запуск: здороваемся, показываем до 3 свежих примеров, остальное считаем просмотренным
-    await tg(`✅ Бот заказов запущен.\n\nКаждые 10 минут смотрю новые заказы на сайты на Onliner Услугах, FL.ru и Kwork и сразу присылаю сюда: бюджет, похожее демо, цену по твоему прайсу и готовый отклик.\n\nКто откликнулся в первые минуты, того выбирают чаще — открывай сразу.`);
+    await tg(`✅ Бот заказов запущен.\n\nКаждые 10 минут смотрю новые заказы на сайты на Onliner Услугах, FL.ru, freelance.ru и Kwork и сразу присылаю сюда: бюджет, похожее демо, цену по твоему прайсу и готовый отклик.\n\nКто откликнулся в первые минуты, того выбирают чаще — открывай сразу.`);
     for (const {o, a} of found.slice(0, 3)) await tg(card(o, a, true), o.url);
     for (const o of all) st.seen[o.id] = now;
-    st.started = now;
+    st.started = now; st.v = VER;
   } else {
+    for (let v = (st.v || 1) + 1; v <= VER; v++) if (NEWS[v] && !DRY) await tg(NEWS[v]);
+    st.v = VER;
     let sent = 0; const fresh = found.filter(x => !st.seen[x.o.id]);
     for (const {o, a} of fresh) {
       if (sent >= MAX_SEND) break;
