@@ -32,6 +32,8 @@ const DEMOS={salon:['Студия «Чёлка и Ко»','салон красо
   flowers:['«Стебелёк»','цветы с доставкой','s'],clothes:['«Рукав»','магазин одежды','s'],pets:['«Миска полна»','зоомагазин','s'],tiles:['«Шов в шов»','салон плитки','s'],
   ceilings:['«Ровно над головой»','натяжные потолки','l'],tutor:['«Без двоек»','курсы ЦЭ и ЦТ','l'],photographer:['Алина Вспышкина','свадебный фотограф','l'],
   renovation:['«Ровные стены»','ремонт квартир','c'],bakery:['«Пышка и Чашка»','пекарня','c'],law:['«Статья и точка»','юристы','c'],furniture:['«Шкаф и сын»','мебель на заказ','c']};
+/* демо, которых ещё нет в списке портфолио: заявки и кабинет владельца у них уже работают */
+const KNOWN=!!DEMOS[SLUG]||SLUG==='house';
 const GROUPS=[['b','Онлайн-запись'],['s','Интернет-магазины'],['l','Лендинги'],['c','Сайты компаний']];
 const ME={wa:'375257419434',tg:'qwaqwatg',tel:'+375257419434',telH:'+375 (25) 741-94-34'};
 const bar=()=>{const me=DEMOS[SLUG];if(!me)return;
@@ -141,6 +143,7 @@ const bindPw=root=>{root.addEventListener('click',e=>{const b=e.target.closest('
   root.addEventListener('input',e=>{const i=e.target;if(i.name!=='pass'||!i.closest('[data-meter]'))return;const s=strength(i.value),m=$('.kit-meter',i.closest('form'));if(!m)return;m.dataset.s=s;$('.kit-meter-t',i.closest('form')).textContent=['Не короче 8 символов, буквы и цифры','Слабый пароль','Средний пароль','Хороший пароль','Надёжный пароль'][s]})};
 const smsCode=()=>String(1000+Math.floor(Math.random()*9000));
 const SUB={sms:'Записи, история визитов и бонусы в одном месте',contract:'Статус работ, документы и платежи по договору',shop:'Заказы, адреса доставки и бонусы',company:'Заказы, документы и история обращений'};
+const SUBT=AU.sub||SUB[AU.kind];
 const perks=()=>AU.perks||({sms:['История визитов и повторная запись в один клик','Перенос и отмена без звонка','Бонусы и скидка в день рождения'],contract:['Этапы работ и сроки по договору','Документы и платежи','Связь с менеджером'],shop:['История заказов и повтор в один клик','Адреса доставки и быстрый заказ','Бонусы с каждой покупки'],company:['Статус заказа и документы','История обращений','Персональные предложения']}[AU.kind]);
 /* открывает окно входа; resolve(user|null) */
 kit.auth.open=(mode='in',why='')=>new Promise(res=>{let done=null;
@@ -193,7 +196,7 @@ kit.auth.open=(mode='in',why='')=>new Promise(res=>{let done=null;
         const g=$('form',box);setTimeout(()=>g.elements.pass.focus(),60);g.addEventListener('submit',ev=>{ev.preventDefault();clr(g);const p=g.elements.pass.value;if(strength(p)<2||p.length<8)return err(g,'pass','Не короче 8 символов, буквы и цифры');u.pass=hash(p);saveUser(u);finish(u)})},v.includes('@')?'Код из письма':'Введите код из SMS')})};
   /* магазин и компания: вход и регистрация с паролем */
   const pass=a=>{const shop=AU.kind==='shop';
-    if(a==='in'){box.innerHTML=`${head(shop?'Вход в аккаунт':'Вход в личный кабинет',SUB[AU.kind])}${tabs('in')}<form class="kit-f kit-noconsent" novalidate>${fld('login',shop?'Телефон или e-mail':'E-mail или телефон','text','required autocomplete="username"')}${fld('pass','Пароль','password','required autocomplete="current-password"')}<button type="button" class="kit-lnk kit-fg">Забыли пароль?</button><button class="btn kit-go" type="submit">Войти</button>${demo}</form>${shop?`<div class="kit-or"><span>или</span></div><button type="button" class="kit-alt">Войти по коду из SMS</button>`:''}`;
+    if(a==='in'){box.innerHTML=`${head(shop?'Вход в аккаунт':'Вход в личный кабинет',SUBT)}${tabs('in')}<form class="kit-f kit-noconsent" novalidate>${fld('login',shop?'Телефон или e-mail':'E-mail или телефон','text','required autocomplete="username"')}${fld('pass','Пароль','password','required autocomplete="current-password"')}<button type="button" class="kit-lnk kit-fg">Забыли пароль?</button><button class="btn kit-go" type="submit">Войти</button>${demo}</form>${shop?`<div class="kit-or"><span>или</span></div><button type="button" class="kit-alt">Войти по коду из SMS</button>`:''}`;
       const f=$('form',box);setTimeout(()=>f.elements.login.focus(),60);
       $('.kit-demo',box).addEventListener('click',()=>fill(f,{login:DEMO_U.email,pass:'demo2026'}));$('.kit-fg',box).addEventListener('click',forgot);
       const alt=$('.kit-alt',box);alt&&alt.addEventListener('click',()=>{box.innerHTML=`${head('Вход по SMS','')}<form class="kit-f kit-noconsent" novalidate>${fld('phone','Номер телефона','tel','required autocomplete="tel"')}<button class="btn kit-go" type="submit">Получить код</button><button type="button" class="kit-lnk kit-back">Войти с паролем</button></form>`;
@@ -284,7 +287,7 @@ kit.tabs=TABS;
 const cab=()=>{if(!main||!has('kabinet'))return;let s=$('#kabinet');if(!s){s=D.createElement('section');s.id='kabinet';s.className='band kit-cab';s.dataset.page='kabinet';s.dataset.kitGen='';s.innerHTML='<div class="wrap"></div>';main.appendChild(s)}};
 let head=()=>{};
 const drawCab=()=>{const s=$('#kabinet');if(!s)return;const w=$('.wrap',s),u=kit.user();
-  if(!u){w.innerHTML=`<div class="kit-gate"><div><h1 class="kit-h1">${AU.kind==='contract'?'Кабинет клиента':'Личный кабинет'}</h1><p class="kit-lead2">${SUB[AU.kind]}</p><ul class="kit-ul kit-ticks">${perks().map(x=>`<li>${I.ok}${esc(x)}</li>`).join('')}</ul></div><div class="kit-gate-c"><p>${AU.kind==='sms'?'Войдите по номеру телефона. Пароль не нужен.':AU.kind==='contract'?'Вход по номеру договора и коду из SMS.':'Войдите или создайте аккаунт за минуту.'}</p><button type="button" class="btn" data-in>${AU.kind==='sms'?'Войти по телефону':AU.kind==='contract'?'Войти в кабинет':'Войти'}</button>${AU.kind==='shop'||AU.kind==='company'?'<button type="button" class="kit-lnk" data-up>Зарегистрироваться</button>':''}<p class="kit-au-demo">Демо: на шаге входа есть кнопка «Заполнить демо-данными», аккаунт уже с историей.</p></div></div>`;
+  if(!u){w.innerHTML=`<div class="kit-gate"><div><h1 class="kit-h1">${AU.kind==='contract'?'Кабинет клиента':'Личный кабинет'}</h1><p class="kit-lead2">${SUBT}</p><ul class="kit-ul kit-ticks">${perks().map(x=>`<li>${I.ok}${esc(x)}</li>`).join('')}</ul></div><div class="kit-gate-c"><p>${AU.kind==='sms'?'Войдите по номеру телефона. Пароль не нужен.':AU.kind==='contract'?'Вход по номеру договора и коду из SMS.':'Войдите или создайте аккаунт за минуту.'}</p><button type="button" class="btn" data-in>${AU.kind==='sms'?'Войти по телефону':AU.kind==='contract'?'Войти в кабинет':'Войти'}</button>${AU.kind==='shop'||AU.kind==='company'?'<button type="button" class="kit-lnk" data-up>Зарегистрироваться</button>':''}<p class="kit-au-demo">Демо: на шаге входа есть кнопка «Заполнить демо-данными», аккаунт уже с историей.</p></div></div>`;
     w.onclick=e=>{if(e.target.closest('[data-in]'))kit.auth.open('in');if(e.target.closest('[data-up]'))kit.auth.open('up')};return}
   const tabs=(S.cab||['profil']).map(t=>typeof t==='string'?Object.assign({id:t},TABS[t]):t).filter(t=>t&&t.draw);if(!tabs.some(t=>t.id==='profil'))tabs.push(Object.assign({id:'profil'},TABS.profil));
   const at=tabs.find(t=>t.id===cur.q.tab)||tabs[0];
@@ -526,8 +529,8 @@ kit.callback=(t='Перезвоним за 15 минут')=>{const m=kit.modal(`
   f.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(f))return;m.close();kit.toast('Заявка принята','Перезвоним '+f.elements.when.value.toLowerCase()+'. Это демо: звонка не будет.')})};
 
 /* шапка на ПК: если пункты не помещаются в строку, сначала прячем подпись кабинета, потом телефон, потом сжимаем меню */
-const nfit=()=>{const nav=$('nav'),w=nav&&$('.wrap',nav);if(!w)return;nav.classList.remove('kit-c1','kit-c2','kit-c3');
-  if(innerWidth<=900){nav.classList.remove('kit-m1');kit.fit&&kit.fit();const lg=$('.logo',w);if(w.scrollWidth>w.clientWidth+1||(lg&&lg.style.fontSize)){nav.classList.add('kit-m1');kit.fit&&kit.fit()}return}
+const nfit=()=>{const nav=$('nav'),w=nav&&$('.wrap',nav);if(!w)return;nav.classList.remove('kit-c1','kit-c2','kit-c3','kit-m1');
+  if(innerWidth<=900){kit.fit&&kit.fit();const lg=$('.logo',w);if(w.scrollWidth>w.clientWidth+1||(lg&&lg.style.fontSize)){nav.classList.add('kit-m1');kit.fit&&kit.fit()}return}
   const bad=()=>{const k=[...w.children].filter(n=>n.offsetParent&&getComputedStyle(n).position!=='absolute').map(n=>n.getBoundingClientRect()).filter(r=>r.height);if(!k.length)return false;return Math.max(...k.map(r=>r.top))>=Math.min(...k.map(r=>r.bottom))-2||w.scrollWidth>w.clientWidth+1};
   for(const c of ['kit-c1','kit-c2','kit-c3']){if(!bad())break;nav.classList.add(c)}};
 addEventListener('resize',nfit);D.fonts&&D.fonts.ready.then(nfit);setTimeout(nfit,0);
@@ -539,7 +542,7 @@ addEventListener('resize',nfit);D.fonts&&D.fonts.ready.then(nfit);setTimeout(nfi
    данные (дата замера, группа, пакет) или вернуть false (форма не заявка), {only:1} — форма только для записи/заказа. */
 const KIN='kit-adm-in-'+SLUG,SENT=new Set();let pendL=null,pendT=0,pendN=0;
 const take=()=>{const p=pendL;pendL=null;clearTimeout(pendT);return p};
-const admIn=(kind,o)=>{if(!SLUG||!DEMOS[SLUG]||!o)return;
+const admIn=(kind,o)=>{if(!KNOWN||!o)return;
   const p=kind==='book'||kind==='order'?take():null;
   if(kind==='reg'){const k='r-'+(o.phone||'')+'|'+(o.email||'');if(SENT.has(k))return;SENT.add(k)}/* одна регистрация — одна запись */
   const id=kind[0]+'-'+(o.no||Date.now().toString(36)+Math.random().toString(36).slice(2,6));if(SENT.has(id))return;SENT.add(id);
@@ -558,7 +561,7 @@ const lbl=el=>{let t=el.getAttribute('aria-label')||'';
   if(!t&&el.labels&&el.labels[0]){const c=el.labels[0].cloneNode(true);$$('input,select,textarea,.cs,small,output,button',c).forEach(n=>n.remove());$$('*',c).forEach(n=>n.before(' '));t=c.textContent}
   if(!t)t=el.placeholder||el.name||'';t=t.replace(/\s+/g,' ').replace(/[:*]\s*$/,'').trim();return t.length>48?t.slice(0,46)+'…':t};
 const optT=el=>{const l=el.labels&&el.labels[0];if(!l)return el.value;const c=l.cloneNode(true);$$('input,small',c).forEach(n=>n.remove());$$('*',c).forEach(n=>n.before(' '));const t=c.textContent.replace(/\s+/g,' ').trim();return t||el.value};
-const snap=f=>{if(!f||!f.elements||!SLUG||!DEMOS[SLUG]||f.closest('#kabinet,#admin,.kit-adm-dr,.kit-adm-dlg,.kit-noadm,.kit-cab,.kit-au'))return;
+const snap=f=>{if(!f||!f.elements||!KNOWN||f.closest('#kabinet,#admin,.kit-adm-dr,.kit-adm-dlg,.kit-noadm,.kit-cab,.kit-au'))return;
   const ex=window.ADM&&typeof window.ADM.lead==='function'?(()=>{try{return window.ADM.lead(f)}catch(e){return undefined}})():undefined;if(ex===false)return;
   const r={rows:[],txt:[]},opt=[],grp={};
   for(const el of f.elements){const ty=(el.type||'').toLowerCase(),v=(el.value||'').trim();if(el.disabled||el.closest('.kit-consent'))continue;
@@ -584,7 +587,7 @@ const snap=f=>{if(!f||!f.elements||!SLUG||!DEMOS[SLUG]||f.closest('#kabinet,#adm
   take();pendL=r;pendN=0;pendT=setTimeout(flush,1500)};
 {const chk=kit.check;kit.check=f=>{const ok=chk(f);if(ok)try{snap(f)}catch(e){}return ok}}
 /* страница кабинета: скрыта от поиска и из меню, файлы грузятся только при открытии */
-const adminPage=()=>{if(!main||!DEMOS[SLUG])return;S.pages.admin={t:'Кабинет владельца',hidden:true};
+const adminPage=()=>{if(!main||!KNOWN)return;S.pages.admin={t:'Кабинет владельца',hidden:true};
   let s=$('#admin');if(!s){s=D.createElement('section');s.id='admin';s.className='kit-adm-sec';s.dataset.page='admin';s.dataset.kitGen='';main.appendChild(s)}
   let st=0;
   const fail=()=>{st=0;s.innerHTML=`<div class="kit-adm-load"><p><b>Кабинет не загрузился</b>Проверьте интернет и попробуйте ещё раз.</p><button type="button" class="btn">Повторить</button></div>`;$('button',s).onclick=open};

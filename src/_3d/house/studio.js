@@ -12,7 +12,7 @@ const keys=P=>{const d=[P.L,P.W,P.floors].join(),box=P.ready==='box',br=P.facade
   terrace:P.ter?d:null,garage:P.gar?[P.L,P.W,box?'b'+P.walls:P.facade+br,P.roof==='hip'&&P.floors===1].join():null,sauna:P.sau?[P.L,P.W].join():null,inner:[d,x,box,!!P.guest].join(),snow:[d,x,P.roof].join()}};
 /* показ сборки при смене: какой отрезок стройки проиграть */
 const PLAY={roof:[.42,.557],facade:[.708,.83],terrace:[.785,.822],garage:[.785,.822],sauna:[.785,.822]};
-export async function studio(box,{cfg,small=false,shot=false,still=false,onFrame,onLost,alive=()=>true}={}){
+export async function studio(box,{cfg,small=false,shot=false,still=false,p=1,onFrame,onLost,alive=()=>true}={}){
   let t0=performance.now();const rest=async()=>{if(shot||performance.now()-t0<8)return;await new Promise(f=>{const c=new MessageChannel;c.port1.onmessage=()=>{c.port1.close();requestAnimationFrame(()=>setTimeout(f,0))};c.port2.postMessage(0)});t0=performance.now()};
   const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');
   const r=new WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
@@ -24,6 +24,7 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,onFrame
   for(const k of TEXN){tex[k]=TX[k]();await rest()}
   tex.grain=TX.noise(1,206,255,2,3800);await rest();tex.gravel=TX.noise(2,150,255,4.5,2600);await rest();tex.turf=TX.noise(4,226,255,2.4,5200);await rest();tex.conc=TX.noise(6,226,255,2,3000);
   let P=null,next=cfg,busy=null,dead=false,lost=false,live=true,boot=true,raf=0,last=0,w=0,h=0,dpr=shot?2:Math.min(devicePixelRatio||1,small?1.75:2),lvl=0,acc=0,cnt=0,cool=0,shade=true;
+  let bld=p,bldTo=p;/* сколько построено: 1 — готовый дом, меньше — этап в кабинете клиента */
   const cur={...HOME,l:DAY,s:0,k:0,x:0,y:3,z:0,d:40,ox:0,oz:0},goal={...cur},fl={v:0,cut:0};
   const v=new Vector3,tgt=new Vector3;
   const gone=()=>dead||lost||!alive();
@@ -51,12 +52,12 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,onFrame
   const cutTop=()=>P.ridge+3;
   const cam=(c=cur)=>{const a=c.az*D2R,e=c.el*D2R,d=Math.max(c.d/c.zoom,8);const x=c.x+c.ox,z=c.z+c.oz;tgt.set(x,c.y,z);camera.position.set(x+Math.sin(a)*Math.cos(e)*d,Math.max(.7,c.y+Math.sin(e)*d),z+Math.cos(a)*Math.cos(e)*d);camera.lookAt(tgt);return d};
   const lights=(d,l=cur.l,s=cur.s,k=cur.k)=>{BG(l,bg);bg.lerp(cold,s*.8*(1-clamp((l-.82)/.12)));scene.fog.color.copy(bg);scene.fog.near=d*SUN.near(l);scene.fog.far=d*SUN.far(l);SC(l,sun.color);SKY(l,hemi.color);GND(l,hemi.groundColor);/* днём света чуть больше, чем на главной: цвет стены должен совпадать с образцом в панели */const n=clamp((l-DAY)/.12),B=lerp(1.2,1,n);sun.intensity=SUN.i(l)*K*B;hemi.intensity=SUN.h(l)*K*B*(1+.12*k);
-    lamp.intensity=P.ready==='eng'?SUN.pt(l)*2:0;lamp.position.set(Math.min(2.8,P.L*.3),2.4,P.W/2+3);
+    lamp.intensity=P.ready==='eng'&&bld===1?SUN.pt(l)*2:0;lamp.position.set(Math.min(2.8,P.L*.3),2.4,P.W/2+3);
     const a=lerp(50,SUN.az(l),n)*D2R,e=lerp(SUN.el(l),58,k)*D2R,c=sun.shadow.camera,R=P.plot.x+3,m=R/15;sun.target.position.set(0,1.5,.5);sun.position.set(Math.sin(a)*Math.cos(e)*40*m,1.5+Math.sin(e)*40*m,.5+Math.cos(a)*Math.cos(e)*40*m);
     if(c.right!==R){c.left=-R;c.right=R;c.top=12*m;c.bottom=-10*m;c.near=8*m;c.far=75*m;c.updateProjectionMatrix()}};
   const wl=()=>P.ready==='eng'?cur.l:Math.min(cur.l,.86);
   let pl=-1,ps=-1,pk=-1,pc=-1;
-  const state=()=>{const l=wl(),sm=cur.k>0?0:1;for(const n in SN){const s=SN[n];if(s.dirty||((n==='win'||n==='roof')&&(l!==pl||cur.k!==pk))){s.H.update(s.q>=s.to?1:s.q,l,sm);s.dirty=false;shade=true}}
+  const state=()=>{const l=wl(),sm=cur.k>0?0:1;for(const n in SN){const s=SN[n];if(s.dirty||((n==='win'||n==='roof')&&(l!==pl||cur.k!==pk))){s.H.update(Math.min(s.q>=s.to?1:s.q,bld),l,sm);s.dirty=false;shade=true}}
     if(cur.s!==ps||shade){for(const n in SN)SN[n].H.season(cur.s);if(SN.snow){SN.snow.H.root.visible=cur.s>.02;SN.snow.H.root.position.y=(cur.s-1)*.16}}
     const k=io(clamp(cur.k)),cy=lerp(cutTop(),fl.cut,k);cutP.constant=k?cy:1e3;if(cy!==pc)shade=true;if(SN.inner){const i=SN.inner.H;i.root.visible=k>0;i.mats.caps.forEach((c,n)=>c.mesh.visible=k>.995&&n===fl.v)}
     if(l!==pl||cur.s!==ps)shade=true;pl=l;ps=cur.s;pk=cur.k;pc=cy};
@@ -69,6 +70,7 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,onFrame
     for(const k in LIN){const g=goal[k];if(cur[k]===g)continue;const m=dt*LIN[k]*(k==='l'?1-DAY:1);cur[k]=still||Math.abs(g-cur[k])<=m?g:cur[k]+Math.sign(g-cur[k])*m;if(cur[k]!==g)more=true}
     if(fl.cut!==fl.g){fl.cut=still||cur.k===0||Math.abs(fl.g-fl.cut)<.02?fl.g:lerp(fl.cut,fl.g,e);if(fl.cut!==fl.g)more=true}
     for(const n in SN){const s=SN[n];if(s.q<s.to){s.q=Math.min(s.to,s.q+(s.to-PLAY[n][0])*dt/800);s.dirty=true;more=true}}
+    if(bld!==bldTo){const m=dt/1900,d=bldTo-bld;bld=still||Math.abs(d)<=m?bldTo:bld+Math.sign(d)*m;for(const n in SN)SN[n].dirty=true;more=more||bld!==bldTo}
     return more};
   const tick=t=>{raf=0;if(!live||dead||lost||!w)return;const dt=last?t-last:16;last=t;const m=step(Math.min(dt,60));draw();if(m){quality(dt);kick()}else{last=0;acc=cnt=0}};
   const kick=()=>{if(!boot&&!raf&&live&&!dead&&!lost)raf=requestAnimationFrame(tick)};
@@ -89,6 +91,8 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,onFrame
   const near360=()=>{const f=Math.round(cur.az/360)*360;cur.az-=f;goal.az-=f};
   const api={canvas,get cfg(){return P},get busy(){return!!busy},get moving(){return!!raf},cur,goal,scene,info:()=>({calls:r.info.render.calls,tris:r.info.render.triangles,geo:r.info.memory.geometries,tex:r.info.memory.textures,dpr,lvl}),
     set,keysOf:()=>Object.fromEntries(Object.entries(SN).map(([k,s])=>[k,s.H.root.uuid])),
+    /* этап стройки 0…1 на шкале главной страницы */
+    stage(q){bldTo=clamp(q);kick()},get built(){return bld},
     night(on){goal.l=on?1:DAY;kick()},winter(on){goal.s=on?1:0;kick();return on&&P?set(next||cfgNow(),{play:false}):Promise.resolve()},
     /* этаж 0/1 — снять крышу; -1 — вернуть */
     async plan(f){if(f<0){goal.k=0;near360();goal.az=HOME.az;goal.el=HOME.el;goal.zoom=1}else{f=Math.min(f,P.floors-1);fl.v=f;fl.g=P.floorY(f)+1.55;if(cur.k===0)fl.cut=fl.g;if(!goal.k){goal.k=1;near360();goal.az=0;goal.el=80;goal.zoom=1}if(!SN.inner)await set(next||cfgNow(),{play:false})}touch();place();kick()},
@@ -101,7 +105,7 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,onFrame
     shot(W=640,H=400,q=.82,type='image/jpeg'){if(!P||lost)return'';const sv={...cur},gk=goal.k,sw=w,sh=h;goal.k=0;w=W;h=H;r.setPixelRatio(1);r.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();for(const n in SN)if(SN[n].q<SN[n].to){SN[n].q=SN[n].to;SN[n].dirty=true}
       const bt=boot;boot=true;place();boot=bt;Object.assign(cur,HOME,{k:0,ox:0,oz:0});pk=-1;shade=true;state();lights(cam());r.shadowMap.needsUpdate=true;r.render(scene,camera);const u=canvas.toDataURL(type,q);
       goal.k=gk;w=sw;h=sh;r.setPixelRatio(dpr);r.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();place();Object.assign(cur,sv);pk=-1;shade=true;draw();return u},
-    jump(){for(const n in SN)if(SN[n].q<SN[n].to){SN[n].q=SN[n].to;SN[n].dirty=true}Object.assign(cur,goal);fl.cut=fl.g??fl.cut;draw()},
+    jump(){for(const n in SN)if(SN[n].q<SN[n].to){SN[n].q=SN[n].to;SN[n].dirty=true}Object.assign(cur,goal);fl.cut=fl.g??fl.cut;bld=bldTo;for(const n in SN)SN[n].dirty=true;draw()},
     live(on){if(on===live)return;live=on;last=0;if(on)kick()},
     dispose(){if(dead)return;dead=true;cancelAnimationFrame(raf);ro.disconnect();document.removeEventListener('visibilitychange',vis);for(const k in SN)SN[k].H.dispose();for(const k in tex)if(tex[k]&&tex[k].dispose)tex[k].dispose();sun.shadow.map&&sun.shadow.map.dispose();r.dispose();canvas.removeEventListener('webglcontextlost',onL);const x=r.getContext().getExtension('WEBGL_lose_context');x&&x.loseContext();canvas.remove()}};
   const cfgNow=()=>{const c={};for(const k of['area','floors','roof','walls','facade','facadeColor','roofColor','terrace','garage','sauna','ready','guest'])c[k]=P[k];return c};

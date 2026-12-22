@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!--фото: proj-ipoteka proj-dacha proj-mashina proj-lestnitsa proj-ploskij proj-teshcha proj-udalenka proj-rodnya etap-1 etap-2 etap-3 etap-4 etap-5 etap-6 etap-7 etap-1m etap-2m etap-3m etap-4m etap-5m etap-6m etap-7m -->
+<!--фото: proj-ipoteka proj-dacha proj-mashina proj-lestnitsa proj-ploskij proj-teshcha proj-udalenka proj-rodnya foto-1 foto-2 foto-3 foto-4 foto-5 foto-6 etap-1 etap-2 etap-3 etap-4 etap-5 etap-6 etap-7 etap-1m etap-2m etap-3m etap-4m etap-5m etap-6m etap-7m -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>«Дом с нуля»: строительство домов под ключ</title>
@@ -46,9 +46,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:67px;padding:0 max
 .links{display:flex;gap:26px;margin-left:auto}
 .links a{text-decoration:none;font-weight:600;font-size:16px;color:var(--mut)}
 .links a:hover{color:var(--ink)}
-/* кабинет клиента появится следующим шагом */
 .kit-foot .kit-fh{opacity:.75}.kit-foot .kit-fbot>span{opacity:.75}
-nav .kit-acc,.kit-acc-l{display:none!important}
 .ncta{min-height:44px;padding:0 18px;font-size:16px}
 @media(max-width:860px){.links{display:none}nav .wrap{gap:12px}.logo{margin-right:auto}}
 
@@ -496,6 +494,58 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .ctl small{display:block;font-weight:400;font-size:15px;color:var(--mut);margin-top:3px}
 .ctl a{text-underline-offset:4px;overflow-wrap:anywhere;display:inline-block;padding:4px 0}
 @media(max-width:860px){.ctg{grid-template-columns:minmax(0,1fr)}}
+/* ----- кабинет клиента ----- */
+.kit-panel .hc h2{font-size:clamp(30px,3vw,40px)}.kit-panel .hc h3{font-size:26px}
+.hc{display:grid;gap:22px;font-size:17px}.hc>*{min-width:0}
+.hc p{margin:0}.hc .m{color:var(--mut)}
+main .kit-lnk.kit-out,main .kit-danger .kit-lnk,main .kit-gate-c .kit-lnk{min-height:44px}main .kit-lnk.kit-out{min-width:44px;justify-content:center}
+.hc-h p{margin-top:8px;color:var(--mut)}
+.hc-s{position:relative;height:clamp(280px,46vw,460px);background:var(--con);overflow:hidden;border-radius:3px}
+.hc-s>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hc-s .p3{transition:opacity .45s}.hc-s .p3 canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.hc-s .cap{position:absolute;left:12px;top:12px;padding:6px 11px 7px;background:var(--pap);border-radius:3px;font-weight:700;font-size:16px;line-height:1.2}
+.hc-s .btn{position:absolute;right:12px;top:12px;min-height:44px;background:var(--pap)}
+.hc-s .no{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:var(--pap);font-size:15px;color:var(--mut)}
+.hc-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hc-l li{border-bottom:1px solid var(--line)}
+.hc-l button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;width:100%;min-height:56px;padding:10px 12px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.hc-l i{font:800 27px/1 var(--hf);color:var(--mut);grid-row:1/3}
+.hc-l .now i{color:var(--br)}.hc-l b{font-weight:700}
+.hc-l span{grid-column:2;font-size:15.5px;color:var(--mut)}
+.hc-l em{grid-column:3;grid-row:1/3;align-self:center;font-style:normal;font-size:15px;color:var(--mut);white-space:nowrap;text-align:right}
+.hc-l .now em{color:var(--br);font-weight:700}
+.hc-l [aria-pressed=true]{background:#f1eee8;box-shadow:inset 0 -2px 0 var(--br)}
+@media(hover:hover){.hc-l button:hover{background:#f7f5f0}}
+.hc-n{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px clamp(22px,3vw,44px);align-items:start}
+.hc-n ul{list-style:none;margin:12px 0 0;padding:0}.hc-n li{padding:10px 0;border-top:1px solid var(--line)}.hc-n li b{display:block}
+.hc-w{padding:18px 20px;background:var(--ink);color:#fff;border-radius:3px}.hc-w p{margin-top:8px;color:#dfe0e2;font-size:16px}.hc-w a{color:#fff}
+.hc-w .btn{margin-top:14px;width:100%}.hc-w .tel{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700}
+.hc-b{height:12px;background:var(--con);border-radius:2px;overflow:hidden}.hc-b i{display:block;height:100%;background:var(--br)}
+.hc-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.hc-big b{font:800 clamp(38px,4vw,52px)/1 var(--hf);white-space:nowrap}
+.hc-due{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:18px 20px;background:#f1eee8;border-radius:3px}
+.hc-due>div{flex:1 1 240px}.hc-due b{display:block;font:800 32px/1.05 var(--hf);white-space:nowrap}
+.hc-t{width:100%;border-collapse:collapse}.hc-t th,.hc-t td{padding:11px 0 11px 16px;border-top:1px solid var(--line);text-align:right;vertical-align:top;font-weight:400;white-space:nowrap}
+.hc-t th:first-child,.hc-t td:first-child{text-align:left;padding-left:0;white-space:normal}.hc-t thead th{border:0;color:var(--mut);font-size:15px;padding-top:0}
+.hc-t small{display:block;font-size:14.5px;color:var(--mut)}.hc-t .ok small{color:#1b7340}.hc-t .due small{color:var(--br-d);font-weight:700}.hc-t tfoot td{border-top:2px solid var(--ink);font-weight:700}
+.hc-d{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hc-d li{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}.hc-d li>span{flex:1;min-width:0}.hc-d small{display:block;font-size:15px;color:var(--mut)}
+.hc .ib,.hc-m .ib{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:3px;background:none;font:700 16px/1 "Sofia Sans",sans-serif;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+@media(hover:hover){.hc .ib:hover{background:var(--ink);color:#fff}}
+.hc-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;margin:0;padding:0;list-style:none}
+.hc-f button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.hc-f img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+.hc-f b{display:block;margin-top:10px}.hc-f time{color:var(--mut);font-size:15.5px}.hc-f p{margin-top:2px}
+.hc-c{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.hc-c li{max-width:min(560px,88%);padding:11px 15px 12px;background:#f1eee8;border-radius:3px;overflow-wrap:anywhere}.hc-c li.me{align-self:flex-end;background:var(--ink);color:#fff}
+.hc-c small{display:block;margin-bottom:2px;font-size:14.5px;color:var(--mut)}.hc-c .me small{color:#c9cbce}
+.hc-q{display:grid;gap:10px}.hc-q label{font-weight:700}.hc-q textarea{display:block;width:100%;min-height:96px;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:3px;background:#fff;color:inherit;font:400 17px/1.4 "Sofia Sans",sans-serif;resize:vertical}
+.hc-q .btn{justify-self:start}.hc-q .er{color:var(--br-d);font-weight:600}
+.hc-o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+.hc-o article{display:flex;flex-direction:column;gap:6px;min-width:0}.hc-o img,.hc-o .noimg{width:100%;aspect-ratio:8/5;object-fit:cover;background:var(--con);border-radius:3px}.hc-o .noimg{display:grid;place-items:center;color:var(--mut);height:auto}
+.hc-o b.p{font:800 30px/1 var(--hf);margin-top:4px}.hc-o .a{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.hc-r{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center;padding:16px;background:#f1eee8;border-radius:3px}.hc-r img{width:100%;border-radius:3px}
+.hc-m{padding:24px 26px 26px}.hc-m h3{font-size:30px;line-height:1.1;margin:0 48px 16px 0}.hc-m .hc-t:last-child,.hc-m p:last-child{margin-bottom:0}.hc-m p{margin:0 0 10px;font-size:17px;line-height:1.45}.hc-m img{display:block;width:100%;height:auto}.hc-m .hc-t{margin-bottom:14px;font-size:16px}
+.kit-modal.hc-mw>div{max-width:min(860px,94vw)!important;width:100%;color:var(--ink)}
+@media(max-width:700px){.hc-m{padding:20px 18px 22px}.hc-n,.hc-f,.hc-o,.hc-r{grid-template-columns:minmax(0,1fr)}.hc-l button{grid-template-columns:28px minmax(0,1fr);padding:10px 8px}.hc-l em{grid-column:2;grid-row:auto;text-align:left;white-space:normal}.hc-s{height:min(74vw,48svh);min-height:230px}.hc-t{font-size:16px}.hc-t th,.hc-t td{padding-left:10px}.hc-c li{max-width:94%}}
 </style>
 </head>
 <body>
@@ -666,7 +716,11 @@ if(!window.__kitBake&&!matchMedia('(prefers-reduced-motion:reduce)').matches)doc
 </main>
 <footer><div class="wrap"><span>© 2026 ООО «Дом с нуля». Минск и область.</span><a href="tel:+375296003737">+375 29 600-37-37</a></div></footer>
 <script>
-window.SITE={type:'company',name:'«Дом с нуля»',home:['zayavka'],auth:false,pages:{
+window.SITE={type:'company',name:'«Дом с нуля»',home:['zayavka'],
+ cab:[['stroika','Ход стройки','hod'],['foto','Фотоотчёт','foto'],['plat','Платежи','plat'],['docs','Документы','docs'],['msg','Прорабу','msg'],['doma','Мои дома','doma']].map(([id,t,f])=>({id,t,draw:el=>window.houseCab&&houseCab[f](el)})).concat('profil'),
+ auth:{sub:'Стройка, платежи, фото и ваши дома',idLabel:'Номер договора',idOptional:true,idShort:'договор',demoId:'ДН-2026-041',idHint:'Договора ещё нет? Оставьте пустым: дома и заявка сохранятся',upSub:'Для клиентов и для тех, кто только выбирает дом',notifyText:'Новые фото, приёмка этапов и платежи.',perks:['Ваш дом в 3D на том этапе, где он сейчас','Фото с участка и сообщения прорабу','График платежей, договор и акты','Сохранённые дома и статус заявки']},
+ demoUser:{name:'Кирилл Дубовец'},sample:()=>({}),
+ pages:{
   proekty:{t:'Проекты домов',d:'Восемь готовых проектов домов от 80 до 250 м² с планировками, сроками и ценами. Фильтр по площади, этажам, материалу стен и бюджету.'},
   proekt:{t:'Проект дома',hidden:true,parent:'proekty',sec:['proekt','zayavka'],label:q=>q.id&&window.projName?projName(q.id):'Проект дома',d:'Проект дома: 3D-макет, планировка, что входит в цену и смета по частям.'},
   konstruktor:{t:'Конструктор дома',sec:['konstruktor','sravnenie','zayavka'],d:'Соберите свой дом в 3D: площадь, этажи, стены, крыша, фасад и пристройки. Цена и смета меняются сразу, готовый дом можно сохранить и отправить ссылкой.'},
@@ -713,8 +767,17 @@ window.HOUSE=(()=>{
  const stages=o=>{const v=Object.fromEntries(calc(o).lines),g=n=>v[n]||0;return[g('Участок и разметка'),g('Фундамент'),g('Стены')+g('Перекрытие'),g('Крыша'),0,g('Окна и двери')+g('Фасад')+(o.extra||[]).reduce((a,e)=>a+R.extra[e][1],0),g('Свет, вода и тепло')]};
  /* сроки в неделях по этапам: участок, фундамент, стены, крыша, окна и фасад, инженерия */
  const term=o=>{const S=o.area,F=S/o.floors,n=x=>Math.max(1,Math.round(x)),f=o.extra||[],w=[1,n(3+F/60),n(S/{gas:24,ceram:20,frame:40}[o.walls]),n((2+F/60)*{gable:1,hip:1.3,flat:.8}[o.roof]),o.ready==='box'?0:n(4+S/40+(o.facade==='brick'?2:0)+(f.includes('garage')?2:0)+(f.includes('sauna')?2:0)),o.ready==='eng'?n(4+S/60):0];return{w,sum:w.reduce((a,b)=>a+b)}};
- return{R,COL,ROOF,TWO,DEF,calc,stages,term,fix,toQ,fromQ,to3D}})();
+ /* шесть этапов договора: суммы, оплата 60 % до начала и 40 % после приёмки, даты от понедельника стройки (d — сдвиг этапа в неделях) */
+ const parts=o=>{const s=stages(o);return[0,1,2,3,5,6].map(i=>s[i])},pay=v=>{const a=Math.round(v*.6/100)*100;return[a,v-a]},plus=(t,n)=>{const d=new Date(t);d.setDate(d.getDate()+n);return+d};
+ const sched=(o,t,d=[])=>term(o).w.map((w,i)=>{const from=plus(t,(d[i]||0)*7);t=plus(from,w*7);return{from,to:t,w}});
+ const pays=(S,sc,at,paid)=>S.flatMap((v,i)=>v?pay(v).map((sum,k)=>{const id=i+'ab'[k];return{id,i,k,sum,/* предоплату следующего этапа не торопим, пока не принят текущий */due:k?plus(sc[i].to,2):i>at?Math.max(sc[i].from,plus(new Date().setHours(0,0,0,0),3)):sc[i].from,st:paid.includes(id)?'paid':(k?i<at:i<=at+1)?'due':'later'}}):[]);
+ /* все цены списком для кабинета владельца: ключ, раздел, название, цена, единица */
+ const PR=[['site','Общее','Участок и разметка','за дом'],['found','Общее','Фундамент','за м² этажа'],['slab','Общее','Перекрытие','за м² этажа'],['win','Общее','Окна и двери','за м²'],['eng','Общее','Свет, вода и тепло','за м²'],...[['walls','Стены','за м²'],['roof','Крыша','за м² этажа'],['facade','Фасад','за м²'],['extra','Пристройки','за штуку']].flatMap(([g,t,u])=>Object.keys(R[g]).map(k=>[g+'.'+k,t,R[g][k][0],u]))];
+ const getP=k=>{const[g,x]=k.split('.');return x?R[g][x][1]:R[g]},setP=(k,v)=>{v=Math.round(+v);if(!PR.some(p=>p[0]===k)||!(v>0&&v<=200000))return false;const[g,x]=k.split('.');x?R[g][x][1]=v:R[g]=v;return true},BASE=Object.fromEntries(PR.map(p=>[p[0],getP(p[0])]));
+ return{R,COL,ROOF,TWO,DEF,calc,stages,term,fix,toQ,fromQ,to3D,parts,pay,plus,sched,pays,PR,getP,setP,BASE}})();
 /*/PRICE*/
+/* договор демо-клиента подписан по исходным ценам; новые цены из кабинета владельца действуют только в этом браузере */
+const S0=HOUSE.parts(HOUSE.DEF);if(!window.__kitBake)try{const p=JSON.parse(localStorage.getItem('house-price'))||{};for(const k in p)HOUSE.setP(k,p[k])}catch(e){}
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],num=n=>Math.round(n).toLocaleString('ru-RU'),H=window.HOUSE,bake=!!window.__kitBake;
 const clamp=(x,a,b)=>x<a?a:x>b?b:x,calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -774,7 +837,7 @@ if(pinned()){
 const R=H.R,LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const toast=(a,b)=>window.kit&&kit.toast&&kit.toast(a,b),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 let cfg=H.fix(bake?H.DEF:LS.get('house-dom',H.DEF)),hist=[],pic={k:'',u:''};
-const subs=[],pub=(play=true)=>subs.forEach(f=>f(play)),remember=()=>{if(!bake)LS.set('house-dom',cfg)};
+const saves={},subs=[],pub=(play=true)=>subs.forEach(f=>f(play)),remember=()=>{if(!bake)LS.set('house-dom',cfg)};
 /* change: новое состояние; step — запомнить прежнее для «Отменить» */
 const change=(patch,{step=true,play=true}={})=>{const n=H.fix({...cfg,...patch});if(same(n,cfg))return pub(false);if(step){hist.push(cfg);if(hist.length>30)hist.shift()}cfg=n;remember();pub(play)};
 const list=o=>[['Площадь',o.area+' м²'],['Этажи',o.floors>1?'2 этажа':'1 этаж'],['Стены',R.walls[o.walls][0]],['Крыша',R.roof[o.roof][0]+', '+H.ROOF[o.rc-1][0].toLowerCase()],['Фасад',o.ready==='box'?'Без отделки':R.facade[o.facade][0]+', '+H.COL[o.facade][o.fc-1][0].toLowerCase()],['Пристройки',o.extra.length?o.extra.map(e=>R.extra[e][0]).join(', '):'Нет'],['Готовность',R.ready[o.ready]]];
@@ -882,6 +945,7 @@ const WALLS={gas:'Газобетон 300 мм. Ровные блоки, стен
   el.innerHTML=`<table class="cmp" style="--n:${L.length}"><thead><tr><td class="e"></td>${L.map((x,i)=>`<td>${x.img?`<img src="${x.img}" alt="Дом ${i+1}">`:'<div class="noimg">Без картинки</div>'}</td>`).join('')}</tr></thead><tbody><tr><th scope="row">Стоимость</th>${L.map(x=>`<td class="p">от ${num(H.calc(x.o).sum)} р.</td>`).join('')}</tr>${all[0].map((r,k)=>{const v=all.map(a=>a[k][1]);return`<tr${v.some(x=>x!==v[0])?' class="df"':''}><th scope="row">${r[0]}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`}).join('')}<tr><th scope="row"><span class="sr">Действия</span></th>${L.map((x,i)=>`<td><button class="ib" type="button" data-o="${i}" aria-label="Открыть дом ${i+1}">Открыть</button><button class="ib" type="button" data-d="${i}" aria-label="Убрать дом ${i+1}">Убрать</button></td>`).join('')}</tr></tbody></table>`};
  $('#cmp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=saved();if(b.dataset.o){change(L[+b.dataset.o].o);$('.kw').scrollIntoView({behavior:'smooth',block:'start'})}else{L.splice(+b.dataset.d,1);LS.set('house-saved',L);compare()}});
  subs.push(draw);draw(false);compare();
+ saves.list=saved;saves.del=i=>{const L=saved();L.splice(i,1);LS.set('house-saved',L);compare()};
 
  /* ----- заявка: параметры, цена и картинка дома ----- */
  const subj=()=>{const g=window.kit&&kit.page&&kit.page(),p=g&&g.p==='proekt'&&projById(g.q.id);return p?{o:p.o,n:'Проект «'+p.n+'»',u:`img/proj-${p.id}-s.jpg`}:{o:cfg,n:'Ваш дом',u:pic.k===JSON.stringify(cfg)?pic.u:''}};
@@ -889,14 +953,17 @@ const WALLS={gas:'Газобетон 300 мм. Ровные блоки, стен
  subs.push(mine);mine();document.addEventListener('kit:page',mine);
  new IntersectionObserver(async e=>{if(e[e.length-1].isIntersecting&&V.K){await snapNow();mine()}}).observe($('#mine'));
  const zf=$('#zf');
+ /* в кабинет владельца — маленькая копия картинки, чтобы хватило места на много заявок */
+ const thumb=async u=>{if(!/^data:/.test(u))return u;try{const i=new Image;i.src=u;await i.decode();const c=document.createElement('canvas');c.width=400;c.height=250;c.getContext('2d').drawImage(i,0,0,400,250);return c.toDataURL('image/jpeg',.72)}catch(e){return''}};
  zf.addEventListener('submit',async e=>{e.preventDefault();if(!window.kit||!kit.check(zf)||zf.dataset.go)return;zf.dataset.go='1';const s=subj(),pr=s.o!==cfg,u=pr?s.u:await snapNow()||s.u,no=4100+Math.floor(Math.random()*800),sum=H.calc(s.o).sum,v=n=>zf.elements[n].value.trim();
   LS.set('house-lead',{no,sum,o:s.o,q:H.toQ(s.o),proj:pr?s.n:'',name:v('name'),tel:v('tel'),plot:v('plot'),place:v('place'),when:v('when'),img:u,t:Date.now()});
+  kit.admIn&&kit.admIn('lead',{no,sum,o:s.o,img:await thumb(u),name:v('name'),phone:v('tel'),title:`Дом ${s.o.area} м²`+(pr?', '+s.n.replace('Проект ',''):''),rows:[...list(s.o),['Участок',v('plot')],['Район',v('place')],['Когда начать',v('when')]].filter(x=>x[1])});
   for(const n of zf.children)n.hidden=true;
-  zf.insertAdjacentHTML('beforeend',`<div class="done" tabindex="-1">${u?`<img src="${u}" alt="Дом из вашей заявки">`:''}<h3>Заявка №\u00a0${no} отправлена</h3><p>${pr?s.n+'. ':''}${cap(words(s.o))}. <b>От ${num(sum)} р.</b></p><p>Что дальше:</p><ol><li>Перезвоним в рабочее время и спросим про участок.</li><li>Приедем на осмотр: грунт, подъезд, где вода и электричество.</li><li>Пришлём смету по этапам. Она может отличаться от расчёта на сайте.</li></ol></div>`);$('.done').focus()});
+  zf.insertAdjacentHTML('beforeend',`<div class="done" tabindex="-1">${u?`<img src="${u}" alt="Дом из вашей заявки">`:''}<h3>Заявка №\u00a0${no} отправлена</h3><p>${pr?s.n+'. ':''}${cap(words(s.o))}. <b>От ${num(sum)} р.</b></p><p>Она сохранилась в <a href="kabinet/" data-kit-go="kabinet" data-kit-q='{"tab":"doma"}'>личном кабинете</a>. Что дальше:</p><ol><li>Перезвоним в рабочее время и спросим про участок.</li><li>Приедем на осмотр: грунт, подъезд, где вода и электричество.</li><li>Пришлём смету по этапам. Она может отличаться от расчёта на сайте.</li></ol></div>`);$('.done').focus()});
  /* ушли на другую страницу: форма снова готова, имя и телефон на месте */
  let zp='';document.addEventListener('kit:page',e=>{const k=e.detail.page+(e.detail.q.id||'');if(zp&&k!==zp&&zf.dataset.go){delete zf.dataset.go;const d=$('.done',zf);d&&d.remove();for(const n of zf.children)n.hidden=false}zp=k});
 }
-window.ADM={get HOUSE(){return H},get PROJ(){return PROJ}};
+window.ADM={get HOUSE(){return H},get PROJ(){return PROJ},get STG(){return STG},get DOG(){return DOG},houseList:list,lead:f=>f.id==='zf'?false:undefined/* заявка на смету уходит сама, с номером, суммой и картинкой */};
 /* ===== готовые проекты. {live} {work} {bed} {hall} {boil} — площади из планировки, цена — из HOUSE.calc.
    После правки дома или планировки: node _3d/house/projects.cjs (картинки и чертежи) ===== */
 const PROJ=[
@@ -992,12 +1059,89 @@ const STG=[['Участок','etap-1',['Осмотр участка и пров�
  ['Крыша','etap-4',['Стропила или основание плоской крыши','Утеплитель, плёнки, обрешётка','Черепица или мембрана'],'Просим прийти в дождь: сразу видно, всё ли сухо.'],
  ['Окна и фасад','etap-6',['Окна, входная и раздвижная двери','Утепление и отделка фасада','Водосток, крыльцо и пристройки'],'Откройте и закройте каждое окно. Дом закрыт от погоды, внутри можно работать зимой.'],
  ['Свет, вода и тепло','etap-7',['Щиток, кабели, розетки','Вода и канализация по дому','Котёл и отопление'],'Включаем всё при вас: свет, горячую воду, отопление. Отдаём схемы, где идут трубы и кабели.']];
-onPage('etapy',()=>{const draw=()=>{const s=H.stages(cfg),S=[s[0],s[1],s[2],s[3],s[5],s[6]],t=H.term(cfg),tot=t.sum,sum=H.calc(cfg).sum;let a=0;
+onPage('etapy',()=>{const draw=()=>{const S=H.parts(cfg),t=H.term(cfg),tot=t.sum,sum=H.calc(cfg).sum;let a=0;
  $('#etS').innerHTML=`${same(cfg,H.fix(H.DEF))?'Считаем для дома из примера':'Считаем для дома, который вы собрали'}: ${words(cfg)}. <a class="more" href="#konstruktor">Изменить дом</a>`;
  $('#gant').innerHTML=STG.map(([n],i)=>{const w=t.w[i],x=a;a+=w;const r=(x+w)/tot>.8;return w?`<div><span>${n}</span><div class="ba" style="--a:${(x/tot*100).toFixed(2)}%;--w:${(w/tot*100).toFixed(2)}%"><i></i><em${r?' class="l"':''}>${w} ${ru(w,'неделя','недели','недель')}</em></div><b>от ${num(S[i])} р.</b></div>`:`<div class="off"><span>${n}</span><div class="ba"><em>Не входит в «${R.ready[cfg.ready]}»</em></div><b></b></div>`}).join('')+`<div class="to"><span>Всего от ${wk(tot)}</span><div class="ba"></div><b>от ${num(sum)} р.</b></div>`;
  $('#ets').innerHTML=STG.map(([n,im,L,c],i)=>`<li><img src="img/${im}-s.jpg" srcset="img/${im}-t.jpg 400w, img/${im}-s.jpg 800w, img/${im}.jpg 1600w" sizes="(max-width:860px) 92vw, 490px" width="800" height="500" alt="" loading="lazy" decoding="async"><div><h2>${n}</h2><p class="m">${t.w[i]?`От ${wk(t.w[i])}, от ${num(S[i])} р.`:`Не входит в комплектацию «${R.ready[cfg.ready]}».`}</p><div class="g"><div><h3>Что делаем</h3><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>Что проверяете вы</h3><p>${c}</p></div></div></div></li>`).join('');
- let A=0,B=0;$('#pay').innerHTML=`<thead><tr><th>Этап</th><th>До начала</th><th>После приёмки</th></tr></thead><tbody>${STG.map(([n],i)=>{if(!S[i])return'';const x=Math.round(S[i]*.6/100)*100,y=S[i]-x;A+=x;B+=y;return`<tr><td>${n}</td><td>${num(x)} р.</td><td>${num(y)} р.</td></tr>`}).join('')}</tbody><tfoot><tr><td>Всего от ${num(sum)} р.</td><td>${num(A)} р.</td><td>${num(B)} р.</td></tr></tfoot>`};
+ let A=0,B=0;$('#pay').innerHTML=`<thead><tr><th>Этап</th><th>До начала</th><th>После приёмки</th></tr></thead><tbody>${STG.map(([n],i)=>{if(!S[i])return'';const[x,y]=H.pay(S[i]);A+=x;B+=y;return`<tr><td>${n}</td><td>${num(x)} р.</td><td>${num(y)} р.</td></tr>`}).join('')}</tbody><tfoot><tr><td>Всего от ${num(sum)} р.</td><td>${num(A)} р.</td><td>${num(B)} р.</td></tr></tfoot>`};
  subs.push(draw);draw()});
+/* ===== кабинет клиента. Договор один на двоих с кабинетом владельца: этап, оплаты, сообщения и фото лежат в house-obj этого браузера ===== */
+const STN=STG.map(x=>x[0]),STP=[0,.2,.36,.51,.822,1],STI=['etap-1','etap-2','etap-3','etap-4','etap-6','etap-7'],monday=t=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return+d};
+const DOG={no:'ДН-2026-041',name:'Кирилл Дубовец',phone:'+375 (29) 111-22-33',place:'Острошицкий Городок',o:H.fix(H.DEF),S:S0,
+ get(){const x=LS.get('house-obj',null)||{},a=(k,d)=>Array.isArray(x[k])?x[k]:d;return{at:clamp(Math.round(x.at??3)||0,0,6),paid:a('paid',['0a','0b','1a','1b','2a','2b','3a']),acc:a('acc',[]),d:a('d',[]),msg:a('msg',[]),ph:a('ph',[]),start:H.plus(monday(Date.now()),-77)}},
+ set(p){return LS.set('house-obj',Object.assign(LS.get('house-obj',null)||{},p))}};
+{const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),day=(t,y)=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long',...(y?{year:'numeric'}:{})}).replace(' г.',''),rub=n=>num(n)+'\u00a0р.',mine=()=>window.kit&&kit.user&&(kit.user()||{}).id==='demo';
+ const go=(p,q)=>`href="${kit.href(p,q)}" data-kit-go="${p}"${q?` data-kit-q='${JSON.stringify(q)}'`:''}`,none=(t,s,b='')=>`<div class="hc"><div><h2>${t}</h2><p class="m" style="margin-top:8px">${s}</p></div><div>${b||`<a class="btn" ${go('konstruktor')}>Собрать дом</a>`}</div></div>`;
+ const view=()=>{const g=DOG.get(),sc=H.sched(DOG.o,g.start,g.d);return{g,sc,P:H.pays(DOG.S,sc,g.at,g.paid),acc:i=>(g.acc.find(x=>x.i===i)||{}).t||H.plus(sc[i].to,-3),sum:DOG.S.reduce((a,b)=>a+b)}};
+ const modal=(t,h)=>kit.modal(`<div class="hc-m"><h3>${t}</h3>${h}</div>`,'hc-mw');
+
+ /* ----- ход стройки: живой макет на выбранном этапе ----- */
+ let K=null,tok=0;const off=()=>{tok++;if(K){K.dispose();if(window.__studio===K)window.__studio=null;K=null}};
+ document.addEventListener('kit:page',off);document.addEventListener('kit:auth',off);
+ const hod=el=>{off();if(!mine())return el.innerHTML=none('Стройки пока нет','Когда подпишем договор, здесь появятся дом на текущем этапе, даты и фото с участка. Сохранённые дома и заявка лежат в разделе «Мои дома».');
+  const{g,sc,P,acc,sum}=view(),n=g.at,done=n>5,wks=H.term(DOG.o).sum,w=clamp(Math.floor((Date.now()-g.start)/6048e5)+1,1,wks),end=sc[5].to-1728e5,due=P.find(x=>x.st==='due');let i=Math.min(n,5);
+  const st=k=>k<n?`Приняли ${day(acc(k))}`:k===n?(sc[k].to>Date.now()?`Идёт, приёмка около ${day(H.plus(sc[k].to,-3))}`:'Готовим к приёмке'):`Начнём около ${day(sc[k].from)}`;
+  el.innerHTML=`<div class="hc"><div class="hc-h"><h2>Дом ${DOG.o.area} м², ${DOG.place}</h2><p>${done?'Дом сдан. Документы и схемы лежат в разделе «Документы».':`Сейчас: ${STN[n].toLowerCase()}. Неделя ${w} из ${wks}, сдача около ${day(end,1)}.`}</p></div>
+<div class="hc-s" role="group" tabindex="0" aria-label="Макет дома на выбранном этапе. Стрелки вращают дом"><img width="1600" height="900" alt=""><div class="p3"></div><span class="cap" role="status"></span></div>
+<ol class="hc-l">${STN.map((s,k)=>`<li class="${k===n?'now':k<n?'ok':''}"><button type="button" aria-pressed="false"><i>${k+1}</i><b>${s}</b><span>${st(k)}</span><em>${k<n?'готово':k===n?'сейчас':wk(sc[k].w).replace('недели','неделя').replace(/^(\d+) .*/,(m,d)=>d+' '+ru(+d,'неделя','недели','недель'))}</em></button></li>`).join('')}</ol>
+<div class="hc-n"><div><h3>Что дальше</h3><ul>${(done?[['Гарантия','Сроки по каждой части дома записаны в договоре.']]:[[n<5?`Приёмка этапа «${STN[n]}»`:'Сдача дома','Около '+day(H.plus(sc[n].to,-3))+'. '+STG[n][3]],due?[`Оплата ${rub(due.sum)}`,`${STN[due.i]}, ${due.k?'40 % после приёмки':'60 % до начала'}. До ${day(due.due)}. <a ${go('kabinet',{tab:'plat'})}>Перейти к оплате</a>`]:0,n<4&&DOG.o.ready!=='box'?['Цвет фасада',`Сейчас выбран: ${H.COL[DOG.o.facade][DOG.o.fc-1][0].toLowerCase()}. Поменять можно до ${day(H.plus(sc[4].from,-7))}, потом закажем штукатурку.`]:0].filter(Boolean)).map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></div>
+<div class="hc-w"><h3>Глеб Ровда</h3><p>Прораб на вашем участке. Отвечает с 8 до 20, в воскресенье до 15.</p><a class="tel" href="tel:+375296003738">+375 (29) 600-37-38</a><a class="btn" ${go('kabinet',{tab:'msg'})}>Написать прорабу</a></div></div></div>`;
+  const s=$('.hc-s',el),im=$('img',s),box=$('.p3',s),B=$$('.hc-l button',el),my=++tok,ok=()=>my===tok&&s.isConnected;
+  const show=k=>{i=k;B.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));$('.cap',s).textContent=(done||k<n?'Как было: ':k===n?'Сегодня: ':'Как будет: ')+STN[k].toLowerCase();im.src=`img/${STI[k]}${innerWidth<801?'-s':''}.jpg`;K&&K.stage(STP[k])};show(i);
+  B.forEach((b,k)=>b.onclick=()=>{show(k);const r=s.getBoundingClientRect();if(r.top<navBottom()||r.bottom>innerHeight)scrollTo({top:scrollY+r.top-navBottom()-10,behavior:calm.matches?'auto':'smooth'})});
+  const say=t=>s.insertAdjacentHTML('beforeend',`<p class="no">${t} На картинке дом на этом же этапе.</p>`);
+  const run=()=>load().then(()=>ok()?House3D.studio(box,{cfg:H.to3D(DOG.o),p:STP[i],small:small3(),still:calm.matches,alive:ok,onLost:()=>{off();box.classList.remove('in');say('3D остановилось: браузеру не хватило памяти.')}}):null).then(a=>{if(!a)return;if(!ok())return a.dispose();K=window.__studio=a;a.stage(STP[i]);requestAnimationFrame(()=>box.classList.add('in'));new IntersectionObserver(e=>K===a&&a.live(e[e.length-1].isIntersecting),{rootMargin:'60px'}).observe(s)}).catch(()=>{if(ok())say('3D не загрузилось.')});
+  s.onkeydown=e=>{const d={ArrowLeft:-15,ArrowRight:15}[e.key];if(d&&K&&e.target===s){e.preventDefault();K.turn(d)}};
+  if(!gl())say('На вашем устройстве 3D не запускается.');else if(eco&&!window.House3D){s.insertAdjacentHTML('beforeend','<button class="btn ghost" type="button">Включить 3D</button>');$('button',s).onclick=e=>{e.target.remove();run()}}else document.readyState==='complete'?setTimeout(()=>ok()&&run(),60):addEventListener('load',()=>soon(()=>ok()&&run()),{once:true})};
+ const navBottom=()=>Math.max(0,$('nav').getBoundingClientRect().bottom);
+
+ /* ----- платежи ----- */
+ const plat=el=>{if(!mine())return el.innerHTML=none('Платежей пока нет','Платите по этапам: 60 % до начала и 40 % после приёмки. График появится после договора.',`<a class="btn" ${go('etapy')}>Посмотреть этапы и суммы</a>`);
+  const{g,P,sum}=view(),got=P.reduce((a,x)=>a+(x.st==='paid'?x.sum:0),0),due=P.filter(x=>x.st==='due').sort((a,b)=>a.due-b.due),A=due[0],cell=x=>`<td class="${x.st==='paid'?'ok':x.st}">${rub(x.sum)}<small>${x.st==='paid'?'оплачено':x.st==='due'?'до '+day(x.due):x.k?'после приёмки':'с '+day(x.due)}</small></td>`;
+  el.innerHTML=`<div class="hc"><div><h2>Платежи</h2><div class="hc-big" style="margin-top:14px"><b>${rub(got)}</b><span>оплачено из ${rub(sum)} по договору</span></div><div class="hc-b" style="margin-top:12px" role="img" aria-label="Оплачено ${Math.round(got/sum*100)} %"><i style="width:${(got/sum*100).toFixed(1)}%"></i></div></div>
+${A?`<div class="hc-due"><div><p>${STN[A.i]}, ${A.k?'40 % после приёмки':'60 % до начала'}. Оплатить до ${day(A.due)}</p><b>${rub(A.sum)}</b></div><button class="btn" type="button">Оплатить</button></div>`:`<p class="m">${got===sum?'Всё оплачено, спасибо.':'Сейчас платить ничего не нужно. Следующий счёт придёт после приёмки этапа.'}</p>`}
+<table class="hc-t"><thead><tr><th>Этап</th><th>60 % до начала</th><th>40 % после</th></tr></thead><tbody>${STN.map((s,i)=>{const R=P.filter(x=>x.i===i);return R.length?`<tr><td>${s}</td>${R.map(cell).join('')}</tr>`:''}).join('')}</tbody></table>
+<p class="m">Вторую часть платите только после того, как сами приняли этап.</p></div>`;
+  const b=$('.hc-due .btn',el);b&&(b.onclick=()=>kit.pay({amount:A.sum,order:`Договор № ${DOG.no}, ${STN[A.i].toLowerCase()}`,methods:['card','erip']}).then(r=>{if(!r.paid)return;DOG.set({paid:[...DOG.get().paid,A.id]});toast('Оплата прошла','Она уже видна в кабинете владельца');plat(el)}))};
+
+ /* ----- документы открываются текстом, а не «скачиваются» ----- */
+ const docs=el=>{if(!mine())return el.innerHTML=none('Документов пока нет','Здесь будут договор, смета и акты по каждому этапу.');
+  const{g,sc,P,acc,sum}=view(),d0=H.plus(g.start,-12),L=[['Договор подряда № '+DOG.no,'Подписан '+day(d0,1),()=>`<p>ООО «Дом с нуля» строит дом для клиента ${DOG.name}. Место: ${DOG.place}, Минский район.</p><p>${cap(words(DOG.o))}.</p><p>Цена по договору ${rub(sum)}. Оплата по этапам: 60 % до начала, 40 % после приёмки. Срок стройки ${H.term(DOG.o).sum} недель с ${day(g.start,1)}.</p>`],
+    ['Смета к договору',rub(sum)+', шесть этапов',()=>`<table class="hc-t"><tbody>${STN.map((s,i)=>`<tr><td>${s}</td><td>${rub(DOG.S[i])}</td></tr>`).join('')}</tbody><tfoot><tr><td>Всего</td><td>${rub(sum)}</td></tr></tfoot></table><p>Что входит в каждый этап, написано на странице «Этапы и смета».</p>`]];
+  STN.forEach((s,i)=>{if(i===1&&g.at>=1&&Date.now()>H.plus(sc[1].from,18))L.push(['Акт скрытых работ: арматура и трубы',day(H.plus(sc[1].from,18),1),()=>`<p>До заливки бетона вместе проверили две сетки арматуры, утеплитель под плитой, выводы воды и канализации.</p><p>Фото работ лежат в разделе «Фотоотчёт».</p>`]);
+   if(i<g.at)L.push([`Акт приёмки: ${s.toLowerCase()}`,day(acc(i),1),()=>`<p>Этап «${s}» по договору № ${DOG.no} сдан и принят без замечаний.</p><p>Сделано: ${STG[i][2].map(x=>x[0].toLowerCase()+x.slice(1)).join('; ')}.</p><p>Стоимость этапа ${rub(DOG.S[i])}.</p>`])});
+  el.innerHTML=`<div class="hc"><h2>Документы</h2><ul class="hc-d">${L.map(([t,s],i)=>`<li><span><b>${t}</b><small>${s}</small></span><button class="ib" type="button" data-i="${i}" aria-label="Открыть: ${t}">Открыть</button></li>`).join('')}</ul><p class="m">Это демо, поэтому тексты короткие. В настоящем кабинете здесь лежат подписанные PDF.</p></div>`;
+  $('.hc-d',el).onclick=e=>{const b=e.target.closest('button');if(b){const x=L[+b.dataset.i];modal(x[0],x[2]())}}};
+
+ /* ----- фотоотчёт ----- */
+ const FT=[[1,2,'foto-1','Котлован под плиту','Сняли верхний слой и выкопали котлован. Грунт складываем у забора: он пойдёт на обратную засыпку.'],[1,14,'foto-2','Арматура','Вяжем сетку. Когда закончим, посмотрим её вместе: после заливки не будет видно.'],[1,19,'foto-3','Бетон','Заливаем плиту. Выводы труб закрыты заглушками, чтобы в них ничего не попало.'],[2,4,'foto-4','Первый этаж','Начали кладку. Первый ряд выставили по уровню, от него зависят все остальные.'],[2,25,'foto-5','Второй этаж','Перевязку проверили на каждом ряду: швы не стоят друг над другом.'],[3,4,'foto-6','Стропила','Стропила стоят. Дальше плёнка, обрешётка и черепица.']];
+ const foto=el=>{if(!mine())return el.innerHTML=none('Фото пока нет','Прораб присылает фото после каждой важной работы: котлован, арматура, бетон, стены, крыша.');
+  const{g,sc}=view(),L=[...g.ph.map(x=>[x.t,x.u,'',x.x||'Новое фото с участка','']),...FT.filter(f=>f[0]<=g.at).map(f=>[H.plus(sc[f[0]].from,f[1]),'',f[2],f[3],f[4]]).filter(x=>x[0]<Date.now())].sort((a,b)=>b[0]-a[0]);
+  el.innerHTML=`<div class="hc"><div class="hc-h"><h2>Фотоотчёт</h2><p>Глеб Ровда присылает фото после каждой важной работы.</p></div><ul class="hc-f">${L.map(([t,u,n,h,p],i)=>`<li><button type="button" data-i="${i}" aria-label="Открыть фото: ${E(h)}"><img ${u?`src="${E(u)}"`:`src="img/${n}-s.jpg" srcset="img/${n}-t.jpg 400w, img/${n}-s.jpg 800w" sizes="(max-width:700px) 90vw, 420px"`} width="800" height="533" alt="" loading="lazy" decoding="async"></button><b>${E(h)}</b><time>${day(t,1)}</time>${p?`<p>${p}</p>`:''}</li>`).join('')}</ul></div>`;
+  $('.hc-f',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;const[t,u,n,h]=L[+b.dataset.i];modal(E(h),`<img src="${u?E(u):`img/${n}.jpg`}" width="1600" height="1067" alt="${E(h)}, ${day(t,1)}">`)}};
+
+ /* ----- сообщения прорабу ----- */
+ const talk=()=>{const g=DOG.get(),b=H.sched(DOG.o,g.start)[3].from;return[['p',-3,17.4,'Стены закончили, перекрытие приняли. Дальше работают кровельщики.'],['c',-3,18.1,'Спасибо! Можно завтра приехать посмотреть?'],['p',-3,18.2,'Можно, буду на участке с 10 до 13. Возьмите сапоги, там глина.'],['p',5,12.5,'Стропила стоят, плёнку закрыли. Начали черепицу со стороны улицы.']].map(([f,d,h,x])=>({f,t:H.plus(b,d)+h*36e5,x})).concat(g.msg)};
+ DOG.talk=talk;
+ const msg=el=>{if(!mine())return el.innerHTML=none('Прораба назначим после договора','А пока спросите нас по телефону или оставьте заявку.',`<a class="btn" href="tel:+375296003737">+375 (29) 600-37-37</a>`);
+  const L=talk(),tm=t=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  el.innerHTML=`<div class="hc"><div class="hc-h"><h2>Сообщения прорабу</h2><p>Глеб Ровда отвечает с 8 до 20. Срочное лучше сказать по телефону: <a href="tel:+375296003738">+375 (29) 600-37-38</a></p></div><ol class="hc-c">${L.map(x=>`<li${x.f==='c'?' class="me"':''}><small>${x.f==='c'?'Вы':'Глеб Ровда'}, ${day(x.t)}, ${tm(x.t)}</small>${E(x.x)}</li>`).join('')}</ol>
+<form class="hc-q kit-noconsent kit-noadm" novalidate><label>Сообщение<textarea name="x" maxlength="600"></textarea></label><p class="er" role="alert" hidden>Напишите хотя бы пару слов</p><button class="btn" type="submit">Отправить</button></form>
+${L[L.length-1].f==='c'?`<p class="m" role="status">Отправлено. Это демо, поэтому ответить можете вы сами: сообщение уже лежит в <a ${go('admin',{v:'obekty',id:'ob0'})}>кабинете владельца</a>, в карточке этого дома.</p>`:''}</div>`;
+  const f=$('form',el);f.onsubmit=e=>{e.preventDefault();const x=f.elements.x.value.trim();if(x.length<2){$('.er',f).hidden=false;f.elements.x.focus();return}DOG.set({msg:[...DOG.get().msg,{f:'c',t:Date.now(),x}].slice(-40)});msg(el);$('[role=status]',el).scrollIntoView({block:'nearest'})}};
+
+ /* ----- мои дома: заявка и варианты из конструктора ----- */
+ const doma=el=>{const z=LS.get('house-lead',null),L=saves.list(),dl=z&&(((LS.get('kit-adm-house',null)||{}).deals||[]).find(x=>String(x.no)===String(z.no))||0),o0=z&&z.o?H.fix(z.o):0,cur=same(cfg,H.fix(H.DEF))||L.some(x=>same(x.o,cfg))?0:{o:cfg,img:pic.k===JSON.stringify(cfg)?pic.u:'',now:1},A=[...(cur?[cur]:[]),...L.map((x,i)=>({...x,i}))];
+  const safe=u=>/^(data:image\/jpeg|img\/)/.test(u||'')?E(u):'';
+  el.innerHTML=`<div class="hc"><h2>Мои дома</h2>${o0?`<div class="hc-r"><div>${safe(z.img)?`<img src="${safe(z.img)}" width="640" height="400" alt="Дом из заявки">`:'<div class="noimg">Без картинки</div>'}</div><div><h3>Заявка № ${E(z.no)}</h3><p>${z.proj?E(z.proj)+'. ':''}${cap(words(o0))}.</p><p><b>От ${rub(+z.sum||0)}</b></p><p class="m">${dl&&dl.lost?'Заявка закрыта':['Ждёт звонка сметчика','Договариваемся об осмотре участка','Готовим смету','Готовим договор','Стройка идёт','Дом сдан'][dl?dl.stage:0]}</p></div></div>`:''}
+${A.length?`<div class="hc-o">${A.map(x=>`<article>${safe(x.img)?`<img src="${safe(x.img)}" width="640" height="400" alt="">`:'<div class="noimg">Картинка появится в конструкторе</div>'}<b class="p">от ${rub(H.calc(x.o).sum)}</b><p>${x.now?'Сейчас в конструкторе. ':''}${cap(words(x.o))}.</p><div class="a"><a class="ib" ${go('konstruktor',H.toQ(x.o))}>Открыть в 3D</a>${x.now?'':`<button class="ib" type="button" data-d="${x.i}">Убрать</button>`}</div></article>`).join('')}</div>`:`<p class="m">Соберите дом в конструкторе и нажмите «Сохранить». Здесь помещается до трёх вариантов.</p>`}<div><a class="btn${A.length?' ghost':''}" ${go('konstruktor')}>${A.length?'Собрать ещё один':'Собрать дом'}</a></div></div>`;
+  el.onclick=e=>{const b=e.target.closest('[data-d]');if(b){saves.del(+b.dataset.d);doma(el)}}};
+ window.houseCab={hod,foto,plat,docs,msg,doma};
+ /* в заявке подставляем имя и телефон вошедшего клиента */
+ const fill=()=>{const u=window.kit&&kit.user&&kit.user(),f=$('#zf');if(!u||bake)return;for(const[k,v]of[['name',u.name],['tel',u.phone]])if(!f.elements[k].value){f.elements[k].value=v;f.elements[k].dispatchEvent(new Event('input',{bubbles:true}))}};
+ document.addEventListener('kit:auth',fill);addEventListener('load',()=>setTimeout(fill,300))}
+/* цены меняли в кабинете владельца: сайт перерисовываем целиком */
+document.addEventListener('kit:page',e=>{if(e.detail.page!=='admin'&&H.dirty){H.dirty=0;location.reload()}});
 
 /* ===== технологии: разрезы рисуются из тех же слоёв, что подписаны рядом ===== */
 onPage('tehnologii',()=>{const C={ink:'#23262a',gas:'#dcdad4',cer:'#b5532f',wool:'#e8cf8e',pl:'#f7f6f3',wd:'#c49a6c',mut:'#8a8d91',sand:'#e2cfa3',grav:'#a7a59f',soil:'#8c7a63',conc:'#b9b8b3'};
