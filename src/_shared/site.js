@@ -528,7 +528,9 @@ kit.callback=(t='Перезвоним за 15 минут')=>{const m=kit.modal(`
 
 /* шапка на ПК: если пункты не помещаются в строку, сначала прячем подпись кабинета, потом телефон, потом сжимаем меню */
 const nfit=()=>{const nav=$('nav'),w=nav&&$('.wrap',nav);if(!w)return;nav.classList.remove('kit-c1','kit-c2','kit-c3','kit-m1');
-  if(innerWidth<=900){kit.fit&&kit.fit();const lg=$('.logo',w);if(w.scrollWidth>w.clientWidth+1||(lg&&lg.style.fontSize)){nav.classList.add('kit-m1');kit.fit&&kit.fit()}return}
+  if(innerWidth<=900){kit.fit&&kit.fit();const lg=$('.logo',w);if(w.scrollWidth>w.clientWidth+1||(lg&&lg.style.fontSize)){nav.classList.add('kit-m1');kit.fit&&kit.fit()}
+    /* кнопка в шапке скрыта на телефоне — к правому краю прижимаются вход и меню */const ac=$('.kit-acc',w);if(ac)ac.style.marginLeft=[...w.children].some(e=>e.matches('.btn')&&e.offsetWidth)?'':'auto';return}
+  {const ac=$('.kit-acc',w);if(ac)ac.style.marginLeft=''}
   const bad=()=>{const k=[...w.children].filter(n=>n.offsetParent&&getComputedStyle(n).position!=='absolute').map(n=>n.getBoundingClientRect()).filter(r=>r.height);if(!k.length)return false;return Math.max(...k.map(r=>r.top))>=Math.min(...k.map(r=>r.bottom))-2||w.scrollWidth>w.clientWidth+1};
   for(const c of ['kit-c1','kit-c2','kit-c3']){if(!bad())break;nav.classList.add(c)}};
 addEventListener('resize',nfit);D.fonts&&D.fonts.ready.then(nfit);setTimeout(nfit,0);
