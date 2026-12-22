@@ -363,7 +363,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 @media(min-width:861px){.pscene .kwait img{width:auto;max-width:100%;margin:0 auto;aspect-ratio:8/5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
 .pscene .kwait .kno{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:9px 14px;background:var(--pap);border-top:1px solid var(--line);font-size:15px}
 .pscene .kwait .btn{position:absolute;right:16px;top:16px;min-height:48px;background:var(--pap)}
-.p3{position:absolute;inset:0;opacity:0;transition:opacity .5s;background:var(--con)}.p3.in{opacity:1}
+/* 3D рисуется под картинкой, растворяется картинка: пустого кадра между ними нет */
+.p3{position:absolute;inset:0;opacity:0;background:var(--con)}.p3.in{opacity:1}.pscene .kwait.go{opacity:0;transition:opacity .45s;pointer-events:none}
 .klab{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .klab span{position:absolute;left:0;top:0;white-space:nowrap;padding:3px 7px 4px;background:var(--pap);border-radius:2px;font-weight:700;font-size:14px;line-height:1.15;text-align:center}
 .klab .sm{font-size:0;padding:1px 4px 2px}.klab small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
@@ -808,12 +809,12 @@ const viewer=o=>{const{sc,box,wait,tools,lab,flo,hint}=o,kv={night:false,winter:
   const b=sc.getBoundingClientRect(),got=[flo,tools].flatMap(n=>n.hidden?[]:[...n.querySelectorAll('button')]).map(n=>{const r=n.getBoundingClientRect();return[r.left-b.left,r.top-b.top,r.right-b.left,r.bottom-b.top]}),W=sc.clientWidth,Hh=sc.clientHeight;
   [...lab.children].map((e,i)=>[e,L[i]]).sort((a,b)=>b[1].s-a[1].s).forEach(([e,x])=>{if(!e._z){e._z=[[e.offsetWidth,e.offsetHeight]];e.classList.add('sm');e._z.push([e.offsetWidth,e.offsetHeight]);e.classList.remove('sm')}let ok=false;
    e._z.forEach(([w,h],k)=>{if(ok)return;const q=[x.x-w/2,x.y-h/2,x.x+w/2,x.y+h/2];if(q[0]<2||q[1]<2||q[2]>W-2||q[3]>Hh-2||w>x.w+6||h>x.h+6||got.some(g=>q[0]<g[2]+2&&q[2]>g[0]-2&&q[1]<g[3]+2&&q[3]>g[1]-2))return;ok=true;got.push(q);e.classList.toggle('sm',k===1);e.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`});e.style.visibility=ok?'visible':'hidden'})};
- const hide=()=>{tools.hidden=true;flo.hidden=true;lab.innerHTML='';lk='';box.classList.remove('in')};
+ const hide=()=>{tools.hidden=true;flo.hidden=true;lab.innerHTML='';lk='';box.classList.remove('in');wait.classList.remove('go')};
  const flat=t=>{K=null;state='flat';hide();wait.hidden=false;wait.innerHTML=`${o.cover}<p class="kno">${t} ${o.why}</p>`};
  const mount=()=>{if(state==='load'||state==='3d')return;if(!gl())return flat('На вашем устройстве 3D не запускается.');
-  state='load';wait.hidden=false;wait.innerHTML=o.first;const my=++tok;
+  state='load';wait.classList.remove('go');wait.hidden=false;wait.innerHTML=o.first;const my=++tok;
   load().then(()=>my===tok?House3D.studio(box,{cfg:H.to3D(o.cfg()),small:small3(),still:calm.matches,alive:()=>my===tok,onFrame:a=>{K===a&&labels(a)},onLost:()=>{tok++;flat('3D остановилось: браузеру не хватило памяти. Обновите страницу.')}}):null)
-  .then(a=>{if(!a)return;if(my!==tok)return a.dispose();K=window.__studio=a;state='3d';a.live(vis);wait.hidden=true;tools.hidden=false;Object.assign(kv,{night:false,winter:false,plan:-1});a.set(H.to3D(o.cfg()),{play:false});view();o.ready&&o.ready();requestAnimationFrame(()=>box.classList.add('in'))})
+  .then(a=>{if(!a)return;if(my!==tok)return a.dispose();K=window.__studio=a;state='3d';a.live(vis);wait.hidden=!o.keep;tools.hidden=false;Object.assign(kv,{night:false,winter:false,plan:-1});a.set(H.to3D(o.cfg()),{play:false});view();o.ready&&o.ready();requestAnimationFrame(()=>{box.classList.add('in');if(o.keep)requestAnimationFrame(()=>{wait.classList.add('go');setTimeout(()=>{if(my===tok&&state==='3d')wait.hidden=true},480)})})})
   .catch(()=>{if(my===tok)flat('3D не загрузилось.')})};
  const unmount=()=>{tok++;if(K){K.dispose();K=null;window.__studio=null}state='off';hide();io.disconnect()};
  const enter=()=>{io.observe(sc);if(eco&&!window.House3D&&state==='off'){wait.innerHTML=(o.keep?o.first:'')+'<button class="btn ghost" type="button">Включить 3D</button><p class="kno">У вас включена экономия трафика. Макет весит около 180 КБ.</p>';$('button',wait).onclick=mount;return}mount()};
