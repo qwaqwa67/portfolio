@@ -167,5 +167,5 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,p=1,sun
   for(const k in tex){if(gone())break;if(tex[k]&&tex[k].isTexture)r.initTexture(tex[k]);await rest()}
   if(!gone()&&w){r.setSize(8,8,false);for(const n in SN){const o=SN[n].H.root,v=o.visible;for(const m in SN)SN[m].H.root.userData.v=SN[m].H.root.visible,SN[m].H.root.visible=m===n&&v;cam();lights();r.shadowMap.needsUpdate=true;r.render(scene,camera);for(const m in SN)SN[m].H.root.visible=SN[m].H.root.userData.v;t0=0;await rest();if(gone())break}}
   if(gone()){api.dispose();return null}
-  r.setPixelRatio(dpr);r.setSize(w,h,false);canvas.style.position='absolute';boot=false;box.appendChild(canvas);shade=true;draw();ro.observe(box);return api;
+  r.setPixelRatio(dpr);r.setSize(w,h,false);/* размер задаём здесь же: иначе на чётком экране холст вдвое больше места */Object.assign(canvas.style,{position:'absolute',inset:0,width:'100%',height:'100%'});boot=false;box.appendChild(canvas);shade=true;draw();ro.observe(box);return api;
 }
