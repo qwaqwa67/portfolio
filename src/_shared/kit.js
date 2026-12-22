@@ -43,7 +43,7 @@ const fmt=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('375'))d=d.slice(3);else
 kit.phoneOk=v=>v.replace(/\D/g,'').replace(/^375/,'').length===9;
 const masked=new WeakSet();
 const mask=i=>{if(masked.has(i))return;masked.add(i);i.inputMode='tel';
-  i.addEventListener('focus',()=>{if(!i.value)i.value='+375 ('});
+  i.addEventListener('focus',()=>{if(i.value)return;i.value='+375 (';const e=()=>{if(i.value==='+375 (')i.setSelectionRange(6,6)};e();requestAnimationFrame(e)});/* фокус из скрипта ставит курсор в начало */
   i.addEventListener('blur',()=>{if(i.value.replace(/\D/g,'').length<=3)i.value=''});
   i.addEventListener('input',()=>{const end=i.selectionStart===i.value.length;i.value=fmt(i.value);if(end)i.setSelectionRange(i.value.length,i.value.length)})};
 /* проверка форм: показывает подсказку у поля */

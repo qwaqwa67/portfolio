@@ -3,17 +3,15 @@ import{WebGLRenderer,Scene,PerspectiveCamera,Color,Fog,HemisphereLight,Direction
 import{plan,DEF}from'./plan.js';
 import{buildHouse}from'./house.js';
 import{curve,clamp,lerp}from'./util.js';
+import{SUN,BG,SC,SKY,GND,K}from'./env.js';
+export{studio}from'./studio.js';
+/* комнаты дома списком: для текста рядом с 3D */
+export const rooms=c=>plan(c).rooms.map(({fl,n,s})=>({fl,n,s}));
 const D2R=Math.PI/180;
 /* ключи камеры: [прогресс, азимут°, высота°, расстояние, цель x,y,z]; азимут 0 — на фасад, + к правой стене */
 const CAM=[[0,-24,10,36,0,.2,0],[.1,-29,15,31,0,-.1,0],[.135,-27,28,25,-.7,-.3,.6],[.21,-24,31,24.5,-.7,-.1,.5],[.262,-24,24,28,0,1.4,0],[.34,18,24,32,0,2.9,0],[.41,50,22,35,0,4,0],[.5,38,32,34,0,4.4,0],[.555,44,25,33,0,4.2,0],
   [.6,24,9,14.5,5.6,1.7,2.3],[.655,20,9,14.5,5.6,1.7,2.3],[.715,42,12,32,0,3.7,0],[.82,30,12,34,.2,3.7,.4],[.9,20,9.5,35,.2,3.8,.4],[1,14,8.5,35.5,.2,3.9,.4]];
 const cam=[1,2,3,4,5,6].map(i=>curve(CAM.map(k=>[k[0],k[i]])));
-const num=k=>curve(k);
-const SUN={az:num([[0,58],[.12,48],[.42,28],[.6,64],[.72,52],[.82,62],[.9,80],[1,84]]),el:num([[0,17],[.12,36],[.42,46],[.6,38],[.8,34],[.88,9],[.92,14],[1,20]]),
-  i:num([[0,2.9],[.12,2.7],[.8,2.75],[.87,2.1],[.905,.32],[1,.3]]),h:num([[0,2.15],[.12,1.9],[.8,1.9],[.88,1.35],[.93,1.05],[1,1]]),near:num([[0,.72],[.1,1],[1,1]]),far:num([[0,1.9],[.1,3.2],[.8,3.2],[1,2.6]]),pt:num([[0,0],[.87,0],[.94,1],[1,1]])};
-const ramp=k=>{const c=k.map(x=>[x[0],new Color(x[1])]);return(p,o)=>{let i=0;while(i<c.length-2&&p>c[i+1][0])i++;return o.copy(c[i][1]).lerp(c[i+1][1],clamp((p-c[i][0])/(c[i+1][0]-c[i][0])))}};
-const BG=ramp([[0,'#e6e2dc'],[.1,'#e9e7e2'],[.82,'#e9e7e2'],[.87,'#d9b79c'],[.9,'#7f7480'],[.93,'#34415f'],[1,'#26324a']]),SC=ramp([[0,'#ffe3c4'],[.12,'#fff8ee'],[.8,'#fff5e8'],[.87,'#ff9b57'],[.91,'#93a7d8'],[1,'#93a7d8']]),
-  SKY=ramp([[0,'#e6ebf0'],[.1,'#f2f4f6'],[.82,'#f2f4f6'],[.9,'#8f9ac4'],[1,'#7d91c4']]),GND=ramp([[0,'#b3aa9b'],[.82,'#b8ad9c'],[.92,'#4a516b'],[1,'#414a66']]);
 export async function story(box,{small=false,onFrame,onLost,stacked,shot=false,progress=0,alive=()=>true}={}){
   /* работа кусками: не дольше ~8 мс подряд, потом кадр странице. shot — без пауз */let t0=performance.now();const rest=async()=>{if(shot||performance.now()-t0<8)return;await new Promise(f=>{const c=new MessageChannel;c.port1.onmessage=()=>{c.port1.close();requestAnimationFrame(()=>setTimeout(f,0))};c.port2.postMessage(0)});t0=performance.now()};
   const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');
@@ -32,7 +30,7 @@ export async function story(box,{small=false,onFrame,onLost,stacked,shot=false,p
     camera.aspect=w/h;camera.fov=2*Math.atan(Math.tan(13*D2R)/Math.min(wide,1.18))/D2R;camera.updateProjectionMatrix();
     if(side){camera.projectionMatrix.elements[8]=-.2/(k<1?k:Math.min(wide,1.18)===wide?1:wide/1.18);camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()}
     return dd};
-  const K=.84;const draw=q=>{const ch=H.update(q),dd=place(q);
+  const draw=q=>{const ch=H.update(q),dd=place(q);
     BG(q,bg);scene.fog.color.copy(bg);scene.fog.near=dd*SUN.near(q);scene.fog.far=dd*SUN.far(q);SC(q,sun.color);SKY(q,hemi.color);GND(q,hemi.groundColor);sun.intensity=SUN.i(q)*K;hemi.intensity=SUN.h(q)*K;lamp.intensity=SUN.pt(q)*2;
     const a=SUN.az(q)*D2R,e=SUN.el(q)*D2R,c=sun.shadow.camera,R=q>.565&&q<.675?15:15;sun.position.set(Math.sin(a)*Math.cos(e)*40,1.5+Math.sin(e)*40,.5+Math.cos(a)*Math.cos(e)*40);
     if(c.right!==R){c.left=-R;c.right=R;c.top=12;c.bottom=-10;c.near=8;c.far=75;c.updateProjectionMatrix()}
