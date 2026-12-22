@@ -89,7 +89,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 .lb.on{opacity:1;pointer-events:auto}
 .lb .top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#c9b8a4;font-size:13px;letter-spacing:.1em}
 .lb .stage{display:grid;place-items:center;padding:0 64px;min-height:0}
-.lb .stage img{max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.lb .stage img{max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);width:auto;height:auto;box-shadow:0 30px 60px rgba(0,0,0,.6)}
 .lb .cap{padding:14px 18px 20px;text-align:center;color:var(--cream);font:italic 500 22px Cormorant,serif}
 .lb button{border:0;background:rgba(255,255,255,.08);color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background .2s}
 .lb button:hover{background:rgba(255,255,255,.18)}
@@ -157,7 +157,7 @@ footer{background:#171412;color:#a8998b;padding:28px max(5vw,16px);font-size:14p
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--gold);text-decoration:none}
 @media(max-width:960px){.links{display:none}.cal,.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{display:block;min-height:0;padding:0 0 36px}.hero .bg{position:relative;height:min(100vw,600px)}.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,37,34,0) 50%,var(--esp))}.hero::after{display:none}.hero .wrap{padding:0 max(5vw,16px);margin-top:calc(-1*clamp(40px,10vw,80px))}.hero h1{font-size:clamp(58px,15vw,120px)}.near{max-width:none}.bk{position:static}}
-@media(max-width:600px){.nb{display:none}.cta{flex-direction:column}.gal{columns:2;column-gap:8px}.ph{margin-bottom:8px}.lb .stage{padding:0 8px}.lb .pv,.lb .nx{top:auto;bottom:14px;margin:0}.lb .cap{padding-bottom:76px}.days button{font-size:14px}.days button small{font-size:9px}.mh h3{font-size:24px}.gtabs button{padding:10px 10px}}
+@media(max-width:600px){.nb{display:none}.cta{flex-direction:column}.gal{columns:2;column-gap:8px}.ph{margin-bottom:8px}.lb .stage{padding:0 8px}.lb .stage img{max-height:calc(100vh - 212px);max-height:calc(100dvh - 212px)}.lb .pv,.lb .nx{top:auto;bottom:14px;margin:0}.lb .cap{padding-bottom:76px}.days button{font-size:14px}.days button small{font-size:9px}.mh h3{font-size:24px}.gtabs button{padding:10px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 <!--фото: photo-01 photo-02 photo-03 photo-04 photo-05 photo-06 photo-07 photo-08 photo-09 photo-10 photo-11 photo-12 photo-13 photo-14-1 photo-14-10 photo-14-11 photo-14-12 photo-14-13 photo-14-14 photo-14-15 photo-14-16 photo-14-17 photo-14-18 photo-14-19 photo-14-2 photo-14-20 photo-14-21 photo-14-22 photo-14-23 photo-14-24 photo-14-3 photo-14-4 photo-14-5 photo-14-6 photo-14-7 photo-14-8 photo-14-9 -->
@@ -290,7 +290,7 @@ $('#ex').innerHTML=EX.map(x=>`<label><span><input type="checkbox" value="${x[0]}
 let total=0;
 const drawBk=()=>{const k=sel?dayPrice(sel):1,pk=PK.find(p=>p[0]===$('[name=pk]:checked').value),ex=EX.filter(x=>$(`#ex [value=${x[0]}]`).checked);
  PK.forEach(p=>$('#pk-'+p[0]).textContent=rub(p[3]*k));
- total=pk[3]*k+ex.reduce((s,x)=>s+x[2],0);const dep=Math.round(total*.3/10)*10;
+ total=Math.round(pk[3]*k)+ex.reduce((s,x)=>s+x[2],0);const dep=Math.round(total*.3/10)*10;
  if(sel){const st=status(sel),wd=sel.getDay();$('#dt').innerHTML=`<b>${sel.getDate()} ${MG[sel.getMonth()]}, ${DN[wd]}</b>${st==='hold'?'<br>На эту дату есть предварительная бронь. Если пара не подтвердит её за 3 дня, дата ваша, и я сразу напишу.':''}`}
  $('#tot').innerHTML=`<div><span>${pk[1]}${ex.length?' + '+ex.length+' '+pl(ex.length,['опция','опции','опций']):''}</span><span></span></div><div class="big"><span>Итого</span>${rub(total)}</div><div><span>Предоплата, чтобы закрепить дату</span><span>${rub(dep)}</span></div>${sel?`<p class="wknd">${k<1?'Будний день: скидка 20%':k>1.1?'Летняя пятница или суббота: +15% к пакету':'Цена выходного дня'}</p>`:''}`;
  const go=$('#go');go.disabled=!sel;go.textContent=sel&&status(sel)==='hold'?'Встать в очередь на дату':'Забронировать дату'};
@@ -305,7 +305,7 @@ const nearest=()=>{const d=new Date(today),out=[];for(let i=1;i<400&&out.length<
 $('#near').addEventListener('click',e=>{const b=e.target.closest('[data-near]');if(!b)return;const [y,m,dd]=b.dataset.near.split('-').map(Number);sel=new Date(y,m-1,dd);vm=new Date(y,m-1,1);drawCal();drawBk();$('#daty').scrollIntoView({behavior:'smooth',block:'start'})});
 nearest();drawCal();drawBk();
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={lead(x){if(!sel)return;const pk=PK.find(p=>p[0]===(document.querySelector('[name=pk]:checked')||{}).value)||PK[1],i=x.querySelectorAll('input[type=text]');return{start:+sel,hold:status(sel)==='hold',pk:pk[1],sum:total,place:i[1]?i[1].value.trim():'',rows:[['Дата',sel.toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'long'})],['Пакет',pk[1]+', '+pk[2]],['Стоимость',total.toLocaleString('ru-RU')+' р.']]}},get PK(){return PK},get EX(){return EX},get mine(){return mine},get drawCal(){return drawCal},get nearest(){return nearest}};
+window.ADM={lead(x){if(!sel)return;const pk=PK.find(p=>p[0]===(document.querySelector('[name=pk]:checked')||{}).value)||PK[1],i=x.querySelectorAll('input[type=text]');return{start:+sel,hold:status(sel)==='hold',pk:pk[1],sum:total,ex:EX.filter(x=>(document.querySelector(`#ex [value=${x[0]}]`)||{}).checked).map(x=>[x[1],x[2]]),place:i[1]?i[1].value.trim():'',rows:[['Дата',sel.toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'long'})],['Пакет',pk[1]+', '+pk[2]],['Стоимость',total.toLocaleString('ru-RU')+' р.']]}},get PK(){return PK},get EX(){return EX},get mine(){return mine},get drawCal(){return drawCal},get nearest(){return nearest}};
 }
 </script>
 </body>
