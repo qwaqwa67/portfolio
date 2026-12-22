@@ -6,8 +6,11 @@ import{curve,clamp,lerp,io,seg}from'./util.js';
 import{look,lookInit,story as sc,hand,K}from'./env.js';
 import{sky}from'./sky.js';
 export{studio}from'./studio.js';
+import{rooms as lit}from'./lit.js';
 /* комнаты дома списком: для текста рядом с 3D */
 export const rooms=c=>plan(c).rooms.map(({fl,n,s})=>({fl,n,s}));
+/* сколько солнца в каждой комнате дома c в моменты sun=[{el,az}] */
+export const sunny=(c,sun)=>lit(plan(c),(c.face??5)*45,sun);
 const D2R=Math.PI/180;
 /* ключи камеры: [прогресс, азимут°, высота°, расстояние, цель x,y,z]; азимут 0 — на фасад, + к правой стене */
 const CAM=[[0,-24,11.5,52,.9,1.4,0],[.1,-29,15,31,0,-.1,0],[.135,-27,28,25,-.7,-.3,.6],[.21,-24,31,24.5,-.7,-.1,.5],[.262,-24,24,28,0,1.4,0],[.34,18,24,32,0,2.9,0],[.41,50,22,35,0,4,0],[.5,38,32,34,0,4.4,0],[.555,44,25,33,0,4.2,0],

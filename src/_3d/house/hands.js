@@ -44,8 +44,8 @@ export function hands(scene,camera){
   return{/* ночью подсветка слабее, иначе деталь выглядит выцветшей */tone(k){mG.opacity=.1+.22*k},
     set(Q){P=Q;V=volumes(Q);const k=lit;lit=null;light(k&&(k[0]==='+'?free(k.slice(1)):part(k).length)?k:null)},light,get lit(){return lit},
     /* x,y — от −1 до 1; ответ: деталь и точка на ней. «+garage» — свободное место под пристройку */
-    pick(x,y){if(!P)return null;o.copy(camera.position);d.set(x,y,.5).unproject(camera).sub(o).normalize();let k=null,t=1e9;for(const q of V){const a=hit(q,o,d);if(a!==null&&a>0&&a<t){t=a;k=q.k}}
-      const g=d.y<0?(.03-o.y)/d.y:1e9;if(g<t){t=g;k=null;v.copy(d).multiplyScalar(g).add(o);if(Math.abs(v.x)<P.plot.x&&Math.abs(v.z)<P.plot.z){let b=NEAR;for(const s of SPOTS){if(!free(s))continue;const r=spot(s),m=Math.hypot(Math.max(r.x0-v.x,0,v.x-r.x1),Math.max(r.z0-v.z,0,v.z-r.z1));if(m<b){b=m;k='+'+s}}}}
+    /* W — свои объёмы: разобранный дом */pick(x,y,W){if(!P)return null;o.copy(camera.position);d.set(x,y,.5).unproject(camera).sub(o).normalize();let k=null,t=1e9;for(const q of W||V){const a=hit(q,o,d);if(a!==null&&a>0&&a<t){t=a;k=q.k}}
+      const g=!W&&d.y<0?(.03-o.y)/d.y:1e9;if(g<t){t=g;k=null;v.copy(d).multiplyScalar(g).add(o);if(Math.abs(v.x)<P.plot.x&&Math.abs(v.z)<P.plot.z){let b=NEAR;for(const s of SPOTS){if(!free(s))continue;const r=spot(s),m=Math.hypot(Math.max(r.x0-v.x,0,v.x-r.x1),Math.max(r.z0-v.z,0,v.z-r.z1));if(m<b){b=m;k='+'+s}}}}
       return k?{k,at:v.copy(d).multiplyScalar(t).add(o).toArray()}:null},
     /* углы детали: чтобы карточка её не закрыла */
     corners:k=>part(k).flatMap(q=>faces(q).flatMap(f=>f.p)),
