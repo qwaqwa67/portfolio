@@ -4,7 +4,7 @@
    Нужно: npm i (html-minifier-terser) и Playwright с Chromium (require('playwright')). */
 const fs=require('fs'),path=require('path');
 const SRC=__dirname,ROOT=path.resolve(SRC,'..'),OUT=path.join(ROOT,'.build');
-const SKIP=new Set(['_shared','_fonts','_foto','_seo','_kp','node_modules','build.cjs','package.json','package-lock.json','img']);
+const SKIP=new Set(['_shared','_fonts','_foto','_seo','_kp','_3d','node_modules','build.cjs','package.json','package-lock.json','img']);
 const ONLY=((process.argv.find(a=>a.startsWith('--only='))||'').slice(7)).split(',').filter(Boolean); /* node build.cjs --only=tiles,renovation: быстрая проверка, без --deploy */
 if(process.argv.includes('--deploy')){console.error('--deploy отключён: сайт публикует GitHub Actions, достаточно запушить src/ в main');process.exit(1)}
 if(ONLY.length&&process.argv.includes('--deploy')){console.error('--only нельзя вместе с --deploy');process.exit(1)}
@@ -44,6 +44,9 @@ async function main(){
   for(const d of DEMOS){const f=path.join(OUT,d,'index.html');let t=rd(f);
     if(t.split('</head>').length!==2||t.split('</body>').length!==2)throw new Error(d+': нужен ровно один </head> и </body>');
     fs.writeFileSync(f,t.replace('</head>',()=>css).replace('</body>',()=>js))}
+  /* 3D-сцены: src/_3d/<демо>/ → assets/3d-<демо>.<хэш>.js; в демо адрес вместо __3D__, грузится скриптом демо после первой отрисовки */
+  for(const d of DEMOS){if(!fs.existsSync(path.join(SRC,'_3d',d,'index.js')))continue;const c=await require('./_3d/build.cjs')(d),n='3d-'+d+'.'+md5(c)+'.js',f=path.join(OUT,d,'index.html');
+    fs.writeFileSync(path.join(OUT,'assets',n),c);fs.writeFileSync(f,rd(f).replace(/__3D__/g,'../assets/'+n));console.log('3D',d,Math.round(c.length/1024)+' КБ, сжато',Math.round(require('zlib').gzipSync(c).length/1024)+' КБ')}
   /* шрифты Google — со своего адреса (_seo/fonts.cjs): во всех страницах .build до запекания */
   {const F=require('./_seo/fonts.cjs'),used=new Set(),FD=path.join(OUT,'assets','f');
     const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):e.name.endsWith('.html')?[path.join(d,e.name)]:[]);

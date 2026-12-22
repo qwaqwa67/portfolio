@@ -7,6 +7,8 @@
     "deploy": "node build.cjs --deploy"
   },
   "devDependencies": {
-    "html-minifier-terser": "^7.2.0"
+    "esbuild": "0.28.2",
+    "html-minifier-terser": "^7.2.0",
+    "three": "0.188.0"
   }
 }

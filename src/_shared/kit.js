@@ -64,7 +64,7 @@ const burger=()=>{const nav=document.querySelector('nav'),links=nav&&nav.querySe
   const MENU={salon:['card','#fff','#2f1846','#e2738c'],dental:['line','#fff','#0e5e6f','#ff7d5c'],fitness:['dark','#1b1b1f','#f4f4f0','#c6f432'],autoservice:['dark','#1d2125','#eef1f3','#e2262b'],
     flowers:['card','#fbf7f1','#2f4a32','#d94b74'],clothes:['center','#f3efe8','#22201d','#c8442f'],pets:['card','#fff','#3b2516','#ff7a2f'],tiles:['line','#f4f1ec','#3d4448','#c8a27a'],
     ceilings:['dark','#1c2b4a','#eef4ff','#ffd56b'],tutor:['card','#f6f5ff','#1d1760','#3b2bd1'],photographer:['center','#f7f2eb','#2a2522','#d39b5a'],renovation:['line','#f2efe8','#2d3a2e','#e0b04f'],
-    bakery:['card','#fffaf0','#2b170d','#e5452e'],law:['dark','#141a2e','#f6f4ef','#b8a07a'],furniture:['line','#f8f3ea','#3a2a1e','#d98c4a']};
+    bakery:['card','#fffaf0','#2b170d','#e5452e'],law:['dark','#141a2e','#f6f4ef','#b8a07a'],furniture:['line','#f8f3ea','#3a2a1e','#d98c4a'],house:['line','#f7f6f3','#23262a','#b5532f']};
   const solid=c=>{const m=/rgba?\(([^)]+)\)/.exec(c||'');if(!m)return c||'#fff';const v=m[1].split(/[ ,\/]+/).filter(Boolean);return +v[3]===0?'#fff':`rgb(${v[0]},${v[1]},${v[2]})`};
   const mv=MENU[slug]||['line',solid(getComputedStyle(nav).backgroundColor),'',''];nav.dataset.kitMenu=mv[0];
   nav.style.setProperty('--kit-navbg',mv[1]);if(mv[2])nav.style.setProperty('--kit-mfg',mv[2]);if(mv[3])nav.style.setProperty('--kit-macc',mv[3]);
@@ -112,7 +112,7 @@ kit.search=(items,pick,ph='Поиск по каталогу')=>{const m=kit.moda
 const LEGAL={salon:['ИП Комарова Анна Викторовна','291457830','г. Минск, ул. Кальварийская, 17'],dental:['ООО «Тридцать два»','193512032','г. Минск, ул. Притыцкого, 32'],fitness:['ООО «Планка Спорт»','193600121','г. Минск, пр. Дзержинского, 104'],autoservice:['ООО «Подкапотье»','193127005','г. Минск, ул. Тимирязева, 114'],
  flowers:['ИП Литвинова Ольга Ивановна','193447070','г. Минск, ул. Немига, 12'],clothes:['ООО «Рукав и Ко»','193551414','г. Минск, ул. Октябрьская, 19'],pets:['ООО «Миска полна»','193665050','г. Минск, ул. Притыцкого, 83'],tiles:['ООО «Шов в шов»','193776778','г. Минск, пр. Независимости, 186'],
  ceilings:['ИП Савченко Игорь Сергеевич','193880011','г. Минск, ул. Тимирязева, 72, офис 4'],tutor:['ИП Лапко Мария Павловна','193910010','г. Минск, ул. Платонова, 10'],photographer:['ИП Вспышкина Алина Андреевна','193924455','г. Минск'],
- renovation:['ООО «Ровные стены»','193931122','г. Минск, ул. Тимирязева, 67, офис 1102'],bakery:['ООО «Пышка и Чашка»','193700007','г. Минск, ул. Сурганова, 43'],law:['ООО «Статья и точка»','193301010','г. Минск, ул. Энгельса, 34А, офис 412'],furniture:['ИП Шкурко Пётр Иванович','690880900','г. Борисов, ул. Дёмина, 5']};
+ renovation:['ООО «Ровные стены»','193931122','г. Минск, ул. Тимирязева, 67, офис 1102'],bakery:['ООО «Пышка и Чашка»','193700007','г. Минск, ул. Сурганова, 43'],law:['ООО «Статья и точка»','193301010','г. Минск, ул. Энгельса, 34А, офис 412'],house:['ООО «Дом с нуля»','193845126','г. Минск, ул. Каховская, 37, офис 3'],furniture:['ИП Шкурко Пётр Иванович','690880900','г. Борисов, ул. Дёмина, 5']};
 const slug=location.pathname.split('/').filter(Boolean).find(x=>LEGAL[x]);const LG=LEGAL[slug]||['Компания','100000000','г. Минск'];kit.lg=LEGAL[slug]||null; /* реквизиты для микроразметки (site.js) */
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* политика обработки персональных данных */

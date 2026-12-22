@@ -457,6 +457,7 @@ const GEO={
   ceilings:{pm:'db',rt:'auto',pts:[{a:'Минск, ул. Тимирязева, 72',n:'Офис 4',ll:[27.511615,53.924723]}]},
   tutor:{pm:'vv',rt:'mt',pts:[{a:'Минск, ул. Платонова, 10',n:'3 этаж',ll:[27.592967,53.907222]}]},
   renovation:{pm:'dg',rt:'auto',pts:[{a:'Минск, ул. Тимирязева, 67',n:'Офис 1102',ll:[27.508175,53.925269]}]},
+  house:{pm:'do',rt:'auto',pts:[{a:'Минск, ул. Каховская, 37',n:'Офис 3, вход со двора',ll:[27.5599,53.929259]}]},
   bakery:{pm:'yw',rt:'mt',pts:[{a:'Минск, ул. Сурганова, 43',n:'Вход с улицы',ll:[27.589391,53.92687],m:['Академия наук',770,1]}]},
   law:{pm:'db',rt:'mt',pts:[{a:'Минск, ул. Энгельса, 34А',n:'Офис 412',ll:[27.565577,53.897551],m:['Купаловская',350,2]}]},
   furniture:{pm:'do',rt:'auto',pts:[{a:'Борисов, ул. Дёмина, 5',n:'Мастерская и шоурум',ll:[28.515276,54.198627]}]}};
@@ -607,7 +608,7 @@ const theme=()=>{const h=$('main h2')||$('h2'),r=D.documentElement;if(!h)return;
 const gvx=n=>{const A=window.ADM;try{if(A&&n in A){const v=A[n];if(v!==undefined)return v}}catch(e){}try{return Function('return typeof '+n+'!=="undefined"?'+n+':undefined')()}catch(e){return undefined}};
 const LDT={salon:'BeautySalon',dental:'Dentist',fitness:'ExerciseGym',autoservice:'AutoRepair',flowers:'Florist',clothes:'ClothingStore',pets:'PetStore',
   tiles:'HomeGoodsStore',ceilings:'HomeAndConstructionBusiness',tutor:['EducationalOrganization','LocalBusiness'],photographer:'ProfessionalService',
-  renovation:'GeneralContractor',bakery:'Bakery',law:'LegalService',furniture:'FurnitureStore'};
+  renovation:'GeneralContractor',bakery:'Bakery',law:'LegalService',furniture:'FurnitureStore',house:'GeneralContractor'};
 const SITEURL=LIVE+SLUG+'/',ORGID=SITEURL+'#org';
 const pnum=s=>{if(typeof s==='number')return s;const m=String(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.').match(/\d+(\.\d+)?/);return m?+m[0]:null};
 const abs=u=>{try{return new URL(u,ROOT?location.origin+ROOT:location.href).href.replace(location.origin+(ROOT||'/'),SITEURL)}catch(e){return u}};
