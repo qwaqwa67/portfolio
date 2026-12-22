@@ -7,7 +7,7 @@ const SRC=path.join(__dirname,'..'),OUT=path.join(__dirname,'Илья-сайты
 const SITE='https://ilyaweb.by/';
 const esc=s=>String(s).replace(/&nbsp;/g,'\u00a0').replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const S=require('../_seo/site.cjs');
-const demos=S.DIRS.flatMap(d=>d.demos.map(id=>{const [sphere,brand,desc,tags,note]=S.DEMO[id];return {id,sphere,brand,desc,tags,price:'от '+S.nb(d.price)+'\u00a0BYN'+(note?', 3D отдельно':'')}}));
+const demos=S.DIRS.flatMap(d=>d.demos.map(id=>{const [sphere,brand,desc,tags,note]=S.DEMO[id];return {id,sphere,brand,desc,tags,price:'от '+S.nb(d.price)+'\u00a0BYN'+(note?', 3D от\u00a0500':'')}}));
 const CNT=demos.length;
 const GROUPS=[['Онлайн-запись',['salon','dental','fitness','autoservice']],['Интернет-магазины',['flowers','clothes','pets','tiles']],
   ['Лендинги',['ceilings','tutor','photographer']],['Сайты компаний',['house','renovation','bakery','law','furniture']]];
@@ -18,7 +18,8 @@ const PRICES=[['Сайт-визитка','Одна страница с услу�
   ['Интернет-магазин','Каталог, корзина и оформление заказа','800']];
 const EXTRA=[['Онлайн-оплата','bePaid, ЕРИП, рассрочка «Халва»','от 250 BYN'],['Регистрация и личный кабинет','история заказов и записей, бонусы, документы','от 100 BYN'],
   ['Интеграции','CRM, YCLIENTS, 1С, Google Таблицы, рассылки','от 100 BYN'],['Дополнительный язык','английский или белорусский','от 50 BYN'],
-  ['Дополнительная страница','услуга, акция, статья или вакансии','от 50 BYN'],['Поддержка','правки, обновления и резервные копии','от 50 BYN / мес']];
+  ['Дополнительная страница','услуга, акция, статья или вакансии','от 50 BYN'],['Поддержка','правки, обновления и резервные копии','от 50 BYN / мес'],
+  ['3D-сцена','объёмная модель дома, мебели или товара, которую можно покрутить на экране','от 500 BYN']];
 const INCL=[['Адаптивная версия','для телефонов, планшетов и компьютеров'],['Приём заявок','в Telegram, WhatsApp, Viber или на почту'],
   ['Тексты по брифу','структура и тексты под ваши услуги'],['Базовое SEO','заголовки, описания, карта сайта, микроразметка, Яндекс Вебмастер и Google'],
   ['Политика и согласие','на обработку персональных данных'],['Карта, кнопки связи, реквизиты','всё, чтобы клиент мог связаться'],
@@ -55,14 +56,14 @@ h1 em,h2 em{font-style:normal;color:#8a8e95}
 h2{font-weight:600;font-size:18pt;letter-spacing:-.035em;line-height:1.05;margin-bottom:3.5mm}
 h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
 .lead{font-size:11.5pt;color:#4b5059;line-height:1.55}
-.top{display:flex;align-items:center;gap:4mm;margin-bottom:6mm}
+.top{display:flex;align-items:center;gap:4mm;margin-bottom:5mm}
 .av{width:13mm;height:13mm;border-radius:50%;background:#0d1016;color:#fff;display:grid;place-items:center;font-weight:600;font-size:17pt;letter-spacing:-.04em}
 .top .geo{margin-left:auto;font-size:10pt;font-weight:500;color:#4b5059}
 .top b{font-size:12pt;display:block}.top small{color:#8a8e95;font-size:9pt}
 .top .site{margin-left:auto;text-align:right;font-size:9pt;color:#4b5059}
-.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:10mm;align-items:end;margin-bottom:6mm}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:10mm;align-items:end;margin-bottom:5mm}
 .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:5mm}
-.pf{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center;background:#24375a;color:#fff;border-radius:4mm;padding:4.5mm 6mm;margin-bottom:5mm}
+.pf{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center;background:#24375a;color:#fff;border-radius:4mm;padding:4mm 6mm;margin-bottom:4.5mm}
 .pf b{display:block;font-size:15pt;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:1.5mm}
 .pf p{font-size:9pt;color:#c9d3e6;line-height:1.45;max-width:118mm}
 .pf .btn{display:inline-block;margin-top:3mm;background:#fff;color:#0d1016;border-radius:10mm;padding:2mm 5mm;font-size:9.5pt;font-weight:600}
@@ -72,13 +73,14 @@ h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
 .feat div{background:#fff;border-radius:3mm;padding:2.6mm 3mm;box-shadow:0 .3mm 1mm rgba(13,16,22,.06)}
 .feat b{display:block;font-size:10pt;margin-bottom:.6mm;letter-spacing:-.01em}.feat span{color:#4b5059;font-size:8.5pt;line-height:1.45;display:block}
 .prices{background:#fff;border-radius:4mm;padding:.5mm 6mm;margin-bottom:5mm}
-.pr-r{display:grid;grid-template-columns:48mm 1fr auto;gap:0 5mm;align-items:center;padding:2.4mm 0;border-bottom:.2mm solid rgba(13,16,22,.09)}
+.pr-r{display:grid;grid-template-columns:48mm 1fr auto;gap:0 5mm;align-items:center;padding:1.8mm 0;border-bottom:.2mm solid rgba(13,16,22,.09)}
 .pr-r:last-child{border:0}
 .pr-r b{font-size:11pt;letter-spacing:-.015em}.pr-r span{color:#4b5059;font-size:8.8pt;line-height:1.35}
 .pr-r i{font-style:normal;text-align:right;font-weight:600;font-size:15pt;letter-spacing:-.03em;color:#24375a;white-space:nowrap}
 .pr-r i small{font-size:9pt;color:#8a8e95;font-weight:500;letter-spacing:0}
 .extra{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
-.ex{display:grid;grid-template-columns:1fr auto;gap:0 4mm;padding:1.8mm 0;border-top:.2mm solid rgba(13,16,22,.12)}
+.ex{display:grid;grid-template-columns:1fr auto;gap:0 4mm;padding:1.35mm 0;border-top:.2mm solid rgba(13,16,22,.12)}
+.ex:last-child:nth-child(odd){grid-column:1/-1}
 .ex b{font-size:9.5pt;font-weight:600}.ex span{color:#4b5059;font-size:8.3pt;grid-column:1}.ex i{font-style:normal;grid-row:1/3;grid-column:2;font-weight:600;font-size:9.5pt;white-space:nowrap}
 .note{margin-top:auto;padding-top:3mm;font-size:8.5pt;color:#4b5059}
 .grp{margin-bottom:2mm}

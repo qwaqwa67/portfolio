@@ -286,7 +286,7 @@ ${cta('Рассчитаем ваш сайт?','Расскажите, что ну
   const QZ={root,page:num(ex('Дополнительная страница')[2]),sup:ex('Поддержка')[2].replace(/\s*\/\s*мес/,'\u00a0/\u00a0мес').replace(/ BYN/,'\u00a0BYN'),
     types:PRICES.map(([n,d,p,dir])=>[dir||'viz',n,d,p]),
     add:[['pay','Онлайн-оплата'],['cab','Регистрация и личный кабинет'],['int','Интеграции'],['lang','Дополнительный язык']].map(([id,k])=>{const r=ex(k);return [id,r[0],r[1].replace(/^./,c=>c.toUpperCase()),num(r[2])]}),
-    sph:[...SPH.map(([d,t,s])=>[d,t,s,DIRS.find(x=>x.demos.includes(d)).p,NAMES[d],DEMO[d][4]||'']),['other','Другое','расскажу в сообщении','viz','']],
+    sph:[...SPH.map(([d,t,s])=>[d,t,s,DIRS.find(x=>x.demos.includes(d)).p,NAMES[d],DEMO[d][5]||'']),['other','Другое','расскажу в сообщении','viz','']],
     inc:INCL.map(([a,b])=>[a,b])};
   const QCSS=fs.readFileSync(path.join(__dirname,'quiz.css'),'utf8'),QJS=fs.readFileSync(path.join(__dirname,'quiz.js'),'utf8');
   write('kalkulyator/index.html',head('Калькулятор стоимости сайта: цена за минуту | Илья','Ответьте на 5 вопросов о бизнесе и функциях — калькулятор сразу покажет цену сайта в BYN: визитка от 250, лендинг от 400, запись от 500, сайт компании от 700, магазин от 800.',
