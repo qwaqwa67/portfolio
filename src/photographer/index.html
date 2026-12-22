@@ -106,7 +106,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 .wd span{text-align:center;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding-bottom:6px}
 .days button{aspect-ratio:1;border:0;background:var(--paper);font:500 16px Raleway,sans-serif;color:var(--ink);cursor:pointer;display:grid;place-items:center;align-content:center;gap:0;line-height:1.1;position:relative;transition:background .2s,color .2s}
 .days button small{font-size:10px;color:var(--gold-d);font-weight:600}
-.days button:hover:not(:disabled){background:var(--cream)}
+@media(hover:hover){.days button:hover:not(:disabled):not(.sel){background:var(--cream)}}
 .days button.busy{background:transparent;color:var(--busy);text-decoration:line-through;cursor:default}
 .days button.hold{background:repeating-linear-gradient(135deg,#f3ebe1 0 6px,#fbf7f2 6px 12px);color:var(--mut)}
 .days button.hold small{color:var(--mut)}
