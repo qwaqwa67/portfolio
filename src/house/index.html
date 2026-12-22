@@ -122,8 +122,9 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:67px;padding:0 max
  .on3d .cta .btn{flex:1 1 auto;min-height:48px;padding:0 14px;font-size:16px}
  .on3d .kv{margin-top:10px;padding-top:9px;gap:24px}
  .on3d .kv dd{font-size:22px}
- .on3d .lay{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
- .on3d .lay button{justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:3px;padding:0;font-size:0;gap:0}
+ .on3d .lay{grid-template-columns:repeat(5,auto);gap:6px;margin-top:10px}
+ .on3d .lay button{flex-direction:column;justify-content:center;min-height:56px;border:1px solid var(--line);border-radius:3px;padding:5px 4px 4px;gap:3px;font:700 17px/1 var(--hf);white-space:nowrap}
+ .on3d .lay i{width:22px;height:22px;font-size:13px}
  .on3d .lay button[aria-pressed=true]{border-color:var(--br)}
  .on3d .layt{min-height:4.2em;font-size:15px;line-height:1.4}
  .on3d .stamp{grid-area:3/1;grid-template-columns:minmax(0,1fr) auto;padding:0 max(5vw,16px);padding-bottom:env(safe-area-inset-bottom,0)}
@@ -147,8 +148,9 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:67px;padding:0 max
  .on3d .txt p{margin-top:7px;font-size:15px;line-height:1.35}
  .on3d .cta{margin-top:10px;gap:8px}.on3d .cta .btn{min-height:44px;padding:0 14px;font-size:15px}
  .on3d .kv{margin-top:9px;padding-top:7px;gap:18px}.on3d .kv dt{font-size:13px}.on3d .kv dd{font-size:21px}
- .on3d .lay{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
- .on3d .lay button{justify-content:center;border:1px solid var(--line);border-radius:3px;padding:0;font-size:0;gap:0}
+ .on3d .lay{grid-template-columns:repeat(5,auto);gap:4px;margin-top:8px}
+ .on3d .lay button{flex-direction:column;justify-content:center;min-height:50px;border:1px solid var(--line);border-radius:3px;padding:4px 3px 3px;gap:2px;font:700 15px/1 var(--hf);white-space:nowrap}
+ .on3d .lay i{width:20px;height:20px;font-size:12px}
  .on3d .layt{min-height:4em}
  .rail button{min-height:44px;font-size:0}.sum{min-width:0;padding:4px 14px;font-size:12px}.sum b{font-size:21px}.skip{padding:0 14px;font-size:14px}
 }
@@ -304,6 +306,8 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:67px;padding:0 max
 @media(max-width:860px){.calc,.ask .wrap{grid-template-columns:1fr}}
 footer{background:var(--ink);color:#c9cbce;padding:34px max(5vw,16px)}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* пальцем: ссылки и кнопки общих блоков не ниже 44 px */
+@media(pointer:coarse){body .kit-acc,body .kit-s{min-width:44px;width:44px;height:44px;min-height:44px}body .kit-bc a{display:inline-block;padding:12px 0;margin:-12px 0}body .kit-consent{min-height:44px}body .logo,body .kit-flogo,body .kit-ftel,body .kit-fadm,body .kit-made,body .kit-map-open,body .kit-foot a[href^=mailto],#kontakty a[href^=tel],#kontakty a[href^=mailto]{min-height:44px;display:inline-flex;align-items:center}body .kit-cb{min-height:44px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 /* ===== страницы шага 3 ===== */
 .kit-bc li a{opacity:1;color:var(--mut)}
@@ -791,7 +795,7 @@ const top0=$('#top'),lis=$$('#st>li'),rail=$('#rail'),FROM=[0,.1,.24,.42,.56,.68
 const cost=H.stages(H.DEF),total=H.calc(H.DEF).sum,EXTRA=1.035; /* хвост прокрутки: последний кадр держится */
 $$('[data-c]').forEach(e=>e.textContent='от '+num(cost[+e.dataset.c])+'\u00a0р.');$$('[data-wk]').forEach(e=>e.textContent='от '+H.term(H.DEF).w[+e.dataset.wk]+' недель');$('[data-total]').textContent='от\u00a0'+num(total)+'\u00a0р.';
 const LAY=[['Блок','Газобетон 300 мм. Несёт нагрузку и сам держит тепло.'],['Клей','Тонкий слой на цементной основе. Держит утеплитель, дополнительно ставим дюбели.'],['Утеплитель','Минеральная вата 100 мм. Пропускает пар, поэтому подходит газобетону.'],['Сетка','Стеклосетка в слое клея. Забирает на себя натяжение, чтобы фасад не трескался.'],['Штукатурка','Защищает от дождя и солнца. Цвет выбираете вы.']];
-$('#lay').innerHTML=LAY.map(([n],i)=>`<li><button type="button" aria-pressed="false" aria-label="${n}"><i>${i+1}</i>${n}</button></li>`).join('');
+$('#lay').innerHTML=LAY.map(([n],i)=>`<li><button type="button" aria-pressed="false"><i aria-hidden="true">${i+1}</i><span>${n}</span></button></li>`).join('');
 const pick=i=>{$$('#lay button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));$$('#dots b').forEach((b,k)=>b.classList.toggle('on',k===i));$('#layt').textContent=(top0.classList.contains('on3d')?LAY[i][0]+'. ':'')+LAY[i][1]};
 $('#lay').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick($$('#lay button').indexOf(b))});
 

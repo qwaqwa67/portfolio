@@ -25,7 +25,7 @@ export async function story(box,{small=false,onFrame,onLost,stacked,shot=false,p
   let w=0,h=0,side=true,p=-1,goal=progress,yaw=0,yawGoal=0,raf=0,last=0,boot=true,live=true,dead=false,lost=false,dpr=shot?4:Math.min(devicePixelRatio||1,small?1.75:2),lvl=0,acc=0,cnt=0,cool=0;
   const tgt=new Vector3,v=new Vector3;
   const resize=()=>{w=box.clientWidth;h=box.clientHeight;if(!w||!h)return;side=stacked?!stacked():w>=1000&&w/h>1.25;r.setPixelRatio(dpr);r.setSize(w,h,false);p=-1;kick()};
-  const place=q=>{let[az,el,di,x,y,z]=cam.map(c=>c(q)),a=(az+yaw)*D2R,e=el*D2R,A=side?16/9:1,k=Math.min(1,w/h/A),wide=Math.max(1,w/h/A),dd=di*(side?1:1.06+.14*Math.max(0,1-Math.abs(q-.17)/.1));y+=(side?1.5:.5)*Math.max(0,1-q/.1);
+  const place=q=>{let[az,el,di,x,y,z]=cam.map(c=>c(q)),a=(az+yaw)*D2R,e=el*D2R,A=side?16/9:1,k=Math.min(1,w/h/A),wide=Math.max(1,w/h/A),dd=di*(side?1:1.06+.22*Math.max(0,1-Math.abs(q-.17)/.1));y+=(side?1.5:.5)*Math.max(0,1-q/.1);
     tgt.set(x,y,z);camera.position.set(x+Math.sin(a)*Math.cos(e)*dd,Math.max(.7,y+Math.sin(e)*dd),z+Math.cos(a)*Math.cos(e)*dd);camera.lookAt(tgt);
     camera.aspect=w/h;camera.fov=2*Math.atan(Math.tan(13*D2R)/Math.min(wide,1.18))/D2R;camera.updateProjectionMatrix();
     if(side){camera.projectionMatrix.elements[8]=-.2/(k<1?k:Math.min(wide,1.18)===wide?1:wide/1.18);camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()}

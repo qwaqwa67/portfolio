@@ -10,7 +10,7 @@ export const SEC=['site','shell','roof','win','facade','out','terrace','garage',
 const WOOD='#c49a6c',FRAME='#34383c',SOIL='#8a7362',CLAY='#c6b196',PAVE='#d3d0c8';
 
 /* генератор: между частями дома отдаёт управление странице, чтобы прокрутка не замирала */
-export const TEXN=['block','ceram','osb','plaster','wood','wool','glue','mesh','glass','glow','spot'];
+export const TEXN=['block','ceram','osb','plaster','wood','wool','glue','mesh','glass','glow','spot','soft'];
 /* only — одна секция; tex — общие текстуры; cutP — плоскость «снять крышу»: добавляется материалам дома */
 export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   const on=k=>only?only===k:k!=='inner'&&k!=='snow',PLOT=P.plot,ownTex=!tex;
@@ -46,7 +46,10 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   const px=hx+.7,pz=hz+.7;
 
   if(on('site')){yield;  /* ---------- стол и участок ---------- */
-  const table=new Mesh(keep(new CircleGeometry(150,48)),lam({color:'#dedbd4'}));table.rotation.x=-Math.PI/2;table.position.y=-PLOT.h-.01;table.receiveShadow=true;root.add(table);
+  const table=new Mesh(keep(new CircleGeometry(150,48)),lam({color:'#dedbd4'}));table.rotation.x=-Math.PI/2;table.position.y=-PLOT.h-.01;root.add(table);
+  /* тень участка на столе мягкая и постоянная: настоящая утром ложилась на стол жёсткой серой плитой */
+  const sh=new Mesh(keep(new PlaneGeometry(1,1)),keep(new MeshBasicMaterial({color:'#2b2620',map:tex.soft,transparent:true,opacity:.32,depthWrite:false})));sh.rotation.x=-Math.PI/2;sh.position.y=-PLOT.h+.01;sh.renderOrder=-1;root.add(sh);
+  each.push(p=>{const k=io(seg(p,.1,.125))*(1-io(seg(p,.236,.258))),z1=lerp(PLOT.z,pz,k);sh.scale.set(PLOT.x*2*1.42,(PLOT.z+z1)*1.42,1);sh.position.x=-.5;sh.position.z=(z1-PLOT.z)/2+.2});
   const GR='#a9b58c';
   const mTurf=lam({color:GR,map:turf}),mSoil=lam({color:SOIL,map:grain}),mClay=lam({color:CLAY,map:grain});
   const piece=(x0,x1,z0,z1,to)=>{const w=x1-x0,d=z1-z0,x=(x0+x1)/2,z=(z0+z1)/2;solid(w,.08,d,x,-.04,z,mTurf,to);solid(w,.34,d,x,-.25,z,mSoil,to);solid(w,PLOT.h-.42,d,x,-(PLOT.h+.42)/2,z,mClay,to)};
@@ -92,7 +95,7 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   const tree=(x,z,h,t)=>{trunk.push({x,y:h*.26,z,sx:.17,sy:h*.55,sz:.17,q:quat(0,.5,0),c:'#7b5d42',t0:t,t1:t+.03,g:2});
     for(let i=0;i<9;i++){const a=i*2.4,r=i?h*.17:0,s=h*(.21-.008*i)*(i?1:1.25),y=h*(.62+(i%3)*.1);leaf.push({x:x+Math.cos(a)*r,y,z:z+Math.sin(a)*r,sx:s,sy:s*.92,sz:s,q:quat(a,a*2,0),c:TC[i%4],v:vary(.05),t0:t+.012+i*.0016,t1:t+.045+i*.0016,g:1,dy:-h*.25})}};
   const taken=(x,z,r)=>[P.gar&&{x0:P.gar.x0,x1:P.gar.x1,z0:P.gar.z0,z1:PLOT.z},P.sau&&{x0:P.sau.x0,x1:P.sau.x1,z0:P.sau.z0,z1:P.sau.z1+1.4},P.ter,{x0:-hx-.6,x1:hx+.6,z0:-hz-.6,z1:hz+.6}].some(q=>q&&x>q.x0-r&&x<q.x1+r&&z>q.z0-r&&z<q.z1+r);
-  {let k=0;for(const[x,z,h]of[[-PLOT.x+3.9,-3.4,6.4],[PLOT.x-2.7,-5.2,5.4],[-PLOT.x+2.4,-PLOT.z+2.2,5.8],[PLOT.x-2,PLOT.z-3.4,4.6],[0,-PLOT.z+1.8,5.4]])if(k<2&&!taken(x,z,1.5))tree(x,z,h,.838+k++*.008)}
+  {let k=0;for(const[x,z,h]of[[-PLOT.x+3.9,-3.4,6.4],[PLOT.x-2.7,-5.2,5.4],[-PLOT.x+2.4,-PLOT.z+2.2,5.8],[PLOT.x-2,PLOT.z-3.4,4.6],[0,-PLOT.z+1.8,5.4]])if(k<2&&!taken(x,z,1.5)&&!(P.sau&&x>0&&z>0)/* не заслонять баню */)tree(x,z,h,.838+k++*.008)}
   const bush=(x,z,s,t)=>{for(let i=0;i<3;i++)leaf.push({x:x+(i-1)*s*.62,y:s*.42,z:z+(i%2)*s*.3,sx:s*(.62-.06*(i%2)),sy:s*.56,sz:s*.58,q:quat(i,i*2,0),c:TC[(i+(x*3|0)+40)%4],v:vary(.05),t0:t,t1:t+.024,g:1})};
   [-4.3,-3.1,-1.9].forEach((x,i)=>bush(x,hz+1.25,.72,.846+i*.004));[[-PLOT.x+1.6,PLOT.z-2,1],[-PLOT.x+2.9,PLOT.z-1.4,.8],[PLOT.x-1.7,PLOT.z-2,.95],[-PLOT.x+1.2,2.6,.9],[PLOT.x-3.4,1.4,.8]].forEach(([x,z,s],i)=>{if(!taken(x,z,.8))bush(x,z,s,.856+i*.004)});
   yield;

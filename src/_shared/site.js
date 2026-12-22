@@ -94,7 +94,7 @@ const go=kit.go=(p,q={},o={})=>{if(!has(p))p='home';const same=p===cur.p&&qs(q)=
   if(same){if(o.el)scrollEl(o.el,true);else if(!o.keep)scrollTo({top:0,behavior:RM.matches?'auto':'smooth'});return}
   if(URLOK){try{history.replaceState(Object.assign({},history.state,{kitY:scrollY}),'');history[o.replace?'replaceState':'pushState']({kitP:p,kitY:0},'',href(p,q))}catch(e){}}
   show(p,q);
-  if(o.el)requestAnimationFrame(()=>scrollEl(o.el));else if(!o.keep)scrollTo(0,0);
+  if(o.el)requestAnimationFrame(()=>scrollEl(o.el));else if(!o.keep)scrollTo({top:0,behavior:'instant'});
   if(!o.el&&!o.keep)focusMain()};
 kit.page=()=>cur;kit.href=href;
 /* элемент на другой странице: сначала переход */
@@ -107,7 +107,7 @@ kit.jump=jump;
 D.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest('a');if(!a)return;
   if(a.dataset.kitGo!=null){e.preventDefault();let q={};try{q=a.dataset.kitQ?JSON.parse(a.dataset.kitQ):{}}catch(x){}go(a.dataset.kitGo,q);return}
   const h=a.getAttribute('href');if(!h||h[0]!=='#')return;e.preventDefault();jump(decodeURIComponent(h.slice(1)))});
-addEventListener('popstate',e=>{const {p,q}=fromURL();show(p,q);const y=e.state&&e.state.kitY||0;requestAnimationFrame(()=>scrollTo(0,y));
+addEventListener('popstate',e=>{const {p,q}=fromURL();show(p,q);const y=e.state&&e.state.kitY||0;requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}));
   if(location.hash)requestAnimationFrame(()=>jump(decodeURIComponent(location.hash.slice(1))))});
 kit.routes=()=>Object.keys(S.pages).filter(p=>!pg(p).nostub).map(p=>({p,t:label(p),d:pg(p).d,hidden:!!pg(p).hidden}));
 
@@ -697,7 +697,12 @@ const init=()=>{$$('[data-kit-gen]').forEach(n=>{if(n.tagName!=='SECTION')n.remo
   if(URLOK)try{history.scrollRestoration='manual'}catch(e){}
   const {p,q}=fromURL();show(p,q);
   if(URLOK)try{history.replaceState(Object.assign({},history.state,{kitP:p}),'')}catch(e){}
-  if(location.hash){const id=decodeURIComponent(location.hash.slice(1));requestAnimationFrame(()=>jump(id))}
+  /* обновление страницы и возврат с другого сайта: остаёмся там, где были (восстановление браузером выключено выше) */
+  const nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type,PY='kit-y',y0=URLOK&&/reload|back_forward/.test(nav)&&(()=>{try{return JSON.parse(sessionStorage.getItem(PY)||'{}')[location.href]}catch(e){}})()||0;
+  if(y0){let moved=false;const ev=['wheel','touchstart','keydown','pointerdown'],off=()=>{moved=true;ev.forEach(n=>removeEventListener(n,off))},to=()=>{if(!moved)scrollTo({top:y0,behavior:'instant'})};ev.forEach(n=>addEventListener(n,off,{passive:true}));
+    requestAnimationFrame(()=>requestAnimationFrame(to));if(D.readyState==='complete')setTimeout(off,300);else addEventListener('load',()=>{to();off()},{once:true})}
+  else if(location.hash){const id=decodeURIComponent(location.hash.slice(1));requestAnimationFrame(()=>jump(id))}
+  if(URLOK)addEventListener('pagehide',()=>{try{const m=JSON.parse(sessionStorage.getItem(PY)||'{}');m[location.href]=Math.round(scrollY);sessionStorage.setItem(PY,JSON.stringify(m))}catch(e){}});
   /* записи, сделанные до входа: если вошли в другом окне */
   D.addEventListener('kit:auth',e=>{if(e.detail&&pendBook.length&&kit.user())pendBook.splice(0).forEach(r=>kit.push('book',r))})};
 init();
