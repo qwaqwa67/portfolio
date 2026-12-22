@@ -69,7 +69,7 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,p=1,sun
     const a=O.az*D2R,e=lerp(O.el,Math.max(58,O.el),k)*D2R,c=sun.shadow.camera,R=P.plot.x+3,m=R/15,tp=12*m+up3.roof;sun.target.position.set(0,1.5,.5);sun.position.set(Math.sin(a)*Math.cos(e)*40*m,1.5+Math.sin(e)*40*m,.5+Math.cos(a)*Math.cos(e)*40*m);
     /* тень пересчитываем, когда солнце сдвинулось заметно, и один раз точно после остановки */v.copy(sun.position).sub(sun.target.position).normalize();const da=v.angleTo(sd);if(da>.012||(da>1e-5&&!moving)){sd.copy(v);shade=true}
     if(c.right!==R||c.top!==tp){c.left=-R;c.right=R;c.top=tp;c.bottom=-10*m;c.near=8*m;c.far=75*m;c.updateProjectionMatrix()}};
-  const wl=()=>P.ready==='eng'?O.l:Math.min(O.l,.86);
+  /* свет в окнах есть только в доме с инженерией, а в кабинете клиента — только на последнем этапе стройки */const wl=()=>P.ready==='eng'&&bld>.9?O.l:Math.min(O.l,.86);
   let pl=-1,ps=-1,pk=-1,pc=-1,pe=-1;
   const state=()=>{const l=wl(),sm=cur.k>0?0:1;for(const n in SN){const s=SN[n];if(s.dirty||((n==='win'||n==='roof'||n==='out')&&(l!==pl||cur.k!==pk))){s.H.update(Math.min(s.q>=s.to?1:s.q,bld),l,sm);s.dirty=false;shade=true}}
     const au=clamp(1-Math.abs(cur.n-265)/70);if(cur.s!==ps||shade){for(const n in SN)SN[n].H.season(cur.s,au);if(SN.snow){SN.snow.H.root.visible=cur.s>.02;SN.snow.H.root.position.y=(cur.s-1)*.16+up3.roof}}
