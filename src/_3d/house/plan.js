@@ -16,9 +16,8 @@ export function plan(par){
   P.chim={x:cx,z:cz,y0:o.roof==='flat'?wallTop+.1:o.roof==='hip'?wallTop+.1+(hipD-.5)*tg:wallTop+(hz-.85)*tg,y1:o.roof==='flat'?wallTop+1.6:P.ridge+1.05};
   P.plot={x:Math.max(12,L/2+7.5),z:Math.max(10,hz+6.7),h:1.5};
   /* пристройки: прямоугольники на участке */
-  P.gar=o.garage?{x0:-L/2-5.9,x1:-L/2-1.6,z0:hz-6.4,z1:hz-.2,h:2.62}:null;
-  P.sau=o.sauna?{x0:L/2+2.3,x1:L/2+6.5,z0:-hz-1,z1:-hz+3.6,h:2.35}:null;
-  P.ter=o.terrace?{x0:1.35,x1:Math.min(L/2+.55,P.plot.x-1),z0:hz+FAC+.02,z1:hz+3}:null;
+  P.spot={garage:{x0:-L/2-5.9,x1:-L/2-1.6,z0:hz-6.4,z1:hz-.2,h:2.62},sauna:{x0:L/2+2.3,x1:L/2+6.5,z0:-hz-1,z1:-hz+3.6,h:2.35},terrace:{x0:1.35,x1:Math.min(L/2+.55,P.plot.x-1),z0:hz+FAC+.02,z1:hz+3}};
+  P.gar=o.garage?P.spot.garage:null;P.sau=o.sauna?P.spot.sauna:null;P.ter=o.terrace?P.spot.terrace:null;
   return P;
 }
 /* Комнаты, перегородки и окна. wall: ax 1 — вдоль z при x=c, ax 0 — вдоль x при z=c; doors — центры дверей */
