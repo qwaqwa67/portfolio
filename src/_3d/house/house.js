@@ -1,6 +1,6 @@
 /* Дом и участок по параметрам. Время каждой детали записано в её окне [t0,t1].
    Дом состоит из секций (SEC). Главная строит их вместе одной сценой, конструктор — каждую отдельно, поэтому меняет только нужную. */
-import{Group,Mesh,BoxGeometry,PlaneGeometry,CircleGeometry,IcosahedronGeometry,BufferGeometry,Float32BufferAttribute,ExtrudeGeometry,Shape,Path,MeshLambertMaterial,MeshPhongMaterial,MeshBasicMaterial,
+import{Group,Mesh,BoxGeometry,PlaneGeometry,IcosahedronGeometry,BufferGeometry,Float32BufferAttribute,ExtrudeGeometry,Shape,Path,MeshLambertMaterial,MeshPhongMaterial,MeshBasicMaterial,
   SpriteMaterial,Sprite,Plane,Vector3,Color,Matrix4,Quaternion,DoubleSide,AdditiveBlending}from'three';
 import{Parts,quat}from'./parts.js';
 import{masonry,cut,SIDE,ROW,T,Y0,FAC}from'./plan.js';
@@ -45,17 +45,16 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   const WT=P.walls==='gas'?['#eeece6',tex.block]:P.walls==='ceram'?['#cb8a68',tex.ceram]:['#dcbb8a',tex.osb];
   const px=hx+.7,pz=hz+.7;
 
-  if(on('site')){yield;  /* ---------- стол и участок ---------- */
-  const table=new Mesh(keep(new CircleGeometry(150,48)),lam({color:'#dedbd4'}));table.rotation.x=-Math.PI/2;table.position.y=-PLOT.h-.01;root.add(table);
-  /* тень участка на столе мягкая и постоянная: настоящая утром ложилась на стол жёсткой серой плитой */
-  const sh=new Mesh(keep(new PlaneGeometry(1,1)),keep(new MeshBasicMaterial({color:'#2b2620',map:tex.soft,transparent:true,opacity:.32,depthWrite:false})));sh.rotation.x=-Math.PI/2;sh.position.y=-PLOT.h+.01;sh.renderOrder=-1;root.add(sh);
+  if(on('site')){yield;  /* ---------- участок ---------- */
+  /* участок — остров в дымке: под ним только мягкая тень */
+  const sh=new Mesh(keep(new PlaneGeometry(1,1)),keep(new MeshBasicMaterial({color:'#1d3547',map:tex.soft,transparent:true,opacity:.24,depthWrite:false})));sh.rotation.x=-Math.PI/2;sh.position.y=-PLOT.h+.01;sh.renderOrder=-1;root.add(sh);
   each.push(p=>{const k=io(seg(p,.1,.125))*(1-io(seg(p,.236,.258))),z1=lerp(PLOT.z,pz,k);sh.scale.set(PLOT.x*2*1.42,(PLOT.z+z1)*1.42,1);sh.position.x=-.5;sh.position.z=(z1-PLOT.z)/2+.2});
   const GR='#a9b58c';
   const mTurf=lam({color:GR,map:turf}),mSoil=lam({color:SOIL,map:grain}),mClay=lam({color:CLAY,map:grain});
   const piece=(x0,x1,z0,z1,to)=>{const w=x1-x0,d=z1-z0,x=(x0+x1)/2,z=(z0+z1)/2;solid(w,.08,d,x,-.04,z,mTurf,to);solid(w,.34,d,x,-.25,z,mSoil,to);solid(w,PLOT.h-.42,d,x,-(PLOT.h+.42)/2,z,mClay,to)};
   piece(-PLOT.x,-px,-PLOT.z,pz,root);piece(px,PLOT.x,-PLOT.z,pz,root);piece(-px,px,-PLOT.z,-pz,root);piece(-PLOT.x,PLOT.x,pz,PLOT.z,front);
-  /* передняя часть участка уезжает вниз под стол, открывая разрез котлована */
-  each.push(p=>{const k=io(seg(p,.1,.125))*(1-io(seg(p,.236,.258)));front.position.y=-2.6*k;front.visible=k<.999});
+  /* передняя часть участка оседает до низа, открывая разрез котлована */
+  each.push(p=>{const k=io(seg(p,.1,.125))*(1-io(seg(p,.236,.258)));front.scale.y=1-k;front.position.y=-PLOT.h*k;front.visible=k<.985});
   /* котлован: крышка грунта опускается до дна */
   const lidM=lam({color:GR,map:grain}),lid=solid(px*2,1,pz*2,0,0,0,lidM),pit=-.55,cG=new Color(GR),cC=new Color(CLAY);
   each.push(p=>{const k=io(seg(p,.108,.136)),top=lerp(-.002,pit,k),h=top+PLOT.h;lid.scale.y=h;lid.position.y=top-h/2;lidM.color.copy(cG).lerp(cC,seg(p,.106,.114))});
@@ -76,8 +75,8 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   {const x=px,z=pz,w=.66,h=.6,y=.03-h/2,o={g:2,vr:0};b(0,y,z-w/2,x*2,h,w,PAVE,.25,.262,o);b(0,y,-z+w/2,x*2,h,w,PAVE,.25,.262,o);b(x-w/2,y,0,w,h,z*2-w*2,PAVE,.252,.264,o);b(-x+w/2,y,0,w,h,z*2-w*2,PAVE,.252,.264,o)}
   /* колышки и верёвка */
   {const x=hx,z=hz,o={dy:.6,o0:.098,o1:.112},P4=[[-x,-z],[x,-z],[x,z],[-x,z]];
-    P4.forEach(([a,c],i)=>{const t=-.02+i*.002;for(const[ox,oz]of[[Math.sign(a)*.7,0],[0,Math.sign(c)*.7]])b(a+ox,.36,c+oz,.09,.9,.09,WOOD,t,t+.001,{o0:o.o0,o1:o.o1,dy:.6});b(a+Math.sign(a)*.7,.72,c,.1,.12,.1,'#b5532f',t,t+.001,{o0:o.o0,o1:o.o1,dy:.6})});
-    for(const s of[-1,1]){b(0,.6,s*z,x*2+1.4,.025,.025,'#b5532f',-.02,-.01,{o0:.096,o1:.104});b(s*x,.6,0,.025,.025,z*2+1.4,'#b5532f',-.02,-.01,{o0:.096,o1:.104})}}
+    P4.forEach(([a,c],i)=>{const t=-.02+i*.002;for(const[ox,oz]of[[Math.sign(a)*.7,0],[0,Math.sign(c)*.7]])b(a+ox,.36,c+oz,.09,.9,.09,WOOD,t,t+.001,{o0:o.o0,o1:o.o1,dy:.6});b(a+Math.sign(a)*.7,.72,c,.1,.12,.1,'#ff8a3c',t,t+.001,{o0:o.o0,o1:o.o1,dy:.6})});
+    for(const s of[-1,1]){b(0,.6,s*z,x*2+1.4,.025,.025,'#ff8a3c',-.02,-.01,{o0:.096,o1:.104});b(s*x,.6,0,.025,.025,z*2+1.4,'#ff8a3c',-.02,-.01,{o0:.096,o1:.104})}}
   yield;  /* трава: пучки, растут на куске участка, с котлована уходят первыми */
   const blade=keep(new BufferGeometry);{const v=[],n=[];for(let i=0;i<4;i++){const a=i*1.57+.4,c=Math.cos(a),s=Math.sin(a),lx=c*.5,lz=s*.5;v.push(-s*.16+lx*.2,0,c*.16+lz*.2,s*.16+lx*.2,0,-c*.16+lz*.2,lx*.9,1-.12*i,lz*.9);const q=v.slice(-9);v.push(...q.slice(0,3),...q.slice(6,9),...q.slice(3,6));for(let j=0;j<6;j++)n.push(0,1,0)}blade.setAttribute('position',new Float32BufferAttribute(v,3));blade.setAttribute('normal',new Float32BufferAttribute(n,3))}
   const gm=lam({color:'#ffffff'}),GC=['#a3b083','#b3bd93','#96a577','#bcc39a'],tuft=[[],[],[]],busy=(x,z)=>(Math.abs(x)<.95&&z>hz+.7)||(P.ter&&x>.9&&x<P.ter.x1+.15&&z>hz&&z<hz+3.3)||(P.gar&&x>P.gar.x0-.3&&x<P.gar.x1+(z<P.gar.z1?1.8:.1)&&z>P.gar.z0-.2)||(P.sau&&x>P.sau.x0-.4&&x<P.sau.x1+.4&&z>P.sau.z0-.4&&z<P.sau.z1+1.6);
@@ -251,7 +250,7 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
     b(xc-.55,y0+.98,z1+.03,.95,1.96,.07,'#6b4a30',.812,.818,{dz:.6,vr:0});b(xc-.25,y0+.98,z1+.08,.04,.3,.05,'#d8d5cd',.813,.818,{vr:0});b(xc+1,y0+1.35,z1+.03,1,.8,.07,FRAME,.812,.818,{dz:.6,vr:0});b(xc+1,y0+1.35,z1+.055,.84,.64,.04,'#9fb2b8',.812,.818,{dz:.6,vr:0});
     b(xc+.9,ry+.45,zc-.8,.24,1.3,.24,'#6f7375',.815,.82,{dy:.5,vr:0});b(xc+.9,ry+1.13,zc-.8,.36,.06,.36,FRAME,.815,.82,{dy:.5,vr:0})}
   if(on('inner')){yield;  /* ---------- планировка: пол, лестница, мебель и срез стен (видно, когда крыша снята) ---------- */
-    const FL={live:'#d9b88f',bed:'#d9b88f',work:'#d9b88f',ward:'#d9b88f',hall:'#cfccc5',land:'#d9b88f',bath:'#b9cdd2',boil:'#c3c5c6'},WH='#f3f1ec',GY='#8b9096',CL='#b5532f',CU='#3a3e43',HF=1.55,ex=P.ready==='box'?0:FAC;const caps=[];
+    const FL={live:'#d9b88f',bed:'#d9b88f',work:'#d9b88f',ward:'#d9b88f',hall:'#cfccc5',land:'#d9b88f',bath:'#b9cdd2',boil:'#c3c5c6'},WH='#f3f1ec',GY='#8b9096',CL='#c9743f',CU='#3a3e43',HF=1.55,ex=P.ready==='box'?0:FAC;const caps=[];
     for(const r of P.rooms){const y=P.floorY(r.fl),cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,w=r.x1-r.x0,d=r.z1-r.z0,left=Math.abs(r.x0)>Math.abs(r.x1),ox=left?r.x0:r.x1,s=left?1:-1,f=(x,z,sx,sz,h,c,y1=0)=>b(x,y+.015+y1+h/2,z,sx,h,sz,c,undefined,undefined,{vr:.03});
       b(cx,y+.006,cz,w+.16,.012,d+.16,FL[r.k],undefined,undefined,{vr:.02});
       if(P.ready==='box')continue;

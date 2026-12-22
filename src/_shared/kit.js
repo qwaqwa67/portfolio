@@ -64,7 +64,7 @@ const burger=()=>{const nav=document.querySelector('nav'),links=nav&&nav.querySe
   const MENU={salon:['card','#fff','#2f1846','#e2738c'],dental:['line','#fff','#0e5e6f','#ff7d5c'],fitness:['dark','#1b1b1f','#f4f4f0','#c6f432'],autoservice:['dark','#1d2125','#eef1f3','#e2262b'],
     flowers:['card','#fbf7f1','#2f4a32','#d94b74'],clothes:['center','#f3efe8','#22201d','#c8442f'],pets:['card','#fff','#3b2516','#ff7a2f'],tiles:['line','#f4f1ec','#3d4448','#c8a27a'],
     ceilings:['dark','#1c2b4a','#eef4ff','#ffd56b'],tutor:['card','#f6f5ff','#1d1760','#3b2bd1'],photographer:['center','#f7f2eb','#2a2522','#d39b5a'],renovation:['line','#f2efe8','#2d3a2e','#e0b04f'],
-    bakery:['card','#fffaf0','#2b170d','#e5452e'],law:['dark','#141a2e','#f6f4ef','#b8a07a'],furniture:['line','#f8f3ea','#3a2a1e','#d98c4a'],house:['line','#f7f6f3','#23262a','#b5532f']};
+    bakery:['card','#fffaf0','#2b170d','#e5452e'],law:['dark','#141a2e','#f6f4ef','#b8a07a'],furniture:['line','#f8f3ea','#3a2a1e','#d98c4a'],house:['line','var(--pap)','var(--ink)','var(--lnk)']};
   const solid=c=>{const m=/rgba?\(([^)]+)\)/.exec(c||'');if(!m)return c||'#fff';const v=m[1].split(/[ ,\/]+/).filter(Boolean);return +v[3]===0?'#fff':`rgb(${v[0]},${v[1]},${v[2]})`};
   const mv=MENU[slug]||['line',solid(getComputedStyle(nav).backgroundColor),'',''];nav.dataset.kitMenu=mv[0];
   nav.style.setProperty('--kit-navbg',mv[1]);if(mv[2])nav.style.setProperty('--kit-mfg',mv[2]);if(mv[3])nav.style.setProperty('--kit-macc',mv[3]);
