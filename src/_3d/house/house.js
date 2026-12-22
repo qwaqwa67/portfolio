@@ -8,6 +8,8 @@ import{rng,seg,lerp,out3,io,clamp}from'./util.js';
 import*as TX from'./textures.js';
 import{island,ground,slice,tuft,flower,leaf,stick,plants,turfAt,spots}from'./land.js';
 import{glassMat}from'./glass.js';
+import{places}from'./layout.js';
+import{Geo,furnish}from'./furnish.js';
 export const SEC=['site','shell','roof','win','facade','out','terrace','garage','sauna','inner','snow'];
 const WOOD='#c49a6c',FRAME='#34383c',PAVE='#d3d0c8';
 
@@ -277,18 +279,10 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
     b(xc-.55,y0+.98,z1+.03,.95,1.96,.07,'#6b4a30',.812,.818,{dz:.6,vr:0});b(xc-.25,y0+.98,z1+.08,.04,.3,.05,'#d8d5cd',.813,.818,{vr:0});b(xc+1,y0+1.35,z1+.03,1,.8,.07,FRAME,.812,.818,{dz:.6,vr:0});b(xc+1,y0+1.35,z1+.055,.84,.64,.04,'#4d6470',.812,.818,{dz:.6,vr:0});
     b(xc+.9,ry+.45,zc-.8,.24,1.3,.24,'#6f7375',.815,.82,{dy:.5,vr:0});b(xc+.9,ry+1.13,zc-.8,.36,.06,.36,FRAME,.815,.82,{dy:.5,vr:0})}
   if(on('inner')){yield;  /* ---------- планировка: пол, лестница, мебель и срез стен (видно, когда крыша снята) ---------- */
-    const FL={live:'#d9b88f',bed:'#d9b88f',work:'#d9b88f',ward:'#d9b88f',hall:'#cfccc5',land:'#d9b88f',bath:'#b9cdd2',boil:'#c3c5c6'},WH='#f3f1ec',GY='#8b9096',CL='#c9743f',CU='#3a3e43',HF=1.55,ex=P.ready==='box'?0:FAC;const caps=[];
-    for(const r of P.rooms){const y=P.floorY(r.fl),cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,w=r.x1-r.x0,d=r.z1-r.z0,left=Math.abs(r.x0)>Math.abs(r.x1),ox=left?r.x0:r.x1,s=left?1:-1,f=(x,z,sx,sz,h,c,y1=0)=>b(x,y+.015+y1+h/2,z,sx,h,sz,c,undefined,undefined,{vr:.03});
-      b(cx,y+.006,cz,w+.16,.012,d+.16,FL[r.k],undefined,undefined,{vr:.02});
-      if(P.ready==='box')continue;
-      if(r.k==='bed'){const bw=d<2.7?1.2:1.6;f(ox+s*1.08,cz,2.05,bw,.42,WH);f(ox+s*1.4,cz,1.35,bw+.02,.05,left?'#93a08a':'#b98d6a',.42);for(const e of bw>1.3?[-.38,.38]:[0])f(ox+s*.32,cz+e,.4,.6,.12,'#ffffff',.42);if(d>3.2&&w>3)f(ox+s*(w-.95),r.z0+.32,1.7,.6,1.45,WOOD)}
-      if(r.k==='live'){const k=Math.min(w-.3,3.6);f(r.x0+k/2+.1,r.z0+.33,k,.62,.9,WH);f(r.x0+k/2+.1,r.z0+.33,k,.64,.04,GY,.9);const tz=r.z0+Math.min(2.05,d*.36);f(cx,tz,1.5,.8,.05,WOOD,.72);for(const a of[-.45,.45])for(const e of[-.62,.62])f(cx+a,tz+e,.4,.4,.45,GY);
-        const sz=r.z0+d*.6;f(cx,sz,2.1,.9,.42,'#7f8c78');f(cx,sz-.38,2.1,.2,.8,'#7f8c78');f(cx,Math.min(sz+1.15,r.z1-.75),1.9,1.2,.02,'#e8dccb');f(cx,Math.min(sz+1.15,r.z1-.75),.9,.5,.35,WOOD)}
-      if(r.k==='bath'){if(d>w){f(ox+s*.42,cz,.75,Math.min(1.65,d-.2),.55,'#ffffff')}else f(ox?ox+s*Math.min(.95,w/2-.1):cx,r.z0+.42,Math.min(1.7,w-.2),.75,.55,'#ffffff');f(ox+s*(w-.35),r.z0+.3,.45,.4,.8,WH);if(d>1.7)f(ox+s*.4,r.z1-.35,.6,.38,.42,'#ffffff')}
-      if(r.k==='work'){f(ox+s*.9,r.z1-.45,1.4,.65,.06,WOOD,.7);f(ox+s*.9,r.z1-1.15,.48,.48,.48,GY);f(ox+s*.25,cz-.3,.35,1.3,1.45,WOOD)}
-      if(r.k==='boil'){f(ox+s*.4,r.z0+.4,.6,.6,1.4,CL);f(ox+s*1.15,r.z0+.4,.5,.5,1.1,GY)}
-      if(r.k==='ward'){f(cx,r.z0+.3,w-.1,.55,1.45,WOOD);if(d>2)f(cx,r.z1-.3,w-1.2,.55,1.45,WOOD)}
-      if(r.k==='hall'&&!P.stair)f(r.x0+.25,Math.min(r.z1-1.9,cz+1.2),.42,1.2,.45,WOOD)}
+    const FL={live:'#d9b88f',bed:'#d9b88f',work:'#d9b88f',ward:'#d9b88f',hall:'#cfccc5',land:'#d9b88f',bath:'#b9cdd2',boil:'#c3c5c6'},CU='#3a3e43',HF=1.55,ex=P.ready==='box'?0:FAC;const caps=[];
+    for(const r of P.rooms)b((r.x0+r.x1)/2,P.floorY(r.fl)+.006,(r.z0+r.z1)/2,r.x1-r.x0+.16,.012,r.z1-r.z0+.16,FL[r.k],undefined,undefined,{vr:.02});
+    /* та же мебель, что в прогулке, но не выше среза стен */
+    if(P.ready!=='box'){const g=new Geo;g.top=1.5;g.lo=true;yield*furnish(g,yield*places(P),{floorY:f=>P.floorY(f)+.013});const m=new Mesh(keep(g.geometry()),lam({vertexColors:true}));m.castShadow=m.receiveShadow=true;root.add(m)}
     if(P.stair&&P.ready!=='box'){const S0=P.stair,x=(S0.x0+S0.x1)/2,w=S0.x1-S0.x0,rise=S0.up/(S0.n+1);for(let i=0;i<S0.n;i++){const h=Math.min(1.5,(i+1)*rise),z=S0.z0-(i+.5)*S0.st;b(x,Y0+h/2,z,w,h,S0.st-.015,h<1.5?WOOD:'#9a7a56',undefined,undefined,{vr:0});
         const dn=(S0.n-i)/S0.n;b(x,P.floorY(1)+.02,z,w,.012,S0.st-.02,'#'+new Color('#c49a6c').multiplyScalar(1-dn*.62).getHexString(),undefined,undefined,{vr:0})}
       b(S0.x0-.03,P.floorY(1)+.5,S0.z0-S0.n*S0.st/2,.05,1,S0.n*S0.st,FRAME,undefined,undefined,{vr:0});b((S0.x0+S0.x1)/2,P.floorY(1)+.5,S0.z0+.03,w,1,.05,FRAME,undefined,undefined,{vr:0})}
