@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!--фото: proj-ipoteka proj-dacha proj-mashina proj-lestnitsa proj-ploskij proj-teshcha proj-udalenka proj-rodnya foto-1 foto-2 foto-3 foto-4 foto-5 foto-6 etap-1 etap-2 etap-3 etap-4 etap-5 etap-6 etap-7 etap-1m etap-2m etap-3m etap-4m etap-5m etap-6m etap-7m -->
+<!--фото: proj-ipoteka proj-dacha proj-mashina proj-lestnitsa proj-ploskij proj-teshcha proj-udalenka proj-rodnya proj-ipoteka-n proj-dacha-n proj-mashina-n proj-lestnitsa-n proj-ploskij-n proj-teshcha-n proj-udalenka-n proj-rodnya-n foto-1 foto-2 foto-3 foto-4 foto-5 foto-6 etap-1 etap-2 etap-3 etap-4 etap-5 etap-6 etap-7 etap-1w etap-1m etap-2m etap-3m etap-4m etap-5m etap-6m etap-7m -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>«Дом с нуля»: строительство домов под ключ</title>
@@ -106,7 +106,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .scene canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .scene canvas:active{cursor:grabbing}
 .on3d .txt{grid-area:1/1;align-self:center;position:relative;z-index:2;margin:var(--navh) 0 0 max(5vw,24px);width:380px;padding:26px 26px 24px;background:var(--card);border-radius:20px;box-shadow:var(--shd);transform:translateY(18px);opacity:0;visibility:hidden;transition:opacity .28s,transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s .28s}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.on3d .txt{background:rgba(var(--gls),.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.on3d .txt{background:rgba(var(--gls),.93);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}}
 .on3d li.act .txt{opacity:1;visibility:visible;transform:none;transition:opacity .35s .08s,transform .5s .05s cubic-bezier(.2,.7,.2,1)}
 .on3d .hi .txt{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;width:min(760px,56vw);align-self:start;margin-top:calc(var(--navh) + clamp(20px,6vh,64px));transform:none!important}
 .hi .lead{max-width:25em}
@@ -133,8 +133,8 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 @media(hover:hover){.skip:hover{text-decoration:underline;text-underline-offset:4px}.rail button:hover{color:var(--ink)}}
 @media(max-width:1180px){.rail button{font-size:13px}}
 /* после ночи снова утро: полоса неба без текста */
-.on3d+.morn{display:block;height:min(38svh,340px);background:linear-gradient(180deg,#0b1f26,#2c5863 24%,#8f8cc4 48%,#fbdcd3 74%,var(--pap))}
-html[data-t=night] .on3d+.morn{height:0}
+.on3d~.morn{display:block;height:min(38svh,340px);background:linear-gradient(180deg,#0b1f26,#2c5863 24%,#8f8cc4 48%,#fbdcd3 74%,var(--pap))}
+html[data-t=night] .on3d~.morn{height:0}
 /* телефон и планшет: сцена сверху, лист снизу, друг друга не закрывают */
 @media(max-aspect-ratio:11/10){
  .on3d.build{height:720svh}
@@ -165,6 +165,7 @@ html[data-t=night] .on3d+.morn{height:0}
 }
 @media(max-width:699px){.dots b{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:13px}.dots b:nth-child(even){margin-top:-33px}.sum span,.skip{white-space:nowrap;font-size:14px}}
 @media(max-height:620px){.on3d .hsun{padding:6px 10px 3px}.hsun .arc{width:132px}.hsun p{font-size:13px}}
+@media(max-width:340px){.on3d .hi h1{font-size:37px}}
 @media(max-width:374px){.skip span{display:none}.sum{gap:5px}.sum span,.skip{font-size:12.5px}.sum b{font-size:17px}.on3d .hi .cta .btn{padding:0 6px;font-size:14px}.on3d .lay button{font-size:11px}.on3d .lay{gap:2px}}
 @media(min-width:700px) and (max-aspect-ratio:11/10){.on3d .txt p{max-width:44em}.on3d .hi h1{font-size:76px}.on3d .lay button{font-size:15px}}
 @media(max-height:560px) and (max-aspect-ratio:11/10){.on3d .st>li:not(.hi) .txt>p:not(.layt){display:none}.hi br{display:none}.on3d .hi h1{font-size:30px;padding-top:4px}.on3d .hi .lead{font-size:15px}}
@@ -391,6 +392,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .pc{position:relative;display:grid;align-content:start}
 .pc .im{background:var(--soft);overflow:hidden;border-radius:20px;isolation:isolate}
 .pc img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pc .nt,html[data-t=night] .pc .im img:not(.nt){display:none}html[data-t=night] .pc .nt{display:block}
 .pc h2,.pc h3{font-size:26px;margin-top:16px}
 .pc h2 a,.pc h3 a{text-decoration:none}
 .pc h2 a::after,.pc h3 a::after{content:"";position:absolute;inset:0}
@@ -631,7 +633,7 @@ main .kit-lnk.kit-out,main .kit-danger .kit-lnk,main .kit-gate-c .kit-lnk{min-he
 
 <header class="build" id="top" data-cover=".985"><div class="stick">
   <ol class="st" id="st">
-    <li class="hi act" data-n="Участок"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/etap-1m-s.jpg 800w, img/etap-1m.jpg 1200w" sizes="100vw"><img src="img/etap-1.jpg" srcset="img/etap-1-s.jpg 800w, img/etap-1.jpg 1600w" sizes="100vw" alt="Макет участка: трава, колышки и верёвка по контуру будущего дома" fetchpriority="high"></picture></div>
+    <li class="hi act" data-n="Участок"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/etap-1m-s.jpg 800w, img/etap-1m.jpg 1200w" sizes="100vw"><source media="(min-aspect-ratio:2/1),(max-height:480px) and (min-aspect-ratio:16/9)" srcset="img/etap-1w.jpg"><img src="img/etap-1.jpg" srcset="img/etap-1-s.jpg 800w, img/etap-1.jpg 1600w" sizes="100vw" alt="Макет участка: трава, колышки и верёвка по контуру будущего дома" fetchpriority="high"></picture></div>
       <div class="txt"><h1>Здесь будет <br>ваш дом</h1><p class="lead">Строим дома 80–250 м² в Минске и области. Листайте: он вырастет у вас на глазах.</p><div class="cta"><a class="btn" href="#konstruktor">Собрать свой дом</a><a class="btn ghost" href="#proekty">Смотреть проекты</a></div></div></li>
     <li data-n="Фундамент"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/etap-2m-s.jpg 800w, img/etap-2m.jpg 1200w" sizes="100vw"><img src="img/etap-2.jpg" srcset="img/etap-2-s.jpg 800w, img/etap-2.jpg 1600w" sizes="100vw" alt="Котлован в разрезе: песок, щебень, утеплитель, опалубка и сетка арматуры" loading="lazy"></picture></div>
       <div class="txt"><h2>Фундамент</h2><p>Плита 300 мм с двумя сетками арматуры. Под ней песок, щебень и утеплитель: подушка раздаёт вес дома на грунт и отводит воду.</p><dl class="kv"><div><dt>Срок</dt><dd data-wk="1">от 4 недель</dd></div><div><dt>Стоимость</dt><dd data-c="1">от 25 200 р.</dd></div></dl></div></li>
@@ -724,7 +726,7 @@ if(!window.__kitBake&&!matchMedia('(prefers-reduced-motion:reduce)').matches)doc
   <div class="none" id="pnone" hidden><h2>Такого готового дома нет</h2><p>Уберите один из фильтров или соберите нужный дом сами: конструктор покажет его в 3D и посчитает цену.</p><div class="cta"><button class="btn" type="button" id="fR2">Сбросить фильтры</button><a class="btn ghost" href="#konstruktor">Собрать в конструкторе</a></div></div>
 </div></section>
 
-<section class="band pg" id="proekt"><div class="wrap" id="pj"><h1>Проект дома</h1><p class="sub">Выберите дом на странице «Проекты»: там все восемь, с картинками и ценами.</p><div class="cta"><a class="btn" href="proekty/" data-kit-go="proekty">Смотреть проекты</a></div></div><script>(function(m){if(!m||window.__kitBake)return;var p=document.getElementById('pj'),l=document.createElement('link');p.style.minHeight='300vh';for(var i=0;i<p.children.length;i++)p.children[i].style.visibility='hidden';l.rel='preload';l.as='image';l.href='img/proj-'+m[1]+'-s.jpg';l.imageSrcset='img/proj-'+m[1]+'-s.jpg 800w, img/proj-'+m[1]+'.jpg 1600w';l.imageSizes='(max-width:860px) 100vw, 1240px';l.fetchPriority='high';document.head.appendChild(l)})(/\/proekt\/$/.test(location.pathname)&&/[?&]id=(ipoteka|dacha|mashina|lestnitsa|ploskij|teshcha|udalenka|rodnya)\b/.exec(location.search))</script></section>
+<section class="band pg" id="proekt"><div class="wrap" id="pj"><h1>Проект дома</h1><p class="sub">Выберите дом на странице «Проекты»: там все восемь, с картинками и ценами.</p><div class="cta"><a class="btn" href="proekty/" data-kit-go="proekty">Смотреть проекты</a></div></div><script>(function(m){if(!m||window.__kitBake)return;var p=document.getElementById('pj'),l=document.createElement('link');p.style.minHeight='300vh';for(var i=0;i<p.children.length;i++)p.children[i].style.visibility='hidden';l.rel='preload';l.as='image';var n='img/proj-'+m[1]+(document.documentElement.dataset.t=='night'?'-n':'');l.href=n+'-s.jpg';l.imageSrcset=n+'-s.jpg 800w, '+n+'.jpg 1600w';l.imageSizes='(max-width:860px) 100vw, 1240px';l.fetchPriority='high';document.head.appendChild(l)})(/\/proekt\/$/.test(location.pathname)&&/[?&]id=(ipoteka|dacha|mashina|lestnitsa|ploskij|teshcha|udalenka|rodnya)\b/.exec(location.search))</script></section>
 
 <section class="band pg" id="etapy"><div class="wrap">
   <h1>Этапы и смета</h1>
@@ -1113,7 +1115,8 @@ document.addEventListener('kit:page',e=>openPage(e.detail.page));addEventListene
 const projById=id=>PROJ.find(p=>p.id===id),fl=n=>n>1?'2 этажа':'1 этаж',bedT=n=>n+' '+ru(n,'спальня','спальни','спален'),wk=n=>n+' '+ru(n,'недели','недель','недель');
 window.projName=id=>{const p=projById(id);return p?'«'+p.n+'»':'Проект дома'};
 const alt=p=>`Макет дома «${p.n}»: ${fl(p.o.floors)}, ${R.roof[p.o.roof][0].toLowerCase()} крыша, фасад: ${R.facade[p.o.facade][0].toLowerCase()}, ${H.COL[p.o.facade][p.o.fc-1][0].toLowerCase()}`;
-const card=(p,sizes,h='h3')=>`<article class="pc"><div class="im"><img src="img/proj-${p.id}-s.jpg" srcset="img/proj-${p.id}-t.jpg 400w, img/proj-${p.id}-s.jpg 800w, img/proj-${p.id}.jpg 1600w" sizes="${sizes}" width="800" height="500" alt="${alt(p)}" loading="lazy" decoding="async"></div><${h}><a href="proekt/?id=${p.id}" data-kit-go="proekt" data-kit-q='{"id":"${p.id}"}'>${p.n}</a></${h}><p class="d">${p.l}</p><p class="f"><b>от ${num(p.c.sum)} р.</b><span>${p.o.area} м²</span><span>${fl(p.o.floors)}</span><span>${bedT(p.beds)}</span></p></article>`;
+/* у каждой карточки две картинки: днём и ночью. Вторая грузится, только когда страница ночная */
+const card=(p,sizes,h='h3')=>`<article class="pc"><div class="im">${['','-n'].map(k=>`<img${k?' class="nt"':''} src="img/proj-${p.id}${k}-s.jpg" srcset="img/proj-${p.id}${k}-t.jpg 400w, img/proj-${p.id}${k}-s.jpg 800w, img/proj-${p.id}${k}.jpg 1600w" sizes="${sizes}" width="800" height="500" alt="${alt(p)}" loading="lazy" decoding="async">`).join('')}</div><${h}><a href="proekt/?id=${p.id}" data-kit-go="proekt" data-kit-q='{"id":"${p.id}"}'>${p.n}</a></${h}><p class="d">${p.l}</p><p class="f"><b>от ${num(p.c.sum)} р.</b><span>${p.o.area} м²</span><span>${fl(p.o.floors)}</span><span>${bedT(p.beds)}</span></p></article>`;
 onPage('home',()=>$('#trio').innerHTML=['teshcha','ipoteka','ploskij'].map((id,i)=>card(projById(id),i?'(max-width:860px) 92vw, 440px':'(max-width:860px) 92vw, 740px')).join(''));
 
 /* ----- список с фильтрами ----- */
@@ -1155,7 +1158,7 @@ const inside=o=>[['Фундамент','Плита 300 мм с двумя се�
 /* недели рядом со строками сметы: этап показываем там, где он начинается */
 const est=o=>{const r=H.calc(o),t=H.term(o).w,W={'Участок и разметка':t[0],'Фундамент':t[1],'Стены':t[2],'Крыша':t[3],'Окна и двери':t[4],'Свет, вода и тепло':t[5]};return`<table class="est"><thead><tr><th>Часть дома</th><th class="wk">Срок</th><th>Стоимость</th></tr></thead><tbody>${r.lines.map(([n,v])=>`<tr><td>${n}</td><td class="wk">${W[n]?'от '+wk(W[n]):n==='Фасад'?'вместе с окнами':n==='Перекрытие'?'вместе со стенами':'вместе с фасадом'}</td><td>${num(v)} р.</td></tr>`).join('')}</tbody><tfoot><tr><td>Всего</td><td class="wk">от ${wk(H.term(o).sum)}</td><td>от ${num(r.sum)} р.</td></tr></tfoot></table>`};
 {const root=$('#pj'),blank=root.innerHTML.replace(/ style="[^"]*"/g,'');let V=null,now='';
- const page=p=>{const o=p.o,i=PROJ.indexOf(p),nx=[PROJ[(i+1)%PROJ.length],PROJ[(i+PROJ.length-1)%PROJ.length]],src=`src="img/proj-${p.id}-s.jpg" srcset="img/proj-${p.id}-s.jpg 800w, img/proj-${p.id}.jpg 1600w" sizes="(max-width:860px) 100vw, 1240px"`;
+ const page=p=>{const o=p.o,i=PROJ.indexOf(p),nx=[PROJ[(i+1)%PROJ.length],PROJ[(i+PROJ.length-1)%PROJ.length]],nn=p.id+(document.documentElement.dataset.t==='night'?'-n':''),src=`src="img/proj-${nn}-s.jpg" srcset="img/proj-${nn}-s.jpg 800w, img/proj-${nn}.jpg 1600w" sizes="(max-width:860px) 100vw, 1240px"`;
   root.innerHTML=`<div class="pj1"><div><h1>${p.n}</h1><p class="sub">${p.l}</p></div><p class="pp"><b>от ${num(p.c.sum)} р.</b><span>${num(p.c.m2)} р. за м²</span></p>
 <div class="pscene" id="ps" role="group" tabindex="0" aria-label="Макет дома «${p.n}». Стрелки вращают дом, плюс и минус приближают и отдаляют"><div class="kwait"><img ${src} alt="${alt(p)}" fetchpriority="high"></div><div class="p3"></div><div class="klab" aria-hidden="true"></div><div class="kfl" role="group" aria-label="Этаж планировки" hidden></div><p class="khint" role="status" hidden></p><div class="kbar"><div class="sunb"></div><div class="ktools" hidden>${$('#kt').innerHTML}</div></div></div>
 <div class="pact"><dl><div><dt>Площадь</dt><dd>${o.area} м²</dd></div><div><dt>Этажи</dt><dd>${o.floors}</dd></div><div><dt>Спальни</dt><dd>${p.beds}</dd></div><div><dt>Стройка</dt><dd>от ${wk(p.t.sum)}</dd></div></dl><div class="cta"><a class="btn" href="konstruktor/" data-kit-go="konstruktor" data-kit-q='${JSON.stringify(H.toQ(o))}'>Изменить под себя</a><a class="btn ghost" href="#zayavka">Получить смету</a></div></div></div>

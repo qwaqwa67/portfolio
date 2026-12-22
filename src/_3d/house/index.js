@@ -10,7 +10,7 @@ export{studio}from'./studio.js';
 export const rooms=c=>plan(c).rooms.map(({fl,n,s})=>({fl,n,s}));
 const D2R=Math.PI/180;
 /* ключи камеры: [прогресс, азимут°, высота°, расстояние, цель x,y,z]; азимут 0 — на фасад, + к правой стене */
-const CAM=[[0,-24,11.5,56,1.1,1.6,0],[.1,-29,15,31,0,-.1,0],[.135,-27,28,25,-.7,-.3,.6],[.21,-24,31,24.5,-.7,-.1,.5],[.262,-24,24,28,0,1.4,0],[.34,18,24,32,0,2.9,0],[.41,50,22,35,0,4,0],[.5,38,32,34,0,4.4,0],[.555,44,25,33,0,4.2,0],
+const CAM=[[0,-24,11.5,52,.9,1.4,0],[.1,-29,15,31,0,-.1,0],[.135,-27,28,25,-.7,-.3,.6],[.21,-24,31,24.5,-.7,-.1,.5],[.262,-24,24,28,0,1.4,0],[.34,18,24,32,0,2.9,0],[.41,50,22,35,0,4,0],[.5,38,32,34,0,4.4,0],[.555,44,25,33,0,4.2,0],
   [.6,24,9,14.5,5.6,1.7,2.3],[.655,20,9,14.5,5.6,1.7,2.3],[.715,42,12,32,0,3.7,0],[.82,30,12,34,.2,3.7,.4],[.9,20,9.5,35,.2,3.8,.4],[1,14,8.5,35.5,.2,3.9,.4]];
 const cam=[1,2,3,4,5,6].map(i=>curve(CAM.map(k=>[k[0],k[i]])));
 export async function story(box,{small=false,onFrame,onLost,stacked,shot=false,progress=0,alive=()=>true}={}){
@@ -23,11 +23,11 @@ export async function story(box,{small=false,onFrame,onLost,stacked,shot=false,p
   const hemi=new HemisphereLight('#fff','#b8ad9c',1.6),sun=new DirectionalLight('#fff',2.6),lamp=new PointLight('#ffb163',0,11,1.6);
   sun.castShadow=true;sun.shadow.mapSize.setScalar(small&&!shot?1024:2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.035;
   scene.add(hemi,sun,sun.target,lamp);
-  const P=plan(DEF),G=buildHouse(P,{grass:small&&!shot?.5:1});let H;for(;;){const s=G.next();if(s.done){H=s.value;break}await rest()}scene.add(H.root);sun.target.position.set(0,1.5,.5);lamp.position.set(2.8,2.4,P.W/2+3);
+  const P=plan(DEF),G=buildHouse(P,{grass:small&&!shot?.5:1});let H;for(;;){const s=G.next();if(s.done){H=s.value;break}await rest()}scene.add(H.root);sun.target.position.set(0,1.5,.5);lamp.position.set(.5,2.3,P.W/2+1.9);
   let w=0,h=0,side=true,p=-1,goal=progress,yaw=0,yawGoal=0,raf=0,last=0,boot=true,live=true,dead=false,lost=false,dpr=shot?4:Math.min(devicePixelRatio||1,small?1.75:2),lvl=0,acc=0,cnt=0,cool=0;
   const tgt=new Vector3,v=new Vector3;
   const resize=()=>{w=box.clientWidth;h=box.clientHeight;if(!w||!h)return;side=stacked?!stacked():w>=1000&&w/h>1.25;r.setPixelRatio(dpr);r.setSize(w,h,false);p=-1;kick()};
-  const place=q=>{let[az,el,di,x,y,z]=cam.map(c=>c(q)),a=(az+yaw)*D2R,e=el*D2R,A=side?16/9:1,k=Math.min(1,w/h/A),wide=Math.max(1,w/h/A),ed=io(seg(q,.9,.97)),dd=di*(side?1:1.06+.22*Math.max(0,1-Math.abs(q-.17)/.1)+.3*Math.max(0,1-q/.1)+.2*ed);y+=(side?1.5:3.4)*Math.max(0,1-q/.1);if(!side)y-=1.7*ed;/* внизу остаётся место для дуги солнца */
+  const place=q=>{let[az,el,di,x,y,z]=cam.map(c=>c(q)),a=(az+yaw)*D2R,e=el*D2R,A=side?16/9:1,k=Math.min(1,w/h/A),wide=Math.max(1,w/h/A),ed=io(seg(q,.9,.97)),dd=di*(side?1:1.06+.22*Math.max(0,1-Math.abs(q-.17)/.1)+.43*Math.max(0,1-q/.1)+.2*ed);y+=(side?1.5:3.4)*Math.max(0,1-q/.1);if(!side)y-=1.7*ed;/* внизу остаётся место для дуги солнца */
     tgt.set(x,y,z);camera.position.set(x+Math.sin(a)*Math.cos(e)*dd,Math.max(.7,y+Math.sin(e)*dd),z+Math.cos(a)*Math.cos(e)*dd);camera.lookAt(tgt);
     camera.aspect=w/h;camera.fov=2*Math.atan(Math.tan(13*D2R)/Math.min(wide,1.18))/D2R;camera.updateProjectionMatrix();
     if(side){camera.projectionMatrix.elements[8]=-.2/(k<1?k:Math.min(wide,1.18)===wide?1:wide/1.18);camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()}

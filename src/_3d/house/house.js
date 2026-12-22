@@ -1,27 +1,29 @@
 /* Дом и участок по параметрам. Время каждой детали записано в её окне [t0,t1].
    Дом состоит из секций (SEC). Главная строит их вместе одной сценой, конструктор — каждую отдельно, поэтому меняет только нужную. */
-import{Group,Mesh,BoxGeometry,PlaneGeometry,IcosahedronGeometry,BufferGeometry,Float32BufferAttribute,ExtrudeGeometry,Shape,Path,MeshLambertMaterial,MeshPhongMaterial,MeshBasicMaterial,
+import{Group,Mesh,BoxGeometry,PlaneGeometry,IcosahedronGeometry,BufferGeometry,Float32BufferAttribute,ExtrudeGeometry,Shape,Path,MeshLambertMaterial,MeshBasicMaterial,
   SpriteMaterial,Sprite,Plane,Vector3,Color,Matrix4,Quaternion,DoubleSide,AdditiveBlending}from'three';
 import{Parts,quat}from'./parts.js';
 import{masonry,cut,SIDE,ROW,T,Y0,FAC}from'./plan.js';
 import{rng,seg,lerp,out3,io,clamp}from'./util.js';
 import*as TX from'./textures.js';
+import{island,ground,slice,tuft,flower,leaf,stick,plants,turfAt,spots}from'./land.js';
+import{glassMat}from'./glass.js';
 export const SEC=['site','shell','roof','win','facade','out','terrace','garage','sauna','inner','snow'];
-const WOOD='#c49a6c',FRAME='#34383c',SOIL='#8a7362',CLAY='#c6b196',PAVE='#d3d0c8';
+const WOOD='#c49a6c',FRAME='#34383c',PAVE='#d3d0c8';
 
 /* генератор: между частями дома отдаёт управление странице, чтобы прокрутка не замирала */
-export const TEXN=['block','ceram','osb','plaster','wood','wool','glue','mesh','glass','glow','spot','soft'];
+export const TEXN=['block','ceram','osb','plaster','wood','wool','glue','mesh','glow','spot','soft','lawn','soil','bark','slate'];
 /* only — одна секция; tex — общие текстуры; cutP — плоскость «снять крышу»: добавляется материалам дома */
 export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   const on=k=>only?only===k:k!=='inner'&&k!=='snow',PLOT=P.plot,ownTex=!tex;
-  const root=new Group,front=new Group;root.add(front);
+  const root=new Group;let thinK=1,sea=[0,1];
   const R=rng(20261222),{L,W}=P,hx=L/2,hz=W/2,parts=[],each=[],trash=[];let grassP=[];
   const keep=o=>(trash.push(o),o);
   const box=keep(new BoxGeometry(1,1,1));
   const cl=cutP&&only!=='site'?{clippingPlanes:[cutP],clipShadows:true}:{};
   const lam=o=>keep(new MeshLambertMaterial(Object.assign({},cl,o)));const seasons=[],mats={};
-  if(ownTex){tex={};for(const k of TEXN){tex[k]=keep(TX[k]());yield}tex.grain=keep(TX.noise(1,206,255,2,3800));tex.gravel=keep(TX.noise(2,150,255,4.5,2600));tex.turf=keep(TX.noise(4,226,255,2.4,5200));tex.conc=keep(TX.noise(6,226,255,2,3000))}
-  const{grain,gravel:gravelT,turf}=tex;
+  if(ownTex){tex={};for(const k of TEXN){tex[k]=keep(TX[k]());yield}tex.grain=keep(TX.noise(1,206,255,2,3800));tex.gravel=keep(TX.noise(2,150,255,4.5,2600));tex.conc=keep(TX.noise(6,226,255,2,3000))}
+  const{grain,gravel:gravelT}=tex;
   const vary=(s=.05)=>1-s+R()*s*2;
   const plain=[]; /* все простые деревянные, металлические и бетонные детали — одним вызовом отрисовки */
   const b=(x,y,z,sx,sy,sz,c,t0,t1,o={})=>{const i=Object.assign({x,y,z,sx,sy,sz,c,t0,t1,v:vary(o.vr===undefined?.03:o.vr)},o);(o.to||plain).push(i);return i};
@@ -40,27 +42,29 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
       const w=y-skirt;f([-x*e,w,z*e],[x*e,w,z*e],[x*e,y,z*e],[-x*e,w,z*e],[x*e,y,z*e],[-x*e,y,z*e]);f([x*e,w,z*e],[x*e,w,-z*e],[x*e,y,-z*e],[x*e,w,z*e],[x*e,y,-z*e],[x*e,y,z*e])}
     const g=keep(new BufferGeometry);g.setAttribute('position',new Float32BufferAttribute(v,3));g.setAttribute('uv',new Float32BufferAttribute(u,2));g.computeVertexNormals();return g};
   /* отделка стен: штукатурка и доска красятся материалом, кирпич рисуется сразу своего цвета */
-  const FT=P.facade,FUV=FT==='brick'?2.08:2.2;const facMat=o=>{if(FT==='brick'){if(ownTex||!tex.brick||tex.brickC!==P.facadeColor){const t=TX.brick(P.facadeColor);if(ownTex)tex.brick=keep(t);else{if(tex.brick)(tex.old||(tex.old=[])).push(tex.brick);tex.brick=t}tex.brickC=P.facadeColor}return lam(Object.assign({map:tex.brick},o))}
-    return lam(Object.assign({color:P.facadeColor,map:FT==='wood'?tex.wood:tex.plaster},o))};
+  const FT=P.facade,FUV=FT==='brick'?2.08:2.2;const facMat=o=>{if(FT==='brick'){if(ownTex||!tex.brick||tex.brickC!==P.facadeColor){const t=TX.brick(P.facadeColor);if(ownTex)tex.brick=keep(t);else{if(tex.brick)(tex.old||(tex.old=[])).push(tex.brick);tex.brick=t}tex.brickC=P.facadeColor}if(!tex.brickB){tex.brickB=TX.brickB();if(ownTex)keep(tex.brickB)}return lam(Object.assign({map:tex.brick,bumpMap:tex.brickB,bumpScale:2.2},o))}
+    return lam(Object.assign({color:P.facadeColor,map:FT==='wood'?tex.wood:tex.plaster,bumpMap:FT==='wood'?tex.wood:tex.plaster,bumpScale:FT==='wood'?3:1.6},o))};
   const WT=P.walls==='gas'?['#eeece6',tex.block]:P.walls==='ceram'?['#cb8a68',tex.ceram]:['#dcbb8a',tex.osb];
   const px=hx+.7,pz=hz+.7;
 
   if(on('site')){yield;  /* ---------- участок ---------- */
-  /* участок — остров в дымке: под ним только мягкая тень */
-  const sh=new Mesh(keep(new PlaneGeometry(1,1)),keep(new MeshBasicMaterial({color:'#1d3547',map:tex.soft,transparent:true,opacity:.24,depthWrite:false})));sh.rotation.x=-Math.PI/2;sh.position.y=-PLOT.h+.01;sh.renderOrder=-1;root.add(sh);
-  each.push(p=>{const k=io(seg(p,.1,.125))*(1-io(seg(p,.236,.258))),z1=lerp(PLOT.z,pz,k);sh.scale.set(PLOT.x*2*1.42,(PLOT.z+z1)*1.42,1);sh.position.x=-.5;sh.position.z=(z1-PLOT.z)/2+.2});
-  const GR='#a9b58c';
-  const mTurf=lam({color:GR,map:turf}),mSoil=lam({color:SOIL,map:grain}),mClay=lam({color:CLAY,map:grain});
-  const piece=(x0,x1,z0,z1,to)=>{const w=x1-x0,d=z1-z0,x=(x0+x1)/2,z=(z0+z1)/2;solid(w,.08,d,x,-.04,z,mTurf,to);solid(w,.34,d,x,-.25,z,mSoil,to);solid(w,PLOT.h-.42,d,x,-(PLOT.h+.42)/2,z,mClay,to)};
-  piece(-PLOT.x,-px,-PLOT.z,pz,root);piece(px,PLOT.x,-PLOT.z,pz,root);piece(-px,px,-PLOT.z,-pz,root);piece(-PLOT.x,PLOT.x,pz,PLOT.z,front);
-  /* передняя часть участка оседает до низа, открывая разрез котлована */
-  each.push(p=>{const k=io(seg(p,.1,.125))*(1-io(seg(p,.236,.258)));front.scale.y=1-k;front.position.y=-PLOT.h*k;front.visible=k<.985});
-  /* котлован: крышка грунта опускается до дна */
-  const lidM=lam({color:GR,map:grain}),lid=solid(px*2,1,pz*2,0,0,0,lidM),pit=-.55,cG=new Color(GR),cC=new Color(CLAY);
-  each.push(p=>{const k=io(seg(p,.108,.136)),top=lerp(-.002,pit,k),h=top+PLOT.h;lid.scale.y=h;lid.position.y=top-h/2;lidM.color.copy(cG).lerp(cC,seg(p,.106,.114))});
+  const I=island(PLOT),SH=-4.6;
+  /* остров парит в дымке: далеко под ним только мягкая тень */
+  const sh=new Mesh(keep(new PlaneGeometry(1,1)),keep(new MeshBasicMaterial({color:'#1d3547',map:tex.spot,transparent:true,opacity:.3,depthWrite:false})));sh.rotation.x=-Math.PI/2;sh.position.set(-.6,SH,.4);sh.scale.set(PLOT.x*3.1,PLOT.z*3.1,1);sh.renderOrder=-1;root.add(sh);
+  /* плоскость среза: на время котлована передний край острова отступает к дому */
+  const zP=new Plane(new Vector3(0,0,-1),1e3),cz={clippingPlanes:[zP]},gg=ground(I,px,pz);for(const k in gg)keep(gg[k]);yield;
+  const uS={value:0},mTurf=lam({map:tex.lawn,bumpMap:tex.lawn,bumpScale:2.6,vertexColors:true,...cz});mTurf.onBeforeCompile=s=>{s.uniforms.uS=uS;s.fragmentShader='uniform float uS;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.02,1.04,1.07),uS*.96);')};const so={map:tex.soil,bumpMap:tex.soil,bumpScale:2.5,emissive:'#241a14'},mSoil=lam(so),mSkin=lam({...so,...cz}),mPit=lam({map:tex.soil,side:DoubleSide,...cz});
+  mSkin.onBeforeCompile=s=>{s.uniforms.uS=uS;s.fragmentShader='uniform float uS;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.),uS*smoothstep(.925,.95,vMapUv.y));')};
+  const put3=(g,m,o={})=>{const q=new Mesh(g,m);q.receiveShadow=true;Object.assign(q,o);root.add(q);return q};
+  put3(gg.top,mTurf);put3(gg.skin,mSkin);const pitW=put3(gg.pit,mPit),pit=-.55;
+  /* дёрн над котлованом тает, под ним глина опускается до дна */
+  const mLid=lam({map:tex.lawn,bumpMap:tex.lawn,bumpScale:2.6,vertexColors:true,transparent:true}),lid=put3(gg.lid,mLid),mClay=lam({color:'#b08a62',map:grain}),clay=put3(keep(new PlaneGeometry(px*2,pz*2)),mClay);clay.rotation.x=-Math.PI/2;
+  const cap=slice(I,px),capM=put3(cap.g,mSoil);keep(cap.g);cap.g.boundingSphere=null;capM.frustumCulled=false;let cs='';
+  each.push(p=>{const k=io(seg(p,.1,.117))*(1-io(seg(p,.236,.258))),on=k>0,z=lerp(PLOT.z*.97,pz,k),d=io(seg(p,.117,.137)),f=lerp(-.012,pit,d);zP.constant=on?z-.002:1e3;capM.visible=on;
+    clay.position.y=f;lid.visible=p<.114;mLid.opacity=1-seg(p,.1,.113);clay.visible=p>.1;pitW.visible=p>.1&&p<.3;const s=on?z.toFixed(3)+f.toFixed(3):'';if(s!==cs){cs=s;if(on)cap.set(z,k===1?f:0)}});
   /* слои основания: каждый следующий чуть меньше, чтобы с края читался разрез */
   const layer=(inset,y0,y1,t0,t1,mat,stay)=>{const m=solid(px*2-inset*2,1,pz*2-inset*2,0,0,0,mat);each.push(p=>{const k=io(seg(p,t0,t1)),h=(y1-y0)*k;m.visible=k>0&&(stay||p<.9);m.scale.y=Math.max(h,.001);m.position.y=y0+h/2});return m};
-  layer(.0,pit,pit+.2,.134,.150,lam({color:'#ead6ab',map:grain}));
+  layer(.02,pit,pit+.2,.134,.150,lam({color:'#ead6ab',map:grain}));
   layer(.2,pit+.2,pit+.4,.148,.164,lam({color:'#c3c5c6',map:gravelT}));
   layer(.4,pit+.4,pit+.5,.162,.176,lam({color:'#eebbaf'}));
   const conM=lam({color:'#8d8f90',map:tex.conc}),wet=new Color('#8c8e8f'),dry=new Color('#d2cfc8');
@@ -77,30 +81,39 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   {const x=hx,z=hz,o={dy:.6,o0:.098,o1:.112},P4=[[-x,-z],[x,-z],[x,z],[-x,z]];
     P4.forEach(([a,c],i)=>{const t=-.02+i*.002;for(const[ox,oz]of[[Math.sign(a)*.7,0],[0,Math.sign(c)*.7]])b(a+ox,.36,c+oz,.09,.9,.09,WOOD,t,t+.001,{o0:o.o0,o1:o.o1,dy:.6});b(a+Math.sign(a)*.7,.72,c,.1,.12,.1,'#ff8a3c',t,t+.001,{o0:o.o0,o1:o.o1,dy:.6})});
     for(const s of[-1,1]){b(0,.6,s*z,x*2+1.4,.025,.025,'#ff8a3c',-.02,-.01,{o0:.096,o1:.104});b(s*x,.6,0,.025,.025,z*2+1.4,'#ff8a3c',-.02,-.01,{o0:.096,o1:.104})}}
-  yield;  /* трава: пучки, растут на куске участка, с котлована уходят первыми */
-  const blade=keep(new BufferGeometry);{const v=[],n=[];for(let i=0;i<4;i++){const a=i*1.57+.4,c=Math.cos(a),s=Math.sin(a),lx=c*.5,lz=s*.5;v.push(-s*.16+lx*.2,0,c*.16+lz*.2,s*.16+lx*.2,0,-c*.16+lz*.2,lx*.9,1-.12*i,lz*.9);const q=v.slice(-9);v.push(...q.slice(0,3),...q.slice(6,9),...q.slice(3,6));for(let j=0;j<6;j++)n.push(0,1,0)}blade.setAttribute('position',new Float32BufferAttribute(v,3));blade.setAttribute('normal',new Float32BufferAttribute(n,3))}
-  const gm=lam({color:'#ffffff'}),GC=['#a3b083','#b3bd93','#96a577','#bcc39a'],tuft=[[],[],[]],busy=(x,z)=>(Math.abs(x)<.95&&z>hz+.7)||(P.ter&&x>.9&&x<P.ter.x1+.15&&z>hz&&z<hz+3.3)||(P.gar&&x>P.gar.x0-.3&&x<P.gar.x1+(z<P.gar.z1?1.8:.1)&&z>P.gar.z0-.2)||(P.sau&&x>P.sau.x0-.4&&x<P.sau.x1+.4&&z>P.sau.z0-.4&&z<P.sau.z1+1.6);
-  for(let i=0,n=Math.round(Math.min(7600,5200*PLOT.x*PLOT.z/120)*grass);i<n;i++){const x=(R()*2-1)*(PLOT.x-.15),z=(R()*2-1)*(PLOT.z-.15),s=.12+R()*.16,it={x,y:0,z,sx:s,sy:s*(.8+R()*.8),sz:s,c:GC[i%4],v:vary(.08),q:quat(0,R()*6.3,0),g:1};
-    if(Math.abs(x)<px+.12&&Math.abs(z)<pz+.12){if(z<pz)tuft[0].push(Object.assign(it,{t0:-1,t1:-.9,o0:.09+R()*.012,o1:.108+R()*.004}));continue}
-    if(busy(x,z)){it.o0=.77;it.o1=.8;it.t0=-1;it.t1=-.9}(z>pz?tuft[2]:tuft[1]).push(it)}
+  yield;  /* луг: у дома скошен, к краю выше; пучки над котлованом уходят первыми */
+  const blade=keep(tuft()),gm=lam({vertexColors:true,...cz}),TF=[[],[]],FL=[],DW=[],gc=new Color,busy=(x,z)=>(Math.abs(x)<1&&z>hz+.7)||(P.ter&&x>.9&&x<P.ter.x1+.15&&z>hz&&z<hz+3.3)||(P.gar&&x>P.gar.x0-.3&&x<P.gar.x1+(z<P.gar.z1?1.8:.1)&&z>P.gar.z0-.2)||(P.sau&&x>P.sau.x0-.4&&x<P.sau.x1+.4&&z>P.sau.z0-.4&&z<P.sau.z1+1.6);
+  for(let i=0,n=Math.round(Math.min(8600,5900*PLOT.x*PLOT.z/120)*grass);i<n;i++){const x=(R()*2-1)*PLOT.x,z=(R()*2-1)*PLOT.z,s=I.share(x,z),wild=io(seg(s+spots(x+40,z)*.22-.1,.66,.95)),q=R(),h=R(),sp=R();if(s>.985||q>.42+.58*wild)continue;
+    turfAt(x,z,s,gc);const w=lerp(.13,.3,wild)*(.8+h*.5),it={x,y:I.top(s)-.01,z,sx:w,sy:lerp(.07,.4,wild)*(.65+h*.8),sz:w,c:'#'+gc.getHexString(),v:.98+sp*.2,q:quat(0,sp*6.3,0),g:1};
+    if(Math.abs(x)<px+.1&&Math.abs(z)<pz+.1){TF[0].push(Object.assign(it,{t0:-1,t1:-.9,o0:.088+q*.01,o1:.1+q*.008}));continue}
+    const by=busy(x,z);if(by){it.o0=.745;it.o1=.775;it.t0=-1;it.t1=-.9}TF[1].push(it);
+    if(wild>.45&&!by&&h>.9&&FL.length<170*grass+60)FL.push({x:x+.1,y:it.y+it.sy*.92,z,sx:.07+sp*.05,sy:.08,sz:.07+sp*.05,q:quat(.35,sp*6,0),c:['#ffffff','#ffd95a','#b49be6','#f2927c'][i%4]});
+    if(!only&&h<.05&&DW.length<150)DW.push({x,y:it.y+it.sy,z,sx:.07,sy:.07,sz:.07,q:quat(-.35,0,0)})}
   yield;
-  grassP=[inst(blade,gm,tuft[0],{cast:false}),inst(blade,gm,tuft[1],{cast:false}),inst(blade,gm,tuft[2],{cast:false},front)];
+  grassP=[inst(blade,gm,TF[0],{cast:false}),inst(blade,gm,TF[1],{cast:false}),inst(keep(flower()),lam({...cz,emissive:'#1c1c1c'}),FL,{cast:false})];
+  /* роса на рассвете */
+  if(DW.length){const dm=keep(new MeshBasicMaterial({map:tex.spot,color:'#fff6e6',transparent:true,depthWrite:false,blending:AdditiveBlending,toneMapped:false})),dw=inst(keep(new PlaneGeometry(1,1)),dm,DW,{cast:false,receive:false});each.push(p=>{dm.opacity=.9*(1-seg(p,.05,.1));dw.mesh.visible=p<.1})}
 
   /* дорожка */
-  {const a=hz+1.65,n=Math.floor((PLOT.z-a)/.72);for(let i=0;i<n;i++){const t=.836+i*.004;b(0,.02,a+(i+.5)*(PLOT.z-a)/n,1.5,.09,.58,PAVE,t,t+.01,{dy:.7,vr:.04})}}
+  {const a=hz+1.65,e=I.reach(.8)-.3,n=Math.floor((e-a)/.72);for(let i=0;i<n;i++){const t=.789+i*.002;b(0,.02,a+(i+.5)*(e-a)/n,1.5,.09,.58,PAVE,t,t+.01,{dy:.7,vr:.04})}}
 
-  yield;  /* ---------- деревья, кусты, дым ---------- */
-  const ico=keep(new IcosahedronGeometry(1,1)),leaf=[],trunk=[],TC=['#96a87a','#a3b184','#b0bc90','#8a9d70'];
-  const tree=(x,z,h,t)=>{trunk.push({x,y:h*.26,z,sx:.17,sy:h*.55,sz:.17,q:quat(0,.5,0),c:'#7b5d42',t0:t,t1:t+.03,g:2});
-    for(let i=0;i<9;i++){const a=i*2.4,r=i?h*.17:0,s=h*(.21-.008*i)*(i?1:1.25),y=h*(.62+(i%3)*.1);leaf.push({x:x+Math.cos(a)*r,y,z:z+Math.sin(a)*r,sx:s,sy:s*.92,sz:s,q:quat(a,a*2,0),c:TC[i%4],v:vary(.05),t0:t+.012+i*.0016,t1:t+.045+i*.0016,g:1,dy:-h*.25})}};
+  yield;  /* ---------- деревья и кусты ---------- */
+  const PL=plants(),W=PL.W;
   const taken=(x,z,r)=>[P.gar&&{x0:P.gar.x0,x1:P.gar.x1,z0:P.gar.z0,z1:PLOT.z},P.sau&&{x0:P.sau.x0,x1:P.sau.x1,z0:P.sau.z0,z1:P.sau.z1+1.4},P.ter,{x0:-hx-.6,x1:hx+.6,z0:-hz-.6,z1:hz+.6}].some(q=>q&&x>q.x0-r&&x<q.x1+r&&z>q.z0-r&&z<q.z1+r);
-  {let k=0;for(const[x,z,h]of[[-PLOT.x+3.9,-3.4,6.4],[PLOT.x-2.7,-5.2,5.4],[-PLOT.x+2.4,-PLOT.z+2.2,5.8],[PLOT.x-2,PLOT.z-3.4,4.6],[0,-PLOT.z+1.8,5.4]])if(k<2&&!taken(x,z,1.5)&&!(P.sau&&x>0&&z>0)/* не заслонять баню */)tree(x,z,h,.838+k++*.008)}
-  const bush=(x,z,s,t)=>{for(let i=0;i<3;i++)leaf.push({x:x+(i-1)*s*.62,y:s*.42,z:z+(i%2)*s*.3,sx:s*(.62-.06*(i%2)),sy:s*.56,sz:s*.58,q:quat(i,i*2,0),c:TC[(i+(x*3|0)+40)%4],v:vary(.05),t0:t,t1:t+.024,g:1})};
-  [-4.3,-3.1,-1.9].forEach((x,i)=>bush(x,hz+1.25,.72,.846+i*.004));[[-PLOT.x+1.6,PLOT.z-2,1],[-PLOT.x+2.9,PLOT.z-1.4,.8],[PLOT.x-1.7,PLOT.z-2,.95],[-PLOT.x+1.2,2.6,.9],[PLOT.x-3.4,1.4,.8]].forEach(([x,z,s],i)=>{if(!taken(x,z,.8))bush(x,z,s,.856+i*.004)});
+  {let k=0;for(const[x,z,h]of[[-PLOT.x+2.7,.2,6.7],[PLOT.x-3,-5,7.2],[-PLOT.x+3.4,-PLOT.z+3,6.2],[PLOT.x-2.6,PLOT.z-4,5],[0,-PLOT.z+2.2,6.4]])if(k<3&&!taken(x,z,1.5)&&!(P.sau&&x>0&&z>0)/* не заслонять баню */&&(k<2||z<0)){k++===1?PL.pine(x,z,h,.742):PL.birch(x,z,h,.736+k*.004);yield}}
+  [-4.3,-3.1,-1.9].forEach((x,i)=>PL.bush(x,hz+1.3,.7,.772+i*.004,1));[[-PLOT.x+2.6,PLOT.z-3,1],[-PLOT.x+3.9,PLOT.z-2.2,.8],[PLOT.x-2.6,PLOT.z-2.8,.95],[-PLOT.x+1.9,4,.9],[PLOT.x-3.4,1.4,.8]].forEach(([x,z,s],i)=>{if(!taken(x,z,.8))PL.bush(x,z,s,.754+i*.004)});
   yield;
-  const lm=lam({flatShading:true});inst(ico,lm,leaf);inst(box,lam({}),trunk);
-  /* зима: снег на участке и ветках */
-  {const a=new Color(GR),w=new Color('#fbfcfd'),e=new Color('#9aa3ab'),lc=lidM;seasons.push(s=>{mTurf.color.copy(a).lerp(w,s);mTurf.emissive.set('#23282e').multiplyScalar(s);lm.emissive.copy(e).multiplyScalar(s);for(const g of grassP)if(g)g.mesh.visible=s<.5})}
+  const lf=keep(leaf()),lm=lam({side:DoubleSide}),lvs=[['birch',true],['pine',false],['bush',false]].map(([k,cast])=>{W[k].sort((a,b)=>a.r-b.r);return[k,inst(lf,lm,W[k],{cast})]});
+  inst(keep(stick()),lam({map:tex.bark}),W.trunk);const core=inst(keep(new IcosahedronGeometry(1,2)),lam({}),W.core);yield;
+  /* мягкие тени на земле: у стен, под пристройками, деревьями и кустами */
+  {const F=quat(-Math.PI/2,0,0),dk=(m,o)=>keep(new MeshBasicMaterial({color:'#1a2a1c',map:m,transparent:true,opacity:o,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,...o2})),o2={};
+    const S=[{x:0,y:.042,z:0,sx:px*2+1.9,sy:pz*2+1.9,sz:1,q:F,t0:.262,t1:.3,g:1}];for(const[q,m]of[[P.ter,.9],[P.gar,1.5],[P.sau,1.7]])if(q)S.push({x:(q.x0+q.x1)/2,y:.05,z:(q.z0+q.z1)/2,sx:q.x1-q.x0+m,sy:q.z1-q.z0+m,sz:1,q:F,t0:.802,t1:.816,g:1});
+    inst(keep(new PlaneGeometry(1,1)),dk(tex.soft,.32),S,{cast:false,receive:false});inst(keep(new PlaneGeometry(1,1)),dk(tex.spot,.5),W.shade.map(s=>({x:s.x,y:.026,z:s.z,sx:s.r*2,sy:s.r*2,sz:1,q:F,t0:s.t,t1:s.t+.03,g:1})),{cast:false,receive:false})}
+  /* время года: s — снег, a — осень. Берёза желтеет частью, зимой голая; хвоя остаётся, сверху снег */
+  {const w=new Color('#f7fafc'),tc=new Color,AU={birch:['#e3b53c','#d99a2e','#c9be4c'],bush:['#c96f3a','#d59a42','#8a9a4e']};let ks='';thinK=1;
+    seasons.push((s,a=1)=>{a=Math.round(a*8)/8*(1-s);const S=Math.round(s*10)/10,key=S+'|'+a+'|'+thinK;if(key===ks)return;ks=key;uS.value=S;for(const g of grassP)if(g)g.mesh.visible=S<.5;
+      for(const[k,m]of lvs){if(!m)continue;const A=AU[k];m.items.forEach((i,n)=>{tc.set(i.c);const y=(i.r*7.3)%1;if(A&&y<a*(k==='birch'?.42:.3))tc.set(A[n%3]);tc.multiplyScalar(i.v);if(S>0)tc.lerp(w,S*(k==='birch'?.5:clamp(.35+i.n*.9)));m.mesh.setColorAt(n,tc)});m.mesh.instanceColor.needsUpdate=true;m.mesh.count=Math.floor(m.items.length*thinK*(k==='birch'?1-S:k==='bush'?1-.35*S:1))}
+      core&&core.items.forEach((i,n)=>core.mesh.setColorAt(n,tc.set(i.c).lerp(w,S*.8)));if(core)core.mesh.instanceColor.needsUpdate=true});seasons[seasons.length-1](0,1)}
   }
   if(on('shell')){yield;  /* ---------- стены ---------- */
   const m=masonry(P),tr=row=>{/* время ряда: 1-й этаж, плиты, 2-й этаж, фронтоны */const f=P.rows,g=P.rows+1;return row<f?.262+row/f*.052:row<g+f?.336+(row-g)/f*.05:.388+(row-m.rowsAll)*.0024};
@@ -117,7 +130,7 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
 
   }
   if(on('roof')){yield;  /* ---------- крыша ---------- */
-  const nr=Math.ceil(len/.33),st=len/nr,tr2=r=>.487+r/nr*.044,rc=P.roofColor,tm=mats.roof=lam({color:rc}),cap=[];
+  const nr=Math.ceil(len/.33),st=len/nr,tr2=r=>.487+r/nr*.044,rc=P.roofColor,tm=mats.roof=lam({color:rc}),tt2=mats.tiles=lam({color:rc,map:tex.slate}),cap=[];/* у черепицы нет невидимых граней: снизу и под следующим рядом */const tileG=keep(new BoxGeometry(1,1,1));{const a=[...tileG.index.array];tileG.setIndex([...a.slice(0,18),...a.slice(24,30)])}
   if(P.roof==='gable'){const n=Math.round((L+.0)/.75);for(let i=0;i<=n;i++){const x=-hx+.05+i*(L-.1)/n,t=.422+i/n*.03;
     for(const sd of[-1,1])on2(sd,x,(s0+sEnd)/2,.1,.09,.2,len,WOOD,t,t+.01,{dy:1.5,vr:.07});
     b(x,P.wallTop+P.rise*.42,0,.05,.14,(hz*(1-.42))*2,WOOD,t+.005,t+.013,{dy:1.2,vr:.07})}
@@ -128,12 +141,13 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
    for(let r=0;r<nr;r++)for(const sd of[-1,1])on2(sd,0,s0+(r+.5)*st,.255,X*2,.02,st+.005,'#b98d61',tr2(r)-.004,tr2(r)+.002,{dy:.3});
    const tiles=[];
    for(let r=0;r<nr;r++)for(const sd of[-1,1]){const off=r&1?w/2:0,cnt=r&1?nt+1:nt;for(let i=0;i<cnt;i++){let a=-X+i*w-off,e=a+w;a=Math.max(a,-X);e=Math.min(e,X);const x=(a+e)/2,[xx,y,z]=slope(sd,x,s0+(r+.5)*st+.02,.297),t=tr2(r)+Math.abs(x)/X*.004;
-     tiles.push({x:xx,y,z,sx:e-a-.012,sy:.03,sz:st+.09,q:quat(sd*(A-.085),0,0),dy:.7,t0:t,t1:t+.006,v:vary(.09)})}}
-   inst(box,tm,tiles,{cast:!cutP});
+     tiles.push({x:xx,y,z,sx:e-a-.012,sy:.03,sz:st+.09,q:sd>0?quat(A-.085,0,0):quat(0,Math.PI,0).multiply(quat(A-.085,0,0)),dy:.7,t0:t,t1:t+.006,v:vary(.09)})}}
+   inst(tileG,tt2,tiles,{cast:false});
    const nk=Math.round(X*2/.42);for(let i=0;i<nk;i++){const x=-X+(i+.5)*X*2/nk;for(const sd of[-1,1])on2(sd,x,sEnd-.1+.2,.345,X*2/nk+.01,.03,.3,rc,.536+i/nk*.01,.543+i/nk*.01,{dy:.7,vr:.05,to:cap})}
    /* торцевые и карнизные доски */
    for(const e of[-1,1])for(const sd of[-1,1])on2(sd,e*(X+.012),(s0+sEnd)/2,.14,.03,.32,len+.04,FRAME,.548,.556,{dy:.6,vr:0});
    for(const sd of[-1,1])on2(sd,0,s0-.012,.14,X*2+.05,.26,.03,FRAME,.548,.556,{dy:.6,vr:0});
+   for(const e of[-1,1])b(e*(X+.012),P.wallTop+.1+sEnd*sa+.14/ca-.02,0,.032,.42,.26,FRAME,.548,.556,{dy:.6,vr:0});
   }
   if(P.roof==='hip'){ /* вальма: четыре ската, черепица обрезается по рёбрам */
     const F=[[0,ZZ,X],[Math.PI/2,X,ZZ],[Math.PI,ZZ,X],[-Math.PI/2,X,ZZ]],sl=ZZ/ca,qx=quat(A,0,0),qt=quat(A-.085,0,0),tiles=[];
@@ -146,7 +160,7 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
           tiles.push({x:q[0],y:q[1],z:q[2],sx:e-a-.012,sy:.03,sz:st+.09,q:qy(ry).multiply(qt),dy:.7,t0:t,t1:t+.006,v:vary(.09)})}}
       pc(ry,D,0,-.012,.14,H*2+.05,.26,.03,FRAME,.548,.556,{dy:.6,vr:0});
       const[xs,,zs]=pt(ry,D-ov/2,0,0,0);b(xs,ye+.03,zs,fi&1?ov:X*2,.03,fi&1?ZZ*2:ov,'#d8d4cb',.545,.553,{dy:.3,vr:0})});
-    inst(box,tm,tiles,{cast:!cutP});
+    inst(tileG,tt2,tiles,{cast:false});
     const dk=new Mesh(hipGeo(.255,.05,.02),tm);dk.castShadow=dk.receiveShadow=true;root.add(dk);each.push(p=>{const k=seg(p,.483,.527);dk.visible=k>0});
     for(const a of[-1,1])for(const c of[-1,1])b(a*(X+.01),ye+.13,c*(ZZ+.01),.13,.36,.13,FRAME,.55,.557,{dy:.5,vr:0});
     /* коньковые планки по рёбрам и коньку */
@@ -192,7 +206,7 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
     const[xb,zb]=s.at(o.u,D+.02);glowI.push({x:xb,y:y0+h/2,z:zb,sx:o.w-.14,sy:h-.14,sz:1,q,k:order.length});
     if(o.fl===0){const[xs,zs]=s.at(o.u,FAC+1.25);spotI.push({x:xs,y:o.type==='slide'?.305:.075,z:zs,sx:s.ax?3.4:o.w*2.1,sy:s.ax?o.w*2.1:3.4,sz:1,q:quat(-Math.PI/2,0,0),k:order.length})}
     order.push(o)}
-  inst(box,keep(new MeshPhongMaterial(Object.assign({map:tex.glass,specular:'#6b6f75',shininess:70},cl))),glassI,{cast:false});
+  inst(box,keep(glassMat({...cl})),glassI,{cast:false,receive:false});
   const quad=keep(new PlaneGeometry(1,1)),addM=o=>keep(new MeshBasicMaterial(Object.assign({blending:AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false,fog:false},cl,o)));
   yield;
   const gw=inst(quad,addM({map:tex.glow}),glowI,{cast:false,receive:false}),sp=inst(quad,addM({map:tex.spot}),spotI,{cast:false,receive:false});
@@ -201,7 +215,7 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   const lit=(k,p)=>{const n=seq.indexOf(k),t=.872+n/order.length*.07;return io(seg(p,t,t+.012))};
   each.push((p0,p)=>{const key=p<.87?0:p;if(key===lk)return;lk=key;gw.mesh.visible=p>.87;if(!sp)return void glowSet(p);sp.mesh.visible=p>.87;glowSet(p)});
   const glowSet=p=>{
-    glowI.forEach((i,n)=>gw.mesh.setColorAt(n,tc.copy(wc).multiplyScalar(lit(i.k,p)*.8)));spotI.forEach((i,n)=>sp.mesh.setColorAt(n,tc.set('#ff9d45').multiplyScalar(lit(i.k,p)*.24)));
+    glowI.forEach((i,n)=>gw.mesh.setColorAt(n,tc.copy(wc).multiplyScalar(lit(i.k,p)*.95)));spotI.forEach((i,n)=>sp.mesh.setColorAt(n,tc.set('#ff9d45').multiplyScalar(lit(i.k,p)*.24)));
     gw.mesh.instanceColor.needsUpdate=true;if(sp)sp.mesh.instanceColor.needsUpdate=true};
 
   }
@@ -217,6 +231,12 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   each.push(p=>{const k=seg(p,.708,.764);fac.visible=k>0;clip.constant=lerp(Y0,top,k)});
   {const rv=[];for(const o of P.op){const s=S[o.side],y0=P.floorY(o.fl)+o.sill*ROW,h=o.n*ROW,q=quat(0,s.ry,0),put=(u,y,su,sy)=>{const[x,z]=s.at(u,FAC/2-.11);rv.push({x,y,z,sx:su,sy,sz:.3,q,t0:.716,t1:.726})};
     for(const e of[-1,1])put(o.u+e*(o.w/2-.01),y0+h/2,.025,h);put(o.u,y0+h-.012,o.w,.025)}inst(box,mats.reveal=lam({color:P.facadeColor}),rv)}
+  yield;  /* мягкая тень под свесом и у цоколя: накладка с убывающей плотностью */
+  {const v=[],c=[],q4=(A4,a0,a1)=>{const[p0,p1,p2,p3]=A4;for(const[q,a]of[[p0,a0],[p1,a0],[p2,a1],[p0,a0],[p2,a1],[p3,a1]]){v.push(...q);c.push(.05,.07,.1,a)}},ex=hx+FAC,ez=hz+FAC,g=.055,h=.95;
+    const wall=(ax,e,y0,y1,a0,a1)=>ax?q4([[e*(ex+.012),y0,-ez],[e*(ex+.012),y0,ez],[e*(ex+.012),y1,ez],[e*(ex+.012),y1,-ez]],a0,a1):q4([[-ex,y0,e*(ez+g)],[ex,y0,e*(ez+g)],[ex,y1,e*(ez+g)],[-ex,y1,e*(ez+g)]],a0,a1);
+    for(const e of[-1,1]){wall(0,e,.03,.8,.26,0);wall(1,e,.03,.8,.26,0);if(P.roof!=='flat')wall(0,e,P.wallTop+.02,P.wallTop-h,.46,0);if(P.roof==='hip')wall(1,e,P.wallTop+.02,P.wallTop-h,.46,0);
+      if(P.roof==='gable')for(const s of[-1,1]){const x=e*(ex+.012),y=P.wallTop+.08,t=y+ez*Math.tan(A);q4([[x,y,s*ez],[x,t,0],[x,t-h*1.1,0],[x,y-h*1.1,s*ez]],.42,0)}}
+    const ag=keep(new BufferGeometry);ag.setAttribute('position',new Float32BufferAttribute(v,3));ag.setAttribute('color',new Float32BufferAttribute(c,4));const am=keep(new MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:DoubleSide,...cl})),me=new Mesh(ag,am);me.renderOrder=1;root.add(me);each.push(p=>{am.opacity=seg(p,.76,.79);me.visible=p>.76})}
   yield;  /* деревянная вставка: вертикальные рейки вокруг входа */
   {const w=.115,x1=1.05,n=Math.round(x1*2/w),y1=P.wallTop-.02,WI=FT==='wood'?'#4a4038':WOOD;for(let i=0;i<n;i++){const x=-x1+(i+.5)*x1*2/n;let iv=[[Y0,y1]];
       for(const o of P.op)if(o.side==='front'&&x>o.u-o.w/2-.03&&x<o.u+o.w/2+.03){const y=P.floorY(o.fl)+o.sill*ROW,h=o.n*ROW;iv=iv.flatMap(([a,c])=>y>=c||y+h<=a?[[a,c]]:[[a,y],[y+h,c]].filter(v=>v[1]-v[0]>.05))}
@@ -226,6 +246,11 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   b(0,.1,hz+.85,2.3,.2,1.3,PAVE,.772,.782,{g:2});b(0,2.72,hz+.78,2.5,.12,1.25,FRAME,.782,.792,{dz:1.2,vr:0});for(const e of[-1,1])b(e*1.12,1.4,hz+1.3,.07,2.52,.07,FRAME,.778,.788,{g:2,vr:0});
   if(P.roof!=='flat')for(const sd of[-1,1]){const[,y,z]=slope(sd,0,s0,.05);b(0,y,z+sd*.09,X*2+.08,.1,.12,FRAME,.786,.796,{dy:.5,vr:0});
     for(const e of[-1,1]){const x=e*(hx-.12);b(x,(y+.1)/2,sd*(hz+FAC+.06),.075,y-.1,.075,FRAME,.79,.8,{g:2,vr:0});b(x,y-.02,sd*(hz+FAC+.06+(Math.abs(z)-hz-FAC)/2),.075,.075,Math.abs(z)-hz-FAC,FRAME,.79,.8,{vr:0})}}
+  /* фонарь у двери и две низкие лампы у дорожки. Светятся накладками, настоящий источник один — у входа */
+  {const LP=[[.86,2.08,hz+FAC+.12,.62],[-1.02,.56,hz+3.1,1],[1.02,.56,hz+5,1]],bu=[],ha=[],o={dy:.4,vr:0};LP.forEach(([x,y,z],i)=>{const T0=.806+i*.004,T1=T0+.01;if(i){b(x,.24,z,.09,.5,.09,FRAME,T0,T1,o);b(x,.66,z,.17,.035,.17,FRAME,T0,T1,o)}else{b(x,y+.15,z,.15,.035,.15,FRAME,T0,T1,o);b(x,y-.13,z,.15,.035,.15,FRAME,T0,T1,o);b(x,y-.02,hz+FAC+.05,.05,.3,.05,FRAME,T0,T1,o)}
+      bu.push({x,y,z,sx:.1,sy:i?.16:.24,sz:.1,t0:T0,t1:T1,...o});ha.push({x,y,z:z+.08,sx:1.1,sy:1.1,sz:1});ha.push({x,y:i?.07:.215,z:z+(i?0:.5),sx:i?3:2.6,sy:i?3:2.2,sz:1,q:quat(-Math.PI/2,0,0)})});
+    const bm=keep(new MeshBasicMaterial({color:'#dcd8cf',...cl})),hm=keep(new MeshBasicMaterial({map:tex.spot,color:'#000',transparent:true,depthWrite:false,blending:AdditiveBlending,toneMapped:false,...cl}));inst(box,bm,bu,{cast:false,receive:false});const hl=inst(keep(new PlaneGeometry(1,1)),hm,ha,{cast:false,receive:false}),off=new Color('#dcd8cf'),lit=new Color('#ffe9bd'),am=new Color('#ff9f45');
+    each.push((p,l)=>{const k=io(seg(l,.875,.895));bm.color.copy(off).multiplyScalar(lerp(1,.32,seg(l,.82,.875))).lerp(lit,k);hm.color.copy(am).multiplyScalar(k*.5);hl.mesh.visible=k>0})}
   if(P.roof==='hip')for(const e of[-1,1])b(e*(X+.09),ye+.05*ca,0,.12,.1,ZZ*2+.08,FRAME,.786,.796,{dy:.5,vr:0});
   }
   yield;
@@ -240,14 +265,14 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
     b(xc,.03,zc,w+.3,.1,d+.3,PAVE,t,t+.004,{vr:0});for(let i=0;i<5;i++)b(xc,.1+gh/5*(i+.5),z1-.13,gx*2-.06,gh/5-.025,.05,'#8f959a',t+.008+i*.001,t+.013+i*.001,{dz:.8,vr:.02});
     /* плоская крыша продолжается навесом до стены дома; у одноэтажной вальмы там карниз */
     const xr=P.roof==='hip'&&P.floors===1?x1+.15:-hx-FAC-.01;b((x0-.15+xr)/2,H-.09,zc,xr-x0+.15,.18,d+.3,'#cfccc4',.803,.812,{dy:1,vr:0});b((x0-.2+xr)/2,H+.03,zc,xr-x0+.2,.07,d+.4,FRAME,.806,.814,{dy:1,vr:0});
-    const n=Math.floor((PLOT.z-z1-.2)/.72);for(let i=0;i<n;i++)b(xc,.02,z1+.2+(i+.5)*(PLOT.z-z1-.2)/n,3.2,.08,(PLOT.z-z1-.2)/n-.06,PAVE,t+i*.001,t+.006+i*.001,{dy:.5,vr:.04});
+    const I=island(PLOT),ze=Math.min(I.reach(xc-1.6),I.reach(xc+1.6))-.3-z1,n=Math.max(1,Math.floor(ze/.72));for(let i=0;i<n;i++)b(xc,.02,z1+.2+(i+.5)*(ze-.2)/n,3.2,.08,(ze-.2)/n-.06,PAVE,t+i*.001,t+.006+i*.001,{dy:.5,vr:.04});
     b((x1-hx)/2-.3,.015,zc,1.1,.06,d,PAVE,t,t+.005,{vr:0})}
   if(P.sau&&on('sauna')){const{x0,x1,z0,z1}=P.sau,w=x1-x0,d=z1-z0,xc=(x0+x1)/2,zc=(z0+z1)/2,y0=.2,n=11,rh=.2,LG='#b98a5b',t=.79,top=y0+n*rh,hw=w/2+.35,pa=.56,rs=hw/Math.cos(pa),dd=d+.9;
     b(xc,.05,zc+.35,w+.3,.3,d+1.1,PAVE,t,t+.004,{vr:0});
     for(let i=0;i<n;i++){const y=y0+(i+.5)*rh,T0=t+.003+i*.0009,o={dy:.8,vr:.09},e=i&1?.16:0;for(const s of[-1,1]){b(xc,y,zc+s*(d/2-.1),w+e*2,rh-.022,.2,LG,T0,T0+.005,o);b(xc+s*(w/2-.1),y,zc,.2,rh-.022,d-.4+(.16-e)*2*1.2,LG,T0,T0+.005,o)}}
     for(let i=0;;i++){const y=(i+.5)*rh,h=w/2-y/Math.tan(pa)-.05;if(h<.15)break;for(const s of[-1,1])b(xc,top+y,zc+s*(d/2-.1),h*2,rh-.022,.2,LG,.804,.81,{dy:.6,vr:.08})}
     const ry=top+Math.tan(pa)*(w/2)+.06;for(const s of[-1,1]){const qz=quat(0,0,-s*pa),cx=xc+s*hw/2,cy=ry-Math.sin(pa)*rs/2;b(cx,cy,zc+.1,rs+.04,.09,dd,'#8d6a48',.808,.816,{q:qz,dy:1,vr:0});for(let i=0;i<8;i++){const m=(i+.5)/8;b(xc+s*hw*m,ry+.075-Math.sin(pa)*rs*m,zc+.1,rs/8+.03,.03,dd+.06,P.roofColor,.811+i*.0005,.817+i*.0005,{q:quat(0,0,-s*(pa-.06)),dy:1,vr:.05})}}
-    b(xc-.55,y0+.98,z1+.03,.95,1.96,.07,'#6b4a30',.812,.818,{dz:.6,vr:0});b(xc-.25,y0+.98,z1+.08,.04,.3,.05,'#d8d5cd',.813,.818,{vr:0});b(xc+1,y0+1.35,z1+.03,1,.8,.07,FRAME,.812,.818,{dz:.6,vr:0});b(xc+1,y0+1.35,z1+.055,.84,.64,.04,'#9fb2b8',.812,.818,{dz:.6,vr:0});
+    b(xc-.55,y0+.98,z1+.03,.95,1.96,.07,'#6b4a30',.812,.818,{dz:.6,vr:0});b(xc-.25,y0+.98,z1+.08,.04,.3,.05,'#d8d5cd',.813,.818,{vr:0});b(xc+1,y0+1.35,z1+.03,1,.8,.07,FRAME,.812,.818,{dz:.6,vr:0});b(xc+1,y0+1.35,z1+.055,.84,.64,.04,'#4d6470',.812,.818,{dz:.6,vr:0});
     b(xc+.9,ry+.45,zc-.8,.24,1.3,.24,'#6f7375',.815,.82,{dy:.5,vr:0});b(xc+.9,ry+1.13,zc-.8,.36,.06,.36,FRAME,.815,.82,{dy:.5,vr:0})}
   if(on('inner')){yield;  /* ---------- планировка: пол, лестница, мебель и срез стен (видно, когда крыша снята) ---------- */
     const FL={live:'#d9b88f',bed:'#d9b88f',work:'#d9b88f',ward:'#d9b88f',hall:'#cfccc5',land:'#d9b88f',bath:'#b9cdd2',boil:'#c3c5c6'},WH='#f3f1ec',GY='#8b9096',CL='#c9743f',CU='#3a3e43',HF=1.55,ex=P.ready==='box'?0:FAC;const caps=[];
@@ -283,9 +308,9 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   yield;
   inst(box,lam({}),plain);
 
-  return{root,P,mats,season(s){for(const f of seasons)f(s)},marks:marks.map(([far,y,z])=>new Vector3(hx+far,y,z)),grassP,
+  return{root,P,mats,season(s,a){sea=[s,a];for(const f of seasons)f(s,a)},marks:marks.map(([far,y,z])=>new Vector3(hx+far,y,z)),grassP,
     /* p — стройка, l — время суток на той же шкале (на главной это одно и то же) */
     update(p,l=p,sm=1){let ch=false;for(const a of parts)ch=a.update(p)||ch;for(const f of each)f(p,l,sm);return ch},
-    thin(){for(const g of grassP)if(g)g.mesh.count=Math.floor(g.mesh.count/2)},
+    thin(){for(const g of grassP)if(g)g.mesh.count=Math.floor(g.mesh.count/2);thinK=.6;for(const f of seasons)f(...sea)},
     dispose(){for(const a of parts)a.mesh.dispose();root.removeFromParent();trash.forEach(x=>x.dispose())}};
 }

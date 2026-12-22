@@ -23,7 +23,7 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,p=1,sun
   sun.castShadow=true;sun.shadow.mapSize.setScalar(small&&!shot?1024:2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.035;scene.add(hemi,sun,sun.target,lamp);
   const tex={},cutP=new Plane(new Vector3(0,-1,0),1e3),SN={};
   for(const k of TEXN){tex[k]=TX[k]();await rest()}
-  tex.grain=TX.noise(1,206,255,2,3800);await rest();tex.gravel=TX.noise(2,150,255,4.5,2600);await rest();tex.turf=TX.noise(4,226,255,2.4,5200);await rest();tex.conc=TX.noise(6,226,255,2,3000);
+  tex.grain=TX.noise(1,206,255,2,3800);await rest();tex.gravel=TX.noise(2,150,255,4.5,2600);await rest();tex.conc=TX.noise(6,226,255,2,3000);
   let P=null,next=cfg,busy=null,dead=false,lost=false,live=true,boot=true,raf=0,last=0,w=0,h=0,dpr=shot?2:Math.min(devicePixelRatio||1,small?1.75:2),lvl=0,acc=0,cnt=0,cool=0,shade=true;
   let bld=p,bldTo=p;/* сколько построено: 1 — готовый дом, меньше — этап в кабинете клиента */
   const cur={...HOME,n:S0.n,m:S0.m,s:S0.snow?1:0,k:0,x:0,y:3,z:0,d:40,ox:0,oz:0},goal={...cur},fl={v:0,cut:0};
@@ -35,12 +35,12 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,p=1,sun
       for(const k of SEC){const old=SN[k];if(!need(k)||KY[k]===null||(old&&old.key===KY[k]))continue;const g=buildHouse(Q,{only:k,tex,cutP,grass:small?.5:1});let H;for(;;){const s=g.next();if(s.done){H=s.value;break}await rest();if(gone())return}fresh.push([k,H])}
       if(gone())return;const same=P&&P.L===Q.L&&P.W===Q.W&&P.floors===Q.floors;P=Q;
       for(const k of SEC)if(SN[k]&&(KY[k]===null||fresh.some(f=>f[0]===k))){SN[k].H.dispose();delete SN[k]}
-      for(const[k,H]of fresh){const an=play&&same&&!still&&PLAY[k];SN[k]={key:KY[k],H,q:an?an[0]:1,to:an?an[1]:1,dirty:true};H.season(cur.s);scene.add(H.root)}
+      for(const[k,H]of fresh){const an=play&&same&&!still&&PLAY[k];SN[k]={key:KY[k],H,q:an?an[0]:1,to:an?an[1]:1,dirty:true};H.season(cur.s,clamp(1-Math.abs(cur.n-265)/70));scene.add(H.root)}
       if(tex.old){tex.old.forEach(t=>t.dispose());tex.old=null}
       paint();place();shade=true;kick()}};
   /* цвет меняется без пересборки */
   const paint=()=>{const f=SN.facade,g=SN.garage,q=SN.roof,c=P.facadeColor;if(P.facade!=='brick'){if(f)f.H.mats.facade.color.set(c);if(g&&P.ready!=='box')g.H.mats.garage.color.set(c)}if(f)f.H.mats.reveal.color.set(c);
-    if(q){q.H.mats.roof.color.set(P.roofColor);if(q.H.mats.memb)q.H.mats.memb.color.set(P.roofColor).lerp(new Color('#9b9d9f'),.55)}};
+    if(q){q.H.mats.roof.color.set(P.roofColor);q.H.mats.tiles.color.set(P.roofColor);if(q.H.mats.memb)q.H.mats.memb.color.set(P.roofColor).lerp(new Color('#9b9d9f'),.55)}};
   const set=(c,{play=true}={})=>{next={...c};if(!busy)busy=sync(play).finally(()=>{busy=null;if(next&&!gone())set(next)});return busy};
   /* ---------- камера ---------- */
   const T13=Math.tan(13*D2R);
@@ -56,14 +56,14 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,p=1,sun
   /* где солнце: по часам и дате, а для картинок и без часов — обычный день. face — куда смотрит фасад */
   let std=false,moving=false;const sd=new Vector3;const at=()=>{if(std||!sunAt)return std&&std.el!==undefined?std:NOON;const a=sunAt(cur.n,cur.m);return{el:a.el,az:S0.face-a.az,morn:a.morn}};
   const lights=(s=cur.s,k=cur.k)=>{look(O,at());sun.color.copy(O.sc);hemi.color.copy(O.sk);hemi.groundColor.copy(O.gn);/* днём света чуть больше, чем на главной: цвет стены должен совпадать с образцом в панели */const B=lerp(1,1.2,O.day);sun.intensity=O.i*K*B;hemi.intensity=O.h*K*B*(1+.12*k+.08*s*O.day);
-    lamp.intensity=P.ready==='eng'&&bld===1?seg(O.l,.9,.98)*2:0;lamp.position.set(Math.min(2.8,P.L*.3),2.4,P.W/2+3);SB.set(O,s,cur.az);
+    lamp.intensity=P.ready==='eng'&&bld===1?seg(O.l,.9,.98)*2:0;lamp.position.set(.5,2.3,P.W/2+1.9);SB.set(O,s,cur.az);
     const a=O.az*D2R,e=lerp(O.el,Math.max(58,O.el),k)*D2R,c=sun.shadow.camera,R=P.plot.x+3,m=R/15;sun.target.position.set(0,1.5,.5);sun.position.set(Math.sin(a)*Math.cos(e)*40*m,1.5+Math.sin(e)*40*m,.5+Math.cos(a)*Math.cos(e)*40*m);
     /* тень пересчитываем, когда солнце сдвинулось заметно, и один раз точно после остановки */v.copy(sun.position).sub(sun.target.position).normalize();const da=v.angleTo(sd);if(da>.012||(da>1e-5&&!moving)){sd.copy(v);shade=true}
     if(c.right!==R){c.left=-R;c.right=R;c.top=12*m;c.bottom=-10*m;c.near=8*m;c.far=75*m;c.updateProjectionMatrix()}};
   const wl=()=>P.ready==='eng'?O.l:Math.min(O.l,.86);
   let pl=-1,ps=-1,pk=-1,pc=-1;
-  const state=()=>{const l=wl(),sm=cur.k>0?0:1;for(const n in SN){const s=SN[n];if(s.dirty||((n==='win'||n==='roof')&&(l!==pl||cur.k!==pk))){s.H.update(Math.min(s.q>=s.to?1:s.q,bld),l,sm);s.dirty=false;shade=true}}
-    if(cur.s!==ps||shade){for(const n in SN)SN[n].H.season(cur.s);if(SN.snow){SN.snow.H.root.visible=cur.s>.02;SN.snow.H.root.position.y=(cur.s-1)*.16}}
+  const state=()=>{const l=wl(),sm=cur.k>0?0:1;for(const n in SN){const s=SN[n];if(s.dirty||((n==='win'||n==='roof'||n==='out')&&(l!==pl||cur.k!==pk))){s.H.update(Math.min(s.q>=s.to?1:s.q,bld),l,sm);s.dirty=false;shade=true}}
+    const au=clamp(1-Math.abs(cur.n-265)/70);if(cur.s!==ps||shade){for(const n in SN)SN[n].H.season(cur.s,au);if(SN.snow){SN.snow.H.root.visible=cur.s>.02;SN.snow.H.root.position.y=(cur.s-1)*.16}}
     const k=io(clamp(cur.k)),cy=lerp(cutTop(),fl.cut,k);cutP.constant=k?cy:1e3;if(cy!==pc)shade=true;if(SN.inner){const i=SN.inner.H;i.root.visible=k>0;i.mats.caps.forEach((c,n)=>c.mesh.visible=k>.995&&n===fl.v)}
     if(l!==pl||cur.s!==ps)shade=true;pl=l;ps=cur.s;pk=cur.k;pc=cy};
   const draw=()=>{if(!P)return;cam();lights();state();if(shade){r.shadowMap.needsUpdate=true;shade=false}r.render(scene,camera);onFrame&&onFrame(api)};

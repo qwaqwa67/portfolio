@@ -1,4 +1,4 @@
-/* Готовые проекты: node _3d/house/projects.cjs → картинки src/_foto/house/proj-<id>.jpg (1600×1000) и размеры планировок между метками PLANS в house/index.html.
+/* Готовые проекты: node _3d/house/projects.cjs → картинки src/_foto/house/proj-<id>.jpg и ночные proj-<id>-n.jpg (1600×1000) и размеры планировок между метками PLANS в house/index.html.
    Запускать после правки PROJ, сцены или plan.js. Дома берутся из самой страницы. */
 const{chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const F=path.join(__dirname,'../../house/index.html'),OUT=path.join(__dirname,'../../_foto/house');
@@ -11,7 +11,7 @@ const F=path.join(__dirname,'../../house/index.html'),OUT=path.join(__dirname,'.
  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),e=await b.newPage(),q=[...PROJ];
  await Promise.all([0,1,2].map(async()=>{for(let p;p=q.shift();){const g=await b.newPage({viewport:{width:800,height:500}});await g.setContent('<body style="margin:0"><div id=b style="position:relative;width:800px;height:500px"></div>');await g.addScriptTag({content:code});
   /* снимаем вдвое крупнее и уменьшаем: края ровные */
-  const u=await g.evaluate(async c=>{const a=await House3D.studio(document.getElementById('b'),{cfg:c,shot:true});return a.shot(3200,2000,.95)},H.to3D({...H.fix({ready:'eng',...p.o}),guest:p.guest}));
-  const d=await e.evaluate(async s=>{const i=new Image;i.src=s;await i.decode();const c=document.createElement('canvas');c.width=1600;c.height=1000;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,1600,1000);return c.toDataURL('image/jpeg',.92)},u);
-  fs.writeFileSync(path.join(OUT,'proj-'+p.id+'.jpg'),Buffer.from(d.split(',')[1],'base64'));await g.close()}}));
+  const u=await g.evaluate(async c=>{const a=await House3D.studio(document.getElementById('b'),{cfg:c,shot:true});return[a.shot(3200,2000,.95),a.shot(3200,2000,.95,'image/jpeg',{el:-9,az:38,morn:false})]},H.to3D({...H.fix({ready:'eng',...p.o}),guest:p.guest}));
+  for(const[i,k]of['','-n'].entries()){const d=await e.evaluate(async s=>{const i=new Image;i.src=s;await i.decode();const c=document.createElement('canvas');c.width=1600;c.height=1000;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,1600,1000);return c.toDataURL('image/jpeg',.92)},u[i]);
+  fs.writeFileSync(path.join(OUT,'proj-'+p.id+k+'.jpg'),Buffer.from(d.split(',')[1],'base64'))}await g.close()}}));
  await b.close();console.log('готово:',PROJ.length,'проектов')})().catch(x=>{console.error(x);process.exit(1)});
