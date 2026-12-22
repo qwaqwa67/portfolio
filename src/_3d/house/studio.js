@@ -9,7 +9,7 @@ const D2R=Math.PI/180,DAY=.8,HOME={az:28,el:13,zoom:1};
 /* от чего зависит секция: ключ не изменился — секцию не трогаем */
 const keys=P=>{const d=[P.L,P.W,P.floors].join(),box=P.ready==='box',br=P.facade==='brick'?P.facadeColor:'',x=[!!P.gar,!!P.sau].join();return{
   site:[P.L,P.W,x,!!P.ter].join(),shell:[d,P.walls,P.roof,box].join(),roof:[d,P.roof,P.walls==='frame'].join(),win:box?null:d,facade:box?null:[d,P.facade,P.roof,br].join(),out:box?null:[d,P.roof].join(),
-  terrace:P.ter?d:null,garage:P.gar?[P.L,P.W,box?'b'+P.walls:P.facade+br,P.roof==='hip'&&P.floors===1].join():null,sauna:P.sau?[P.L,P.W].join():null,inner:[d,x,box].join(),snow:[d,x,P.roof].join()}};
+  terrace:P.ter?d:null,garage:P.gar?[P.L,P.W,box?'b'+P.walls:P.facade+br,P.roof==='hip'&&P.floors===1].join():null,sauna:P.sau?[P.L,P.W].join():null,inner:[d,x,box,!!P.guest].join(),snow:[d,x,P.roof].join()}};
 /* показ сборки при смене: какой отрезок стройки проиграть */
 const PLAY={roof:[.42,.557],facade:[.708,.83],terrace:[.785,.822],garage:[.785,.822],sauna:[.785,.822]};
 export async function studio(box,{cfg,small=false,shot=false,still=false,onFrame,onLost,alive=()=>true}={}){
@@ -104,7 +104,7 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,onFrame
     jump(){for(const n in SN)if(SN[n].q<SN[n].to){SN[n].q=SN[n].to;SN[n].dirty=true}Object.assign(cur,goal);fl.cut=fl.g??fl.cut;draw()},
     live(on){if(on===live)return;live=on;last=0;if(on)kick()},
     dispose(){if(dead)return;dead=true;cancelAnimationFrame(raf);ro.disconnect();document.removeEventListener('visibilitychange',vis);for(const k in SN)SN[k].H.dispose();for(const k in tex)if(tex[k]&&tex[k].dispose)tex[k].dispose();sun.shadow.map&&sun.shadow.map.dispose();r.dispose();canvas.removeEventListener('webglcontextlost',onL);const x=r.getContext().getExtension('WEBGL_lose_context');x&&x.loseContext();canvas.remove()}};
-  const cfgNow=()=>{const c={};for(const k of['area','floors','roof','walls','facade','facadeColor','roofColor','terrace','garage','sauna','ready'])c[k]=P[k];return c};
+  const cfgNow=()=>{const c={};for(const k of['area','floors','roof','walls','facade','facadeColor','roofColor','terrace','garage','sauna','ready','guest'])c[k]=P[k];return c};
   await sync(false);if(gone()){api.dispose();return null}
   resize();cam();for(const n in SN){SN[n].H.update(1,.86,1);SN[n].dirty=true}
   const seen=new Set,ms=[];scene.traverse(o=>{if(o.material&&!seen.has(o.material)){seen.add(o.material);ms.push(o)}});

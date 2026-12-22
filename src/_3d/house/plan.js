@@ -36,7 +36,7 @@ function rooms(P,u){
     add('right',1,u(-.23,W),1.2,3,6);add('right',1,u(.23,W),1.2,3,6);add('left',1,deep?u(.25,W):0,1.8,3,6);add('back',1,u(-.27,L),1.8,3,6);add('back',1,u(.27,L),1.2,3,6);
     /* первый этаж */
     wall(0,1,xh,-Z,Z,[Z-.65]);wall(0,1,-xh,-Z,Z,deep?[Z-1,-1.1,-Z+.8]:[Z-1,-Z+.8]);wall(0,0,zs,-X,-xh-h);
-    room(0,'Кухня-гостиная',xh+h,X,-Z,Z,'live');room(0,'Прихожая',-xh+h,xh-h,-Z,Z,'hall');room(0,'Кабинет',-X,-xh-h,zs+h,Z,'work');
+    room(0,'Кухня-гостиная',xh+h,X,-Z,Z,'live');room(0,'Прихожая',-xh+h,xh-h,-Z,Z,'hall');room(0,P.guest?'Спальня':'Кабинет',-X,-xh-h,zs+h,Z,P.guest?'bed':'work');
     if(deep){wall(0,0,zb,-X,-xh-h);room(0,'Санузел',-X,-xh-h,zb+h,zs-h,'bath');room(0,'Котельная',-X,-xh-h,-Z,zb-h,'boil')}else room(0,'Санузел',-X,-xh-h,-Z,zs-h,'bath');
     /* второй этаж */
     const zl=deep?-.3:-1.1;wall(1,1,xh,-Z,Z,[Z-.6,-Z+.6]);wall(1,1,-xh,-Z,Z,deep?[.6,-1.1,-Z+.8]:[.3,-Z+.7]);wall(1,0,0,xh+h,X);wall(1,0,zl,-X,-xh-h);

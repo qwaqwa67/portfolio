@@ -92,7 +92,7 @@ async function main(){
     const routes=await pd.evaluate(()=>window.kit&&kit.routes?kit.routes():[]);
     for(const r of routes){await pd.evaluate(p=>kit.go(p,{},{keep:true}),r.p);await pd.waitForTimeout(120);
       const dir=path.join(OUT,d,r.p);fs.mkdirSync(dir,{recursive:true});
-      fs.writeFileSync(path.join(dir,'index.html'),(await html()).replace('<head>',()=>'<head><base href="../">'));SUB.push({d,p:r.p,t:r.t,hidden:r.hidden})}
+      fs.writeFileSync(path.join(dir,'index.html'),(await html()).replace('<head>',()=>'<head><base href="../">'));SUB.push({d,p:r.p,t:r.t,de:r.d,hidden:r.hidden})}
     console.log('demo',d,routes.length?'+ '+routes.map(r=>r.p).join(', '):'')}
   /* превью главной для мессенджеров и соцсетей (1200×630) */
   {const pm=await (await b.newContext({viewport:{width:1200,height:630}})).newPage();
@@ -104,7 +104,7 @@ async function main(){
   /* 3. SEO: canonical и Open Graph на каждой странице, sitemap.xml, robots.txt */
   const BASE='https://ilyaweb.by/';
   for(const [rel,img,sub] of [['','og'],...DEMOS.map(d=>[d+'/',d]),...SUB.map(x=>[x.d+'/'+x.p+'/',x.d,x]),...NICHE.map(x=>[x.rel,x.img])]){const f=path.join(OUT,rel,'index.html');let t=rd(f);
-    if(sub)t=t.replace(/<meta name="description" content="([^"]*)"/,(m,c)=>`<meta name="description" content="${sub.t}. ${c}"`);
+    if(sub)t=t.replace(/<meta name="description" content="([^"]*)"/,(m,c)=>`<meta name="description" content="${sub.de||sub.t+'. '+c}"`);
     const ti=(t.match(/<title>([^<]*)<\/title>/)||[])[1],de=(t.match(/<meta name="description" content="([^"]*)"/)||[])[1];
     if(!ti||!de)throw new Error(rel+': нужны <title> и description');
     const m=[...(sub&&sub.p==='admin'?['<meta name="robots" content="noindex, nofollow">']:[]),`<link rel="canonical" href="${BASE+rel}">`,'<meta property="og:type" content="website">','<meta property="og:locale" content="ru_RU">',

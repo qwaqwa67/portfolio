@@ -109,7 +109,7 @@ D.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctr
   const h=a.getAttribute('href');if(!h||h[0]!=='#')return;e.preventDefault();jump(decodeURIComponent(h.slice(1)))});
 addEventListener('popstate',e=>{const {p,q}=fromURL();show(p,q);const y=e.state&&e.state.kitY||0;requestAnimationFrame(()=>scrollTo(0,y));
   if(location.hash)requestAnimationFrame(()=>jump(decodeURIComponent(location.hash.slice(1))))});
-kit.routes=()=>Object.keys(S.pages).filter(p=>!pg(p).nostub).map(p=>({p,t:label(p),hidden:!!pg(p).hidden}));
+kit.routes=()=>Object.keys(S.pages).filter(p=>!pg(p).nostub).map(p=>({p,t:label(p),d:pg(p).d,hidden:!!pg(p).hidden}));
 
 /* ===== 3. Аккаунт: хранилище ===== */
 const AU=Object.assign({kind:{booking:'sms',landing:'contract',shop:'shop',company:'company'}[TYPE]||'shop',idLabel:'Номер договора',demoId:'2026-0418'},S.auth||{});
@@ -646,6 +646,9 @@ const LDC={
     return svcItem('Ремонт: '+h.textContent.trim().toLowerCase(),$$('li',c).map(l=>l.textContent.trim()).join(', '),pnum(pp.textContent),{from:/от/.test(pp.textContent),unit:['MTK','м²']})})]]},
   law:{on:['home','dela'],page:'usluga',list:()=>[['Направления',(gvx('C')||[]).map(c=>svcItem(c[1],(c[2]||[]).join(', '),pnum(c[3]),{from:/от/.test(c[3]),url:tovURL('usluga',c[0])}))]],
     svc:id=>{const c=(gvx('C')||[]).find(x=>x[0]===id),sv=(gvx('SV')||{})[id];return c&&sv&&grp(c[1],sv.map(([n,d,p])=>svcItem(n,d,p)))}},
+  house:{on:['home','proekty','etapy'],page:'proekt',list:()=>{const P=gvx('PROJ')||[],H=gvx('HOUSE');return[['Готовые проекты домов',P.map(p=>prod('Проект дома «'+p.n+'»',{d:p.o.area+' м², '+p.l,cat:'Строительство домов',img:LIVE+'house/img/proj-'+p.id+'.jpg',url:tovURL('proekt',p.id),offers:[offer(p.c.sum,{from:true,url:tovURL('proekt',p.id)})]}))],
+    ['Строительство дома',H?Object.entries(H.R.ready).map(([k,n])=>svcItem('Строительство дома 120 м²: '+n.toLowerCase(),'Два этажа, газобетон, двускатная крыша',H.calc({...H.DEF,extra:[],ready:k}).sum,{from:true})):[]]]},
+    one:id=>{const p=(gvx('PROJ')||[]).find(x=>x.id===id);return p&&{n:'Проект дома «'+p.n+'»',d:p.o.area+' м², '+p.l,cat:'Строительство домов',offers:[offer(p.c.sum,{from:true,url:tovURL('proekt',id)})]}}},
   furniture:{on:['home','katalog'],page:'izdelie',list:()=>[['Мебель на заказ',(gvx('ITEMS')||[]).map((x,i)=>prod(x[1],{d:x[2],cat:(gvx('KT')||{})[x[0]],url:tovURL('izdelie',i+1),offers:[offer(x[5],{from:true,url:tovURL('izdelie',i+1)})]}))]],
     one:id=>{const x=(gvx('ITEMS')||[])[+id-1];return x&&{n:x[1],d:x[2],cat:(gvx('KT')||{})[x[0]],offers:[offer(x[5],{from:true,url:tovURL('izdelie',id)})]}}}};
 /* меню пекарни — отдельной схемой Menu */
