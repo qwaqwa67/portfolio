@@ -7,10 +7,11 @@ const SRC=path.join(__dirname,'..'),OUT=path.join(__dirname,'Илья-сайты
 const SITE='https://ilyaweb.by/';
 const esc=s=>String(s).replace(/&nbsp;/g,'\u00a0').replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const S=require('../_seo/site.cjs');
-const demos=S.DIRS.flatMap(d=>d.demos.map(id=>{const [sphere,brand,desc,tags]=S.DEMO[id];return {id,sphere,brand,desc,tags,price:'от '+S.nb(d.price)+'\u00a0BYN'}}));
-if(demos.length!==15)throw new Error('ожидалось 15 демо, найдено '+demos.length);
+const demos=S.DIRS.flatMap(d=>d.demos.map(id=>{const [sphere,brand,desc,tags,note]=S.DEMO[id];return {id,sphere,brand,desc,tags,price:'от '+S.nb(d.price)+'\u00a0BYN'+(note?', 3D отдельно':'')}}));
+const CNT=demos.length;
 const GROUPS=[['Онлайн-запись',['salon','dental','fitness','autoservice']],['Интернет-магазины',['flowers','clothes','pets','tiles']],
-  ['Лендинги',['ceilings','tutor','photographer']],['Сайты компаний',['renovation','bakery','law','furniture']]];
+  ['Лендинги',['ceilings','tutor','photographer']],['Сайты компаний',['house','renovation','bakery','law','furniture']]];
+if(GROUPS.flatMap(g=>g[1]).length!==CNT)throw new Error('GROUPS: не все демо из site.cjs');
 
 const PRICES=[['Сайт-визитка','Одна страница с услугами, ценами, контактами и картой','250'],['Лендинг','Продающая страница под одну услугу или акцию','400'],
   ['Сайт с онлайн-записью','Выбор услуги, мастера и удобного времени','500'],['Сайт компании','Несколько страниц: услуги, работы, отзывы и контакты','700'],
@@ -27,7 +28,7 @@ const STEPS=[['Бриф','Обсуждаем задачи бизнеса, усл
 const TERMS=[['Оплата','50 % предоплата, остальное после запуска, когда сайт работает на вашем домене.'],['Цена','Фиксирую после брифа и называю до начала работы, без доплат по ходу.'],
   ['Правки','Входят в цену: вношу на каждом этапе, пока вы не согласуете результат.'],['Гарантия','Месяц после запуска: ошибки в работе сайта исправляю бесплатно.'],
   ['Поддержка','Неделя бесплатно, дальше от 50 BYN в месяц, по желанию.'],['Сайт ваш','Домен оформляется на вас, все пароли и доступы передаю после запуска.']];
-const CONTACTS=[['Портфолио','15 рабочих сайтов →',SITE],['Telegram','@qwaqwatg','https://t.me/qwaqwatg'],['WhatsApp','+375 25 741-94-34','https://wa.me/375257419434'],
+const CONTACTS=[['Портфолио',CNT+' рабочих сайтов →',SITE],['Telegram','@qwaqwatg','https://t.me/qwaqwatg'],['WhatsApp','+375 25 741-94-34','https://wa.me/375257419434'],
   ['Viber','+375 25 741-94-34','viber://chat?number=%2B375257419434'],['Телефон','+375 (25) 741-94-34','tel:+375257419434'],['Почта','qwaqwawork@gmail.com','mailto:qwaqwawork@gmail.com']];
 
 const qr=url=>execFileSync('python3',['-c',`import qrcode,qrcode.image.svg,sys
@@ -84,6 +85,7 @@ h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
 .grp h3{display:flex;align-items:baseline;gap:3mm;margin-bottom:2mm}
 .grp h3 small{font-weight:500;color:#8a8e95;font-size:8.5pt}
 .dg{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.dg.n5{grid-template-columns:repeat(5,1fr);gap:2.4mm}.dg.n5 .dm-t{padding:1.8mm 2mm 2.2mm}.dg.n5 .dm b{font-size:8.6pt}
 .dm{display:block;background:#fff;border-radius:2.6mm;overflow:hidden;box-shadow:0 .3mm 1mm rgba(13,16,22,.07)}
 .dm img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:.2mm solid rgba(13,16,22,.08)}
 .dm-t{padding:1.8mm 2.6mm 2.2mm;display:grid;gap:.3mm}
@@ -121,7 +123,7 @@ h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
     <div><b>Калькуляторы</b><span>Клиент видит цену сразу</span></div>
     <div><b>Кабинет владельца</b><span>Заказы и клиенты в одном месте</span></div>
   </div>
-  <a class="pf" href="${SITE}"><div><b>Посмотрите портфолио: 15 рабочих сайтов</b>
+  <a class="pf" href="${SITE}"><div><b>Посмотрите портфолио: ${CNT} рабочих сайтов</b>
     <p>Салоны, клиники, магазины, лендинги и сайты компаний. Это не картинки: на каждом можно записаться, собрать заказ, оплатить тестовой картой и зайти в кабинет владельца.</p>
     <span class="btn">Открыть портфолио →<small>${SITE.replace('https://','').replace(/\/$/,'')}</small></span></div>
     <span class="q">${qr(SITE)}Наведите камеру</span></a>
@@ -133,8 +135,8 @@ h3{font-weight:600;font-size:11pt;letter-spacing:-.01em;margin-bottom:3mm}
 </section>
 
 <section class="page">
-  <h2>Портфолио: 15 рабочих сайтов <em>— откройте и попробуйте</em></h2>
-  ${GROUPS.map(([g,ids])=>`<div class="grp"><h3>${g}</h3><div class="dg">${ids.map(id=>card(demos.find(d=>d.id===id))).join('')}${ids.length===3?`<a class="qrbox" href="${SITE}#sajty">${qr(SITE+'#sajty')}<div><b>Открыть портфолио</b><span>Наведите камеру телефона или нажмите на карточку: запись, корзина, оплата и кабинет работают по-настоящему. Бренды и адреса вымышлены.</span></div></a>`:''}</div></div>`).join('')}
+  <h2>Портфолио: ${CNT} рабочих сайтов <em>— откройте и попробуйте</em></h2>
+  ${GROUPS.map(([g,ids])=>`<div class="grp"><h3>${g}</h3><div class="dg n${ids.length}">${ids.map(id=>card(demos.find(d=>d.id===id))).join('')}${ids.length===3?`<a class="qrbox" href="${SITE}raboty/">${qr(SITE+'raboty/')}<div><b>Открыть портфолио</b><span>Наведите камеру телефона или нажмите на карточку: запись, корзина, оплата и кабинет работают по-настоящему. Бренды и адреса вымышлены.</span></div></a>`:''}</div></div>`).join('')}
 </section>
 
 <section class="page">

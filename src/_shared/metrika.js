@@ -32,7 +32,7 @@
     else if(t.classList.contains('kit-bar-cta'))goal('want');
     else if(t.id==='ib-go')goal('test_zayavka');
     else if(t.classList.contains('kit-bar-adm')||/(#|\/)admin\/?$/.test(h))goal('admin_open');
-    else if(where()==='главная'||where()==='сферы'){var m=h.match(/(?:^|\/)(salon|dental|fitness|autoservice|flowers|clothes|pets|tiles|ceilings|tutor|photographer|renovation|bakery|law|furniture)\/(index\.html)?$/);
+    else if(where()==='главная'||where()==='сферы'){var m=h.match(/(?:^|\/)(salon|dental|fitness|autoservice|flowers|clothes|pets|tiles|ceilings|tutor|photographer|house|renovation|bakery|law|furniture)\/(index\.html)?$/);
       if(m&&on)W.ym(ID,'reachGoal','demo_open',{demo:m[1]})}},true);
   /* просмотры при переходах внутри демо */
   var last=location.href;

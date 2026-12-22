@@ -31,9 +31,7 @@ const I={
 const DEMOS={salon:['Студия «Чёлка и Ко»','салон красоты','b'],dental:['Клиника «Тридцать два»','стоматология','b'],fitness:['Студия «Планка»','фитнес-студия','b'],autoservice:['«Подкапотье»','автосервис','b'],
   flowers:['«Стебелёк»','цветы с доставкой','s'],clothes:['«Рукав»','магазин одежды','s'],pets:['«Миска полна»','зоомагазин','s'],tiles:['«Шов в шов»','салон плитки','s'],
   ceilings:['«Ровно над головой»','натяжные потолки','l'],tutor:['«Без двоек»','курсы ЦЭ и ЦТ','l'],photographer:['Алина Вспышкина','свадебный фотограф','l'],
-  renovation:['«Ровные стены»','ремонт квартир','c'],bakery:['«Пышка и Чашка»','пекарня','c'],law:['«Статья и точка»','юристы','c'],furniture:['«Шкаф и сын»','мебель на заказ','c']};
-/* демо, которых ещё нет в списке портфолио: заявки и кабинет владельца у них уже работают */
-const KNOWN=!!DEMOS[SLUG]||SLUG==='house';
+  house:['«Дом с нуля»','строительство домов','c'],renovation:['«Ровные стены»','ремонт квартир','c'],bakery:['«Пышка и Чашка»','пекарня','c'],law:['«Статья и точка»','юристы','c'],furniture:['«Шкаф и сын»','мебель на заказ','c']};
 const GROUPS=[['b','Онлайн-запись'],['s','Интернет-магазины'],['l','Лендинги'],['c','Сайты компаний']];
 const ME={wa:'375257419434',tg:'qwaqwatg',tel:'+375257419434',telH:'+375 (25) 741-94-34'};
 const bar=()=>{const me=DEMOS[SLUG];if(!me)return;
@@ -542,7 +540,7 @@ addEventListener('resize',nfit);D.fonts&&D.fonts.ready.then(nfit);setTimeout(nfi
    данные (дата замера, группа, пакет) или вернуть false (форма не заявка), {only:1} — форма только для записи/заказа. */
 const KIN='kit-adm-in-'+SLUG,SENT=new Set();let pendL=null,pendT=0,pendN=0;
 const take=()=>{const p=pendL;pendL=null;clearTimeout(pendT);return p};
-const admIn=(kind,o)=>{if(!KNOWN||!o)return;
+const admIn=(kind,o)=>{if(!DEMOS[SLUG]||!o)return;
   const p=kind==='book'||kind==='order'?take():null;
   if(kind==='reg'){const k='r-'+(o.phone||'')+'|'+(o.email||'');if(SENT.has(k))return;SENT.add(k)}/* одна регистрация — одна запись */
   const id=kind[0]+'-'+(o.no||Date.now().toString(36)+Math.random().toString(36).slice(2,6));if(SENT.has(id))return;SENT.add(id);
@@ -561,7 +559,7 @@ const lbl=el=>{let t=el.getAttribute('aria-label')||'';
   if(!t&&el.labels&&el.labels[0]){const c=el.labels[0].cloneNode(true);$$('input,select,textarea,.cs,small,output,button',c).forEach(n=>n.remove());$$('*',c).forEach(n=>n.before(' '));t=c.textContent}
   if(!t)t=el.placeholder||el.name||'';t=t.replace(/\s+/g,' ').replace(/[:*]\s*$/,'').trim();return t.length>48?t.slice(0,46)+'…':t};
 const optT=el=>{const l=el.labels&&el.labels[0];if(!l)return el.value;const c=l.cloneNode(true);$$('input,small',c).forEach(n=>n.remove());$$('*',c).forEach(n=>n.before(' '));const t=c.textContent.replace(/\s+/g,' ').trim();return t||el.value};
-const snap=f=>{if(!f||!f.elements||!KNOWN||f.closest('#kabinet,#admin,.kit-adm-dr,.kit-adm-dlg,.kit-noadm,.kit-cab,.kit-au'))return;
+const snap=f=>{if(!f||!f.elements||!DEMOS[SLUG]||f.closest('#kabinet,#admin,.kit-adm-dr,.kit-adm-dlg,.kit-noadm,.kit-cab,.kit-au'))return;
   const ex=window.ADM&&typeof window.ADM.lead==='function'?(()=>{try{return window.ADM.lead(f)}catch(e){return undefined}})():undefined;if(ex===false)return;
   const r={rows:[],txt:[]},opt=[],grp={};
   for(const el of f.elements){const ty=(el.type||'').toLowerCase(),v=(el.value||'').trim();if(el.disabled||el.closest('.kit-consent'))continue;
@@ -587,7 +585,7 @@ const snap=f=>{if(!f||!f.elements||!KNOWN||f.closest('#kabinet,#admin,.kit-adm-d
   take();pendL=r;pendN=0;pendT=setTimeout(flush,1500)};
 {const chk=kit.check;kit.check=f=>{const ok=chk(f);if(ok)try{snap(f)}catch(e){}return ok}}
 /* страница кабинета: скрыта от поиска и из меню, файлы грузятся только при открытии */
-const adminPage=()=>{if(!main||!KNOWN)return;S.pages.admin={t:'Кабинет владельца',hidden:true};
+const adminPage=()=>{if(!main||!DEMOS[SLUG])return;S.pages.admin={t:'Кабинет владельца',hidden:true};
   let s=$('#admin');if(!s){s=D.createElement('section');s.id='admin';s.className='kit-adm-sec';s.dataset.page='admin';s.dataset.kitGen='';main.appendChild(s)}
   let st=0;
   const fail=()=>{st=0;s.innerHTML=`<div class="kit-adm-load"><p><b>Кабинет не загрузился</b>Проверьте интернет и попробуйте ещё раз.</p><button type="button" class="btn">Повторить</button></div>`;$('button',s).onclick=open};

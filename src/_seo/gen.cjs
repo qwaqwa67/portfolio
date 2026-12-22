@@ -42,6 +42,7 @@ const ld=g=>`<script type="application/ld+json">${JSON.stringify({'@context':'ht
 
 function gen(SRC){
   const CSS=fs.readFileSync(path.join(__dirname,'eco.css'),'utf8'),JS=fs.readFileSync(path.join(__dirname,'eco.js'),'utf8');
+  const CNT=DIRS.flatMap(d=>d.demos).length; /* «16 рабочих сайтов» во всех текстах */
   for(const n of N)if(!DEMO[n.demo])throw new Error('нет демо '+n.demo+' в site.cjs');
   const head=(title,desc,graph,extra='')=>`<!DOCTYPE html>
 <html lang="ru">
@@ -98,15 +99,15 @@ ${sprite}`;
 </html>
 `;
   /* later=true: слайд витрины, который ещё не виден, — адреса в data-*, eco.js подставляет их после загрузки страницы (не отнимают канал у первого скриншота) */
-  const shot=(d,root,c='',lazy=true,later=false)=>{const a=later?'data-':'';return `<div class="shot${c?' '+c:''}"><picture><source media="(max-width:600px)" ${a}srcset="${root}img/m-${d}.jpg"><img ${later?'src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-':''}src="${root}img/${d}.jpg" ${a}srcset="${root}img/${d}.jpg 1088w, ${root}img/${d}@2.jpg 2176w" sizes="(max-width:1060px) 92vw, 980px" alt="Первый экран сайта: ${esc(NAMES[d])}" width="1088" height="680"${lazy?' loading="lazy"':' fetchpriority="high"'} decoding="async"></picture></div>`};
+  const shot=(d,root,c='',lazy=true,later=false)=>{const a=later?'data-':'';return `<div class="shot${c?' '+c:''}"><picture><source media="(max-width:600px)" ${a}srcset="${root}img/m-${d}.jpg"><img ${later?'src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-':''}src="${root}img/${d}.jpg" ${a}srcset="${root}img/${d}.jpg 1088w, ${root}img/${d}@2.jpg 2176w" sizes="(max-width:1060px) 92vw, 980px" alt="${d==='house'?'Построенный дом на сайте':'Первый экран сайта'}: ${esc(NAMES[d])}" width="1088" height="680"${lazy?' loading="lazy"':' fetchpriority="high"'} decoding="async"></picture></div>`};
   const show=(items,root,label)=>`<div class="show" data-show data-sc aria-roledescription="карусель" aria-label="${label}">
   <div class="show-f">${items.map(([d],i)=>`<a class="show-i${i?'':' cur'}" href="${root}${d}/"${i?' tabindex="-1" aria-hidden="true"':''} aria-label="${esc(NAMES[d])}: открыть сайт">${shot(d,root,'',i>0,i>0)}</a>`).join('')}</div>
   <div class="show-c">${items.map(([d],i)=>`<p${i?' hidden':''}>${esc(NAMES[d])}<a class="more" href="${root}${d}/">Открыть сайт</a></p>`).join('')}</div>
   <div class="show-n"><div class="seg" role="group" aria-label="${label}">${items.map(([d,t],i)=>`<button type="button" aria-pressed="${i?'false':'true'}">${t}<i></i></button>`).join('')}</div>
   <button class="show-p" type="button" aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 6v12M16 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="pl" d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div>
 </div>`;
-  const dcard=(x,root,price)=>{const [k,n,t,ch]=DEMO[x];return `<article class="card" data-demo="${x}"><a class="shot" href="${root}${x}/" tabindex="-1" aria-hidden="true"><img src="${root}img/${x}.jpg" srcset="${root}img/${x}.jpg 1088w, ${root}img/${x}@2.jpg 2176w" sizes="(max-width:600px) 82vw, 372px" alt="" width="1088" height="680" loading="lazy" decoding="async"></a>
-    <div class="tx"><span class="k">${k}</span><h3>${n}</h3><p>${t}</p><div class="chips">${ch.map(c=>`<span>${c}</span>`).join('')}</div>${price?`<p class="pr">Такой сайт от&nbsp;${nb(price)}&nbsp;BYN</p>`:''}
+  const dcard=(x,root,price)=>{const [k,n,t,ch,nt]=DEMO[x];return `<article class="card" data-demo="${x}"><a class="shot" href="${root}${x}/" tabindex="-1" aria-hidden="true"><img src="${root}img/${x}.jpg" srcset="${root}img/${x}.jpg 1088w, ${root}img/${x}@2.jpg 2176w" sizes="(max-width:600px) 82vw, 372px" alt="" width="1088" height="680" loading="lazy" decoding="async"></a>
+    <div class="tx"><span class="k">${k}</span><h3>${n}</h3><p>${t}</p><div class="chips">${ch.map(c=>`<span>${c}</span>`).join('')}</div>${price?`<p class="pr">Такой сайт от&nbsp;${nb(price)}&nbsp;BYN</p>`:''}${nt?`<p class="pnote">${nt}</p>`:''}
     <div class="act"><a class="more" href="${root}${x}/">Открыть сайт</a><a class="more" href="${root}${x}/index.html#admin">Кабинет владельца</a></div></div></article>`};
   const mp=(rows)=>`<ul class="mp">${rows.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>`;
   const priceRows=PRICES.map(([a,,p])=>[a,'от&nbsp;'+nb(p)+'&nbsp;BYN']);
@@ -124,7 +125,7 @@ ${sprite}`;
 
   /* ---------- главная ---------- */
   {const root='';
-  write('index.html',head('Илья — сайты для малого бизнеса в Беларуси','Разрабатываю сайты с онлайн-записью, интернет-магазины, лендинги и сайты компаний. 15 рабочих демо, цены от 250 BYN. Работаю по всей Беларуси и России.',
+  write('index.html',head('Илья — сайты для малого бизнеса в Беларуси','Разрабатываю сайты с онлайн-записью, интернет-магазины, лендинги и сайты компаний. '+CNT+' рабочих демо, цены от 250 BYN. Работаю по всей Беларуси и России.',
     [{'@type':'WebSite','@id':BASE+'#site',url:BASE,name:'Илья — разработка сайтов',inLanguage:'ru',publisher:{'@id':BASE+'#ilya'}},me])+gnav(root,'',true)+`
 <main id="top">
 <section class="hero"><div class="in">
@@ -132,12 +133,12 @@ ${sprite}`;
   <p class="sub rv" style="--d:.1s">Онлайн-запись, интернет-магазины, лендинги и сайты компаний. С заявками сразу в ваш мессенджер.</p>
   <div class="links rv" style="--d:.2s"><a class="pill" href="raboty/">Смотреть портфолио</a><a class="more" href="#kontakty">Обсудить проект</a></div>
 </div>
-<div class="in rv" style="--d:.25s">${show([['salon','Запись'],['flowers','Магазины'],['ceilings','Лендинги'],['bakery','Компании']],root,'Примеры сайтов')}</div>
+<div class="in rv" style="--d:.25s">${show([['salon','Запись'],['flowers','Магазины'],['ceilings','Лендинги'],['house','Компании']],root,'Примеры сайтов')}</div>
 </section>
 
 <section class="why"><div class="wide">
   <h2 class="rv">Почему со мной удобно.</h2>
-  <div class="why-g">${[['win','15 рабочих демо','Запишитесь, оформите заказ или зайдите в кабинет владельца — всё работает как на настоящем сайте.'],
+  <div class="why-g">${[['win',CNT+' рабочих демо','Запишитесь, оформите заказ или зайдите в кабинет владельца — всё работает как на настоящем сайте.'],
     ['tag','Цена известна заранее','Фиксирую стоимость после брифа и не меняю её по ходу работы. Сайт — от&nbsp;250&nbsp;BYN.'],
     ['chat','Отвечаю лично','Работаю один, без менеджеров. В рабочее время обычно отвечаю в течение 5&nbsp;минут.'],
     ['bell','Заявки сразу в телефон','Каждая запись и заказ приходят в Telegram, WhatsApp, Viber или на почту.']].map(([i,b,t],n)=>`<div class="wc rv" style="--d:${n*.06}s"><span class="ic">${ic(i)}</span><b>${b}</b><p>${t}</p></div>`).join('')}</div>
@@ -213,8 +214,8 @@ ${cta('Обсудим ваш сайт?','Расскажите о бизнесе 
   <ul class="rv" style="--d:.1s">${INCL.filter((x,i)=>[0,1,2,3,6,7].includes(i)).map(([a,b])=>`<li>${ic('check')}<span>${a}<small>${b}</small></span></li>`).join('')}</ul>
 </div></section>
 
-<section class="sec"><div class="in"><div class="hd rv"><h2>Другие направления</h2><a class="more" href="${root}raboty/">Все 15 сайтов</a></div>
-  <div class="oth">${others.map((x,i)=>`<a class="oc rv" style="--d:${i*.06}s" href="${root}${x.p}/"><b>${x.t}</b><span>от&nbsp;${nb(x.price)}&nbsp;BYN</span><em>Подробнее ›</em>${shot(x.demos[1],root,'flat')}</a>`).join('')}</div>
+<section class="sec"><div class="in"><div class="hd rv"><h2>Другие направления</h2><a class="more" href="${root}raboty/">Все ${CNT} сайтов</a></div>
+  <div class="oth">${others.map((x,i)=>`<a class="oc rv" style="--d:${i*.06}s" href="${root}${x.p}/"><b>${x.t}</b><span>от&nbsp;${nb(x.price)}&nbsp;BYN</span><em>Подробнее ›</em>${shot(x.p==='kompanii'?'house':x.demos[1],root,'flat')}</a>`).join('')}</div>
 </div></section>
 
 ${cta(d.ctaH,d.ctaP,null,root)}
@@ -222,21 +223,21 @@ ${cta(d.ctaH,d.ctaP,null,root)}
 `+footer(root,[['../','Главная'],[null,d.t]]));
     made.push({rel:d.p+'/',img:d.demos[0]})}
 
-  /* ---------- портфолио: все 15 ---------- */
+  /* ---------- портфолио: все демо ---------- */
   {const root='../';
-  write('raboty/index.html',head('Портфолио: 15 рабочих сайтов для бизнеса | Илья','Демо-сайты с онлайн-записью, интернет-магазины, лендинги и сайты компаний. Всё работает: запись, корзина, оплата и кабинет владельца.',
-    [{'@type':'CollectionPage',name:'Портфолио: 15 рабочих сайтов',url:BASE+'raboty/',mainEntity:{'@type':'ItemList',itemListElement:DIRS.flatMap(d=>d.demos).map((x,i)=>({'@type':'ListItem',position:i+1,url:BASE+x+'/',name:DEMO[x][1]}))}},crumbs('raboty/','Портфолио')])+
+  write('raboty/index.html',head(`Портфолио: ${CNT} рабочих сайтов для бизнеса | Илья`,'Демо-сайты с онлайн-записью, интернет-магазины, лендинги и сайты компаний. Всё работает: запись, корзина, оплата и кабинет владельца.',
+    [{'@type':'CollectionPage',name:`Портфолио: ${CNT} рабочих сайтов`,url:BASE+'raboty/',mainEntity:{'@type':'ItemList',itemListElement:DIRS.flatMap(d=>d.demos).map((x,i)=>({'@type':'ListItem',position:i+1,url:BASE+x+'/',name:DEMO[x][1]}))}},crumbs('raboty/','Портфолио')])+
     gnav(root,'raboty',false)+lnav('Портфолио',DIRS.map(d=>['#t-'+d.p,d.short]))+`
 <main id="top">
 <section class="ph-hero solo"><div class="in">
   <h1 class="rv">Портфолио.</h1>
-  <p class="sub rv" style="--d:.08s">15 рабочих сайтов. Откройте любой.</p>
+  <p class="sub rv" style="--d:.08s">${CNT} рабочих сайтов. Откройте любой.</p>
   <p class="lead rv" style="--d:.14s">Демо для вымышленных компаний по четырём направлениям. Внутри направления сайты отличаются функциями, а не только оформлением: запишитесь, оформите заказ, зайдите в кабинет владельца.</p>
   <div class="links rv" style="--d:.2s">${DIRS.map(d=>`<a class="more" href="#t-${d.p}">${d.t}</a>`).join('')}</div>
 </div></section>
 ${DIRS.map((d,i)=>`<section class="sec${i%2?'':' gray'}" id="t-${d.p}"><div class="in">
   <div class="hd st rv"><h2>${d.t}</h2><div class="hd-r"><p>${d.tile}</p><span class="pr">${d.type} от&nbsp;${nb(d.price)}&nbsp;BYN</span><a class="more" href="${root}${d.p}/">Подробнее о направлении</a></div></div>
-  <div class="dgr n${d.demos.length}">${d.demos.map(x=>dcard(x,root)).join('')}</div>
+  <div class="dgr n${d.demos.length}">${d.demos.map((x,j)=>j||d.demos.length!==5?dcard(x,root):dcard(x,root).replace('sizes="(max-width:600px) 82vw, 372px"','sizes="(max-width:760px) 82vw, 600px"')).join('')}</div>
 </div></section>`).join('\n')}
 ${cta('Хотите такой же сайт?','Выберите демо, которое ближе к вашему бизнесу, и напишите мне. Предложу структуру и функции под вашу задачу.',null,root)}
 </main>
@@ -277,7 +278,7 @@ ${cta('Рассчитаем ваш сайт?','Расскажите, что ну
     ['flowers','Цветы и подарки','букеты, доставка ко времени'],['clothes','Одежда и обувь','каталог, размеры, избранное'],['pets','Зоотовары','корма, подписка, повтор заказа'],
     ['tiles','Стройматериалы, интерьер','плитка, обои, сантехника'],['ceilings','Одна услуга с расчётом','потолки, окна, клининг'],
     ['tutor','Обучение, репетиторы','курсы, группы, пробный урок'],['photographer','Фото, видео, мероприятия','съёмки, бронь дат'],
-    ['renovation','Ремонт и строительство','объекты, сметы, до и после'],['bakery','Пекарня, кафе, торты','меню, предзаказ'],
+    ['house','Строительство домов','проекты, расчёт дома, ход стройки'],['renovation','Ремонт и отделка','объекты, сметы, до и после'],['bakery','Пекарня, кафе, торты','меню, предзаказ'],
     ['law','Юристы, бухгалтерия, услуги','консультации, документы'],['furniture','Мебель, производство','каталог, расчёт, вакансии']];
   for(const [d] of SPH)if(!DEMO[d]||!DIRS.some(x=>x.demos.includes(d)))throw new Error('калькулятор: нет демо '+d);
   const num=t=>+(String(t).match(/\d[\d\s]*/)||['0'])[0].replace(/\s/g,'');
@@ -285,7 +286,7 @@ ${cta('Рассчитаем ваш сайт?','Расскажите, что ну
   const QZ={root,page:num(ex('Дополнительная страница')[2]),sup:ex('Поддержка')[2].replace(/\s*\/\s*мес/,'\u00a0/\u00a0мес').replace(/ BYN/,'\u00a0BYN'),
     types:PRICES.map(([n,d,p,dir])=>[dir||'viz',n,d,p]),
     add:[['pay','Онлайн-оплата'],['cab','Регистрация и личный кабинет'],['int','Интеграции'],['lang','Дополнительный язык']].map(([id,k])=>{const r=ex(k);return [id,r[0],r[1].replace(/^./,c=>c.toUpperCase()),num(r[2])]}),
-    sph:[...SPH.map(([d,t,s])=>[d,t,s,DIRS.find(x=>x.demos.includes(d)).p,NAMES[d]]),['other','Другое','расскажу в сообщении','viz','']],
+    sph:[...SPH.map(([d,t,s])=>[d,t,s,DIRS.find(x=>x.demos.includes(d)).p,NAMES[d],DEMO[d][4]||'']),['other','Другое','расскажу в сообщении','viz','']],
     inc:INCL.map(([a,b])=>[a,b])};
   const QCSS=fs.readFileSync(path.join(__dirname,'quiz.css'),'utf8'),QJS=fs.readFileSync(path.join(__dirname,'quiz.js'),'utf8');
   write('kalkulyator/index.html',head('Калькулятор стоимости сайта: цена за минуту | Илья','Ответьте на 5 вопросов о бизнесе и функциях — калькулятор сразу покажет цену сайта в BYN: визитка от 250, лендинг от 400, запись от 500, сайт компании от 700, магазин от 800.',
@@ -363,7 +364,7 @@ ${cta('Не нашли ответ?','Спросите меня напрямую.
 <section class="ph-hero" id="demo"><div class="in">
   <h1 class="rv long">${typo(esc(n.h1))}</h1>
   <p class="lead rv" style="--d:.08s">${typo(esc(n.lead))}</p>
-  <p class="price rv" style="--d:.14s">${esc(T.t)} ${price(n.type)}</p>
+  <p class="price rv" style="--d:.14s">${esc(T.t)} ${price(n.type)}${n.pn?', '+esc(n.pn):''}</p>
   <div class="links rv" style="--d:.2s"><a class="pill" href="#kontakty">Обсудить сайт</a><a class="more" href="${root}${n.demo}/">Открыть демо</a></div>
 </div>
 <div class="in rv" style="--d:.25s"><a class="nshot" href="${root}${n.demo}/" aria-label="Открыть демо-сайт: ${esc(brand)}">${shot(n.demo,root,'',false)}</a>
@@ -384,7 +385,7 @@ ${cta('Не нашли ответ?','Спросите меня напрямую.
 
 <section class="sec gray" id="cena"><div class="in buy">
   <div class="rv"><h2>${esc(T.t)}</h2><p class="big"><small>от </small>${nb(T.p)}<small style="vertical-align:0;margin:0 0 0 .1em"> BYN</small></p>
-    <p>${esc(T.s)}. Опишите задачу, и я рассчитаю точную стоимость и сроки. Это бесплатно и ни к чему не обязывает.</p>
+    ${n.note?`<p>${esc(n.note)}</p>`:''}<p>${esc(T.s)}. Опишите задачу, и я рассчитаю точную стоимость и сроки. Это бесплатно и ни к чему не обязывает.</p>
     <div class="links"><a class="pill" href="${root}kalkulyator/?s=${n.demo}">Рассчитать стоимость</a><a class="more" href="${root}ceny/">Все цены</a></div></div>
   <ul class="rv" style="--d:.1s">${INCL.map(([a,b])=>`<li>${ic('check')}<span>${a}<small>${b}</small></span></li>`).join('')}</ul>
 </div></section>
@@ -408,7 +409,7 @@ ${cta(`Обсудим сайт для ${esc(n.gen)}?`,'Расскажите о �
 
   /* общая страница сфер */
   {const root='../',hubUrl=BASE+'sajt/';
-  write('sajt/index.html',head('Сайты для бизнеса по сферам: салоны, магазины, услуги | Илья','Сайты для салонов, клиник, автосервисов, магазинов, пекарен, юристов и мастерских. У каждой сферы рабочее демо, кабинет владельца и цена. По всей Беларуси.',
+  write('sajt/index.html',head('Сайты для бизнеса по сферам: салоны, магазины, услуги | Илья','Сайты для салонов, клиник, автосервисов, магазинов, строителей, пекарен, юристов и мастерских. У каждой сферы рабочее демо, кабинет владельца и цена. По всей Беларуси.',
     [{'@type':'CollectionPage',name:'Сайты для бизнеса по сферам',url:hubUrl,about:'Разработка сайтов для малого бизнеса в Беларуси',
       mainEntity:{'@type':'ItemList',itemListElement:N.map((n,i)=>({'@type':'ListItem',position:i+1,url:BASE+'sajt/'+n.slug+'/',name:n.h1}))}},crumbs('sajt/','Сайты по сферам')])+
     gnav(root,'',false)+lnav('Сайты по сферам',GROUPS.map(([t,l])=>['#'+t,l.replace('Интернет-магазины','Магазины').replace('Сайты компаний','Компании').replace('Онлайн-запись','Запись')]))+`
@@ -420,8 +421,8 @@ ${cta(`Обсудим сайт для ${esc(n.gen)}?`,'Расскажите о �
 </div></section>
 ${GROUPS.map(([t,l],i)=>`<section class="sec${i%2?'':' gray'}" id="${t}"><div class="in">
   <div class="hd st rv"><h2>${l}</h2><div class="hd-r"><span class="pr">${esc(TYPES[t].t)} ${price(t)}</span></div></div>
-  <div class="dgr n${N.filter(n=>n.type===t).length}">${N.filter(n=>n.type===t).map(n=>`<a class="card rv" href="${n.slug}/"><div class="shot"><img src="../img/${n.demo}.jpg" srcset="../img/${n.demo}.jpg 1088w, ../img/${n.demo}@2.jpg 2176w" sizes="(max-width:600px) 92vw, 372px" alt="Демо-сайт: ${esc(DEMO[n.demo][1])}" width="1088" height="680" loading="lazy" decoding="async"></div>
-    <div class="tx"><span class="k">${esc(n.k)}</span><h3>Сайт для ${esc(n.gen)}</h3><p>${esc(n.feats.slice(0,3).map(f=>f[0]).join(' · '))}</p><span class="more">${price(n.type)}</span></div></a>`).join('')}</div>
+  <div class="dgr n${N.filter(n=>n.type===t).length}">${N.filter(n=>n.type===t).map(n=>`<a class="card rv" href="${n.slug}/"><div class="shot"><img src="../img/${n.demo}.jpg" srcset="../img/${n.demo}.jpg 1088w, ../img/${n.demo}@2.jpg 2176w" sizes="(max-width:600px) 92vw, ${t==='company'&&n.demo==='house'?600:372}px" alt="Демо-сайт: ${esc(DEMO[n.demo][1])}" width="1088" height="680" loading="lazy" decoding="async"></div>
+    <div class="tx"><span class="k">${esc(n.k)}</span><h3>Сайт для ${esc(n.gen)}</h3><p>${esc(n.feats.slice(0,3).map(f=>f[0]).join(' · '))}</p><span class="more">${price(n.type)}${n.pn?', '+esc(n.pn):''}</span></div></a>`).join('')}</div>
 </div></section>`).join('\n')}
 ${cta('Не нашли свою сферу?','Сделаю сайт и для другого бизнеса. Расскажите, чем вы занимаетесь.','Здравствуйте! Хочу обсудить сайт',root)}
 </main>

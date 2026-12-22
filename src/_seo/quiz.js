@@ -64,7 +64,7 @@ function result(){const t=TYPES[S.type],s=sph(),m=encodeURIComponent(msg());
     <p class="note">Это цена «от». Точную назову после короткого брифа и зафиксирую: дальше она не растёт. Предоплата 50&nbsp;%, остальное после запуска.</p>
     <div class="rows">${rows.map(r=>`<div><span>${esc(r[0])}</span><span>${r[1]} BYN</span></div>`).join('')}
       ${S.sup==='yes'?`<div class="m"><span>Поддержка после запуска</span><span>${esc(Q.sup)}</span></div>`:''}</div>
-    ${s&&s[4]?`<div class="demo"><div><b>${esc(s[4])}</b><span>Похожий сайт в портфолио</span></div><a href="${Q.root}${s[0]}/">Открыть ›</a></div>`:''}
+    ${s&&s[4]?`<div class="demo"><div><b>${esc(s[4])}</b><span>Похожий сайт в портфолио${s[5]?'. '+esc(s[5]):''}</span></div><a href="${Q.root}${s[0]}/">Открыть ›</a></div>`:''}
     <div class="inc"><h3>Уже входит в цену</h3><ul>${Q.inc.map(x=>`<li><span>${esc(x[0])}<small>${esc(x[1])}</small></span></li>`).join('')}</ul></div>
     <div class="cta2"><h3>Отправить расчёт</h3><p>Ответы уже собраны в сообщение. В рабочее время обычно отвечаю за 5&nbsp;минут.</p>
       <div class="bs"><a class="tg" href="https://t.me/${ME.tg}?text=${m}" target="_blank" rel="noopener">${IC.tg}Telegram</a>

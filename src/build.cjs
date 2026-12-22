@@ -77,12 +77,17 @@ async function main(){
     if(!names.length)continue;fs.mkdirSync(path.join(OUT,d,'img'),{recursive:true});
     for(const f of names){const src=fs.readFileSync(path.join(dir,f+'.jpg'));for(const [suf,w,q] of PV){if(suf==='-xs'&&!html.includes('-xs.jpg'))continue;const o=await resize(src,w,q);fs.writeFileSync(path.join(OUT,d,'img',f+suf+'.jpg'),o);kb+=o.length/1024}n++}
     console.log('фото',d,n,'шт.',Math.round(kb/1024)+' МБ')}
+  /* обложка не с первого экрана: data-cover="0…1" на закреплённом блоке — какая доля прокрутки в кадре. 3D не грузим, вместо него картинка этапа: кадр одинаковый на любой машине */
+  const cover=async(p,h)=>{const k=await p.evaluate(()=>{const e=document.querySelector('[data-cover]');return e&&+e.dataset.cover});if(!k)return p.setViewportSize({width:p.viewportSize().width,height:900});
+    await p.setViewportSize({width:p.viewportSize().width,height:h});await p.evaluate(k=>{const e=document.querySelector('[data-cover]');scrollTo({top:e.getBoundingClientRect().top+scrollY+(e.offsetHeight-innerHeight)*k,behavior:'instant'})},k);
+    await p.waitForTimeout(1200);await p.waitForLoadState('networkidle');await p.waitForTimeout(500)};
+  for(const p of [ps,pmob])await p.route(/\/assets\/3d-/,r=>r.abort());
   for(const d of DEMOS){const u='file://'+path.join(OUT,d,'index.html');
-    await ps.goto(u,{waitUntil:'networkidle'});await ps.waitForTimeout(1500);
+    await ps.goto(u,{waitUntil:'networkidle'});await ps.waitForTimeout(1500);await cover(ps,850);
     const nt=await ps.evaluate(()=>document.querySelector('nav').getBoundingClientRect().top);
     const shot=await ps.screenshot({clip:{x:0,y:nt,width:1360,height:850}});
     await jpg(shot,2176,1360,path.join(OUT,'img',d+'@2.jpg'),.78);await jpg(shot,1088,680,path.join(OUT,'img',d+'.jpg'));await jpg(shot,272,170,path.join(OUT,'img','t-'+d+'.jpg'));await jpg(shot,680,425,path.join(OUT,'img','s-'+d+'.jpg'),.8);
-    await pmob.goto(u,{waitUntil:'networkidle'});await pmob.waitForTimeout(1300);
+    await pmob.goto(u,{waitUntil:'networkidle'});await pmob.waitForTimeout(1300);await cover(pmob,780);
     const mt=await pmob.evaluate(()=>{const n=document.querySelector('header,nav');return n?Math.max(0,n.getBoundingClientRect().top):0});
     await jpg(await pmob.screenshot({clip:{x:0,y:mt,width:390,height:780}}),780,1560,path.join(OUT,'img','m-'+d+'.jpg'),.76);
     await pd.goto(u,{waitUntil:'networkidle'});await pd.waitForTimeout(1200);
