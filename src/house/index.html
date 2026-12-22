@@ -1079,7 +1079,7 @@ const DOG={no:'ДН-2026-041',name:'Кирилл Дубовец',phone:'+375 (29
  let K=null,tok=0;const off=()=>{tok++;if(K){K.dispose();if(window.__studio===K)window.__studio=null;K=null}};
  document.addEventListener('kit:page',off);document.addEventListener('kit:auth',off);
  const hod=el=>{off();if(!mine())return el.innerHTML=none('Стройки пока нет','Когда подпишем договор, здесь появятся дом на текущем этапе, даты и фото с участка. Сохранённые дома и заявка лежат в разделе «Мои дома».');
-  const{g,sc,P,acc,sum}=view(),n=g.at,done=n>5,wks=H.term(DOG.o).sum,w=clamp(Math.floor((Date.now()-g.start)/6048e5)+1,1,wks),end=sc[5].to-1728e5,due=P.find(x=>x.st==='due');let i=Math.min(n,5);
+  const{g,sc,P,acc,sum}=view(),n=g.at,done=n>5,wks=H.term(DOG.o).sum,w=clamp(Math.floor((Date.now()-g.start)/6048e5)+1,1,wks),end=H.plus(sc[5].to,-3),due=P.find(x=>x.st==='due');let i=Math.min(n,5);
   const st=k=>k<n?`Приняли ${day(acc(k))}`:k===n?(sc[k].to>Date.now()?`Идёт, приёмка около ${day(H.plus(sc[k].to,-3))}`:'Готовим к приёмке'):`Начнём около ${day(sc[k].from)}`;
   el.innerHTML=`<div class="hc"><div class="hc-h"><h2>Дом ${DOG.o.area} м², ${DOG.place}</h2><p>${done?'Дом сдан. Документы и схемы лежат в разделе «Документы».':`Сейчас: ${STN[n].toLowerCase()}. Неделя ${w} из ${wks}, сдача около ${day(end,1)}.`}</p></div>
 <div class="hc-s" role="group" tabindex="0" aria-label="Макет дома на выбранном этапе. Стрелки вращают дом"><img width="1600" height="900" alt=""><div class="p3"></div><span class="cap" role="status"></span></div>
