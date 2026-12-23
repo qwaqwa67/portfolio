@@ -18,7 +18,7 @@ const keys=P=>{const box=P.ready==='box',S=[P.L,P.W,P.D,P.B,P.C,P.floors,P.shape
 /* показ сборки при смене: какой отрезок стройки проиграть */
 const PLAY={roof:[.42,.557],facade:[.708,.83],terrace:[.785,.822],garage:[.785,.822],sauna:[.785,.822],pool:[.785,.822]};
 /* куда смотреть при входе: туда, где дальше видно, но не назад к двери */
-const first=(G,h)=>{const far=a=>{let d=.4;while(d<9&&G.see(h.fl,[h.x,h.z],[h.x+Math.sin(a)*d,h.z-Math.cos(a)*d]))d+=.3;return d};let b=[-1,0];for(let i=-4;i<=4;i++){const a=i*.35;let s=0;for(let k=-2;k<=2;k++)s+=far(a+k*.2);s-=Math.abs(i)*.9;if(s>b[0])b=[s,a]}return b[1]};
+const first=(G,h)=>{const W={hall:1,land:1,stair:1.15,live:1.7,lounge:1.5},far=a=>{let s=0;for(let d=.4;d<9;d+=.3){const x=h.x+Math.sin(a)*d,z=h.z-Math.cos(a)*d;if(!G.see(h.fl,[h.x,h.z],[x,z]))break;const i=G.roomAt(h.fl,x,z),r=G.all[i&&i.i!==undefined?i.i:i];/* вид в санузел или кладовую не считается */s+=.3*(r?W[r.k]??.25:.6)}return s};let b=[-1,0];for(let i=-6;i<=6;i++){const a=i*.26;let s=0;for(let k=-2;k<=2;k++)s+=far(a+k*.2)*(k?1:1.4);s-=Math.abs(i)*.5;if(s>b[0])b=[s,a]}return b[1]};
 export async function studio(box,{cfg,small=false,shot=false,still=false,p=1,sunAt=null,sun:S0={n:265,m:780},inset=()=>[0,0],touch:TC=null,walk:WK=()=>window.HouseWalk,onFrame,onLost,alive=()=>true}={}){
   let t0=performance.now();const rest=async()=>{if(shot||performance.now()-t0<8)return;await new Promise(f=>{const c=new MessageChannel;c.port1.onmessage=()=>{c.port1.close();requestAnimationFrame(()=>setTimeout(f,0))};c.port2.postMessage(0)});t0=performance.now()};
   const{canvas,r}=renderer();
@@ -84,7 +84,7 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,p=1,sun
     const k=io(clamp(cur.k)),cy=lerp(cutTop(),fl.cut,k);cutP.constant=k?cy:1e3;if(cy!==pc)shade=true;if(SN.inner){const i=SN.inner.H;i.root.visible=k>0;i.mats.caps.forEach((c,n)=>c.mesh.visible=k>.995&&n===fl.v)}
     if(l!==pl||cur.s!==ps)shade=true;pl=l;ps=cur.s;pk=cur.k;pc=cy;if(inn)for(const n of HIDE)if(SN[n])SN[n].H.root.visible=false};
   const aux=()=>{const a=std?null:at();MK.set(P,cur.f,cur.az,std?0:cur.c);LT.set(P,fl.v,a?a.el:0,a?a.az:0,a&&sunAt?cur.k:0)};
-  const draw=()=>{if(!P)return;up3=cur.e?lifts(P,cur.e):FLAT;cam();state();lights();aux();if(shade){r.shadowMap.needsUpdate=true;shade=false}r.render(scene,camera);onFrame&&onFrame(api)};
+  const draw=()=>{if(!P)return;up3=cur.e?lifts(P,cur.e):FLAT;cam();/* без движения рисуется один кадр: свет должен быть известен до него */if(still)look(O,at());state();lights();aux();if(shade){r.shadowMap.needsUpdate=true;shade=false}r.render(scene,camera);onFrame&&onFrame(api)};
   const quality=dt=>{if(dt>200)return;acc+=dt;if(++cnt<45)return;const ms=acc/cnt;acc=cnt=0;if(ms<24||performance.now()<cool||lvl>4)return;cool=performance.now()+2500;lvl++;
     if(lvl<3){dpr=Math.max(1,dpr*.75);r.setPixelRatio(dpr);r.setSize(w,h,false)}else if(lvl===3){SN.site&&SN.site.H.thin()}else{sun.shadow.mapSize.setScalar(768);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}shade=true}};
   let tm=260;const LIN={s:1/900,k:1/650,e:1/1250,c:1/380};

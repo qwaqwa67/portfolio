@@ -70,7 +70,7 @@ function rooms(P,u){
     if(two){wall(0,0,zb,-xh+h,xh-h,[-xh/2,xh/2]);wall(0,1,0,-Z,zb-h);room(0,'Санузел',-xh+h,-h,-Z,zb-h,'bath');room(0,'Котельная',h,xh-h,-Z,zb-h,'boil');add('back',0,snap(-xh/2,.3),.6,5,4);add('back',0,snap(xh/2,.3),.6,5,4)}
     else{wall(0,0,zb,-xh+h,xh-h,[0]);room(0,'Санузел',-xh+h,xh-h,-Z,zb-h,'bath');add('back',0,0,.6,5,4)}
   }
-  P.op=op;P.rooms=R;P.inner=Wl;P.void=[];P.wells=[];P.rail=[];P.gaps=[];P.door={side:'front',x:0};P.xd=0;P.slot={x0:xs-sw/2,x1:xs+sw/2};P.face='front';P.pane=[[xs-sw/2,xs+sw/2]];P.live=R.find(r=>r.k==='live');
+  P.op=op;P.rooms=R;P.inner=Wl;P.void=[];P.wells=[];P.rail=[];P.gaps=[];P.door={side:'front',x:0};P.xd=0;P.slot={x0:xs-sw/2,x1:xs+sw/2};P.side='front';P.pane=[[xs-sw/2,xs+sw/2]];P.live=R.find(r=>r.k==='live');
   /* панорамные окна: от пола до 2,5 м, маленькие окна санузлов остаются */if(P.win==='pano')for(const o of op)if(o.type==='win'&&o.sill<5){o.sill=0;o.n=10}
 }
 /* раскладка блоков: ряды с перевязкой, углы через ряд, вырезы под проёмы, перемычки. Каркас — листы обшивки с вырезами.

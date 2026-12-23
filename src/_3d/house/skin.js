@@ -25,7 +25,7 @@ export const holes=(P,f,k)=>P.op.filter(o=>o.side===k&&(f===null||o.fl===f)).map
 /* где второй материал: полоса у входа и простенки между окнами гостиной. Не больше трети своей стены */
 const zones=(P,SS)=>{if(P.acc==='none'||P.ready==='box')return[];const A=[],add=(k,u0,u1,y0,y1)=>{const s=SS[0][k],e=s.len/2+(s.ax?0:FAC);A.push({k,s,u0:Math.max(u0,-s.len/2+(s.a>0?.3:FAC)),u1:Math.min(u1,s.len/2-(s.b>0?.3:FAC)),y0,y1})},top=P.roof==='gable'?P.wallTop-.06:P.wallTop+(P.para?P.para-.02:-.02);
   const d=P.op.find(o=>o.type==='door'),du=d.u;{/* край полосы не режет окно над входом: сдвигается к ближнему краю окна */let a=du-1.35,c=du+1.35;for(const o of P.op)if(o.side===d.side&&o.fl){const p=o.u-o.w/2,q=o.u+o.w/2;if(a>p+.02&&a<q-.02)a=a-p<q-a||q>du-.7?p:q;if(c>p+.02&&c<q-.02)c=q-c<c-p||p<du+.7?q:p}add(d.side,a,c,Y0,top)}
-  const s=SS[0][P.face],a=Math.min(...P.pane.map(p=>p[0]))-s.c,b=Math.max(...P.pane.map(p=>p[1]))-s.c,y=P.light?P.floorY(1)+10*ROW+.25:P.floorY(0)+P.fh+(P.floors>1?.1:-.02);if(P.pane.length>1)add(P.face,a-.3,b+.3,Y0,Math.min(y,top));else{add(P.face,a-.9,a+.01,Y0,Math.min(y,top));add(P.face,b-.01,b+.9,Y0,Math.min(y,top))}
+  const s=SS[0][P.side],a=Math.min(...P.pane.map(p=>p[0]))-s.c,b=Math.max(...P.pane.map(p=>p[1]))-s.c,y=P.light?P.floorY(1)+10*ROW+.25:P.floorY(0)+P.fh+(P.floors>1?.1:-.02);if(P.pane.length>1)add(P.side,a-.3,b+.3,Y0,Math.min(y,top));else{add(P.side,a-.9,a+.01,Y0,Math.min(y,top));add(P.side,b-.01,b+.9,Y0,Math.min(y,top))}
   /* соседние полосы сливаются, если между ними меньше полуметра */for(let i=1;i<A.length;i++){const q=A[0],z=A[i];if(z.k===q.k&&z.u0<q.u1+.5&&z.u1>q.u0){if(z.u0<q.u1)z.u0=q.u1}}
   return A.filter(z=>z.u1-z.u0>.15).map(z=>({...z,out:.028,ops:holes(P,null,z.k)}))};
 export function*facade(P,{b,inst,solid,keep,lam,tex,each,root,cl,cutP,facMat,FUV,mats,getUp}){
@@ -61,7 +61,7 @@ export const out=(P,{inst,keep,lam,tex,b,box,low,only,plain,cl,each})=>{const S=
   /* светильник в козырьке, настенные лампы, низкие фонари у дорожки */
   const bu=[],ha=[],wa=[],bg=only?[]:bu,hg=only?[]:ha,flat=quat(-Math.PI/2,0,0),down=quat(Math.PI/2,0,0);bu.push({x:xd,y:2.615,z:Z+.75,sx:.12,sy:.12,sz:1,q:down,t0:.79,t1:.8});ha.push({x:xd,y:.225,z:Z+.85,sx:2.4,sy:2.4,sz:1,q:flat});wa.push({x:xd,y:1.35,z:Z+.075,sx:2,sy:2.5,sz:1});
   const wall=(k,u)=>{const q=S[k],e=quat(0,q.ry,0),[x,z]=q.at(u,FAC+.07),[x2,z2]=q.at(u,FAC+.075);b(x,2.25,z,.09,.26,.09,ST,.79,.8,{vr:0,dy:.4});for(const y of[2.383,2.117])bu.push({x,y,z,sx:.075,sy:.075,sz:1,q:y>2.2?flat:down,t0:.79,t1:.8});wa.push({x:x2,y:1.12,z:z2,sx:1.5,sy:2.3,sz:1,q:e})};
-  {const q=S[P.face],a=Math.min(...P.pane.map(p=>p[0]))-q.c-.45,e=Math.max(...P.pane.map(p=>p[1]))-q.c+.45;if(e<q.len/2-.25)wall(P.face,e);if(a>-q.len/2+.25&&!(P.face===P.door.side&&Math.abs(a+q.c-xd)<1.35))wall(P.face,a)}
+  {const q=S[P.side],a=Math.min(...P.pane.map(p=>p[0]))-q.c-.45,e=Math.max(...P.pane.map(p=>p[1]))-q.c+.45;if(e<q.len/2-.25)wall(P.side,e);if(a>-q.len/2+.25&&!(P.side===P.door.side&&Math.abs(a+q.c-xd)<1.35))wall(P.side,a)}
   for(let i=0;i<6;i++){const z=Z+2.9+i*3,x=xd+(i&1?.95:-.95),T0=.8+i*.003,T1=T0+.01;b(x,.2,z,.08,.44,.08,FRAME,T0,T1,{...o,to:gr});b(x,.5,z,.16,.03,.16,FRAME,T0,T1,{...o,to:gr});for(const r of[0,Math.PI/2])bg.push({x,y:.45,z,sx:.075,sy:.07,sz:1,q:quat(0,r+.4,0),t0:T0,t1:T1});hg.push({x,y:.06,z,sx:2.7,sy:2.7,sz:1,q:flat})}
   lamps(P,{inst,keep,lam,tex,box,low,only,cl,each},{bu,ha,wa,bg,hg,gr})};
 /* лампы, круги света на земле и полосы на стене. Общее для всех домов */

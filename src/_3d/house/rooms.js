@@ -37,6 +37,7 @@ const board=P=>{const sp=[],link=[],err=[];
     for(const r of sp){r.X0=r.x0+r.pad[0];r.X1=r.x1-r.pad[1];r.Z0=r.z0+r.pad[2];r.Z1=r.z1-r.pad[3]}
     /* самая большая спальня, где хватает места, — хозяйская */
     const beds=sp.filter(r=>r.k==='bed'),big=(P.floors>1?beds.filter(r=>r.fl):beds).map(r=>[r,(r.X1-r.X0)*(r.Z1-r.Z0)]).sort((a,b)=>b[1]-a[1])[0];if(big&&big[1]>=14)big[0].n='Хозяйская спальня';
+    /* две рабочие комнаты на одном этаже называются по-разному */for(let f=0;f<P.floors;f++)sp.filter(r=>r.k==='work'&&r.fl===f).sort((a,b)=>(b.X1-b.X0)*(b.Z1-b.Z0)-(a.X1-a.X0)*(a.Z1-a.Z0)).forEach((r,i)=>{if(i)r.n=i%2?'Библиотека':'Мастерская'});
     P.inner=out;P.rail=rail;P.gaps=gaps;const at=k=>sp.filter(r=>r.k===k).map(r=>({fl:r.fl,x0:r.x0,x1:r.x1,z0:r.z0,z1:r.z1,/* в чистоте, между стенами */in:{x0:r.X0,x1:r.X1,z0:r.Z0,z1:r.Z1}}));P.void=at('void');P.wells=at('stair');P.err=err;
     P.rooms=sp.filter(r=>r.k!=='void'&&r.k!=='stair').map(r=>({fl:r.fl,n:r.n,k:r.k,x0:r.X0,x1:r.X1,z0:r.Z0,z1:r.Z1,s:Math.max(1,Math.round((r.X1-r.X0)*(r.Z1-r.Z0)))}));
     return sp};
@@ -92,7 +93,8 @@ function mid(P,B){const Z0=-P.W/2+T,Z1=P.W/2-T,Wi=Z1-Z0,I=P.fp.map(q=>[q.x0+T,q.
   /* кладовая рядом с кухней, если на это хватает длины */
   const stw=n.x.includes('store')&&Li-k0-sw-svc-least('store',bb-H)>.6?least('store',bb-H):0,need=Math.max(sw+stw+svc,hw+least('bed',df-H)),kw=mm(Math.min(Math.max(k0,Li*.36),8.4),k0,Math.max(k0,Li-need-.05));
   const xk=X1-kw,s1=xk-stw,s0=s1-sw,h0=Math.max(xk-hw,X0+least('bed',df-H)),ground=[];
-  const L=R(0,'live',xk,X1,big?c0:Z0,Z1),cor=R(0,'hall',X0,xk,c0,c1,{n:'Холл'}),ent=R(0,'hall',h0,xk,c1,Z1);D(L,ent,'hi');
+  /* дверь в гостиную посередине прихожей, чтобы от входа была видна комната; в узкой гостиной ближе к фасаду, иначе не встаёт диван */
+  const L=R(0,'live',xk,X1,big?c0:Z0,Z1),cor=R(0,'hall',X0,xk,c0,c1,{n:'Холл'}),ent=R(0,'hall',h0,xk,c1,Z1);D(L,ent,kw>5.1?'mid':'hi');
   if(big)D(R(0,'lounge',xk,X1,Z0,c0),L,'mid');if(stw){const k=R(0,'store',s1,xk,Z0,c0);if(big)D(k,cor,'mid');else D(k,L,'lo')}
   const stairs=fl=>{const k=fl?'land':'hall';if(flat){R(fl,'stair',s0+1.1,s1,Z0,Z0+2.3);R(fl,k,s0,s0+1.1,Z0,c0,{n:''});if(bb>2.32)R(fl,k,s0+1.1,s1,Z0+2.3,c0,{n:''})}else{R(fl,'stair',s0,s1,Z0,Z0+SZ);if(bb>SZ+.02)R(fl,k,s0,s1,Z0+SZ,c0,{n:''})}};stairs(0);
   P.stair=flat?{x0:s0+1.1,x1:s1-H,z0:Z0,z1:Z0+2.3,ax:'x',s:1}:{x0:s0+H,x1:s1-H,z0:Z0,z1:Z0+SZ,ax:'z',s:-1};
@@ -164,7 +166,7 @@ function glaze(P,B){const op=[],pano=P.win==='pano',SS=SIDES(P),near=(a,b)=>Math
   const size=(l,big)=>{const W=big?(pano?[3,2.4,1.8,1.2]:[2.4,1.8,1.2]):pano?[2.4,1.8,1.2]:[1.8,1.2];return W.find(w=>l>=w+.7)||.9};
   for(const r of B.sp){if(r.k==='stair'||r.k==='void'||r.k==='store'||r.k==='ward')continue;const F=faces(r).filter(f=>!blind(r,f)||faces(r).length<2);if(!F.length)continue;
     if(r.k==='live'){const f=F.filter(f=>f.k==='front').sort((a,b)=>b.b-b.a-a.b+a.a)[0]||F[0];if(P.light&&P.v1!==undefined)f.b=Math.min(f.b,P.v1-.3);const l=f.b-f.a,sw=l>=5.6?4.2:l>=3.7?3:2.4,sh=P.shape==='shift';
-      /* раздвижная дверь на террасу, рядом ещё окна */const rest=l-sw,ew=pano?2.4:1.8,m=Math.max(0,Math.floor((rest-.5)/(ew+.55))),tw=sw+m*(ew+.5),x0=(sh?Math.max(f.a+.03,f.b-.5-tw):(f.a+f.b-tw)/2),xs=q3(x0+sw/2+(sh?m*(ew+.5):0));P.slot={x0:xs-sw/2,x1:xs+sw/2};P.face=f.k;add(f.k,0,xs,sw,'slide',{tall:P.light});P.pane=[[xs-sw/2,xs+sw/2]];
+      /* раздвижная дверь на террасу, рядом ещё окна */const rest=l-sw,ew=pano?2.4:1.8,m=Math.max(0,Math.floor((rest-.5)/(ew+.55))),tw=sw+m*(ew+.5),x0=(sh?Math.max(f.a+.03,f.b-.5-tw):(f.a+f.b-tw)/2),xs=q3(x0+sw/2+(sh?m*(ew+.5):0));P.slot={x0:xs-sw/2,x1:xs+sw/2};P.side=f.k;add(f.k,0,xs,sw,'slide',{tall:P.light});P.pane=[[xs-sw/2,xs+sw/2]];
       for(let i=0;i<m;i++){const x=q3(sh?xs-sw/2-.5-ew/2-i*(ew+.5):xs+sw/2+.5+ew/2+i*(ew+.5));add(f.k,0,x,ew,'win',{tall:P.light});P.pane.push([x-ew/2,x+ew/2])}
       for(const e of F)if(e!==f){const L=e.b-e.a,n=Math.max(1,Math.floor(L/4)),w=size(L/n,e.k==='right');line(0,e,w,n)}continue}
     if(r.k==='bath'||r.k==='wash'||r.k==='boil'){const f=F.sort((a,b)=>(a.k==='front')-(b.k==='front')||b.b-b.a-a.b+a.a)[0];line(r.fl,f,f.b-f.a>=1.6?.9:.6,1,'win',{small:1});continue}
@@ -172,7 +174,7 @@ function glaze(P,B){const op=[],pano=P.win==='pano',SS=SIDES(P),near=(a,b)=>Math
         for(const g of G){const L=g.b-g.a,w=L>2.6?(pano?2.4:1.8):L>1.5?1.2:.9;line(r.fl,g,w,Math.max(1,Math.floor(L/(w+1.1))))}}continue}
     F.sort((a,b)=>(b.b-b.a)*(b.s.w===2?3:1)-(a.b-a.a)*(a.s.w===2?3:1));F.forEach((f,i)=>{const L=f.b-f.a,n=Math.max(1,Math.floor(L/(r.k==='bed'?4.9:3.6)));if(i&&(L<3||r.k==='bed'&&i>1))return;line(r.fl,f,i?Math.min(1.8,size(L/n)):size(L/n),n)})}
   /* второй свет: над окнами гостиной такие же на втором этаже */
-  if(P.light)for(const v of P.void)for(const[a,b]of P.pane){const s=SS[1][P.face];if(!s)continue;op.push({side:P.face,fl:1,u:(a+b)/2-s.c,w:b-a,sill:0,n:10,type:'win',tall:true})}
+  if(P.light)for(const v of P.void)for(const[a,b]of P.pane){const s=SS[1][P.side];if(!s)continue;op.push({side:P.side,fl:1,u:(a+b)/2-s.c,w:b-a,sill:0,n:10,type:'win',tall:true})}
   P.op=op}
 
 export function layout2(P){const B=board(P),Wi=(P.B?P.D:P.W)-2*T;if(P.B)gallery(P,B);else if(P.shape==='shift')slim(P)?side(P,B):mid(P,B);else P.floors>2&&Wi<7.15?corner(P,B):Wi<7.65?stack(P,B):mid(P,B);B.done();glaze(P,B);return P}
