@@ -43,7 +43,8 @@ export async function make(cfg,{signal,on=()=>{}}={}){
       for(let i=0;i<n;i++){if(!(i&63))await rest();if(o.isInstancedMesh){o.getMatrixAt(i,m4);m4.premultiply(o.matrixWorld)}else m4.copy(o.matrixWorld);
         /* участка нет, поэтому дорожек, подъезда и ламп у дорожки тоже нет */if(m4.elements[14]>(k==='out'?P.W/2+2.2:k==='garage'?P.gar.z1+.05:1e3))continue;
         if(b===B.roof){/* восемь оттенков черепицы лежат на одной картинке */const w=Math.min(7,Math.floor(i*2.618%1*8)),x=w%4,y=w>>1&1;uv=(u,v)=>[(x+.04+u*.92)/4,(y+.04+v*.92)/2]}
-        else if(b===B.plain){cA.copy(m.color);if(o.instanceColor){o.getColorAt(i,cB);cA.multiply(cB)}if(m.isMeshBasicMaterial)cA.set('#fff1d2');/* 24 ступени на канал: палитра остаётся маленькой */const h=cA.getHex(),r=q=>Math.min(255,Math.round((h>>q&255)/6)*6);cA.set(r(16)<<16|r(8)<<8|r(0));const c=cell(cA);uv=()=>c}
+        else if(b===B.plain){cA.copy(m.color);if(o.instanceColor){o.getColorAt(i,cB);cA.multiply(cB)}if(m.isMeshBasicMaterial)cA.set('#fff1d2');/* 24 ступени на канал: палитра остаётся маленькой */const h=cA.getHex(),r=q=>Math.min(255,Math.round((h>>q&255)/6)*6);cA.set(r(16)<<16|r(8)<<8|r(0));const c=cell(cA),E=m4.elements;uv=()=>c;
+          /* верх настила и реек тёмный: в стыках черепицы вблизи не светится дерево. Снизу, на свесах, доски видны как есть */if(k!=='terrace'&&k!=='win'&&k!=='out'&&(h>>16&255)>(h&255)*1.2&&Math.hypot(E[4],E[5],E[6])<.06){const d=cell(cB.set('#2a2d30'));uv=()=>{const y=b.n[b.n.length-2];return y>.3&&y<.995?d:c}}}
         else if(b===B.glass)uv=()=>[.5,.5];
         put(b,o.geometry,m4,uv)}}
     H.dispose();on(.05+.6*++done/S.length)}
