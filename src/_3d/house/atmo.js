@@ -8,9 +8,10 @@ export const AIR={uZen:{value:new Color},uHor:{value:new Color},uGlo:{value:new 
 export const soft={alphaToCoverage:true,blending:CustomBlending,blendSrc:OneFactor,blendDst:ZeroFactor,blendSrcAlpha:ZeroFactor,blendDstAlpha:OneFactor};
 export const NOISE=`float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}`;
+/* air — сколько дымки на расстоянии m. Когда камера отходит дальше 90 м (большой дом на узком экране), лишние метры не считаются: участок остаётся чистым */
 export const SKY=`uniform vec3 uZen,uHor,uGlo,uBak,uSd;uniform float uRg,uGk,uCl,uNit,uHz,uFar;
 vec3 skyB(vec3 d){float e=max(d.y,0.),t=smoothstep(-.02,uRg,e),b=dot(normalize(d.xz+1e-5),normalize(uSd.xz+1e-5)),s=max(b,0.);vec3 c=mix(mix(sqrt(uHor),sqrt(uBak),smoothstep(.75,-.45,b)),sqrt(uZen),t);c*=c;return mix(c,uGlo,uGk*s*s*exp(-e*13.));}
-float air(float m){return 1.-exp(-pow(m*uHz,1.8)-uFar*pow(m*.0048,4.));}`;
+float air(float m){m=max(0.,m-max(0.,length(cameraPosition.xz)-90.));return 1.-exp(-pow(m*uHz,1.8)-uFar*pow(m*.0048,4.));}`;
 /* небо целиком: полосы облаков днём и редкие звёзды ночью */
 const FULL=`vec3 skyF(vec3 d){vec3 c=skyB(d);float e=d.y;if(e>.01){vec2 p=d.xz/(e+.16);float n=vn(p*vec2(.55,2.1)+4.)*.6+vn(p*vec2(1.3,5.2)+9.)*.3+vn(p*vec2(3.,11.))*.1;c=mix(c,mix(mix(uHor,uZen,mix(.86,.3,uCl)),vec3(1.),.3*uCl),smoothstep(.52,.86,n)*smoothstep(.015,.16,e)*(1.-smoothstep(.5,.9,e))*.5*uCl);
 if(uNit>.02){vec2 q=d.xz/(e+.35)*70.,g=floor(q);float r=h21(g+17.);c+=vec3(.75,.82,.9)*uNit*step(.955,r)*smoothstep(.09,0.,length(fract(q)-.5-(vec2(h21(g),h21(g+5.))-.5)*.7))*(r-.95)*16.*smoothstep(.05,.3,e);}}return c;}`;
