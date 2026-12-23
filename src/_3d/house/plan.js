@@ -1,43 +1,38 @@
 /* Параметры дома → размеры, проёмы и комнаты. Ничего не знает о Three.js. Метры, дом стоит центром в нуле, фасад смотрит на +z. */
 export const DEF={area:120,floors:2,roof:'gable',walls:'gas',facade:'plaster',facadeColor:'#ece7db',roofColor:'#4b4f55',terrace:true,garage:false,sauna:false,ready:'eng',shape:'rect',win:'std',acc:'none',accColor:'#b98d62',deck:false,light:false};
-export const MOD=.6,ROW=.25,T=.3,Y0=.25,FAC=.13;
-/* второй этаж со сдвигом: на сколько уехал вправо, насколько рама верхнего этажа выступает вперёд */
-export const OFF=2.4,RIM=.55;
-const snap=(v,s)=>Math.round(v/s)*s,mm=(x,a,b)=>Math.max(a,Math.min(b,x)),D2R=Math.PI/180;
+import{MOD,ROW,T,Y0,FAC,OFF,RIM,snap,mm,dims,parts,SIDE,SIDES,outline,rects,inHouse,cut,gables,crest,strips,court}from'./shape.js';
+import{layout2}from'./rooms.js';
+export{MOD,ROW,T,Y0,FAC,OFF,RIM,SIDE,SIDES,outline,rects,inHouse,cut,gables,crest,strips,court};
+const D2R=Math.PI/180;
 export function plan(par){
-  const o=Object.assign({},DEF,par),foot=o.area/o.floors;
-  const shift=o.shape==='shift'&&o.floors===2,l=snap(Math.sqrt(foot*(shift?1.9:1.36)),.3),W=snap(foot/l,.3),L=l+(shift?OFF:0);
-  if(!shift){o.shape='rect';o.acc=o.acc||'none'}else o.roof='flat';/* L и W — габарит, а размеры каждого этажа в fp */
+  const o=Object.assign({},DEF,par);if(o.shape==='shift'){if(o.floors!==2)o.shape='rect';else o.roof='flat'}
+  const{L,l,W,D,B,C,yard}=dims(o),shift=o.shape==='shift';if(B&&o.roof==='hip')o.roof='gable';if(o.garage2)o.garage=false;o.light=!!o.light&&o.floors>1;
   const rows=11,fh=rows*ROW,slab=ROW,wallTop=Y0+o.floors*fh+(o.floors-1)*slab,u=(f,len)=>snap(f*len,.3);
-  const P=Object.assign(o,{L,W,rows,fh,slab,wallTop,ov:.5,floorY:f=>Y0+f*(fh+slab)});
-  P.fp=Array.from({length:o.floors},(_,f)=>{const x0=-L/2+(shift&&f?OFF:0);return{x0,x1:x0+l,z0:-W/2,z1:W/2,cx:x0+l/2,L:l,W}});
-  if(shift)faces(P);else rooms(P,u);
-  /* крыша: у широкого дома скат положе, чтобы конёк не задирался выше 4,2 м */
-  const hz=W/2,pitch=o.roof==='hip'?Math.atan(Math.min(Math.tan(27*D2R),3.4/hz)):Math.atan(Math.min(Math.tan(35*D2R),4.2/hz)),tg=Math.tan(pitch);
-  P.pitch=pitch;P.rise=o.roof==='flat'?0:hz*tg;P.para=o.roof==='flat'?.5:0;P.ridge=o.roof==='flat'?wallTop+.6:wallTop+P.rise;
+  const P=Object.assign(o,{L,W,D,B,C,yard,rows,fh,slab,wallTop,ov:.5,ovE:o.roof==='hip'?.5:.2,floorY:f=>Y0+f*(fh+slab)});
+  P.fp=Array.from({length:o.floors},(_,f)=>{const x0=-L/2+(shift&&f?OFF:0);return{x0,x1:x0+l,z0:-W/2,z1:W/2,cx:x0+l/2,L:l,W}});P.parts=parts(P);
+  /* прежние прямоугольные дома до 250 м² сохраняют свою планировку: на ней держатся чертежи и тексты проектов */
+  if(o.shape==='rect'&&o.floors<3&&o.area<=250&&!o.light)rooms(P,u);else layout2(P);
+  /* крыша: у широкого дома скат положе, чтобы конёк не задирался выше 4,2 м. У крыльев уклон тот же, поэтому карнизы сходятся */
+  const hz=W/2,hg=(B?D:W)/2,zm=hz-C,pitch=o.roof==='hip'?Math.atan(Math.min(Math.tan(27*D2R),3.4/hz)):Math.atan(Math.min(Math.tan(35*D2R),4.2/hg)),tg=Math.tan(pitch),flat=o.roof==='flat';
+  P.pitch=pitch;P.rise=flat?0:hg*tg;P.para=flat?.5:0;P.ridge=flat?wallTop+.6:wallTop+P.rise;P.gab=o.roof==='gable'?gables(P):[];
+  /* терраса на крыше: настил справа от надстройки над лестницей. Из одноэтажного дома наверх ведёт наружная винтовая лестница */
+  if(P.deck&&!shift){const q=P.parts[0],s=P.stair,sx=s&&s.ax==='x'?(s.x0+s.x1)/2:s?(s.x0+s.x1)/2:0,bx=o.floors>1?mm(sx,q.x0+1.35,q.x1-1.35):null,e=.55,rt=bx===null||q.x1-bx>=bx-q.x0;
+    if(bx!==null)P.box={x0:bx-1.35,x1:bx+1.35,z0:q.z0,z1:q.z0+3.9};const w=Math.min(9,(bx===null?q.x1-q.x0-1.7:rt?q.x1-bx-1.35:bx-1.35-q.x0)-e*(bx===null?2:1)),x0=bx===null?q.x1-e-w:rt?bx+1.35:bx-1.35-w;P.top={x0,x1:x0+w,z0:q.z0+e,z1:q.z1-e,rt};P.spiral=bx===null?{x:q.x1+FAC+.95,z:q.z0+1.3}:null}
   /* труба: где стоит и откуда выходит из кровли */
-  const cx=shift?P.fp[1].cx-l*.18:-L*.21,cz=shift?-W*.2:-.85,hipD=Math.min(hz+.5-.85,L/2+.5+cx);
-  P.chim={x:cx,z:cz,y0:o.roof==='flat'?wallTop+.1:o.roof==='hip'?wallTop+.1+(hipD-.5)*tg:wallTop+(hz-.85)*tg,y1:o.roof==='flat'?wallTop+1.35:P.ridge+1.05};
-  P.plot={x:Math.max(12,L/2+7.5),z:Math.max(10,hz+6.7),h:1.5};
-  /* пристройки: прямоугольники на участке */
-  P.spot={garage:{x0:-L/2-5.9,x1:-L/2-1.6,z0:hz-6.4,z1:hz-.2,h:2.62},sauna:{x0:L/2+2.3,x1:L/2+6.5,z0:-hz-1,z1:-hz+3.6,h:2.35},terrace:{x0:shift?P.slot.x0-.75:1.35,x1:shift?L/2:Math.min(L/2+.55,P.plot.x-1),z0:hz+FAC+.02,z1:hz+(shift?4.2:3)}};
-  P.gar=o.garage?P.spot.garage:null;P.sau=o.sauna?P.spot.sauna:null;P.ter=o.terrace?P.spot.terrace:null;
+  const old=o.shape==='rect'&&o.floors<3&&o.area<=250&&!o.light,bo=!old&&P.rooms.find(r=>r.k==='boil'),mz=(zm-hz)/2;let cx=shift?P.fp[1].cx-l*.18:old?-L*.21:mm(bo?(bo.x0+bo.x1)/2:-L*.2,-L/2+1.6,L/2-1.6),cz=shift?-W*.2:mz-.85;
+  /* на плоской крыше труба не попадает ни на террасу, ни в надстройку: берём ближайшее свободное место */
+  const busy=[P.top,P.box].filter(Boolean),off=(x,z)=>busy.every(q=>x<q.x0-.7||x>q.x1+.7||z<q.z0-.7||z>q.z1+.7);if(!off(cx,cz)){const q=P.parts[0];let b=1e9,X=cx,Z=cz;for(let x=q.x0+.75;x<=q.x1-.7;x+=.25)for(let z=q.z0+.75;z<=q.z1-.7;z+=.25){const d=(x-cx)**2+(z-cz)**2;if(d<b&&off(x,z)){b=d;X=x;Z=z}}cx=X;cz=Z}
+  const hipD=Math.min(hz+.5-.85,L/2+.5+cx);
+  P.chim={x:cx,z:cz,y0:flat?wallTop+.1:o.roof==='hip'?wallTop+.1+(hipD-.5)*tg:wallTop+(hg-.85)*tg,y1:flat?wallTop+1.35:P.ridge+1.05};
+  /* пристройки: прямоугольники на участке. Терраса у буквы Г и П стоит во дворе, бассейн — перед ней */
+  const e=FAC+.02,xi=-hz,ya=B?-L/2+B+e:-L/2,yb=o.shape==='uu'?L/2-B-e:L/2,fz=(B?zm:hz)+e,yd=P.door.side==='front',tx=Math.max(yd?P.xd+.95:-99,shift||!old?P.slot.x0-.75:1.35,B?ya:-99),
+    ter={x0:B&&tx-ya<1.2&&!yd?ya:tx,x1:o.shape==='uu'?yb:shift||B?L/2:L/2+.55,z0:fz,z1:B?zm+Math.min(C,4.8):hz+(shift?4.2:3)},pz=(B?hz:ter.z1)+1.5,px=Math.max(L/2-8,P.xd+1.9),gx=-L/2-1.6;
+  P.spot={garage:{k:'garage',x0:gx-4.3,x1:gx,z0:hz-6.4,z1:hz-.2,h:2.62,gate:1.5},garage2:{k:'garage2',x0:gx-6.6,x1:gx,z0:hz-6.5,z1:hz-.2,h:2.62,gate:2.55},sauna:{x0:L/2+2.3,x1:L/2+6.5,z0:xi-1,z1:xi+3.6,h:2.35},terrace:ter,pool:{x0:px,x1:px+8,z0:pz,z1:pz+4}};
+  P.gar=o.garage2?P.spot.garage2:o.garage?P.spot.garage:null;P.sau=o.sauna?P.spot.sauna:null;P.ter=o.terrace?ter:null;P.wat=o.pool?P.spot.pool:null;
+  /* мощение под нависающим вторым этажом */P.over=shift?{x0:P.fp[0].x1+.7,x1:P.fp[1].x1+.3,z0:-hz-.1,z1:hz+.6}:null;
+  const big=o.area>=200;P.plot={x:Math.max(12,L/2+(big?9:7.5)),z:Math.max(10,hz+6.7,big?pz+4.8:0),h:1.5};
+  /* верх дома вместе с надстройкой и ограждением */P.top1=P.box?wallTop+2.75:flat?wallTop+(P.deck&&!shift?1.4:.6):P.ridge;
   return P;
-}
-/* Дом со сдвигом: пока только снаружи, комнаты появятся на следующем шаге. Слева спальни, посередине вход, правее гостиная высотой в два этажа, над навесом — хозяйская спальня */
-function faces(P){
-  const[a,b]=P.fp,op=[],pano=P.win==='pano',Z=P.W/2,q=x=>Math.round(x/.3)*.3,sw=a.L>=15?4.2:3;
-  const add=(fl,side,x,w,type='win',tall)=>{const f=P.fp[fl],full=pano||type!=='win';op.push({side,fl,u:side==='front'||side==='back'?x-f.cx:x,w,sill:full?0:3,n:tall&&!fl?12:full?(type==='door'?9:10):6,type,tall:!!tall})};
-  /* ряд одинаковых окон на отрезке: поровну места по краям и между ними */
-  const row=(fl,side,x0,x1,w,gap)=>{const n=Math.max(0,Math.floor((x1-x0-gap)/(w+gap)));if(!n)return;const g=(x1-x0-n*w)/(n+1);for(let i=0;i<n;i++)add(fl,side,x0+g+(w+g)*i+w/2,w)};
-  const xs=q(a.x1-1.8-sw/2),xd=xs-sw/2-1.65;P.slot={x0:xs-sw/2,x1:xs+sw/2};/* площадка под навесом */P.over={x0:a.x1+.7,x1:b.x1+.3,z0:-Z-.1,z1:Z+.6};P.xd=xd;P.xh=.6;
-  add(0,'front',xd,1.2,'door');add(0,'front',xs,sw,'slide',P.light);row(0,'front',a.x0,xd-1,pano?2.4:1.8,.75);
-  add(1,'front',xs,P.light?sw:pano?2.4:1.8,'win',P.light);row(1,'front',b.x0,xs-sw/2-.6,pano?2.4:1.8,.9);row(1,'front',xs+sw/2+.3,b.x1,pano?2.4:1.8,.6);
-  add(0,'right',Z>4?.6:0,pano?3:2.4,'slide');add(0,'left',.9,1.8);
-  if(P.W>=8.4){add(1,'right',Z*.48,pano?2.4:1.8);add(1,'right',-Z*.48,1.8)}else add(1,'right',0,pano?2.4:1.8);
-  add(1,'left',Z*.4,2.4,P.deck?'slide':'win');
-  row(0,'back',a.x0,a.x1,1.8,1.5);row(1,'back',b.x0,b.x1,1.8,1.8);
-  P.op=op;P.rooms=[];P.inner=[];
 }
 /* Комнаты, перегородки и окна. wall: ax 1 — вдоль z при x=c, ax 0 — вдоль x при z=c; doors — центры дверей */
 function rooms(P,u){
@@ -75,35 +70,34 @@ function rooms(P,u){
     if(two){wall(0,0,zb,-xh+h,xh-h,[-xh/2,xh/2]);wall(0,1,0,-Z,zb-h);room(0,'Санузел',-xh+h,-h,-Z,zb-h,'bath');room(0,'Котельная',h,xh-h,-Z,zb-h,'boil');add('back',0,snap(-xh/2,.3),.6,5,4);add('back',0,snap(xh/2,.3),.6,5,4)}
     else{wall(0,0,zb,-xh+h,xh-h,[0]);room(0,'Санузел',-xh+h,xh-h,-Z,zb-h,'bath');add('back',0,0,.6,5,4)}
   }
-  P.op=op;P.rooms=R;P.inner=Wl;
+  P.op=op;P.rooms=R;P.inner=Wl;P.void=[];P.wells=[];P.rail=[];P.gaps=[];P.door={side:'front',x:0};P.xd=0;P.slot={x0:xs-sw/2,x1:xs+sw/2};P.face='front';P.pane=[[xs-sw/2,xs+sw/2]];P.live=R.find(r=>r.k==='live');
+  /* панорамные окна: от пола до 2,5 м, маленькие окна санузлов остаются */if(P.win==='pano')for(const o of op)if(o.type==='win'&&o.sill<5){o.sill=0;o.n=10}
 }
-/* сторона этажа f: точка вдоль стены u (от её середины), глубина наружу d → мир; ry — поворот, чтобы +z смотрел наружу */
-export const SIDE=(P,f=0)=>{const q=P.fp[Math.min(f,P.fp.length-1)],c=q.cx;return{front:{len:q.L,at:(u,d)=>[c+u,P.W/2+d],ry:0,ax:0},back:{len:q.L,at:(u,d)=>[c+u,-P.W/2-d],ry:Math.PI,ax:0},
-  right:{len:P.W,at:(u,d)=>[q.x1+d,u],ry:Math.PI/2,ax:1},left:{len:P.W,at:(u,d)=>[q.x0-d,u],ry:-Math.PI/2,ax:1}}};
-export const SIDES=P=>P.fp.map((_,f)=>SIDE(P,f));
-export const cut=(iv,a,b)=>iv.flatMap(([x,y])=>b<=x||a>=y?[[x,y]]:[[x,Math.max(x,a)],[Math.min(y,b),y]].filter(q=>q[1]-q[0]>.02));
-/* раскладка блоков: ряды с перевязкой, углы через ряд, вырезы под проёмы, перемычки. Каркас — листы обшивки с вырезами */
+/* раскладка блоков: ряды с перевязкой, углы через ряд, вырезы под проёмы, перемычки. Каркас — листы обшивки с вырезами.
+   Угол стены заполняет то одна стена, то другая: у наружного угла короче становится одна из них, у внутреннего — длиннее */
 export function masonry(P){
-  const SS=SIDES(P),blocks=[],lintels=[],frame=P.walls==='frame';let S=SS[0];
+  const SS=SIDES(P),blocks=[],lintels=[],frame=P.walls==='frame',ends=(s,full)=>[-s.len/2-(s.a>0?full?0:-T:full?T:0),s.len/2+(s.b>0?full?0:-T:full?T:0)];
   const lay=(iv,r,put)=>{for(const[a,b]of iv){let x=a;while(b-x>.02){const g=(Math.floor((x-(r&1?.3:0))/MOD+1e-4)+1)*MOD+(r&1?.3:0),e=Math.min(b,g-x<.1?g+MOD:g);put((x+e)/2,e-x);x=e}}};
-  for(let f=0;f<P.floors;f++){S=SS[f];
-    if(frame)for(const k in S){const s=S[k],hh=s.len/2-(s.ax?T:0),y=P.floorY(f),H=P.fh+(f<P.floors-1?P.slab:0),br=[-hh,hh],row=f*(P.rows+1);
-      for(let x=-hh+1.2;x<hh-.15;x+=1.2)br.push(x);const ops=P.op.filter(o=>o.side===k&&o.fl===f);for(const o of ops)br.push(o.u-o.w/2,o.u+o.w/2);br.sort((a,b)=>a-b);
+  for(let f=0;f<P.floors;f++){const S=SS[f];
+    if(frame)for(const k in S){const s=S[k],[lo,hi]=ends(s,!s.ax),y=P.floorY(f),H=P.fh+(f<P.floors-1?P.slab:0),br=[lo,hi],row=f*(P.rows+1);
+      for(let x=lo+1.2;x<hi-.15;x+=1.2)br.push(x);const ops=P.op.filter(o=>o.side===k&&o.fl===f);for(const o of ops)br.push(o.u-o.w/2,o.u+o.w/2);br.sort((a,b)=>a-b);
       for(let i=0;i<br.length-1;i++){const a=br[i],b=br[i+1];if(b-a<.02)continue;const c=(a+b)/2,o=ops.find(o=>Math.abs(c-o.u)<o.w/2),pc=o?[[0,o.sill*ROW],[(o.sill+o.n)*ROW,H]]:[[0,H]];
-        for(const[q,w]of pc)if(w-q>.02){const[x,z]=s.at(c,-T/2);blocks.push({x,y:y+(q+w)/2,z,l:b-a,h:w-q,ax:s.ax,row:row+(q>0?8:i%8),d:hh-Math.abs(c),th:T})}}}
+        for(const[q,w]of pc)if(w-q>.02){const[x,z]=s.at(c,-T/2);blocks.push({x,y:y+(q+w)/2,z,l:b-a,h:w-q,ax:s.ax,row:row+(q>0?8:i%8),d:s.len/2-Math.abs(c),th:T})}}}
     for(let r=0;r<P.rows;r++){const y=P.floorY(f)+(r+.5)*ROW,gr=f*(P.rows+1)+r;
-      if(!frame)for(const k in S){const s=S[k],full=(r&1)===(s.ax),h=s.len/2-(full?0:T);let iv=[[-h,h]];
+      if(!frame)for(const k in S){const s=S[k],q=ends(s,(r&1)===s.ax);let iv=[q];
         for(const o of P.op){if(o.side!==k||o.fl!==f)continue;
           if(r>=o.sill&&r<o.sill+o.n)iv=cut(iv,o.u-o.w/2,o.u+o.w/2);
-          else if(r===o.sill+o.n){iv=cut(iv,o.u-o.w/2-.3,o.u+o.w/2+.3);const[x,z]=s.at(o.u,-T/2);lintels.push({x,y,z,l:o.w+.6,ax:s.ax,row:gr})}}
-        lay(iv,r,(c,l)=>{const[x,z]=s.at(c,-T/2);blocks.push({x,y,z,l,ax:s.ax,row:gr,d:h-Math.abs(c),th:T})})}
+          else if(r===o.sill+o.n){const a=Math.max(q[0],o.u-o.w/2-.3),b=Math.min(q[1],o.u+o.w/2+.3);iv=cut(iv,a,b);const[x,z]=s.at((a+b)/2,-T/2);lintels.push({x,y,z,l:b-a,ax:s.ax,row:gr})}}
+        lay(iv,r,(c,l)=>{const[x,z]=s.at(c,-T/2);blocks.push({x,y,z,l,ax:s.ax,row:gr,d:s.len/2-Math.abs(c),th:T})})}
       for(const w of P.inner){if(w.fl!==f)continue;let iv=[[w.a,w.b]];if(r<8)for(const d of w.doors)iv=cut(iv,d-.42,d+.42);
         if(frame){if(r&&r!==8)continue;const h=r?P.fh-2:2;for(const[a,b]of r?[[w.a,w.b]]:iv){const c=(a+b)/2,q={y:P.floorY(f)+(r?2:0)+h/2,l:b-a,h,row:gr,d:3,th:.2,strip:1};blocks.push(w.ax?{...q,x:w.c,z:c,ax:1}:{...q,x:c,z:w.c,ax:0})}continue}
         lay(iv,r,(c,l)=>blocks.push(w.ax?{x:w.c,y,z:c,l,ax:1,row:gr,d:3,th:.2}:{x:c,y,z:w.c,l,ax:0,row:gr,d:3,th:.2}))}}}
-  const base=P.floors*(P.rows+1);
-  if(frame&&P.roof!=='hip'){const flat=P.roof==='flat';for(const k in S){const s=S[k];if(!flat&&!s.ax)continue;const n=flat?1:Math.round(s.len/.3),w=(s.len-(flat&&s.ax?T*2:0))/n;for(let i=0;i<n;i++){const c=-w*n/2+(i+.5)*w,h=flat?P.para:Math.max(0,(s.len/2-Math.abs(c)-.1)*Math.tan(P.pitch));if(h<.05)continue;const[x,z]=s.at(c,-T/2);blocks.push({x,y:P.wallTop+h/2,z,l:w,h,ax:s.ax,row:base+i%4,d:1,th:T,strip:1})}}}
-  else if(P.roof==='gable')for(let r=0;;r++){const h=P.W/2-(r+.62)*ROW/Math.tan(P.pitch);if(h<.3)break;
-    for(const k of['right','left'])lay([[-h,h]],r,(c,l)=>{const[x,z]=S[k].at(c,-T/2);blocks.push({x,y:P.wallTop+(r+.5)*ROW,z,l,ax:1,row:base+r,d:h-Math.abs(c),th:T})})}
-  else if(P.roof==='flat')for(let r=0;r<2;r++)for(const k in S){const s=S[k],h=s.len/2-((r&1)===s.ax?0:T);lay([[-h,h]],r,(c,l)=>{const[x,z]=s.at(c,-T/2);blocks.push({x,y:P.wallTop+(r+.5)*ROW,z,l,ax:s.ax,row:base+r,d:h-Math.abs(c),th:T})})}
+  /* верх: фронтоны под двускатной крышей или парапет плоской */
+  const base=P.floors*(P.rows+1),S=SS[P.floors-1],flat=P.roof==='flat',tg=Math.tan(P.pitch);
+  if(P.roof!=='hip')for(const k in S){const s=S[k];
+    if(flat){if(frame){const[a,b]=ends(s,!s.ax),[x,z]=s.at((a+b)/2,-T/2);blocks.push({x,y:P.wallTop+P.para/2,z,l:b-a,h:P.para,ax:s.ax,row:base,d:1,th:T,strip:1})}else for(let r=0;r<2;r++)lay([ends(s,(r&1)===s.ax)],r,(c,l)=>{const[x,z]=s.at(c,-T/2);blocks.push({x,y:P.wallTop+(r+.5)*ROW,z,l,ax:s.ax,row:base+r,d:s.len/2-Math.abs(c),th:T})});continue}
+    const C=crest(P,k,s),i=C.findIndex(c=>c[1]>0);if(i<0)continue;const c0=C[i][0],h=C[i][1]/tg;
+    if(frame){const n=Math.round(h*2/.3),w=h*2/n;for(let i=0;i<n;i++){const c=-h+(i+.5)*w,q=(h-Math.abs(c)-.1)*tg;if(q<.05)continue;const[x,z]=s.at(c0+c,-T/2);blocks.push({x,y:P.wallTop+q/2,z,l:w,h:q,ax:s.ax,row:base+i%4,d:1,th:T,strip:1})}}
+    else for(let r=0;;r++){const q=h-(r+.62)*ROW/tg;if(q<.3)break;lay([[-q,q]],r,(c,l)=>{const[x,z]=s.at(c0+c,-T/2);blocks.push({x,y:P.wallTop+(r+.5)*ROW,z,l,ax:s.ax,row:base+r,d:q-Math.abs(c),th:T})})}}
   return{blocks,lintels,rowsAll:base};
 }

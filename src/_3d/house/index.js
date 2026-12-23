@@ -62,3 +62,4 @@ export async function story(box,{cfg,small=false,onFrame,onLost,stacked,pad,shot
   if(!alive()||lost){api.dispose();return null}
   Object.assign(canvas.style,{position:'absolute',inset:0,width:'100%',height:'100%'});boot=false;box.appendChild(canvas);ro.observe(box);draw(goal,gh);return api;
 }
+/* части для прогулки, которая грузится отдельным файлом */export{$}from'share:walk';

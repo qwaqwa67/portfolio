@@ -4,13 +4,14 @@ import{BufferGeometry,InstancedBufferGeometry,InstancedBufferAttribute,Float32Bu
 import{AIR,NOISE,airy,quick,pars,soft}from'./atmo.js';
 import{forestCards,TREES}from'./cards.js';
 import{rng,clamp,lerp,io,seg}from'./util.js';
+import{ROAD}from'./yard.js';
 /* дорога: середина и половина ширины; дальше начинается лес */
-export const ROAD={z:41,w:2.6},FAR=150;
+export{ROAD};export const FAR=150;
 const LAWN=7;
 /* расстояние до края газона: внутри меньше нуля. Та же формула в шейдере */
 export const lawnD=(L,x,z)=>{const a=Math.abs(x-L[0])-L[2],b=Math.abs(z-L[1])-L[3];return Math.hypot(Math.max(a,0),Math.max(b,0))+Math.min(Math.max(a,b),0)+.9*Math.sin(x*.31+1)*Math.sin(z*.27)+.5*Math.sin(x*.8+z*.6)};
 /* газон: 7 м от стен и пристроек */
-export const lawn=P=>{const B=[...P.fp,P.gar,P.sau,P.ter].filter(Boolean),m=(f,k)=>f(...B.map(b=>b[k])),x0=m(Math.min,'x0')-LAWN,x1=m(Math.max,'x1')+LAWN,z0=m(Math.min,'z0')-LAWN,z1=m(Math.max,'z1')+LAWN-2;return[(x0+x1)/2,(z0+z1)/2,(x1-x0)/2,(z1-z0)/2]};
+export const lawn=P=>{const B=[...P.fp,P.gar,P.sau,P.ter,P.wat].filter(Boolean),m=(f,k)=>f(...B.map(b=>b[k])),x0=m(Math.min,'x0')-LAWN,x1=m(Math.max,'x1')+LAWN,z0=m(Math.min,'z0')-LAWN,z1=m(Math.max,'z1')+LAWN-2;return[(x0+x1)/2,(z0+z1)/2,(x1-x0)/2,(z1-z0)/2]};
 export const GROUND=`uniform vec4 uLw;uniform float uSnow,uAut;
 float lawnD(vec2 p){vec2 q=abs(p-uLw.xy)-uLw.zw;return length(max(q,0.))+min(max(q.x,q.y),0.)+.9*sin(p.x*.31+1.)*sin(p.y*.27)+.5*sin(p.x*.8+p.y*.6);}
 const vec3 G0=vec3(.158,.246,.078),G1=vec3(.106,.178,.054),G2=vec3(.246,.316,.104),G3=vec3(.392,.323,.112);

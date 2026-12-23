@@ -4,12 +4,13 @@ import{probe,air,dome,AIR}from'./atmo.js';
 import{forest,lawn}from'./field.js';
 import{clamp,lerp,seg}from'./util.js';
 import{D2R}from'./env.js';
+import{SIDE}from'./plan.js';
 /* тональная кривая Khronos Neutral без вычитания в тенях: там она рассчитана на блик, которого у матовых материалов нет, и тёмные цвета выходили чернее и ярче образцов */
 ShaderChunk.tonemapping_pars_fragment=ShaderChunk.tonemapping_pars_fragment.replace(/vec3 CustomToneMapping\s*\(\s*vec3 color\s*\)\s*\{[^}]*\}/,`vec3 CustomToneMapping(vec3 color){color*=toneMappingExposure;float p=max(color.r,max(color.g,color.b));if(p<.76)return saturate(color);float n=1.-.0576/(p-.52);color*=n/p;float g=1.-1./(.15*(p-n)+1.);return saturate(mix(color,vec3(n),g));}`);
 export const renderer=()=>{const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');const r=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
   r.toneMapping=CustomToneMapping;r.toneMappingExposure=1;r.shadowMap.enabled=true;r.shadowMap.type=PCFShadowMap;r.shadowMap.autoUpdate=false;r.localClippingEnabled=true;r.debug.checkShaderErrors=!!globalThis.__dbg;r.setClearColor('#e6ecf0',1);return{canvas,r}};
 /* до трёх точечных светильников: вход, навес или терраса, гостиная */
-const spots=P=>P.shape==='shift'?[[P.xd,2.4,P.W/2+1.5,1.5,9],[P.fp[0].x1+1.5,2.6,.8,2.1,9],[(P.slot.x0+P.slot.x1)/2,2.2,P.W/2+2.6,2.6,12]]:[[.5,2.3,P.W/2+1.9,1.9,10]];
+const spots=P=>P.shape==='shift'?[[P.xd,2.4,P.W/2+1.5,1.5,9],[P.fp[0].x1+1.5,2.6,.8,2.1,9],[(P.slot.x0+P.slot.x1)/2,2.2,P.W/2+2.6,2.6,12]]:(S=>[[P.xd,2.3,S[P.door.side].p+1.5,1.7,9],[(P.slot.x0+P.slot.x1)/2,2.2,S[P.face].p+2.5,1.9,11]])(SIDE(P));
 export async function world(scene,{small,shot,rest}){
   const pr=probe(),sun=new DirectionalLight('#fff',2.6),dm=dome(),L=[0,1,2].map(()=>new PointLight('#ffc48c',0,10,1.7));sun.castShadow=true;sun.shadow.mapSize.setScalar(small&&!shot?1024:2048);sun.shadow.bias=-.0005;sun.shadow.normalBias=.04;scene.add(...pr.L,sun,sun.target,dm.mesh,...L);
   const g=forest(small&&!shot?.75:1);let fr;for(;;){const s=g.next();if(s.done){fr=s.value;break}await rest()}scene.add(fr.mesh);

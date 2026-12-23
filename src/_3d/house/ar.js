@@ -2,7 +2,7 @@
    make(cfg) — упрощённая модель: те же секции, что в конструкторе, но сведённые в несколько сеток с обычными материалами: без участка, света, срезов и повторяющихся экземпляров.
    usdz(M,{table}) — файл для iPhone и iPad, glb(M,{table}) — для Android, qr(text) — код для компьютера. Видоискатели не понимают цвета вершин, поэтому цвета деталей лежат в маленькой палитре-картинке */
 import{Shape,Path,ExtrudeGeometry,Texture,Color,Matrix4,Vector3,CanvasTexture}from'three';
-import{plan,SIDE,ROW,T,Y0,FAC}from'./plan.js';
+import{plan,SIDES,ROW,T,Y0,FAC,rects,crest}from'./plan.js';
 import{buildHouse}from'./house.js';
 import*as TX from'./textures.js';
 export{qr}from'./qr.js';
@@ -16,6 +16,7 @@ const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heig
 class Bag{constructor(mat){this.m=mat;this.p=[];this.n=[];this.t=[];this.i=[]}}
 const m4=new Matrix4,v3=new Vector3,cA=new Color,cB=new Color;
 
+/* у черепицы видны только верх и нижний торец: остальные грани закрыты соседними рядами */const TILE=y=>y>.7||y<-.05&&y>-.7;
 export async function make(cfg,{signal,on=()=>{}}={}){
   const rest=pacer(signal),P=plan(cfg),box=P.ready==='box',none=new Texture,wood=P.facade==='wood',brick=P.facade==='brick';
   const tex=new Proxy({},{get:(o,k)=>k in o?o[k]:k.startsWith('brick')||k==='old'?undefined:none});
@@ -26,42 +27,44 @@ export async function make(cfg,{signal,on=()=>{}}={}){
   const bag=(k,mat)=>B[k]||(B[k]=new Bag(mat));
 
   /* сетка → копилка: mx — где стоит, uv(u,v) → координаты картинки. Грани, которые лежат на земле, не нужны */
-  const put=(b,g,mx,uv)=>{const q=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,I=g.index,N=I?I.count:q.count,e=mx.elements,sx=[e[0]**2+e[1]**2+e[2]**2,e[4]**2+e[5]**2+e[6]**2,e[8]**2+e[9]**2+e[10]**2];
+  const put=(b,g,mx,uv,see)=>{const q=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,I=g.index,N=I?I.count:q.count,e=mx.elements,sx=[e[0]**2+e[1]**2+e[2]**2,e[4]**2+e[5]**2+e[6]**2,e[8]**2+e[9]**2+e[10]**2];
     if(!sx[0]||!sx[1]||!sx[2])return;const id=new Map;
     for(let f=0;f<N;f+=3){const A=[0,1,2].map(k=>I?I.getX(f+k):f+k),W=A.map(a=>{v3.fromBufferAttribute(q,a).applyMatrix4(mx);return[v3.x,Math.max(0,v3.y),v3.z]});
-      if(W.every(w=>w[1]<.012))continue;
+      if(W.every(w=>w[1]<.012))continue;if(see){const a=A[0];v3.set(n.getX(a)/sx[0],n.getY(a)/sx[1],n.getZ(a)/sx[2]);const y=(e[1]*v3.x+e[5]*v3.y+e[9]*v3.z)/Math.hypot(e[0]*v3.x+e[4]*v3.y+e[8]*v3.z,e[1]*v3.x+e[5]*v3.y+e[9]*v3.z,e[2]*v3.x+e[6]*v3.y+e[10]*v3.z);if(!see(y))continue}
       for(let k=0;k<3;k++){const a=A[k];let j=id.get(a);if(j===undefined){j=b.p.length/3;id.set(a,j);b.p.push(...W[k]);const x=n.getX(a)/sx[0],y=n.getY(a)/sx[1],z=n.getZ(a)/sx[2];v3.set(e[0]*x+e[4]*y+e[8]*z,e[1]*x+e[5]*y+e[9]*z,e[2]*x+e[6]*y+e[10]*z).normalize();b.n.push(v3.x,v3.y,v3.z);const s=uv(t?t.getX(a):0,t?t.getY(a):0);b.t.push(s[0],s[1])}b.i.push(j)}}};
 
   /* готовый дом по секциям */
-  const S=box?['roof','terrace','garage','sauna']:['roof','win','facade','out','terrace','garage','sauna'];let done=0;
-  for(const k of S){if(P[{terrace:'ter',garage:'gar',sauna:'sau'}[k]]===null){done++;continue}
+  const S=box?['roof','terrace','garage','sauna','pool']:['roof','win','facade','out','terrace','garage','sauna','pool'],DZ=SIDES(P)[0][P.door.side].p+2.2;let done=0;
+  for(const k of S){if(P[{terrace:'ter',garage:'gar',sauna:'sau',pool:'wat'}[k]]===null){done++;continue}
     const g=buildHouse(P,{only:k,tex});let H;for(;;){const s=g.next();if(s.done){H=s.value;break}await rest()}
     H.update(1,.8);H.root.updateMatrixWorld(true);const own=new Set([H.mats.facade,H.mats.garage]),L=[];H.root.traverseVisible(o=>{if(o.isMesh&&o.count!==0&&!o.material.transparent)L.push(o)});
     for(const o of L){const m=o.material,n=o.isInstancedMesh?o.count:1;let b,uv;
       const fm=own.has(m)||(m.map&&m.map!==none&&m.map!==tex.slate);
-      if(m.map===tex.slate){b=B.roof}else if(fm){b=bag('face',box?{color:raw[0],rough:.92}:{color:brick?'#ffffff':P.facadeColor,rough:.92});uv=(x,y)=>[x,y]}else b=m.isShaderMaterial||m.isMeshBasicMaterial&&k==='win'?B.glass:B.plain;
+      if(m.map===tex.slate){b=B.roof}else if(fm){b=bag('face',box?{color:raw[0],rough:.92}:{color:brick?'#ffffff':P.facadeColor,rough:.92});uv=(x,y)=>[x,y]}else b=k!=='pool'&&m.isShaderMaterial||m.isMeshBasicMaterial&&k==='win'?B.glass:B.plain;
       for(let i=0;i<n;i++){if(!(i&63))await rest();if(o.isInstancedMesh){o.getMatrixAt(i,m4);m4.premultiply(o.matrixWorld)}else m4.copy(o.matrixWorld);
-        /* участка нет, поэтому дорожек, подъезда и ламп у дорожки тоже нет */if(m4.elements[14]>(k==='out'?P.W/2+2.2:k==='garage'?P.gar.z1+.05:1e3))continue;
+        /* участка нет, поэтому дорожек, подъезда и ламп у дорожки тоже нет */if(m4.elements[14]>(k==='out'?DZ:k==='garage'?P.gar.z1+.05:1e3))continue;
         if(b===B.roof){/* восемь оттенков черепицы лежат на одной картинке */const w=Math.min(7,Math.floor(i*2.618%1*8)),x=w%4,y=w>>1&1;uv=(u,v)=>[(x+.04+u*.92)/4,(y+.04+v*.92)/2]}
-        else if(b===B.plain){cA.copy(m.color);if(o.instanceColor){o.getColorAt(i,cB);cA.multiply(cB)}if(m.isMeshBasicMaterial)cA.set('#fff1d2');/* 24 ступени на канал: палитра остаётся маленькой */const h=cA.getHex(),r=q=>Math.min(255,Math.round((h>>q&255)/6)*6);cA.set(r(16)<<16|r(8)<<8|r(0));const c=cell(cA),E=m4.elements;uv=()=>c;
+        else if(b===B.plain){cA.copy(m.color||cB.set('#3f8a96'));/* вода */if(o.instanceColor){o.getColorAt(i,cB);cA.multiply(cB)}if(m.isMeshBasicMaterial)cA.set('#fff1d2');/* 24 ступени на канал: палитра остаётся маленькой */const h=cA.getHex(),r=q=>Math.min(255,Math.round((h>>q&255)/6)*6);cA.set(r(16)<<16|r(8)<<8|r(0));const c=cell(cA),E=m4.elements;uv=()=>c;
           /* верх настила и реек тёмный: в стыках черепицы вблизи не светится дерево. Снизу, на свесах, доски видны как есть */if(k!=='terrace'&&k!=='win'&&k!=='out'&&(h>>16&255)>(h&255)*1.2&&Math.hypot(E[4],E[5],E[6])<.06){const d=cell(cB.set('#2a2d30'));uv=()=>{const y=b.n[b.n.length-2];return y>.3&&y<.995?d:c}}}
         else if(b===B.glass)uv=()=>[.5,.5];
-        put(b,o.geometry,m4,uv)}}
+        put(b,o.geometry,m4,uv,b===B.roof?TILE:null)}}
     H.dispose();on(.05+.6*++done/S.length)}
 
   const bx=(b,x,y,z,w,h,d,c)=>{cA.set(c);const t=cell(cA),X=w/2,Z=d/2,Y=h;for(const[n,F]of[[[0,0,1],[[-X,0,Z],[X,0,Z],[X,Y,Z],[-X,Y,Z]]],[[0,0,-1],[[X,0,-Z],[-X,0,-Z],[-X,Y,-Z],[X,Y,-Z]]],[[1,0,0],[[X,0,Z],[X,0,-Z],[X,Y,-Z],[X,Y,Z]]],[[-1,0,0],[[-X,0,-Z],[-X,0,Z],[-X,Y,Z],[-X,Y,-Z]]],[[0,1,0],[[-X,Y,Z],[X,Y,Z],[X,Y,-Z],[-X,Y,-Z]]],[[0,-1,0],[[-X,0,-Z],[X,0,-Z],[X,0,Z],[-X,0,Z]]]]){
     if(n[1]<0&&y<.02)continue;const j=b.p.length/3;for(const f of F){b.p.push(x+f[0],y+f[1],z+f[2]);b.n.push(...n);b.t.push(...t)}b.i.push(j,j+1,j+2,j,j+2,j+3)}};
-  const{L,W}=P,ex=box?0:FAC;
+  const ex=box?0:FAC,flr=(f,o,y,h,c)=>{for(const q of rects(P,f,o))bx(B.plain,(q.x0+q.x1)/2,y,(q.z0+q.z1)/2,q.x1-q.x0,h,q.z1-q.z0,c)};
   /* цоколь, отмостка и тёмный потолок под крышей, чтобы снизу не было видно пустого чердака */
-  bx(B.plain,0,0,0,L+ex*2-.04,Y0+.01,W+ex*2-.04,'#a9a7a1');bx(B.plain,0,0,0,L+1.4,.045,W+1.4,'#cfccc4');
-  if(P.roof!=='flat')bx(B.plain,0,P.wallTop-.03,0,L-.1,.04,W-.1,'#6d6355');
-  /* «Коробка»: стены с проёмами, внутри видно пол и перекрытие */
-  if(box){const sd=SIDE(P),b=bag('face',{color:raw[0],rough:.92}),tg=Math.tan(P.pitch);
-    for(const k in sd){const s=sd[k],e=s.len/2-(s.ax?T:0),sh=new Shape,g=k==='right'||k==='back'?-1:1,yt=P.wallTop+(P.roof==='flat'?P.para:0);sh.moveTo(-e,Y0);sh.lineTo(e,Y0);sh.lineTo(e,yt);if(P.roof==='gable'&&s.ax){sh.lineTo(e,yt+(s.len/2-e)*tg);sh.lineTo(0,yt+s.len/2*tg);sh.lineTo(-e,yt+(s.len/2-e)*tg)}sh.lineTo(-e,yt);sh.closePath();
-      for(const o of P.op){if(o.side!==k)continue;const y=P.floorY(o.fl)+o.sill*ROW,h=o.n*ROW,u=o.u*g,q=new Path;q.moveTo(u-o.w/2,y);q.lineTo(u-o.w/2,y+h);q.lineTo(u+o.w/2,y+h);q.lineTo(u+o.w/2,y);q.closePath();sh.holes.push(q)}
+  flr(0,ex-.02,0,Y0+.01,'#a9a7a1');flr(0,.7,0,.045,'#cfccc4');
+  if(P.roof!=='flat')flr(P.floors-1,-.05,P.wallTop-.03,.04,'#6d6355');
+  /* «Коробка»: стены с проёмами, внутри видно пол и перекрытие. У дома со сдвигом стены каждого этажа свои */
+  if(box){const b=bag('face',{color:raw[0],rough:.92}),two=P.shape==='shift';
+    for(let f=0;f<(two?P.floors:1);f++){const sd=SIDES(P)[f],y0=f?P.floorY(f)-P.slab:Y0,yt=two&&f<P.floors-1?P.floorY(f+1)-P.slab:P.wallTop+(P.roof==='flat'?P.para:0);
+    for(const k in sd){const s=sd[k],lo=-s.len/2+(s.ax?s.a*T:0),hi=s.len/2-(s.ax?s.b*T:0),g=[-1,1,1,-1][s.w],sh=new Shape,C=crest(P,k,s),h=u=>{for(let i=1;i<C.length;i++)if(u<=C[i][0]+1e-6)return C[i-1][1]+(C[i][1]-C[i-1][1])*Math.max(0,(u-C[i-1][0])/(C[i][0]-C[i-1][0]));return 0};
+      sh.moveTo(lo*g,y0);sh.lineTo(hi*g,y0);sh.lineTo(hi*g,yt+h(hi));for(const c of C.slice().reverse())if(c[0]>lo+.01&&c[0]<hi-.01)sh.lineTo(c[0]*g,yt+c[1]);sh.lineTo(lo*g,yt+h(lo));sh.closePath();
+      for(const o of P.op){if(o.side!==k||two&&o.fl!==f)continue;const y=P.floorY(o.fl)+o.sill*ROW,h=o.n*ROW,u=o.u*g,q=new Path;q.moveTo(u-o.w/2,y);q.lineTo(u-o.w/2,y+h);q.lineTo(u+o.w/2,y+h);q.lineTo(u+o.w/2,y);q.closePath();sh.holes.push(q)}
       const G=new ExtrudeGeometry(sh,{depth:T,bevelEnabled:false}),[x,z]=s.at(0,-T);m4.makeRotationY(s.ry).setPosition(x,0,z);const uv=G.attributes.uv,q=G.attributes.position,n=G.attributes.normal;
-      for(let i=0;i<uv.count;i++)uv.setXY(i,Math.abs(n.getX(i))>.5?q.getZ(i):q.getX(i),q.getY(i)-Y0+(Math.abs(n.getY(i))>.5?q.getZ(i):0));put(b,G,m4,(u,v)=>[u/raw[2]/2,v/raw[3]/2]);await rest()}
-    for(let f=1;f<P.floors;f++)bx(B.plain,0,P.floorY(f)-P.slab,0,L-T*2,P.slab,W-T*2,P.walls==='frame'?'#c49a6c':'#c6c3bb');bx(B.plain,0,Y0,0,L-T*2,.012,W-T*2,'#bdbab2')}
+      for(let i=0;i<uv.count;i++)uv.setXY(i,Math.abs(n.getX(i))>.5?q.getZ(i):q.getX(i),q.getY(i)-Y0+(Math.abs(n.getY(i))>.5?q.getZ(i):0));put(b,G,m4,(u,v)=>[u/raw[2]/2,v/raw[3]/2]);await rest()}}
+    for(let f=1;f<P.floors;f++)flr(f,-T,P.floorY(f)-P.slab,P.slab,P.walls==='frame'?'#c49a6c':'#c6c3bb');flr(0,-T,Y0,.012,'#bdbab2')}
 
   /* картинки */
   const im=t=>t.image,J=(c,q=.86)=>new Promise(f=>c.toBlob(async b=>f(new Uint8Array(await b.arrayBuffer())),q?'image/jpeg':'image/png',q||undefined));
