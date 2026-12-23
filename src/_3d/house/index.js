@@ -16,7 +16,7 @@ const CAM=[[0,-26,11,1.12,-1,1.2,0],[.1,-30,15,.95,-1.2,.4,0],[.135,-30,25,.86,-
   [.6,30,7,.4,8.1,1.7,2.4],[.655,26,7,.4,8.1,1.7,2.4],[.715,42,10,1.02,0,3,0],[.82,32,8,1,0,3,.4],[.9,26,6,.98,0,3,.4],[1,22,5,.95,0,3,.4]];
 const cam=[1,2,3,4,5,6].map(i=>curve(CAM.map(k=>[k[0],k[i]])));
 /* первый экран: широкий и высокий. Дом справа и ниже середины, слева и сверху небо под текст */
-const EYE={wide:{az:27,y:2,hf:40,fill:.58,cx:.665,by:.8},tall:{az:44,y:2.4,hf:24,fill:1.02,cx:.53,by:.86}};
+const EYE={wide:{az:27,y:2,hf:40,fill:.58,cx:.665,by:.8},tall:{az:44,y:2.4,hf:24,fill:.93,cx:.5,by:.86}};
 export async function story(box,{cfg,small=false,onFrame,onLost,stacked,shot=false,progress=0,hero=0,alive=()=>true}={}){
   /* работа кусками: не дольше ~8 мс подряд, потом кадр странице. shot — без пауз */let t0=performance.now();const rest=async()=>{if(shot||performance.now()-t0<8)return;await new Promise(f=>{const c=new MessageChannel;c.port1.onmessage=()=>{c.port1.close();requestAnimationFrame(()=>setTimeout(f,0))};c.port2.postMessage(0)});t0=performance.now()};
   const{canvas,r}=renderer(),scene=new Scene,camera=new PerspectiveCamera(26,1,.5,420),O=lookInit();
@@ -26,8 +26,8 @@ export async function story(box,{cfg,small=false,onFrame,onLost,stacked,shot=fal
   const tgt=new Vector3,v=new Vector3,A=new Vector3,B=new Vector3;
   const resize=()=>{w=box.clientWidth;h=box.clientHeight;if(!w||!h)return;side=stacked?!stacked():w>=1000&&w/h>1.25;E=eye(P,w,h,side?EYE.wide:EYE.tall);r.setPixelRatio(dpr);r.setSize(w,h,false);p=-1;kick()};
   const T13=Math.tan(13*D2R);
-  const place=(q,H)=>{const[az,el,k,x,y,z]=cam.map(c=>c(q)),ed=side?0:io(seg(q,.9,.97)),a=(az+yaw)*D2R,e=el*D2R,fv=side?T13:Math.tan(18*D2R),d=away(PT,[0,2.8,0],az+yaw,el,fv*w/h*(side?.6:.98),fv*(side?.74:.5))*k;
-    tgt.set(x,y,z);A.set(x+Math.sin(a)*Math.cos(e)*d,Math.max(.8,y+Math.sin(e)*d),z+Math.cos(a)*Math.cos(e)*d);let fov=2*Math.atan(fv)/D2R,ox=side?-.12*w:0,oy=side?0:(.22-.1*ed)*h;
+  const place=(q,H)=>{const[az,el,k,x,y,z]=cam.map(c=>c(q)),ed=side?0:io(seg(q,.9,.97)),a=(az+yaw)*D2R,e=el*D2R,fv=side?T13:Math.tan(18*D2R),d=away(PT,[0,2.8,0],az+yaw,el,fv*w/h*(side?.6:.9),fv*(side?.74:.5))*k;
+    tgt.set(x,y,z);A.set(x+Math.sin(a)*Math.cos(e)*d,Math.max(.8,y+Math.sin(e)*d),z+Math.cos(a)*Math.cos(e)*d);let fov=2*Math.atan(fv)/D2R,ox=side?-.12*w:0,oy=side?0:(-.03+.1*ed)*h;
     if(H>0){const m=io(H),c=E,s=Math.sin(yaw*D2R),n=Math.cos(yaw*D2R);B.set(c.pos[0]*n+c.pos[2]*s,c.pos[1],c.pos[2]*n-c.pos[0]*s);A.lerp(B,m);tgt.lerp(B.set(...c.tgt),m);fov=lerp(fov,c.fov,m);ox=lerp(ox,c.ox,m);oy=lerp(oy,c.oy,m)}
     camera.position.copy(A);camera.fov=fov;camera.aspect=w/h;camera.setViewOffset(w,h,ox,oy,w,h);camera.updateProjectionMatrix();camera.lookAt(tgt)};
   const draw=(q,Hh)=>{S=mix(q,Hh);look(O,S);const b=Hh>=1?1:q;H.update(b,Hh>0?lerp(q,O.l,io(Hh)):O.l);place(q,Hh);

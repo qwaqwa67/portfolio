@@ -12,7 +12,7 @@ export const renderer=()=>{const canvas=document.createElement('canvas');canvas.
 const spots=P=>P.shape==='shift'?[[P.xd,2.4,P.W/2+1.5,1.5,9],[P.fp[0].x1+1.5,2.6,.8,2.1,9],[(P.slot.x0+P.slot.x1)/2,2.2,P.W/2+2.6,2.6,12]]:[[.5,2.3,P.W/2+1.9,1.9,10]];
 export async function world(scene,{small,shot,rest}){
   const pr=probe(),sun=new DirectionalLight('#fff',2.6),dm=dome(),L=[0,1,2].map(()=>new PointLight('#ffc48c',0,10,1.7));sun.castShadow=true;sun.shadow.mapSize.setScalar(small&&!shot?1024:2048);sun.shadow.bias=-.0005;sun.shadow.normalBias=.04;scene.add(...pr.L,sun,sun.target,dm.mesh,...L);
-  const g=forest(small&&!shot?.7:1);let fr;for(;;){const s=g.next();if(s.done){fr=s.value;break}await rest()}scene.add(fr.mesh);
+  const g=forest(small&&!shot?.75:1);let fr;for(;;){const s=g.next();if(s.done){fr=s.value;break}await rest()}scene.add(fr.mesh);
   return{sun,dome:dm,forest:fr,lamps:L,
     /* O — свет из look(); snow и aut — снег и осень 0…1; on — горит ли свет в доме; up — на сколько поднят фасад в разборе; flat — ровный свет для планировки */
     set(O,P,{snow=0,aut=1,on=1,up=0,flat=0,az=O.az,el=O.el,R=18,top=14,bot=-12,cx=0,pv=true}={}){air(O,snow,aut);AIR.uLw.value.set(...lawn(P));AIR.uPv.value=pv?1:0;pr.set(O,1+.25*flat,snow);sun.color.copy(O.sc);sun.intensity=O.i;

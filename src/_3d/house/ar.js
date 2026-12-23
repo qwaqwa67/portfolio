@@ -39,7 +39,7 @@ export async function make(cfg,{signal,on=()=>{}}={}){
     H.update(1,.8);H.root.updateMatrixWorld(true);const own=new Set([H.mats.facade,H.mats.garage]),L=[];H.root.traverseVisible(o=>{if(o.isMesh&&o.count!==0&&!o.material.transparent)L.push(o)});
     for(const o of L){const m=o.material,n=o.isInstancedMesh?o.count:1;let b,uv;
       const fm=own.has(m)||(m.map&&m.map!==none&&m.map!==tex.slate);
-      if(m.map===tex.slate){b=B.roof}else if(fm){b=bag('face',box?{color:raw[0],rough:.92}:{color:brick?'#ffffff':P.facadeColor,rough:.92});uv=(x,y)=>[x,y]}else b=m.isMeshBasicMaterial&&k==='win'?B.glass:B.plain;
+      if(m.map===tex.slate){b=B.roof}else if(fm){b=bag('face',box?{color:raw[0],rough:.92}:{color:brick?'#ffffff':P.facadeColor,rough:.92});uv=(x,y)=>[x,y]}else b=m.isShaderMaterial||m.isMeshBasicMaterial&&k==='win'?B.glass:B.plain;
       for(let i=0;i<n;i++){if(!(i&63))await rest();if(o.isInstancedMesh){o.getMatrixAt(i,m4);m4.premultiply(o.matrixWorld)}else m4.copy(o.matrixWorld);
         /* участка нет, поэтому дорожек, подъезда и ламп у дорожки тоже нет */if(m4.elements[14]>(k==='out'?P.W/2+2.2:k==='garage'?P.gar.z1+.05:1e3))continue;
         if(b===B.roof){/* восемь оттенков черепицы лежат на одной картинке */const w=Math.min(7,Math.floor(i*2.618%1*8)),x=w%4,y=w>>1&1;uv=(u,v)=>[(x+.04+u*.92)/4,(y+.04+v*.92)/2]}

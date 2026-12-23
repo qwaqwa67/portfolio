@@ -21,7 +21,7 @@ export function*site(P,{b,inst,solid,lam,keep,tex,each,box,root,share=1,fixed}){
   each.push(p=>{lid.visible=p<.114;ml.opacity=1-seg(p,.1,.113);clay.visible=p>.1;clay.position.y=lerp(-.012,PIT,io(seg(p,.105,.13)));for(const q of wl)q.visible=p>.1&&p<.3});
   /* слои основания: каждый следующий чуть меньше, чтобы с края читался разрез */
   const layer=(inset,y0,y1,t0,t1,mat,stay)=>{const m=solid(px*2-inset*2,1,pz*2-inset*2,cx,0,0,mat);each.push(p=>{const k=io(seg(p,t0,t1)),h=(y1-y0)*k;m.visible=k>0&&(stay||p<.9);m.scale.y=Math.max(h,.001);m.position.y=y0+h/2})};
-  layer(.02,PIT,PIT+.2,.134,.150,lam({color:'#d9c7a2',map:tex.grain}));layer(.2,PIT+.2,PIT+.4,.148,.164,lam({color:'#a9acad',map:tex.gravel}));layer(.4,PIT+.4,PIT+.5,.162,.176,lam({color:'#c9b7ae'}));
+  layer(.02,PIT,PIT+.2,.134,.150,lam({color:'#d9c7a2',map:tex.grain}));layer(.2,PIT+.2,PIT+.4,.148,.164,lam({color:'#a9acad',map:tex.gravel}));layer(.4,PIT+.4,PIT+.5,.162,.176,lam({color:'#c4c1b8'}));
   const conM=lam({color:'#7d7f80',map:tex.conc}),wet=new Color('#77797a'),dry=new Color('#c4c2bc'),end=new Color('#5d6063');layer(.62,-.05,Y0,.203,.221,conM,true);each.push(p=>conM.color.copy(wet).lerp(dry,io(seg(p,.221,.245))).lerp(end,io(seg(p,.7,.76))));yield;
   /* опалубка и арматура */
   {const x=px-.59,z=pz-.59,o={dy:1.4,o0:.226,o1:.238,vr:.06};b(cx,.1,z,x*2+.12,.34,.05,WOOD,.172,.182,o);b(cx,.1,-z,x*2+.12,.34,.05,WOOD,.174,.184,o);b(cx+x,.1,0,.05,.34,z*2,WOOD,.176,.186,o);b(cx-x,.1,0,.05,.34,z*2,WOOD,.178,.188,o)}
