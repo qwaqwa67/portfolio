@@ -309,6 +309,7 @@ html[data-kit-page=konstruktor] .kit-bc{padding-top:0;padding-bottom:2px}
 .kfl{position:absolute;z-index:3;left:16px;top:16px;display:flex;gap:4px;padding:4px;border-radius:8px;background:var(--card);box-shadow:var(--shs)}
 .kfl button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:none;color:var(--ink);font-weight:600;cursor:pointer}
 .kfl button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}
+.bk{display:block;margin:2px 0 -8px;padding:0;min-height:44px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.khint .bk{display:inline-block;margin:-12px 0 -12px 4px;padding:0 4px}
 .khint{position:absolute;z-index:4;left:16px;top:16px;max-width:min(340px,calc(100% - 32px));padding:10px 14px;background:var(--inv);color:#fff;font-size:15px;line-height:1.35;border-radius:8px}
 .kfl:not([hidden])~.khint{top:78px}
 /* на плане слева этажи: на узкой сцене остаются только нужные плану кнопки */@media(max-width:1240px) and (min-aspect-ratio:11/10){[data-plan] .ktools>[data-v=lay],[data-plan] .ktools [data-v=eve]{display:none}[data-plan] .ktools [data-v=walk]{padding:0 12px}[data-plan] .ktools [data-v=walk] span{display:none}}@media(max-height:560px) and (min-aspect-ratio:11/10){[data-plan] .kfl button{padding:0 10px;font-size:14px}}@media(max-height:560px) and (max-width:780px) and (min-aspect-ratio:11/10){.ktools .zm,.ktools [data-v=walk] span{display:none}}
@@ -395,7 +396,7 @@ html[data-kit-page=konstruktor] .kit-bc{padding-top:0;padding-bottom:2px}
  #kf .grp.on{display:block}#kf .grp.on fieldset{display:block;margin-bottom:14px}
  #kf legend,#kf .lb{margin-bottom:7px}
  #kf .opt{gap:7px}#kf .opt span{padding:0 12px}
- #kf .shp span{flex-direction:row;align-items:center;gap:8px;min-height:62px;padding:6px 8px}.shp svg{flex:none;width:clamp(28px,9.5vw,40px);height:28px;margin:0}.shp small{display:none}.shp em{min-width:0;font-size:clamp(13px,3.7vw,15px);line-height:1.25;letter-spacing:-.01em}.shp input:checked+span::before{right:8px;top:8px;width:9px;height:5px}#kf legend .sho{display:inline}
+ #kf .shp span{flex-direction:row;align-items:center;gap:8px;min-height:62px;padding:6px 8px}.shp svg{flex:none;width:clamp(26px,8.4vw,40px);height:28px;margin:0}.shp small{display:none}.shp em{min-width:0;font-size:clamp(13px,3.6vw,15px);line-height:1.25;letter-spacing:-.01em}.shp input:checked+span::before{right:8px;top:8px;width:9px;height:5px}#kf legend .sho{display:inline}
  .kfoot{padding:9px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;justify-content:space-between}
  .kfoot .pr{display:grid;gap:1px}.kfoot .pr b{font-size:23px}.kfoot .pr span{font-size:13px}
  .kact{margin:0}.kact .btn{padding:0 16px;font-size:16px}
@@ -495,8 +496,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .flt fieldset{border:0;margin:0;padding:0}
 .flt legend,.flt .lb{display:block;padding:0;margin-bottom:9px;font-weight:600}
 .flt .opt span{min-height:44px;padding:0 14px;font-size:16px}
-.flt .ar input{min-width:120px;flex:1}
-.flt .ar output{width:auto;min-width:118px;font-size:30px}
+.flt .ar input{min-width:90px;flex:1}
+.flt .ar output{width:auto;min-width:118px;font-size:clamp(23px,7.2vw,30px)}
 .fbar{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;margin-top:28px;padding:12px 0;border-top:1px solid var(--line)}
 .fbar p{font-weight:600}
 .fs{display:flex;align-items:center;gap:10px;margin-left:auto;font-weight:600}
@@ -1360,7 +1361,9 @@ const WALLS={gas:'Газобетон 300 мм. Ровные блоки, стен
  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab([...tabs.children].indexOf(b))});
 
  const V=viewer({sc:$('#ks'),box:$('#k3d'),wait:$('#kwait'),tools:$('#kt'),lab:$('#klab'),flo:$('#kfl'),hint:$('#khint'),pan:$('.kpan'),cfg:()=>cfg,lay:$('#klay'),turn:n=>change({face:n},{play:false}),first:'<p>Собираем макет вашего дома…</p>',get cover(){const q={shift:'dom280',ell:'dom360',uu:'dom600'}[cfg.shape]||['lestnitsa','teshcha','dom300'][cfg.floors-1];return`<img src="img/proj-${q}-s.jpg" alt="Похожий дом из готовых проектов">`},why:'На картинке похожий дом. Цена посчитана для вашего.',ready:()=>{rooms();HN.ready()},touch:{tap:(q,x,y)=>HN.tap(q,x,y),hover:q=>HN.hover(q),turn:()=>HN.close()},frame:a=>HN.frame(a),off:k=>HN.off(k),cam:()=>({link:()=>absl('konstruktor',{...H.toQ(cfg),ar:1})})}),{say,view,redraw,kv:kview}=V;
- const draw=play=>{const r=H.calc(cfg),bx=cfg.ready==='box';if(fk!==cfg.facade){fk=cfg.facade;swatch('fc',H.COL[fk])}gate(f);{const w=$('#wF');w.textContent=floorNote(cfg);w.hidden=!w.textContent;$('#wL').textContent=H.landT(cfg)}setF(f,cfg);$('#kAo').textContent=cfg.area+' м²';$('#kT').innerHTML=rows(cfg);$('#kM').textContent=num(r.m2)+' р. за м²';
+ /* что изменилось само: строка стоит под выбором до следующего шага. На телефоне панель низкая, поэтому то же видно и на сцене */
+ const nt=document.createElement('p');nt.className='why';nt.setAttribute('role','status');const undo=()=>{if(!hist.length)return;cfg=hist.pop();say('');remember();pub()},back=()=>{const b=document.createElement('button');b.type='button';b.className='bk';b.textContent='Отменить';b.onclick=e=>{e.stopPropagation();undo()};return b};const note=(i,x)=>{if(!x){nt.remove();return}nt.textContent=x;nt.append(back());nt.c=cfg;const B=i.closest('.kst,.opt')||i;B.after(nt);if(V.tall()){say(x,9000);$('#khint').append(back())}else{const r=nt.getBoundingClientRect(),q=f.getBoundingClientRect();if(r.bottom>q.bottom-6)f.scrollTop+=r.bottom-q.bottom+10}};
+ const draw=play=>{const r=H.calc(cfg),bx=cfg.ready==='box';if(nt.isConnected&&nt.c!==cfg)nt.remove();if(fk!==cfg.facade){fk=cfg.facade;swatch('fc',H.COL[fk])}gate(f);{const w=$('#wF');w.textContent=floorNote(cfg);w.hidden=!w.textContent;$('#wL').textContent=H.landT(cfg)}setF(f,cfg);$('#kAo').textContent=cfg.area+' м²';$('#kT').innerHTML=rows(cfg);$('#kM').textContent=num(r.m2)+' р. за м²';
   $('#nS').textContent=': '+H.SHAPE[cfg.shape].t.toLowerCase();$('#nR').textContent=H.ROOF[cfg.rc-1][0].toLowerCase();$('#nF').textContent=bx?'после тёплого контура':H.COL[cfg.facade][cfg.fc-1][0].toLowerCase();$('#wW').textContent=WALLS[cfg.walls];$('#wR').textContent=READY[cfg.ready];
   $('#wK').hidden=cfg.shape!=='shift';$('#wA').textContent=cfg.shape==='shift'?'Закрывает весь первый этаж.':'Ложится у входа и рядом с окном гостиной.';$('#fF').disabled=$('#fC').disabled=$('#fA').disabled=$('#fO').disabled=bx;$('#wB').hidden=!bx;$$('[data-a=undo]').forEach(b=>b.disabled=!hist.length);$$('[data-s]',f).forEach(b=>b.disabled=+b.dataset.s<0?cfg.area<=lim()[0]:cfg.area>=lim()[1]);pay(r.sum,!play);url();
   redraw();HN.draw();if(V.K){HN.send(play);if(kview.plan>=0&&kview.plan>=cfg.floors){kview.plan=cfg.floors-1;V.K.plan(kview.plan)}view();rooms();if(play&&setNow==='night'&&cfg.ready!=='eng')say('Окна тёмные: свет подключаем на этапе «С инженерией».')}};
@@ -1371,8 +1374,8 @@ const WALLS={gas:'Газобетон 300 мм. Ровные блоки, стен
  const link=()=>/\/konstruktor\/?$/.test(location.pathname)&&location.origin!=='null'?location.origin+kit.href('konstruktor',H.toQ(cfg)):location.href.split('#')[0];
 
  /* ползунок: дом меняется сразу, а в «Отменить» попадает одно движение целиком */
- let drag=null;f.addEventListener('input',e=>{const i=e.target;if(i.type==='range'){if(!drag)drag=cfg;const x=tweak({area:+i.value},{step:false,play:true});if(x)say(x,7000);return}
-  if(!i.name)return;const x=tweak(wish(i));if(x)say(x,7000)});
+ let drag=null;f.addEventListener('input',e=>{const i=e.target;if(i.type==='range'){if(!drag)drag=cfg;const x=tweak({area:+i.value},{step:false,play:true});note(i,x);return}
+  if(!i.name)return;note(i,tweak(wish(i)))});
 
  /* ----- дом руками: ручка размера, ручка этажей, нажатия на детали ----- */
  HN=(()=>{const sc=$('#ks'),hS=$('#hS'),hF=$('#hF'),chip=$('#kchip'),pc=$('#pcd'),ld=$('#kldr'),pan=$('.kpan'),HINT='Потяните за угол или нажмите на крышу';
@@ -1435,13 +1438,13 @@ const WALLS={gas:'Газобетон 300 мм. Ровные блоки, стен
   pc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='warm')change({ready:'warm'});else if(b.dataset.a==='noon')noon();else if(b.classList.contains('x'))close()});
   sc.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){e.preventDefault();close()}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(D)stop(null,true);else if(open)close()}});
   const hover=q=>{if(D)return;if(!q||open){if(!hS.matches(':hover')&&!hF.matches(':hover'))chip.hidden=true;$('canvas',sc)&&($('canvas',sc).style.cursor=q?'pointer':'');if(open&&V.K)V.K.light(open.k);return}$('canvas',sc).style.cursor='pointer';tip([q.x,q.y],q.k[0]==='+'?NEWT[q.k.slice(1)]:TT[q.k],18)};
-  return{send,tap,hover,close,draw(){aria();fill()},ready(){aria();if(!known())say(HINT,V.tall()?8000:0)},
+  return{send,tap,hover,close,draw(){aria();fill()},ready(){aria();if(!known()&&$('#khint').hidden)say(HINT,V.tall()?8000:0)},
    frame(K){const h=K.handles();/* пока на телефоне видна первая подсказка, ручка этажей не лезет на дом */const low=V.tall()&&!$('#khint').hidden&&$('#khint').textContent===HINT;if(hS.hidden!==!h)hS.hidden=!h;{const no=!h||low||cfg.shape==='shift';if(hF.hidden!==no)hF.hidden=no}if(!h)return;if(!D||D.k!=='S'){at.S=put(hS,h.size);$('svg',hS).style.transform=`rotate(${(Math.atan2(h.dy,h.dx)*180/Math.PI).toFixed(0)}deg)`}if(!D||D.k!=='F')at.F=put(hF,h.top);if(open)line();for(const e of[hS,hF])if(!D&&!chip.hidden&&e===document.activeElement&&e.matches(':focus-visible'))e._show()},
    off(plan){stop();close();chip.hidden=true;if(!plan)hS.hidden=hF.hidden=true}}})();
  f.addEventListener('change',e=>{if(e.target.type==='range'&&drag){if(!same(drag,cfg)){hist.push(drag);draw(false)}drag=null}});
  $('.kpan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.s){const x=tweak({area:cfg.area+ +b.dataset.s});if(x)say(x,7000);return}
-  const a=b.dataset.a;if(a==='undo'&&hist.length){cfg=hist.pop();remember();pub()}else if(a==='reset'){if(same(cfg,H.fix(H.SHOW)))return toast('Это и есть исходный дом');change(H.SHOW);toast('Вернули исходный дом','Прежний вариант вернёт кнопка «Отменить»')}
+  if(b.dataset.s){note(b,tweak({area:cfg.area+ +b.dataset.s}));return}
+  const a=b.dataset.a;if(a==='undo')undo();else if(a==='reset'){if(same(cfg,H.fix(H.SHOW)))return toast('Это и есть исходный дом');change(H.SHOW);toast('Вернули исходный дом','Прежний вариант вернёт кнопка «Отменить»')}
   else if(a==='noon')noon();else if(a==='warm')change({ready:'warm'});else if(a==='save')save();
   else if(a==='link'){const u=link(),ok=()=>toast('Ссылка скопирована','По ней откроется этот же дом'),bad=()=>window.prompt('Скопируйте ссылку на дом',u);navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u).then(ok,bad):bad()}});
 
