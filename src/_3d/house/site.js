@@ -9,7 +9,7 @@ import{grove,rodGeo,leafGeo,leafMat}from'./trees.js';
 import{airy}from'./atmo.js';
 const WOOD='#c49a6c',PAVE='#b9b8b3',PIT=-.55;
 /* плитка 60 × 60 с тонким швом: сдвоенным рядом дорожка, широкой полосой подъезд */
-export const tiles=(x0,x1,z0,z1,y,t0,o={})=>{const nx=Math.max(1,Math.round((x1-x0)/.6)),nz=Math.max(1,Math.round((z1-z0)/.6)),a=(x1-x0)/nx,b=(z1-z0)/nz,R=rng(nx*31+nz),L=[];for(let j=0;j<nz;j++)for(let i=0;i<nx;i++)L.push({x:x0+(i+.5)*a,y,z:z0+(j+.5)*b,sx:a-.012,sy:.07,sz:b-.012,c:o.c||PAVE,v:.965+R()*.07,t0:t0+j/nz*(o.dt||.012),t1:t0+j/nz*(o.dt||.012)+.008,dy:.4});return L};
+export const tiles=(x0,x1,z0,z1,y,t0,o={})=>{const nx=Math.max(1,Math.round((x1-x0)/.6)),nz=Math.max(1,Math.round((z1-z0)/.6)),a=(x1-x0)/nx,b=(z1-z0)/nz,R=rng(nx*31+nz),L=[];for(let j=0;j<nz;j++)for(let i=0;i<nx;i++)L.push({x:x0+(i+.5)*a,y,z:z0+(j+.5)*b,sx:a-.012,sy:.07,sz:b-.012,c:o.c||PAVE,v:.965+R()*.07,t0:t0+j/nz*(o.dt||.012),t1:t0+j/nz*(o.dt||.012)+.008,dy:.4,mid:i>0&&j>0&&i<nx-1&&j<nz-1});return L};
 export function*site(P,{b,inst,solid,lam,keep,tex,each,box,root,share=1,fixed}){
   const f0=P.fp[0],cx=f0.cx,hx=f0.L/2,hz=P.W/2,px=hx+.7,pz=hz+.7,F=quat(-Math.PI/2,0,0);
   const put=(g,m)=>{const q=new Mesh(keep(g),m);q.receiveShadow=true;root.add(q);return q};
@@ -39,7 +39,7 @@ export function*site(P,{b,inst,solid,lam,keep,tex,each,box,root,share=1,fixed}){
   if(P.wat){const w=P.wat,o=.7;edge(w.x0-o,w.z0-o,w.x1+o,w.z0-o);edge(w.x0-o,w.z1+o,w.x1+o,w.z1+o);edge(w.x0-o,w.z0-o,w.x0-o,w.z1+o);edge(w.x1+o,w.z0-o,w.x1+o,w.z1+o)}
   if(P.ter){const t=P.ter;edge(t.x0,t.z1+.1,t.x1,t.z1+.1);edge(t.x1+.1,t.z0,t.x1+.1,t.z1);edge(t.x0-.1,t.z0,t.x0-.1,t.z1)}
   if(P.over){const o=P.over;T.push(...tiles(o.x0,o.x1,o.z0,o.z1,.0,.788));edge(o.x1+.08,o.z0,o.x1+.08,o.z1);edge(o.x0,o.z0-.08,o.x1,o.z0-.08)}
-  const slab=keep(new BoxGeometry(1,1,1));inst(slab,airy(lam({map:tex.conc}),{key:'slab'}),T,{cast:false});yield;
+  /* у плитки в середине виден только верх */const slab=keep(new BoxGeometry(1,1,1)),sm=airy(lam({map:tex.conc}),{key:'slab'}),top=keep(slab.clone());top.setIndex([...slab.index.array].slice(12,18));inst(slab,sm,T.filter(q=>!q.mid),{cast:false});inst(top,sm,T.filter(q=>q.mid),{cast:false});yield;
   const g=yield*grass(P,tex,{share,edges:E,busy:(x,z)=>{for(const q of Z)if(x>q.x0-.05&&x<q.x1+.05&&z>q.z0-.05&&z<q.z1+.05)return true;return false}});root.add(g.mesh);keep(g);yield;
   /* деревья двора стоят с самого начала: их сохраняют при стройке. Фасад и дорожку не закрывают, к стене ближе трёх метров не подходят */
   const G=grove();for(const[k,x,z,s]of trees(P))G[k](x,z,s);

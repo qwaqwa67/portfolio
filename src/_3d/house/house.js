@@ -1,6 +1,6 @@
 /* Дом и участок по параметрам. Время каждой детали записано в её окне [t0,t1].
    Дом состоит из секций (SEC). Главная строит их вместе одной сценой, конструктор — каждую отдельно, поэтому меняет только нужную. */
-import{Group,Mesh,BoxGeometry,PlaneGeometry,MeshLambertMaterial,MeshBasicMaterial,InstancedBufferAttribute,DynamicDrawUsage,Vector3,Color,DoubleSide,AdditiveBlending}from'three';
+import{Group,Mesh,BoxGeometry,BufferGeometry,BufferAttribute,PlaneGeometry,MeshLambertMaterial,MeshBasicMaterial,InstancedBufferAttribute,DynamicDrawUsage,Vector3,Color,DoubleSide,AdditiveBlending}from'three';
 import{Parts,quat}from'./parts.js';
 import{masonry,cut,SIDES,ROW,T,Y0,FAC,rects}from'./plan.js';
 import{rng,seg,lerp,out3,io,clamp}from'./util.js';
@@ -14,6 +14,16 @@ import{grassCards,twigCards}from'./cards.js';
 import{glassMat,glassGeo}from'./glass.js';
 import{planCut}from'./cutaway.js';
 export const SEC=['site','shell','roof','win','facade','out','terrace','garage','sauna','pool','inner','snow'];
+/* кладка, собранная в прямоугольные куски: сначала вдоль ряда, потом ряд на ряд. Углы перевязаны через ряд, поэтому край у них общий */
+const slabs=(B,P)=>{const G=new Map,out=[];
+  for(const o of B){const h=o.h||ROW,c=o.ax?o.z:o.x,l=o.ax?o.x:o.z,k=[o.ax?1:0,l.toFixed(2),o.th,Math.floor(o.row/(P.rows+1))].join();let g=G.get(k);if(!g)G.set(k,g={ax:o.ax,l,th:o.th,r:new Map,lo:1e9,hi:-1e9});
+    const y0=o.y-h/2,y1=o.y+h/2,q=y0.toFixed(2)+'_'+y1.toFixed(2),a=c-o.l/2,b=c+o.l/2;if(!g.r.has(q))g.r.set(q,{y0,y1,v:[]});g.r.get(q).v.push([a,b]);g.lo=Math.min(g.lo,a);g.hi=Math.max(g.hi,b)}
+  for(const g of G.values()){let act=[];for(const{y0,y1,v}of[...g.r.values()].sort((a,b)=>a.y0-b.y0||a.y1-b.y1)){v.sort((a,b)=>a[0]-b[0]);const m=[];for(const[a,b]of v){const e=m[m.length-1];if(e&&a-e[1]<.03)e[1]=Math.max(e[1],b);else m.push([a,b])}
+      for(const e of m){if(g.th===T&&y0<P.wallTop-.05){if(e[0]-g.lo<T+.02)e[0]=g.lo;if(g.hi-e[1]<T+.02)e[1]=g.hi}
+        const u=act.find(s=>Math.abs(s.y1-y0)<.03&&Math.abs(s.a-e[0])<.012&&Math.abs(s.b-e[1])<.012);if(u)u.y1=y1;else{const s={ax:g.ax,l:g.l,th:g.th,a:e[0],b:e[1],y0,y1};act.push(s);out.push(s)}}act=act.filter(s=>s.y1>y0-.03)}}
+  const n=out.length,p=new Float32Array(n*72),N=new Float32Array(n*72),U=new Float32Array(n*48),I=new Uint16Array(n*36),bx=new BoxGeometry(1,1,1),q=bx.attributes.position,w=bx.attributes.normal,ix=bx.index;
+  out.forEach((s,i)=>{const L=s.b-s.a,H=s.y1-s.y0,c=(s.a+s.b)/2,y=(s.y0+s.y1)/2,sx=s.ax?s.th:L,sz=s.ax?L:s.th,x=s.ax?s.l:c,z=s.ax?c:s.l;for(let k=0;k<24;k++){const j=(i*24+k)*3,X=q.getX(k)*sx+x,Y=q.getY(k)*H+y,Z=q.getZ(k)*sz+z,nx=w.getX(k),ny=w.getY(k);p[j]=X;p[j+1]=Y;p[j+2]=Z;N[j]=nx;N[j+1]=ny;N[j+2]=w.getZ(k);const e=(i*24+k)*2;U[e]=(nx?Z:X)/1.2;U[e+1]=(ny?Z:Y)/1.2}for(let k=0;k<36;k++)I[i*36+k]=ix.getX(k)+i*24});
+  bx.dispose();const g=new BufferGeometry;g.setAttribute('position',new BufferAttribute(p,3));g.setAttribute('normal',new BufferAttribute(N,3));g.setAttribute('uv',new BufferAttribute(U,2));g.setIndex(new BufferAttribute(I,1));return g};
 export{WOOD,FRAME};export const PAVE='#b9b8b3';
 
 /* генератор: между частями дома отдаёт управление странице, чтобы прокрутка не замирала */
@@ -51,12 +61,14 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   yield;
   const bl=m.blocks.map(o=>{const t=tr(o.row)+Math.min(1,o.d/(L/2))*.0055+R()*.0008,al=o.ax;return{x:o.x,y:o.y,z:o.z,sx:o.l,sy:o.h||ROW,sz:o.th,q:al?quat(0,Math.PI/2,0):undefined,dy:.9,t0:t,t1:t+.0065,c:'#eeece6',v:vary(.045)}});
   yield;
-  /* внутри готового дома стены уже оштукатурены: блоки снаружи закрыл фасад */
-  const fin=!!cutP&&P.ready!=='box';if(fin||P.walls!=='gas')bl.forEach(i=>i.c=fin?'#f1eee8':WT[0]);
-  const st=P.walls==='frame'?bl.filter((x,i)=>m.blocks[i].strip):[],main=st.length?bl.filter((x,i)=>!m.blocks[i].strip):bl;
-  const wm=lam({map:fin?tex.plaster:WT[1]}),sm=st.length&&lam({map:fin?tex.plaster:tex.grain}),wi=[inst(box,wm,main),st.length&&inst(box,sm,st)];let rw=false;
-  /* в разобранном доме стены показываем до штукатурки: блоки или плиты каркаса */
-  if(fin)mats.raw=on=>{if(on===rw)return false;rw=on;wm.map=on?WT[1]:tex.plaster;if(sm)sm.map=on?tex.grain:tex.plaster;const c=new Color;for(const q of wi)if(q){q.items.forEach((i,k)=>q.mesh.setColorAt(k,c.set(on?WT[0]:'#f1eee8').multiplyScalar(i.v)));q.mesh.instanceColor.needsUpdate=true}return true};
+  const gas=P.walls==='gas';if(!gas)bl.forEach(i=>i.c=WT[0]);const st=P.walls==='frame'?bl.filter((x,i)=>m.blocks[i].strip):[],main=st.length?bl.filter((x,i)=>!m.blocks[i].strip):bl;
+  let laid=null;const lay=()=>laid||(laid=[inst(box,lam({map:WT[1]}),main),st.length?inst(box,lam({map:tex.grain}),st):0].filter(Boolean));
+  if(!cutP)lay();else{/* в конструкторе вместо тысяч блоков стоят цельные куски стены. Блоки нужны, только пока дом строится, в разборе по слоям и в «Коробке», но тень и там дают цельные куски */
+    const fin=P.ready!=='box',wm=lam({color:'#f1eee8',map:tex.plaster}),g=keep(slabs(m.blocks,P)),W=new Mesh(g,wm),te=bl.reduce((a,i)=>Math.max(a,i.t1),0);W.castShadow=W.receiveShadow=true;root.add(W);let rw=false,lp=-1;yield;
+    /* блоки поверх готовой стены: в середине хватает двух граней, у углов нужен блок целиком */
+    let over2=null;const shell=()=>{if(over2)return over2;const pz=keep(box.clone());pz.setIndex([...box.index.array].slice(24));const e=[],f=[];bl.forEach((i,k)=>{const o=m.blocks[k];(o.d<.7&&o.th===T||o.h===P.para?e:f).push({x:i.x,y:i.y,z:i.z,sx:i.sx,sy:i.sy,sz:i.sz+.01,q:i.q,c:i.c,v:i.v})});const w1=lam({map:WT[1]});return over2=[inst(box,w1,e,{cast:false}),inst(pz,w1,f,{cast:false})].filter(Boolean)};
+    const show=()=>{const up=lp>=te,b=up&&(rw||!fin);W.visible=up;if(b)wm.color.set(WT[0]).multiplyScalar(.86);else wm.color.set('#f1eee8');if(!up)for(const q of lay())q.update(lp);if(b)for(const q of shell())q.update(1);if(laid)for(const q of laid)q.mesh.visible=!up;if(over2)for(const q of over2)q.mesh.visible=b};
+    each.push(p=>{if(p!==lp){lp=p;show()}});if(fin)mats.raw=on=>{if(on===rw)return false;rw=on;show();return true}}
   for(const l of m.lintels)b(l.x,l.y,l.z,l.ax?T:l.l,ROW,l.ax?l.l:T,'#bdbab2',tr(l.row)+.001,tr(l.row)+.0075,{dy:.9});
   /* перекрытия: полосы по частям дома. Над гостиной высотой в два этажа их нет */
   for(let f=1;f<P.floors;f++){const y=P.floorY(f)-P.slab/2,tt=.262+(f-1)*st3+sw+.002,fr=P.walls==='frame',R0=shift?[{x0:-hx,x1:hx,z0:-hz,z1:hz}]:rects(P,f,0),V=P.void.filter(v=>v.fl===f);
@@ -130,7 +142,7 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   return{root,P,mats,marks:marks.map(([far,y,z])=>new Vector3(P.fp[0].x1+far,y,z)),
     /* p — стройка, l — время суток на той же шкале (на главной это одно и то же) */
     update(p,l=p,sm=1){let ch=false;for(const a of parts)ch=a.update(p)||ch;for(const f of each)f(p,l,sm);return ch},
-    thin(){root.traverse(o=>{if(o.userData.n)o.geometry.instanceCount=Math.floor(o.userData.n*.55)})},
+    thin(k=.55){root.traverse(o=>{if(o.userData.n)o.geometry.instanceCount=Math.floor(o.userData.n*k)})},
     /* поднять секцию вместе с её плоскостью среза; то, что стоит на земле, остаётся */
     lift(y){if(y===up)return false;if(mats.clip)mats.clip(y-up);up=y;root.position.y=y;low.position.y=-y;if(over)over.visible=!y;return true},
     dispose(){for(const a of parts)a.mesh.dispose();root.removeFromParent();trash.forEach(x=>x.dispose())}};

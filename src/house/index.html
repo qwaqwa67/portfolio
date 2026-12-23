@@ -437,11 +437,11 @@ html[data-kit-page=konstruktor] .kit-bc{padding-top:0;padding-bottom:2px}
 .cmp thead th,.cmp thead td{border:0;padding-bottom:14px}
 .cmp img{border-radius:8px;width:100%;aspect-ratio:8/5;object-fit:cover;background:var(--soft)}
 .cmp .noimg{border-radius:8px;aspect-ratio:8/5;background:var(--soft);display:grid;place-items:center;color:var(--mut);font-size:15px;text-align:center;padding:8px}
-.cmp .p{font:600 22px/1.15 var(--hf);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw{white-space:nowrap}.cmp .p{font:600 22px/1.15 var(--hf);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cmp .df td{font-weight:600}
 .cmp .ib{margin:0 6px 6px 0}
 .empty{margin-top:14px;color:var(--mut);max-width:36em}
-@media(max-width:699px){.cmp,.cmp tbody,.cmp thead{display:block}.cmp tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 12px;border-top:1px solid var(--line);padding:9px 0}.cmp thead tr{border:0}.cmp th[scope=row]{grid-column:1/-1;width:auto;font-size:14px;padding:0 0 2px;border:0}.cmp td,.cmp thead td{padding:0;border:0;font-size:16px;line-height:1.3;overflow-wrap:anywhere;hyphens:auto}.cmp thead td.e{display:none}.cmp .p{font-size:23px}.cmp .ib{width:100%;margin:0 0 6px;padding:0 4px;font-size:14px}}
+@media(max-width:699px){.cmp,.cmp tbody,.cmp thead{display:block}.cmp tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 12px;border-top:1px solid var(--line);padding:9px 0}.cmp thead tr{border:0}.cmp th[scope=row]{grid-column:1/-1;width:auto;font-size:14px;padding:0 0 2px;border:0}.cmp td,.cmp thead td{padding:0;border:0;font-size:16px;line-height:1.3;overflow-wrap:anywhere;hyphens:auto}.cmp thead td.e{display:none}/* цена в три столбца: «от» уходит на свою строку, число не рвётся */.cmp .p{font-size:clamp(13px,calc((100vw - 56px)/var(--n)/6.6),23px);white-space:normal;overflow-wrap:normal;hyphens:none}.cmp .ib{width:100%;margin:0 0 6px;padding:0 4px;font-size:14px}}
 /* ===== заявка ===== */
 .ask{background:var(--inv);color:#fff}
 .ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
@@ -748,10 +748,10 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}
  .demo,.kit-bar,nav,body footer.kit-ft,.kit-foot,.kit-legal,main>.kit-bc,.pf-ck,.kit-toasts,.dayb,#zayavka,.btn,.ib,.cta,.ktools,.kbar,.kfl,.khint,.cmpb,.sunb,.hsun,.lrs,.ltags,.klab,.p3,.hnd,.kabs,.kit-tabs,.kit-x,.nxt,.pjs:has(>.nxt),.fbar,.flt,#sravnenie{display:none!important}
  .band{padding:0 0 6mm!important}.wrap{max-width:none!important;padding:0!important}
  main h1{font-size:24pt}main h2{font-size:15pt}.pjs{margin-top:7mm}
- .plans svg,.tc figure,.pies svg,.team svg,.who{box-shadow:none!important;border:1px solid var(--line)}.who,.who p,.hc-w,.hc-c li.me{color:var(--ink)!important}
+ .plans svg,.tc figure,.pies svg,.team svg,.who{box-shadow:none!important;border:1px solid var(--line)}.who{background:#fff!important}.who h3,.who,.who p,.hc-w,.hc-c li.me{color:var(--ink)!important}
  .plans{gap:6mm!important}.plans.duo{grid-template-columns:1fr 1fr!important}.plans.one{grid-template-columns:1.5fr 1fr!important}.hon,.kit3{grid-template-columns:1fr 1fr!important}
  .est,.pay,.hc-t,.gant{font-size:10.5pt}.est th,.est td,.pay th,.pay td{padding-top:5px;padding-bottom:5px}
- .ets img{display:none}.ets>li{grid-template-columns:1fr!important;padding:4mm 0!important}.faq summary::before,.faq summary::after{display:none!important}tfoot{display:table-row-group}#kpr h2{margin-top:6mm}
+ .ets img{display:none}.ets>li{grid-template-columns:1fr!important;padding:4mm 0!important}.faq summary::before,.faq summary::after{display:none!important}tfoot{display:table-row-group}#kpr h2{margin-top:4mm}#kpr .est :is(th,td){padding-top:3.6px;padding-bottom:3.6px}#kpr .note{margin-top:3mm}
  table,tr,li,figure,.kit3>div,.hc-w,.hon>*{break-inside:avoid}h1,h2,h3,thead{break-after:avoid}
  .pc .nt,:where(html):is([data-t=dusk],[data-t=night]) .pc .nt{display:none!important}.pc .im img:not(.nt),:where(html):is([data-t=dusk],[data-t=night]) .pc .im img:not(.nt){display:block!important}
  .faq details::details-content{content-visibility:visible;block-size:auto}
@@ -1463,7 +1463,7 @@ const WALLS={gas:'Газобетон 300 мм. Ровные блоки, стен
  const save=async()=>{const L=saved();if(L.some(x=>same(x.o,cfg)))return toast('Этот дом уже в сравнении');if(L.length>2)return toast('В сравнении уже три дома','Уберите один, чтобы добавить новый');const o=cfg,img=await snapNow();L.push({o,img});if(!LS.set('house-saved',L))return toast('Не получилось сохранить','Браузер не даёт места на сайте');compare();toast('Дом сохранён','В сравнении '+(L.length===1?'1 дом':L.length+' дома')+', таблица ниже')};
  const compare=()=>{const L=saved(),el=$('#cmp');if(!L.length){el.innerHTML='<p class="empty">Пока пусто. Соберите дом и нажмите «Сохранить»: здесь встанут рядом до трёх вариантов с ценами.</p>';return}
   const all=L.map(x=>[...list(x.o,1),['Цена за м²','от '+num(H.calc(x.o).m2)+' р.']]);
-  el.innerHTML=`<table class="cmp" style="--n:${L.length}"><thead><tr><td class="e"></td>${L.map((x,i)=>`<td>${x.img?`<img src="${x.img}" alt="Дом ${i+1}">`:'<div class="noimg">Без картинки</div>'}</td>`).join('')}</tr></thead><tbody><tr><th scope="row">Стоимость</th>${L.map(x=>`<td class="p">от ${num(H.calc(x.o).sum)} р.</td>`).join('')}</tr>${all[0].map((r,k)=>{const v=all.map(a=>a[k][1]);return`<tr${v.some(x=>x!==v[0])?' class="df"':''}><th scope="row">${r[0]}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`}).join('')}<tr><th scope="row"><span class="sr">Действия</span></th>${L.map((x,i)=>`<td><button class="ib" type="button" data-o="${i}" aria-label="Открыть дом ${i+1}">Открыть</button><button class="ib" type="button" data-d="${i}" aria-label="Убрать дом ${i+1}">Убрать</button></td>`).join('')}</tr></tbody></table>`};
+  el.innerHTML=`<table class="cmp" style="--n:${L.length}"><thead><tr><td class="e"></td>${L.map((x,i)=>`<td>${x.img?`<img src="${x.img}" alt="Дом ${i+1}">`:'<div class="noimg">Без картинки</div>'}</td>`).join('')}</tr></thead><tbody><tr><th scope="row">Стоимость</th>${L.map(x=>`<td class="p">от <span class="nw">${num(H.calc(x.o).sum)} р.</span></td>`).join('')}</tr>${all[0].map((r,k)=>{const v=all.map(a=>a[k][1]);return`<tr${v.some(x=>x!==v[0])?' class="df"':''}><th scope="row">${r[0]}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`}).join('')}<tr><th scope="row"><span class="sr">Действия</span></th>${L.map((x,i)=>`<td><button class="ib" type="button" data-o="${i}" aria-label="Открыть дом ${i+1}">Открыть</button><button class="ib" type="button" data-d="${i}" aria-label="Убрать дом ${i+1}">Убрать</button></td>`).join('')}</tr></tbody></table>`};
  $('#cmp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=saved();if(b.dataset.o){change(L[+b.dataset.o].o);$('.kw').scrollIntoView({behavior:'smooth',block:'start'})}else{L.splice(+b.dataset.d,1);LS.set('house-saved',L);compare()}});
  subs.push(draw);draw(false);compare();
  saves.list=saved;saves.del=i=>{const L=saved();L.splice(i,1);LS.set('house-saved',L);compare()};

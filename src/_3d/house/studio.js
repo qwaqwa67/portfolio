@@ -36,7 +36,7 @@ export async function studio(box,{cfg,small=false,shot=false,still=false,p=1,sun
   const gone=()=>dead||lost||!alive();
   /* прогулка: wk — комнаты и человек, inn — камера внутри, fly — подлёт к двери. Дом снаружи на это время спрятан */
   let wk=null,inn=false,fly=null,wsay=null;const HIDE=['shell','roof','facade','win','inner','snow'];
-  const inside=on=>{inn=on;for(const n of HIDE)if(SN[n])SN[n].H.root.visible=!on;if(wk)wk.W.root.visible=on;camera.near=on?.05:1;camera.fov=26;camera.far=420;ln='';pk=-1;pc=-1;shade=true};
+  const inside=on=>{inn=on;for(const n of HIDE)if(SN[n])SN[n].H.root.visible=!on;if(wk)wk.W.root.visible=on;/* из окон телефона хватит редкой травы и деревьев без тени */if(small&&SN.site){SN.site.H.thin(on?.25:lvl>2?.55:1);SN.site.H.root.traverse(o=>{if(o.isMesh&&(o.castShadow||o.userData.sh)){o.userData.sh=1;o.castShadow=!on}})}camera.near=on?.05:1;camera.fov=26;camera.far=420;ln='';pk=-1;pc=-1;shade=true};
   const room=async()=>{let g;try{g=await WK()}catch(e){return null}if(!g||gone())return null;const{interior,walker}=g;g=interior(P,tex,small);let W;for(;;){const s=g.next();if(s.done){W=s.value;break}await rest();if(gone())return null}scene.add(W.root);W.root.visible=false;return{W,man:walker(W,P,{camera,still}),P}};
   /* светлая вспышка: под ней меняется картинка */
   const fade=document.createElement('div');fade.className='wfade';fade.setAttribute('aria-hidden','true');fade.style.cssText='position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:var(--flash,#fff);transition:opacity .26s';
