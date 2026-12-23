@@ -47,8 +47,8 @@ export function*grass(P,tex,{share=1,busy,edges=[]}){const L=lawn(P),S=seeds(),p
   g.setAttribute('aP',new InstancedBufferAttribute(new Float32Array(pos),4));g.setAttribute('aQ',new InstancedBufferAttribute(new Float32Array(ext),4));g.instanceCount=pos.length/4;yield;
   const m=airy(new MeshLambertMaterial({map:tex.grass[0],alphaMap:tex.grass[1],alphaTest:.42,...soft,side:DoubleSide}),{key:'grass',vh:NV+GROUND+'uniform float uPv;attribute vec4 aP,aQ;varying vec3 vGc;\n',
     /* дальние пучки чуть шире: тоньше пикселя они рябят. Зимой остаётся каждый восьмой, сухой */
-    vert:`float gz=length(cameraPosition.xz-aP.xy),gk=fract(aQ.w*97.3),gs=mix(1.,step(gk,.125)*.7,step(.5,uSnow))*(1.-step(2.5,aQ.z)*step(uPv,.5));vec2 gx=vec2(aQ.x*position.x-aQ.y*position.z,aQ.y*position.x+aQ.x*position.z)*aP.z*(1.+smoothstep(25.,70.,gz)*.5);
-transformed=vec3(gx.x+aP.x,position.y*aP.w*gs-.012,gx.y+aP.y);vGc=mix(fieldC(aP.xy),vec3(.33,.26,.14),step(.5,uSnow))*aQ.w*1.72;`,
+    vert:`float gz=length(cameraPosition.xz-aP.xy),gk=fract(aQ.w*97.3),gs=mix(1.,step(gk,.05)*.55,step(.5,uSnow))*(1.-step(2.5,aQ.z)*step(uPv,.5));vec2 gx=vec2(aQ.x*position.x-aQ.y*position.z,aQ.y*position.x+aQ.x*position.z)*aP.z*(1.+smoothstep(25.,70.,gz)*.5);
+transformed=vec3(gx.x+aP.x,position.y*aP.w*gs-.012,gx.y+aP.y);vGc=mix(fieldC(aP.xy),vec3(.36,.32,.24),step(.5,uSnow))*aQ.w*1.72;`,
     head:'varying vec3 vGc;\n',col:'diffuseColor.rgb*=vGc;'}),old=m.onBeforeCompile;
   m.onBeforeCompile=s=>{old(s);s.vertexShader=s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv.x=(vMapUv.x+aQ.z)*.25;vAlphaMapUv.x=(vAlphaMapUv.x+aQ.z)*.25;').replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(vec3(aQ.x*.12,1.,aQ.y*.12));').replace('#include <defaultnormal_vertex>','vec3 transformedNormal=normalMatrix*objectNormal;');
     /* на дальних уровнях текстуры прозрачность размывается, и трава редеет: возвращаем плотность */

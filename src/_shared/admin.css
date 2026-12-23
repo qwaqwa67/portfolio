@@ -17,7 +17,7 @@
 .adm-bakery{--a:#e5452e;--a2:#ffcf4a;--bg:#fffaf0;--sd:#2b170d;--ln:#efe3cc;--ln2:#f8efdd;--r:18px}
 .adm-law{--a:#141a2e;--a2:#b8a07a;--bg:#f6f4ef;--sd:#141a2e;--ln:#e4e0d6;--ln2:#eeebe4;--r:4px}
 .adm-furniture{--a:#3a2a1e;--a2:#d98c4a;--bg:#f8f3ea;--sd:#efe4d2;--ln:#e7dccb;--ln2:#f1e9dc;--r:10px}
-.adm-house{--a:#0d5f9f;--a2:#0d5f9f;--bg:#f4f9fd;--sd:#0e3a43;--ln:#cfdfec;--ln2:#e4f0f9;--r:12px}
+.adm-house{--a:#16191c;--a2:#50565c;--bg:#f0f2f3;--sd:#16191c;--ln:#cbd1d6;--ln2:#e2e6e9;--r:12px}
 
 /* ---------- страница кабинета: шапка и подвал сайта скрыты ---------- */
 html[data-kit-page=admin] body>header,html[data-kit-page=admin] body>nav,html[data-kit-page=admin] body>footer,html[data-kit-page=admin] .kit-foot,html[data-kit-page=admin] .kit-cookie,html[data-kit-page=admin] .kit-bc{display:none!important}

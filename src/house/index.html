@@ -104,7 +104,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 var
 .on3d .st>li{display:contents}
 .on3d .pic{display:none;grid-area:1/1;overflow:hidden}
 .on3d .st>li.act .pic{display:block}
-.on3d .pic img{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.on3d .pic img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-position:50% 50%}.hi .pic img,.on3d .hi .pic img{object-position:50% 80%}@media(max-aspect-ratio:11/10){.hi .pic img,.on3d .hi .pic img{object-position:50% 86%}}
 .on3d .scene{display:block;grid-area:1/1;position:relative;overflow:hidden;opacity:0;transition:opacity .6s}
 .on3d .scene.in{opacity:1}
 .scene canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
@@ -474,7 +474,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .pc h2 a,.pc h3 a{text-decoration:none}
 .pc h2 a::after,.pc h3 a::after{content:"";position:absolute;inset:0}
 .pc .d{margin-top:6px;color:var(--mut);max-width:34em}
-.pc .f{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);align-items:baseline}
+.pc .f{display:flex;flex-wrap:wrap;gap:4px clamp(9px,1.25vw,18px);margin-top:12px;padding-top:11px;border-top:1px solid var(--line);align-items:baseline}
 .pc .f b{font:600 19px/1.15 var(--hf);font-variant-numeric:tabular-nums;margin-right:auto;white-space:nowrap}
 .pc .f span{white-space:nowrap}
 .trio .pc:first-child h3{font-size:37px}
@@ -508,7 +508,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .pscene .kwait{padding:0;display:block;z-index:1}.pscene .kwait[hidden]{display:none}
 .pscene .kwait img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
 /* на широком экране края картинки растворяются в фоне, а не обрываются */
-@media(min-width:861px){.pscene .kwait img{width:auto;max-width:100%;margin:0 auto;aspect-ratio:8/5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+
 .pscene .kwait .kno{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:9px 14px;background:var(--pap);border-top:1px solid var(--line);font-size:15px}
 .pscene .kwait .btn{position:absolute;right:16px;top:16px;min-height:48px}
 /* 3D рисуется под картинкой, растворяется картинка: пустого кадра между ними нет */
@@ -519,7 +519,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .pact dt{font-size:14px;color:var(--mut)}
 .pact dd{margin:0;font:600 18px/1.15 var(--hf);font-variant-numeric:tabular-nums}
 .pact .cta{margin:0!important}
-.pjs{margin-top:clamp(44px,6vw,84px)}
+.pjs{margin-top:clamp(44px,6vw,88px)}#proekt h2,.pjs h2{font-size:clamp(26px,2.9vw,42px)}
 .pjs>h2{font-size:clamp(26px,2.9vw,39px)}
 .plans{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:20px;align-items:start}
 .plans figure{margin:0}
@@ -705,6 +705,8 @@ main .kit-lnk.kit-out,main .kit-danger .kit-lnk,main .kit-gate-c .kit-lnk{min-he
 @media(max-width:700px){.hc-m{padding:20px 18px 22px}.hc-n,.hc-f,.hc-o,.hc-r{grid-template-columns:minmax(0,1fr)}.hc-l button{grid-template-columns:28px minmax(0,1fr);padding:10px 8px}.hc-l em{grid-column:2;grid-row:auto;text-align:left;white-space:normal}.hc-s{height:min(74vw,48svh);min-height:230px}.hc-t{font-size:16px}.hc-t th,.hc-t td{padding-left:10px}.hc-c li{max-width:94%}}
 .kit-f .kit-h3{color:var(--mut)}
 /* ===== внутренние страницы ===== */
+/* подвал в той же сетке, без прописных букв и круглых кнопок */
+html footer .wrap.kit-foot{padding-left:max(var(--gut),calc((100% - 1312px)/2),env(safe-area-inset-left,0px))!important;padding-right:max(var(--gut),calc((100% - 1312px)/2),env(safe-area-inset-right,0px))!important}html .kit-foot .kit-fh{font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.75}html .kit-foot .kit-cb,html .kit-foot .kit-soc a{border-radius:8px}html .kit-foot .kit-flogo{font-weight:600}
 html nav .kit-acc{height:44px;border-radius:8px;border-color:var(--fld);font-weight:500;font-size:16px}
 nav[data-top]{box-shadow:none}nav.kit-open[data-top]{background:var(--pap)!important}
 main>.kit-bc>.wrap{display:flex;align-items:center;gap:8px 16px;min-height:44px}main>.kit-bc ol{flex:1 1 auto}
@@ -743,6 +745,7 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}
 }
 .csun{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:2px 13px}
 @media(forced-colors:active){.opt input:checked+span,.ktools button[aria-pressed=true],.ktools button.on,.kfl button[aria-pressed=true],.seas button[aria-pressed=true],.col input:checked+span,.lay button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-3px}.btn,.ib,.hnd{border:1px solid ButtonText}}
+::placeholder{font-weight:400;color:var(--mut);opacity:1}
 </style>
 </head>
 <body>
@@ -756,7 +759,7 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}
 
 <header class="build" id="top" data-cover="0" data-hero><div class="stick">
   <ol class="st" id="st">
-    <li class="hi act"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/hero-m-s.jpg 800w, img/hero-m.jpg 1200w" sizes="100vw"><source media="(min-aspect-ratio:2/1),(max-height:480px) and (min-aspect-ratio:16/9)" srcset="img/hero-w.jpg"><img src="img/hero.jpg" srcset="img/hero-s.jpg 800w, img/hero.jpg 1600w" sizes="100vw" alt="Дом 280 м² вечером: белый второй этаж сдвинут над деревянным первым, в окнах горит свет" fetchpriority="high"></picture></div>
+    <li class="hi act"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/hero-m-s.jpg 800w, img/hero-m.jpg 1200w" sizes="100vw"><source media="(max-height:480px) and (min-aspect-ratio:16/9)" srcset="img/hero-w-s.jpg 800w, img/hero-w.jpg 1600w" sizes="100vw"><img src="img/hero.jpg" srcset="img/hero-s.jpg 800w, img/hero.jpg 1600w" sizes="100vw" alt="Дом 280 м² вечером: белый второй этаж сдвинут над деревянным первым, в окнах горит свет" fetchpriority="high"></picture></div>
       <div class="txt"><h1>Дом, который видно<br> до стройки</h1><p class="lead">Соберите его в 3D, зайдите внутрь и узнайте цену. Строим от 80 до 600 м² в Минске и области.</p><div class="cta"><a class="btn" href="#konstruktor">Собрать свой дом</a><a class="btn ghost" href="#proekty">Готовые проекты</a></div></div></li>
     <li data-n="Участок"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/etap-1m-s.jpg 800w, img/etap-1m.jpg 1200w" sizes="100vw"><img src="img/etap-1.jpg" srcset="img/etap-1-s.jpg 800w, img/etap-1.jpg 1600w" sizes="100vw" alt="Участок утром: колышки и шнур по контуру будущего дома" loading="lazy"></picture></div>
       <div class="txt"><h2>Участок</h2><p>Проверяем грунт, размечаем оси дома, готовим подъезд. С этого дня идёт срок по договору.</p><dl class="kv"><div><dt>Срок</dt><dd data-wk="0">от 1 недели</dd></div><div><dt>Стоимость</dt><dd data-c="0">от 3 500 р.</dd></div></dl></div></li>
@@ -795,9 +798,8 @@ if(!window.__kitBake&&!matchMedia('(prefers-reduced-motion:reduce)').matches)doc
     <div>
       <fieldset><legend>Форма</legend><div class="opt" data-k="shape"></div></fieldset>
       <label class="lb" for="cA">Площадь</label><div class="ar" style="margin-bottom:26px"><input type="range" id="cA" name="area" min="160" max="500" step="5" value="280"><output id="cAo" for="cA">280 м²</output></div>
-      <fieldset><legend>Этажи</legend><div class="opt"><label><input type="radio" name="floors" value="1"><span>Один</span></label><label><input type="radio" name="floors" value="2" checked><span>Два</span></label></div></fieldset>
+      <fieldset><legend>Этажи</legend><div class="opt"><label><input type="radio" name="floors" value="1"><span>Один</span></label><label><input type="radio" name="floors" value="2" checked><span>Два</span></label></div><p class="why" id="cW" hidden></p></fieldset>
       <fieldset style="margin:0"><legend>Готовность</legend><div class="opt" data-k="ready"></div></fieldset>
-      <p class="why" id="cW" hidden></p>
     </div>
     <div class="res"><div id="resV" aria-hidden="true"><div class="big" id="cS"></div><p class="m2" id="cM"></p></div><p class="sr" id="cL" aria-live="polite"></p>
       <table id="cT"></table><a class="btn" href="#konstruktor">Собрать этот дом в 3D</a><small>Стены, фасад, крыша и пристройки меняются в 3D. Цены в белорусских рублях, для демонстрации. Точную смету считаем после осмотра участка и по проекту.</small></div>

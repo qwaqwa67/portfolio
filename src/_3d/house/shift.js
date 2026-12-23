@@ -5,6 +5,9 @@ import{SIDES,ROW,Y0,FAC,RIM,cut}from'./plan.js';
 import{quat}from'./parts.js';
 import{seg,lerp,io,rng}from'./util.js';
 const FRAME='#23272a',SOF='#a8794e',ST='#2b2f33';
+/* неподвижные куски с одним материалом рисуются одним вызовом: тени считаются отдельно, поэтому выигрыш двойной */
+const weld=(g,mat,keep)=>{const V=[],N=[],U=[];for(const m of[...g.children]){if(m.material!==mat)continue;m.updateMatrix();const q=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();q.applyMatrix4(m.matrix);const a=q.attributes;for(const[o,k]of[[V,'position'],[N,'normal'],[U,'uv']])for(const x of a[k].array)o.push(x);q.dispose();g.remove(m)}
+  const G=keep(new BufferGeometry);G.setAttribute('position',new Float32BufferAttribute(V,3));G.setAttribute('normal',new Float32BufferAttribute(N,3));G.setAttribute('uv',new Float32BufferAttribute(U,2));const m=new Mesh(G,mat);m.castShadow=m.receiveShadow=true;g.add(m);return m};
 /* высоты: YB — низ верхнего объёма, верх рамы у парапета */
 const lv=P=>({YB:P.floorY(1)-P.slab-.03,YT:P.wallTop+P.para});
 export function*facade(P,{b,inst,solid,keep,lam,tex,each,root,cl,cutP,facMat,FUV,mats,getUp}){
@@ -19,7 +22,7 @@ export function*facade(P,{b,inst,solid,keep,lam,tex,each,root,cl,cutP,facMat,FUV
   yield;
   /* рама: пол, потолок и бока верхнего объёма выступают вперёд. Над гостиной нижняя балка прервана */
   const rim=(x0,x1,y0,y1)=>solid(x1-x0,y1-y0,RIM,(x0+x1)/2,(y0+y1)/2,Z+RIM/2,fm,fac,FUV),TH=.27,Tb=.3,sl=P.light?[[xl+TH,P.slot.x0],[P.slot.x1,xr-TH]]:[[xl+TH,xr-TH]];
-  rim(xl,xl+TH,YB,YT);rim(xr-TH,xr,YB,YT);rim(xl+TH,xr-TH,YT-TH,YT);for(const[x0,x1]of sl)rim(x0,x1,YB,YB+Tb);
+  rim(xl,xl+TH,YB,YT);rim(xr-TH,xr,YB,YT);rim(xl+TH,xr-TH,YT-TH,YT);for(const[x0,x1]of sl)rim(x0,x1,YB,YB+Tb);weld(fac,fm,keep);
   each.push(p=>{const k=seg(p,.708,.764);fac.visible=k>0;clip.constant=lerp(YB-.3,YT+.1,k)+getUp()});mats.clip=y=>{clip.constant+=y};
   {const rv=[];for(const o of P.op){const s=SS[o.fl][o.side],y0=P.floorY(o.fl)+o.sill*ROW,h=o.n*ROW,q=quat(0,s.ry,0),up=o.fl,put=(u,y,su,sy)=>{const[x,z]=s.at(u,FAC/2-.11);rv.push({x,y,z,sx:su,sy,sz:.3,q,t0:.716,t1:.726,c:up?P.facadeColor:'#8c6540'})};
     for(const e of[-1,1])put(o.u+e*(o.w/2-.01),y0+h/2,.025,h);if(!(o.tall&&!up))put(o.u,y0+h-.012,o.w,.025)}const m=mats.reveal=lam({}),pr=inst(keep(new BoxGeometry(1,1,1)),m,rv);
@@ -32,7 +35,7 @@ export function*facade(P,{b,inst,solid,keep,lam,tex,each,root,cl,cutP,facMat,FUV
       for(const[y0,y1]of iv){const[x,z]=s.at(u,FAC-.02),t=.75+i/n*.026;W.push({x,y:(y0+y1)/2,z,sx:w-gp,sy:y1-y0,sz:.045,q,c:P.accColor,v,t0:t,t1:t+.01,dy:.5})}}
     /* подложка за планками, чтобы в зазорах была тень, а не кладка */}
   {const back=lam({color:'#2a211a'});for(const k in SS[0]){const s=SS[0][k],e=s.len/2+(s.ax?FAC-.05:FAC-.05);let iv=[[-e,e]];for(const o of P.op)if(o.fl===0&&o.side===k)iv=cut(iv,o.u-o.w/2,o.u+o.w/2);const g=[];const add=(u0,u1,y0,y1)=>{if(y1-y0<.03)return;const m=new Mesh(keep(new PlaneGeometry(u1-u0,y1-y0)),back),[x,z]=s.at((u0+u1)/2,FAC-.05);m.position.set(x,(y0+y1)/2,z);m.rotation.y=s.ry;m.castShadow=m.receiveShadow=true;over.add(m)};
-      iv.forEach(([u0,u1])=>add(u0,u1,Y0,YB));for(const o of P.op)if(o.fl===0&&o.side===k&&!o.tall){const y=P.floorY(0)+o.sill*ROW;add(o.u-o.w/2,o.u+o.w/2,y+o.n*ROW,YB);if(o.sill)add(o.u-o.w/2,o.u+o.w/2,Y0,y)}}each.push(p=>{over.visible=p>.745})}
+      iv.forEach(([u0,u1])=>add(u0,u1,Y0,YB));for(const o of P.op)if(o.fl===0&&o.side===k&&!o.tall){const y=P.floorY(0)+o.sill*ROW;add(o.u-o.w/2,o.u+o.w/2,y+o.n*ROW,YB);if(o.sill)add(o.u-o.w/2,o.u+o.w/2,Y0,y)}}weld(over,back,keep);each.push(p=>{over.visible=p>.745})}
   /* подшивка навеса и низа рамы */
   {const n=Math.round(P.W+2*FAC+RIM)/(pl+gp)|0,z0=-Z,z1=Z+RIM,w=(z1-z0)/n;for(let i=0;i<n;i++){const z=z0+(i+.5)*w,front=z>Z-.02,x0=front?xl:ar-.02,L=front&&P.light?[[xl,P.slot.x0],[P.slot.x1,xr]]:[[x0,xr]];for(const[p,q]of L)W.push({x:(p+q)/2,y:YB-.012,z,sx:q-p-.01,sy:.024,sz:w-gp,c:SOF,v:tone(),t0:.765,t1:.775,dy:-.4})}}
   const wood=inst(keep(plankGeo()),plankMat,W);yield;
