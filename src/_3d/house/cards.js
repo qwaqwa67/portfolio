@@ -6,7 +6,7 @@ const TAU=Math.PI*2,hex=(a,b,t)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i
 /* draw(кисть, цвет) вызывается дважды с одинаковым зерном: сначала красим, потом тем же движением рисуем форму белым */
 function*two(w,h,bg,steps){const cs=[0,1].map(()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c}),X=cs.map(c=>c.getContext('2d'));X[0].fillStyle=bg;X[0].fillRect(0,0,w,h);X[1].fillStyle='#000';X[1].fillRect(0,0,w,h);
   for(const s of steps){for(const k of[0,1])s(X[k],k?()=>'#fff':c=>c);yield}
-  return cs.map((c,k)=>{const t=new CanvasTexture(c);t.colorSpace=k?NoColorSpace:SRGBColorSpace;t.anisotropy=k?1:4;return t})}
+  return cs.map((c,k)=>{const t=new CanvasTexture(c);t.colorSpace=k?NoColorSpace:SRGBColorSpace;return t})}
 /* трава: четыре клетки в ряд. 0, 1 — луг, 2 — луг с колосками, 3 — газон. Цвет серый, оттенок задаёт сама травинка */
 export function*grassCards(){const S=256,g=v=>`rgb(${v|0},${v|0},${v*.97|0})`;
   const blade=(x,c,R,cx,base,len,lean,w)=>{const a=cx+lean,b=base-len;x.fillStyle=(()=>{const l=x.createLinearGradient(0,base,0,b);l.addColorStop(0,c(g(118)));l.addColorStop(.45,c(g(188)));l.addColorStop(1,c(g(246)));return l})();x.beginPath();x.moveTo(cx-w,base);x.quadraticCurveTo(cx-w*.8+lean*.15,base-len*.6,a,b);x.quadraticCurveTo(cx+w*.8+lean*.15,base-len*.6,cx+w,base);x.fill()};

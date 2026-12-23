@@ -1,7 +1,7 @@
 /* Деревья и кусты двора: ствол и ветки из трубочек, крона из карточек с нарисованными листьями. Настоящий рост: берёза до 10 м, сосна до 14 */
 import{BufferGeometry,Float32BufferAttribute,Vector3,Quaternion,MeshLambertMaterial,DoubleSide,Color,CylinderGeometry}from'three';
 import{rng,lerp}from'./util.js';
-import{airy,soft}from'./atmo.js';
+import{airy,quick,soft}from'./atmo.js';
 const Y=new Vector3(0,1,0),d=new Vector3,v=new Vector3,ax=new Vector3,q=new Quaternion;
 /* leaf: [x,y,z,размер,нормаль x y z,оттенок] по видам: 0 берёза, 1 сосна, 2 куст */
 export const grove=()=>{const R=rng(20261222),rods=[],lf=[[],[],[]],shade=[],J=k=>(R()-.5)*k;
@@ -23,4 +23,4 @@ export const leafGeo=lf=>{const p=[],n=[],u=[],c=[],ix=[],R=rng(5);let o=0;lf.fo
 export const leafMat=tex=>{const m=airy(new MeshLambertMaterial({map:tex.twig[0],alphaMap:tex.twig[1],alphaTest:.4,...soft,side:DoubleSide}),{key:'leaf',vh:'attribute vec3 aL;varying vec3 vL;\n',vert:'vL=aL;',head:'varying vec3 vL;uniform float uSnow,uAut;\n',
     /* осенью часть берёзы желтеет, зимой она голая, а на хвое и кустах лежит снег */
     col:'if(vL.y<.5&&vL.z<uSnow*1.2-.1)discard;if(vL.y>1.5&&vL.z<uSnow*.55)discard;diffuseColor.rgb*=vL.x;float yl=uAut*(vL.y<.5?.25+.55*smoothstep(.45,.1,vL.z):vL.y>1.5?.2:0.);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.6,1.06,.42),yl);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.82,.86),uSnow*(vL.y<.5?0.:.5));'}),old=m.onBeforeCompile;
-  m.onBeforeCompile=s=>{old(s);s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal),nonPerturbedNormal=normal;').replace('#include <alphamap_fragment>','vec2 tq=fwidth(vAlphaMapUv)*vec2(768.,256.);diffuseColor.a*=texture2D(alphaMap,vAlphaMapUv,-.7).g*(1.+max(0.,log2(max(tq.x,tq.y)))*.14);')};return m};
+  m.onBeforeCompile=s=>{old(s);s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','').replace('#include <alphamap_fragment>','vec2 tq=fwidth(vAlphaMapUv)*vec2(768.,256.);diffuseColor.a*=texture2D(alphaMap,vAlphaMapUv,-.7).g*(1.+max(0.,log2(max(tq.x,tq.y)))*.14);')};return quick(m)};

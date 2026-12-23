@@ -12,7 +12,7 @@ export const tiles=(x0,x1,z0,z1,y,t0,o={})=>{const nx=Math.max(1,Math.round((x1-
 export function*site(P,{b,inst,solid,lam,keep,tex,each,box,root,share=1,fixed}){
   const f0=P.fp[0],cx=f0.cx,hx=f0.L/2,hz=P.W/2,px=hx+.7,pz=hz+.7,F=quat(-Math.PI/2,0,0);
   const put=(g,m)=>{const q=new Mesh(keep(g),m);q.receiveShadow=true;root.add(q);return q};
-  put(plate(cx,px,pz),keep(groundMat()));
+  put(plate(cx,px,pz),keep(groundMat())).renderOrder=.5;
   /* дёрн над котлованом тает, под ним глина опускается до дна */
   const ml=keep(groundMat({transparent:true})),lid=put(lidGeo(cx,px,pz),ml);
   if(fixed){lid.visible=false}

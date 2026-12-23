@@ -30,6 +30,45 @@ wq=instanceMatrix*wq;
 vWp=(modelMatrix*wq).xyz;`);
   s.fragmentShader='varying vec3 vWp;\n'+pars+head+'\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+col).replace('#include <tonemapping_fragment>',`#include <tonemapping_fragment>
 vec3 vq=vWp-cameraPosition;float vl=length(vq);gl_FragColor.rgb=mix(gl_FragColor.rgb,skyB(normalize(vec3(vq.x,vl*.035,vq.z))),air(vl));`)};m.customProgramCacheKey=()=>key;return m};
+/* трава и листва: их много, и они перекрывают друг друга, поэтому свет, лампы и дымку считаем в вершинах, а в точке остаётся одна проба тени */
+const LIGHT=`uniform vec3 ambientLightColor;
+#if NUM_DIR_LIGHTS > 0
+struct DirectionalLight{vec3 direction;vec3 color;};uniform DirectionalLight directionalLights[NUM_DIR_LIGHTS];
+#endif
+#if NUM_POINT_LIGHTS > 0
+struct PointLight{vec3 position;vec3 color;float distance;float decay;};uniform PointLight pointLights[NUM_POINT_LIGHTS];
+vec3 lampQ(PointLight l,vec3 p,vec3 n){vec3 v=l.position-p;float d=length(v),k=1./max(pow(d,l.decay),.01);if(l.distance>0.)k*=pow2(saturate(1.-pow4(d/l.distance)));return l.color*k*saturate(dot(n,v/max(d,1e-4)));}
+#endif
+#if NUM_HEMI_LIGHTS > 0
+struct HemisphereLight{vec3 direction;vec3 skyColor;vec3 groundColor;};uniform HemisphereLight hemisphereLights[NUM_HEMI_LIGHTS];
+#endif
+`;
+export const quick=m=>{const old=m.onBeforeCompile;m.onBeforeCompile=s=>{old(s);const put=(k,a,b)=>{if(!s[k].includes(a))throw Error('quick: '+a);s[k]=s[k].replace(a,b)};
+  put('vertexShader','void main() {',LIGHT+SKY+'varying vec3 qI,qS;varying vec4 qF;\nvoid main() {');
+  put('vertexShader','#include <fog_vertex>',`#include <fog_vertex>
+vec3 qn=normalize(transformedNormal);qI=ambientLightColor;qS=vec3(0.);
+#if NUM_HEMI_LIGHTS > 0
+#pragma unroll_loop_start
+for(int i=0;i<NUM_HEMI_LIGHTS;i++){qI+=mix(hemisphereLights[i].groundColor,hemisphereLights[i].skyColor,.5*dot(qn,hemisphereLights[i].direction)+.5);}
+#pragma unroll_loop_end
+#endif
+#if NUM_POINT_LIGHTS > 0
+#pragma unroll_loop_start
+for(int i=0;i<NUM_POINT_LIGHTS;i++){qI+=lampQ(pointLights[i],mvPosition.xyz,qn);}
+#pragma unroll_loop_end
+#endif
+#if NUM_DIR_LIGHTS > 0
+qS=directionalLights[0].color*saturate(dot(qn,directionalLights[0].direction));
+#endif
+vec3 fq=vWp-cameraPosition;float fl=length(fq);qF=vec4(skyB(normalize(vec3(fq.x,fl*.035,fq.z))),air(fl));`);
+  put('fragmentShader','varying vec3 vWp;','varying vec3 vWp,qI,qS;varying vec4 qF;');
+  put('fragmentShader','#include <lights_lambert_fragment>','');put('fragmentShader','#include <lights_fragment_maps>','');put('fragmentShader','#include <lights_fragment_end>','');
+  put('fragmentShader','#include <lights_fragment_begin>',`float qk=1.;
+#if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+vec3 qc=vDirectionalShadowCoord[0].xyz/vDirectionalShadowCoord[0].w;qc.z+=directionalLightShadows[0].shadowBias;if(receiveShadow&&all(lessThan(abs(qc-.5),vec3(.5))))qk=mix(1.,texture(directionalShadowMap[0],qc),directionalLightShadows[0].shadowIntensity);
+#endif
+reflectedLight.directDiffuse=diffuseColor.rgb*(qI+qS*qk)*RECIPROCAL_PI;`);
+  s.fragmentShader=s.fragmentShader.replace(/vec3 vq=vWp-cameraPosition;[^\n]*/,'gl_FragColor.rgb=mix(gl_FragColor.rgb,qF.rgb,qF.a);')};return m};
 /* ----- свет неба: то же небо, сложенное в два полусферических источника (сверху вниз и от солнца к тени). Это первые четыре сферические гармоники ----- */
 const DIR=[],N=160;for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;DIR.push([Math.cos(a)*r,y,Math.sin(a)*r])}
 const ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},g=new Color;

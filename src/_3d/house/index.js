@@ -17,17 +17,17 @@ const CAM=[[0,-26,11,1.12,-1,1.2,0],[.1,-30,15,.95,-1.2,.4,0],[.135,-30,25,.86,-
 const cam=[1,2,3,4,5,6].map(i=>curve(CAM.map(k=>[k[0],k[i]])));
 /* первый экран: широкий и высокий. Дом справа и ниже середины, слева и сверху небо под текст */
 const EYE={wide:{az:27,y:2,hf:40,fill:.58,cx:.665,by:.8},tall:{az:44,y:2.4,hf:24,fill:.93,cx:.5,by:.86},/* телефон лёжа: слева текст на половину экрана */low:{az:27,y:2,hf:40,fill:.45,cx:.745,by:.8}},LOW='(max-height:480px) and (min-aspect-ratio:16/9)';
-export async function story(box,{cfg,small=false,onFrame,onLost,stacked,shot=false,progress=0,hero=0,alive=()=>true}={}){
+export async function story(box,{cfg,small=false,onFrame,onLost,stacked,pad,shot=false,progress=0,hero=0,alive=()=>true}={}){
   /* работа кусками: не дольше ~8 мс подряд, потом кадр странице. shot — без пауз */let t0=performance.now();const rest=async()=>{if(shot||performance.now()-t0<8)return;await new Promise(f=>{const c=new MessageChannel;c.port1.onmessage=()=>{c.port1.close();requestAnimationFrame(()=>setTimeout(f,0))};c.port2.postMessage(0)});t0=performance.now()};
   const{canvas,r}=renderer(),scene=new Scene,camera=new PerspectiveCamera(26,1,.5,420),O=lookInit();
   /* солнце рукой: hw — сколько от ручного света осталось, прокрутка возвращает сценарий */let hu=.6,hv=.6,hw=0,hg=0,hp=0,S=HERO;const mx=(a,b,k)=>({el:lerp(a.el,b.el,k),az:lerp(a.az,b.az,k),morn:k>.5?b.morn:a.morn}),mix=(q,H)=>{let a=sc(q);if(H)a=mx(a,HERO,io(H));return hw?mx(a,hand(hu),io(hw)):a};
   const W=await world(scene,{small,shot,rest}),P=plan(cfg),G=buildHouse(P,{grass:small&&!shot?.4:1});let H;for(;;){const s=G.next();if(s.done){H=s.value;break}await rest()}scene.add(H.root);
-  const PT=corners(P);let w=0,h=0,side=true,p=-1,hr=-1,goal=progress,gh=hero,yaw=0,yawGoal=0,raf=0,last=0,boot=true,live=true,dead=false,lost=false,dpr=shot?shot===true?4:shot:Math.min(devicePixelRatio||1,small?1.75:2),lvl=0,acc=0,cnt=0,cool=0,E=null;
+  const PT=corners(P);let w=0,h=0,side=true,/* на компьютере слева карточка этапа до PD пикселей: дом стоит правее неё */PD=0,p=-1,hr=-1,goal=progress,gh=hero,yaw=0,yawGoal=0,raf=0,last=0,boot=true,live=true,dead=false,lost=false,dpr=shot?shot===true?4:shot:Math.min(devicePixelRatio||1,small?1.75:2),lvl=0,acc=0,cnt=0,cool=0,E=null;
   const tgt=new Vector3,v=new Vector3,A=new Vector3,B=new Vector3;
-  const resize=()=>{w=box.clientWidth;h=box.clientHeight;if(!w||!h)return;side=stacked?!stacked():w>=1000&&w/h>1.25;E=eye(P,w,h,side?matchMedia(LOW).matches?EYE.low:EYE.wide:EYE.tall);r.setPixelRatio(dpr);r.setSize(w,h,false);p=-1;kick()};
+  const resize=()=>{w=box.clientWidth;h=box.clientHeight;if(!w||!h)return;side=stacked?!stacked():w>=1000&&w/h>1.25;PD=side&&pad?pad():0;E=eye(P,w,h,side?matchMedia(LOW).matches?EYE.low:EYE.wide:EYE.tall);r.setPixelRatio(dpr);r.setSize(w,h,false);p=-1;kick()};
   const T13=Math.tan(13*D2R);
-  const place=(q,H)=>{const[az,el,k,x,y,z]=cam.map(c=>c(q)),ed=side?0:io(seg(q,.9,.97)),a=(az+yaw)*D2R,e=el*D2R,fv=side?T13:Math.tan(18*D2R),d=away(PT,[0,2.8,0],az+yaw,el,fv*w/h*(side?.6:.9),fv*(side?.74:.5))*k;
-    tgt.set(x,y,z);A.set(x+Math.sin(a)*Math.cos(e)*d,Math.max(.8,y+Math.sin(e)*d),z+Math.cos(a)*Math.cos(e)*d);let fov=2*Math.atan(fv)/D2R,ox=side?-.12*w:0,oy=side?0:(-.03+.1*ed)*h;
+  const place=(q,H)=>{const[az,el,k,x,y,z]=cam.map(c=>c(q)),ed=side?0:io(seg(q,.9,.97)),fl=Math.min(.6,(1-PD/w)*.94),a=(az+yaw)*D2R,e=el*D2R,fv=side?T13:Math.tan(18*D2R),d=away(PT,[0,2.8,0],az+yaw,el,fv*w/h*(side?fl:.9),fv*(side?.74:.5))*k;
+    tgt.set(x,y,z);A.set(x+Math.sin(a)*Math.cos(e)*d,Math.max(.8,y+Math.sin(e)*d),z+Math.cos(a)*Math.cos(e)*d);let fov=2*Math.atan(fv)/D2R,ox=side?-Math.max(.12*w,PD+fl*w/2-w/2):0,oy=side?0:(-.03+.1*ed)*h;
     if(H>0){const m=io(H),c=E,s=Math.sin(yaw*D2R),n=Math.cos(yaw*D2R);B.set(c.pos[0]*n+c.pos[2]*s,c.pos[1],c.pos[2]*n-c.pos[0]*s);A.lerp(B,m);tgt.lerp(B.set(...c.tgt),m);fov=lerp(fov,c.fov,m);ox=lerp(ox,c.ox,m);oy=lerp(oy,c.oy,m)}
     camera.position.copy(A);camera.fov=fov;camera.aspect=w/h;camera.setViewOffset(w,h,ox,oy,w,h);camera.updateProjectionMatrix();camera.lookAt(tgt)};
   const draw=(q,Hh)=>{S=mix(q,Hh);look(O,S);const b=Hh>=1?1:q;H.update(b,Hh>0?lerp(q,O.l,io(Hh)):O.l);place(q,Hh);

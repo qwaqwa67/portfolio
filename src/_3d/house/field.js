@@ -1,7 +1,7 @@
 /* Поле до леса: земля одной сеткой, трава карточками, дорога, лес на горизонте. Цвет луга считает одна формула и для земли, и для травы,
    поэтому граница, где кончается объёмная трава, не видна */
 import{BufferGeometry,InstancedBufferGeometry,InstancedBufferAttribute,Float32BufferAttribute,Mesh,MeshLambertMaterial,ShaderMaterial,DoubleSide}from'three';
-import{AIR,airy,pars,soft}from'./atmo.js';
+import{AIR,NOISE,airy,quick,pars,soft}from'./atmo.js';
 import{forestCards,TREES}from'./cards.js';
 import{rng,clamp,lerp,io,seg}from'./util.js';
 /* дорога: середина и половина ширины; дальше начинается лес */
@@ -38,37 +38,34 @@ const seeds=()=>{if(SEED)return SEED;const R=rng(4051),n=34000,a=new Float32Arra
 const quad2=()=>{const p=[],u=[],ix=[];[0,1.9].forEach((a,k)=>{const x=Math.cos(a)*.5,z=Math.sin(a)*.5;p.push(-x,0,-z,x,0,z,x,1,z,-x,1,-z);u.push(0,0,1,0,1,1,0,1);const b=k*4;ix.push(b,b+1,b+2,b,b+2,b+3)});return{p,u,ix}};
 /* трава вокруг дома P. busy(x,z) — дорожки и пристройки, edges — отрезки, вдоль которых трава чуть выше */
 export function*grass(P,tex,{share=1,busy,edges=[]}){const L=lawn(P),S=seeds(),pos=[],ext=[],put=(x,z,w,h,rot,cell,tint)=>{pos.push(x,z,w,h);ext.push(Math.cos(rot),Math.sin(rot),cell,tint)};
-  const max=Math.round(26000*share),wide=share<1?1.42:1;let n=0;
+  const max=Math.round(23000*share),wide=share<1?1.42:1;let n=0;
   for(let i=0;i<34000&&n<max;i++){const x=S[i*4],z=S[i*4+1],q=S[i*4+2],h=S[i*4+3],d=lawnD(L,x,z);if(i%6000===5999)yield;if(d<-.1||Math.abs(z-ROAD.z)<ROAD.w+.7||busy(x,z))continue;
     const k=clamp(d*.45+.35),ear=Math.sin(x*.9)*Math.sin(z*.8+1)>.45&&h>.45;if(q>.5+.5*k)continue;put(x,z,lerp(.5,.92,q)*wide,(ear?lerp(.44,.6,h):lerp(.2,.42,h))*lerp(.6,1,k),q*39,ear?2:h<.5?0:1,.86+q*.3);n++}
   yield;/* газон стриженый, его рисует земля; настоящие травинки только вдоль плиток и стен */
   {const R=rng(88);for(const[x0,z0,x1,z1]of edges){const l=Math.hypot(x1-x0,z1-z0),c=Math.ceil(l/(share<1?.34:.2));for(let i=0;i<c;i++){const t=(i+R())/c,a=x0+(x1-x0)*t+(R()-.5)*.16,b=z0+(z1-z0)*t+(R()-.5)*.16;if(!busy(a,b))put(a,b,.34*wide,.075+R()*.045,R()*6.3,3,.86+R()*.16)}}}
   const q=quad2(),g=new InstancedBufferGeometry;g.setAttribute('position',new Float32BufferAttribute(q.p,3));g.setAttribute('uv',new Float32BufferAttribute(q.u,2));g.setAttribute('normal',new Float32BufferAttribute(q.p.map((_,i)=>i%3===1?1:0),3));g.setIndex(q.ix);
   g.setAttribute('aP',new InstancedBufferAttribute(new Float32Array(pos),4));g.setAttribute('aQ',new InstancedBufferAttribute(new Float32Array(ext),4));g.instanceCount=pos.length/4;yield;
-  const m=airy(new MeshLambertMaterial({map:tex.grass[0],alphaMap:tex.grass[1],alphaTest:.42,...soft,side:DoubleSide}),{key:'grass',vh:NV+GROUND+'uniform float uPv;attribute vec4 aP,aQ;varying vec3 vGc;\n',
-    /* дальние пучки чуть шире: тоньше пикселя они рябят. Зимой остаётся каждый восьмой, сухой */
-    vert:`float gz=length(cameraPosition.xz-aP.xy),gk=fract(aQ.w*97.3),gs=mix(1.,step(gk,.05)*.55,step(.5,uSnow))*(1.-step(2.5,aQ.z)*step(uPv,.5));vec2 gx=vec2(aQ.x*position.x-aQ.y*position.z,aQ.y*position.x+aQ.x*position.z)*aP.z*(1.+smoothstep(25.,70.,gz)*.5);
-transformed=vec3(gx.x+aP.x,position.y*aP.w*gs-.012,gx.y+aP.y);vGc=mix(fieldC(aP.xy),vec3(.36,.32,.24),step(.5,uSnow))*aQ.w*1.72;`,
+  const m=airy(new MeshLambertMaterial({map:tex.grass[0],alphaMap:tex.grass[1],alphaTest:.42,...soft,side:DoubleSide}),{key:'grass',vh:NOISE+GROUND+'uniform float uPv;attribute vec4 aP,aQ;varying vec3 vGc;\n',
+    /* дальние пучки чуть шире: тоньше пикселя они рябят. Зимой травы нет: снег чистый */
+    vert:`float gz=length(cameraPosition.xz-aP.xy),gs=step(uSnow,.5)*(1.-step(2.5,aQ.z)*step(uPv,.5));vec2 gx=vec2(aQ.x*position.x-aQ.y*position.z,aQ.y*position.x+aQ.x*position.z)*aP.z*(1.+smoothstep(25.,70.,gz)*.5);
+transformed=vec3(gx.x+aP.x,position.y*aP.w*gs-.012,gx.y+aP.y);vGc=fieldC(aP.xy)*aQ.w*1.72;`,
     head:'varying vec3 vGc;\n',col:'diffuseColor.rgb*=vGc;'}),old=m.onBeforeCompile;
   m.onBeforeCompile=s=>{old(s);s.vertexShader=s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv.x=(vMapUv.x+aQ.z)*.25;vAlphaMapUv.x=(vAlphaMapUv.x+aQ.z)*.25;').replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(vec3(aQ.x*.12,1.,aQ.y*.12));').replace('#include <defaultnormal_vertex>','vec3 transformedNormal=normalMatrix*objectNormal;');
     /* на дальних уровнях текстуры прозрачность размывается, и трава редеет: возвращаем плотность */
-    s.fragmentShader=s.fragmentShader.replace('#include <alphamap_fragment>','vec2 tq=fwidth(vAlphaMapUv)*vec2(1024.,256.);diffuseColor.a*=texture2D(alphaMap,vAlphaMapUv,-.5).g*(1.+max(0.,log2(max(tq.x,tq.y)))*.24);').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal),nonPerturbedNormal=normal;')};
-  const o=new Mesh(g,m);o.frustumCulled=false;o.receiveShadow=true;o.userData.n=g.instanceCount;return{mesh:o,dispose(){g.dispose();m.dispose()}}}
-const NV=`float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
-`;
+    s.fragmentShader=s.fragmentShader.replace('#include <alphamap_fragment>','vec2 tq=fwidth(vAlphaMapUv)*vec2(1024.,256.);diffuseColor.a*=texture2D(alphaMap,vAlphaMapUv,-.5).g*(1.+max(0.,log2(max(tq.x,tq.y)))*.24);').replace('#include <normal_fragment_begin>','')};quick(m);
+  const o=new Mesh(g,m);o.frustumCulled=false;o.receiveShadow=true;o.renderOrder=1;/* после дома: то, что закрыто, не закрашивается */o.userData.n=g.instanceCount;return{mesh:o,dispose(){g.dispose();m.dispose()}}}
 /* ----- лес: два слоя, дальний светлее ----- */
 export function*forest(k=1){const T=yield*forestCards(k),R=rng(912),p=[],u=[],c=[],ix=[];let q=0;
   const tree=(a,r,h,cell,v)=>{const x=Math.cos(a)*r,z=Math.sin(a)*r,w=h*.5,tx=-Math.sin(a)*w/2,tz=Math.cos(a)*w/2,f=R()<.5,U0=(cell+(f?.99:.01))/TREES,U1=(cell+(f?.01:.99))/TREES;p.push(x-tx,-.25,z-tz,x+tx,-.25,z+tz,x+tx,h,z+tz,x-tx,h,z-tz);u.push(U0,0,U1,0,U1,1,U0,1);for(let i=0;i<4;i++)c.push(v,i<2?0:1);ix.push(q,q+1,q+2,q,q+2,q+3);q+=4};
   /* опушка: молодые деревья закрывают просвет между стволами. Дальние слои идут первыми */
   for(const[n,r0,r1,h0,h1,v]of[[210,104,118,17,22,.8],[230,88,98,15,20,.92],[230,76,84,12.500,17.500,1],[190,72,76,3.500,6.500,.84]]){for(let i=0;i<n;i++){const a=(i+R()*.9)/n*Math.PI*2,g=Math.sin(a*3+1)*Math.sin(a*5+2)*2.2,cell=R()<.3?(R()<.5?2:5):[0,1,3,4][R()*4|0];tree(a,lerp(r0,r1,R()),lerp(h0,h1,R())+g,cell,v*(.88+R()*.24))}yield}
   const g=new BufferGeometry;g.setAttribute('position',new Float32BufferAttribute(p,3));g.setAttribute('uv',new Float32BufferAttribute(u,2));g.setAttribute('aV',new Float32BufferAttribute(c,2));g.setIndex(ix);
-  const m=new ShaderMaterial({uniforms:{...AIR,tC:{value:T[0]},tA:{value:T[1]}},side:DoubleSide,...soft,vertexShader:'attribute vec2 aV;varying vec2 vU,vV;varying vec3 vWp;void main(){vU=uv;vV=aV;vWp=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+  const m=new ShaderMaterial({uniforms:{...AIR,tC:{value:T[0]},tA:{value:T[1]}},side:DoubleSide,...soft,vertexShader:pars+'attribute vec2 aV;varying vec2 vU,vV;varying vec3 vWp;varying vec4 qF;void main(){vU=uv;vV=aV;vWp=position;vec3 q=vWp-cameraPosition;float l=length(q);qF=vec4(skyB(normalize(vec3(q.x,max(q.y,l*.03),q.z))),air(l));gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
     /* свет простой: небо плюс солнце с той стороны, где стоит дерево. Осенью берёзы желтеют */
-    fragmentShader:pars+`uniform sampler2D tC,tA;uniform vec3 uLit,uAmb;uniform float uSnow,uAut;varying vec2 vU,vV;varying vec3 vWp;void main(){vec2 tq=fwidth(vU)*vec2(${1536*k}.,${512*k}.);float a=texture2D(tA,vU,-.6).g*(1.+max(0.,log2(max(tq.x,tq.y)))*.16);a=(a-.42)/max(fwidth(a),.001)+.5;if(a<=.02)discard;
+    fragmentShader:`uniform vec3 uSd;uniform sampler2D tC,tA;varying vec4 qF;uniform vec3 uLit,uAmb;uniform float uSnow,uAut;varying vec2 vU,vV;varying vec3 vWp;void main(){vec2 tq=fwidth(vU)*vec2(${1536*k}.,${512*k}.);float a=texture2D(tA,vU,-.6).g*(1.+max(0.,log2(max(tq.x,tq.y)))*.16);a=(a-.42)/max(fwidth(a),.001)+.5;if(a<=.02)discard;
 vec3 c=texture2D(tC,vU).rgb*vV.x;float cell=floor(vU.x*${TREES}.),bi=step(1.5,cell)*step(cell,2.5)+step(4.5,cell);c=mix(c,c*vec3(1.75,1.2,.42),bi*uAut*.6*step(.3,vU.y));c=mix(c,vec3(.72,.76,.8),uSnow*(.32+.4*bi)*step(.3,vU.y));
 vec3 n=normalize(vec3(-vWp.x,0.,-vWp.z));float s=max(0.,dot(n,normalize(uSd))*.55+.45);c*=(uAmb*.92+uLit*s*1.15)*(.5+.5*smoothstep(-.05,.6,vV.y));gl_FragColor=vec4(c,min(a,1.));
 #include <tonemapping_fragment>
-vec3 q=vWp-cameraPosition;float l=length(q);gl_FragColor.rgb=mix(gl_FragColor.rgb,skyB(normalize(vec3(q.x,max(q.y,l*.03),q.z))),air(l));
+gl_FragColor.rgb=mix(gl_FragColor.rgb,qF.rgb,qF.a);
 #include <colorspace_fragment>
 }`}),o=new Mesh(g,m);o.frustumCulled=false;o.renderOrder=3;return{mesh:o,dispose(){g.dispose();m.dispose();T.forEach(t=>t.dispose())}}}
