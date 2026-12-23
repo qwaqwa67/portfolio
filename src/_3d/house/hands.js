@@ -1,7 +1,7 @@
 /* Дом руками: что лежит под пальцем, подсветка детали и контур нового размера.
    Нажатия проверяются по простым выпуклым объёмам из plan(): срезы, анимация и мелкие детали на них не влияют. */
 import{Group,Mesh,InstancedMesh,BoxGeometry,BufferGeometry,Float32BufferAttribute,MeshBasicMaterial,Vector3,Matrix4,Quaternion,DoubleSide}from'three';
-import{Y0,FAC,RIM,rects,outline as ring}from'./plan.js';
+import{Y0,FAC,RIM,ROW,SIDES,rects,outline as ring}from'./plan.js';
 /* объём: плоскости [nx,ny,nz,d], точка внутри, если n·p ≤ d */
 const box=(k,x0,x1,y0,y1,z0,z1)=>({k,f:[[1,0,0,x1],[-1,0,0,-x0],[0,1,0,y1],[0,-1,0,-y0],[0,0,1,z1],[0,0,-1,-z0]]});
 const skin=P=>P.ready==='box'?0:FAC;
@@ -24,6 +24,8 @@ export const volumes=P=>{if(P.shape==='shift'){const e=skin(P),[a,c]=P.fp,m=P.fl
   for(const r of A)V.push(box('wall',r.x0,r.x1,b,T,r.z0,r.z1),box('base',r.x0-.05,r.x1+.05,0,b,r.z0-.05,r.z1+.05));
   /* наружные углы дома: за них тянут размер */const O=ring(P,0,e),n=O.length;O.forEach(([x,z],i)=>{const a=O[(i+n-1)%n],c=O[(i+1)%n];if((x-a[0])*(c[1]-z)-(z-a[1])*(c[0]-x)<0)return;const sx=Math.sign(x-a[0]+x-c[0]),sz=Math.sign(z-a[1]+z-c[1]),m=(v,s)=>[v-s*q,v+s*.05].sort((p,q)=>p-q);V.push(box('base',...m(x,sx),b,T-.1,...m(z,sz)))});
   return add(P,V)};
+/* окна: тонкие коробки у самой стены. Нажатие попадает в стену, поэтому окно узнаём по ближайшей точке */
+const wins=P=>P.ready==='box'?[]:P.op.filter(o=>o.type!=='door').map(o=>{const s=SIDES(P)[o.fl][o.side],y=P.floorY(o.fl)+o.sill*ROW,a=s.at(o.u-o.w/2,FAC-.25),b=s.at(o.u+o.w/2,FAC+.12);return box('win',Math.min(a[0],b[0]),Math.max(a[0],b[0]),y,y+o.n*ROW,Math.min(a[1],b[1]),Math.max(a[1],b[1]))});
 /* контур будущего дома: стены и цельная крыша со свесами. V — прозрачные объёмы, E — отрезки рёбер */
 const outline=P=>{if(P.shape==='shift'){const[a,c]=P.fp,m=P.floorY(1)-P.slab;return{V:[sides('o',c,FAC,m,P.wallTop+P.para,RIM),sides('o',a,FAC,Y0,m)]}}
   const T=P.wallTop,fl=P.roof==='flat',h=fl?T+P.para:T,V=rects(P,0,FAC).map(r=>box('o',r.x0,r.x1,Y0,h,r.z0,r.z1)),E=[],v=(x,y,z)=>new Vector3(x,y,z),O=ring(P,0,FAC),t=Math.tan(P.pitch),up=.2/Math.cos(P.pitch)+.1;
@@ -46,19 +48,17 @@ const NEAR=4.5;/* дальше этого расстояния от места �
 const OWN={terrace:'ter',garage:'gar',sauna:'sau',pool:'wat'};export const SPOTS=Object.keys(OWN);
 export function hands(scene,camera){
   const mat=(o,x)=>new MeshBasicMaterial({color:'#fff',transparent:true,opacity:o,depthWrite:false,side:DoubleSide,toneMapped:false,...x}),mG=mat(.32,{color:'#c4e3ff'}),mF=mat(.16),mE=mat(.95,{depthTest:false}),unit=new BoxGeometry(1,1,1),o=new Vector3,d=new Vector3,v=new Vector3;
-  let V=[],P=null,lit=null,glow=null,gh=null;
+  let V=[],O=[],P=null,lit=null,glow=null,gh=null;
   const spot=k=>P&&P.spot[k],free=k=>!P[OWN[k]]&&(k!=='pool'||P.area>=200);
   const drop=m=>{if(!m)return;scene.remove(m);m.traverse(x=>{if(x.geometry&&x.geometry!==unit)x.geometry.dispose();if(x.isInstancedMesh)x.dispose()})};
-  const part=k=>k[0]==='+'?(q=>[box(k,q.x0,q.x1,.03,.06,q.z0,q.z1)])(spot(k.slice(1))):V.filter(x=>x.k===k);
+  const part=k=>k[0]==='+'?(q=>[box(k,q.x0,q.x1,.03,.06,q.z0,q.z1)])(spot(k.slice(1))):k==='win'?O:V.filter(x=>x.k===k);
   const light=k=>{if(k===lit)return false;lit=k;drop(glow);glow=null;if(k){const p=part(k);if(p.length){glow=new Mesh(mesh(p),mG);glow.renderOrder=8;scene.add(glow)}}return true};
   return{/* ночью подсветка слабее, иначе деталь выглядит выцветшей */tone(k){mG.opacity=.1+.22*k},
-    set(Q){P=Q;V=volumes(Q);const k=lit;lit=null;light(k&&(k[0]==='+'?free(k.slice(1)):part(k).length)?k:null)},light,get lit(){return lit},
+    set(Q){P=Q;V=volumes(Q);O=wins(Q);const k=lit;lit=null;light(k&&(k[0]==='+'?free(k.slice(1)):part(k).length)?k:null)},light,get lit(){return lit},
     /* x,y — от −1 до 1; ответ: деталь и точка на ней. «+garage» — свободное место под пристройку */
-    /* W — свои объёмы: разобранный дом */pick(x,y,W){if(!P)return null;o.copy(camera.position);d.set(x,y,.5).unproject(camera).sub(o).normalize();let k=null,t=1e9;for(const q of W||V){const a=hit(q,o,d);if(a!==null&&a>0&&a<t){t=a;k=q.k}}
+    /* W — свои объёмы: разобранный дом */pick(x,y,W){if(!P)return null;o.copy(camera.position);d.set(x,y,.5).unproject(camera).sub(o).normalize();let k=null,t=1e9;for(const q of W||V){const a=hit(q,o,d);if(a!==null&&a>0&&a<t){t=a;k=q.k}}if(k==='wall'&&!W)for(const q of O){const a=hit(q,o,d);if(a!==null&&a<t+.3){k='win';break}}
       const g=!W&&d.y<0?(.03-o.y)/d.y:1e9;if(g<t){t=g;k=null;v.copy(d).multiplyScalar(g).add(o);if(Math.abs(v.x)<P.plot.x&&Math.abs(v.z)<P.plot.z){let b=NEAR;for(const s of SPOTS){if(!free(s))continue;const r=spot(s),m=Math.hypot(Math.max(r.x0-v.x,0,v.x-r.x1),Math.max(r.z0-v.z,0,v.z-r.z1));if(m<b){b=m;k='+'+s}}}}
       return k?{k,at:v.copy(d).multiplyScalar(t).add(o).toArray()}:null},
-    /* углы детали: чтобы карточка её не закрыла */
-    corners:k=>part(k).flatMap(q=>faces(q).flatMap(f=>f.p)),
     ghost(Q){drop(gh);gh=null;if(!Q)return;gh=new Group;const{V:vs,E:ed}=outline(Q),E=ed||[],seen=new Set;gh.add(new Mesh(mesh(vs,0),mF));if(!ed)for(const q of vs)for(const{p}of faces(q))p.forEach((a,i)=>{const b=p[(i+1)%p.length];const k=[a,b].map(c=>c.toArray().map(n=>n.toFixed(2)).join()).sort().join('|');if(!seen.has(k)){seen.add(k);E.push([a,b])}});
       const I=new InstancedMesh(unit,mE,E.length),m=new Matrix4,z=new Vector3(0,0,1),r=new Quaternion;E.forEach(([a,b],i)=>{const e=b.clone().sub(a),l=e.length();m.compose(a.clone().add(b).multiplyScalar(.5),r.setFromUnitVectors(z,e.normalize()),new Vector3(.055,.055,l+.05));I.setMatrixAt(i,m)});I.frustumCulled=false;gh.children[0].renderOrder=9;I.renderOrder=10;gh.add(I);scene.add(gh)},
     dispose(){drop(glow);drop(gh);unit.dispose();mG.dispose();mF.dispose();mE.dispose()}}}
