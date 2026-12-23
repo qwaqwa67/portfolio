@@ -45,7 +45,12 @@ async function main(){
     if(t.split('</head>').length!==2||t.split('</body>').length!==2)throw new Error(d+': нужен ровно один </head> и </body>');
     fs.writeFileSync(f,t.replace('</head>',()=>css).replace('</body>',()=>js))}
   /* 3D-сцены: src/_3d/<демо>/ → assets/3d-<демо>.<хэш>.js; в демо адрес вместо __3D__, грузится скриптом демо после первой отрисовки */
-  for(const d of DEMOS){if(!fs.existsSync(path.join(SRC,'_3d',d,'index.js')))continue;const c=await require('./_3d/build.cjs')(d),n='3d-'+d+'.'+md5(c)+'.js',f=path.join(OUT,d,'index.html');
+  const ARF=[];/* _3d/<демо>/ar.js и xr.js — дом через камеру: свои файлы вместо __AR__ и __XR__, готовые проекты для Android в assets/ar-<хэш>/ вместо __GLB__ */
+  for(const d of DEMOS){if(!fs.existsSync(path.join(SRC,'_3d',d,'index.js')))continue;
+    if(fs.existsSync(path.join(SRC,'_3d',d,'ar.js'))){const f=path.join(OUT,d,'index.html'),F=require('./_3d/'+d+'/files.cjs');let t=rd(f),code;
+      for(const[k,g]of[['ar','HouseAR'],['xr','HouseXR']]){const c=await require('./_3d/build.cjs')(d,g,k+'.js'),n='3d-'+d+'-'+k+'.'+md5(c)+'.js';fs.writeFileSync(path.join(OUT,'assets',n),c);t=t.replace(k==='ar'?/__AR__/g:/__XR__/g,'../assets/'+n);if(k==='ar')code=c}
+      const dir='ar-'+md5(code+JSON.stringify(F.list()));fs.writeFileSync(f,t.replace(/__GLB__/g,'../assets/'+dir+'/'));ARF.push([F,code,dir])}
+    const c=await require('./_3d/build.cjs')(d),n='3d-'+d+'.'+md5(c)+'.js',f=path.join(OUT,d,'index.html');
     fs.writeFileSync(path.join(OUT,'assets',n),c);fs.writeFileSync(f,rd(f).replace(/__3D__/g,'../assets/'+n));console.log('3D',d,Math.round(c.length/1024)+' КБ, сжато',Math.round(require('zlib').gzipSync(c).length/1024)+' КБ')}
   /* шрифты Google — со своего адреса (_seo/fonts.cjs): во всех страницах .build до запекания */
   {const F=require('./_seo/fonts.cjs'),used=new Set(),FD=path.join(OUT,'assets','f');
@@ -57,6 +62,7 @@ async function main(){
   /* 2. скриншоты (JPEG кодирует сам Chromium через canvas: формат открывается везде) и «запекание» DOM */
   const SUB=[];
   const {chromium}=require('playwright');const b=await chromium.launch();
+  for(const[F,code,dir]of ARF){const p=await b.newPage();fs.mkdirSync(path.join(OUT,'assets',dir),{recursive:true});const L=await F.files(p,code);for(const[n,u]of L)fs.writeFileSync(path.join(OUT,'assets',dir,n),u);await p.close();console.log('дом через камеру:',L.length,'файлов,',(L.reduce((s,x)=>s+x[1].length,0)/1048576).toFixed(1),'МБ')}
   const pd=await (await b.newContext({viewport:{width:1360,height:900}})).newPage();
   await pd.addInitScript(()=>{window.__kitBake=1});
   /* скриншоты для страниц портфолио: ПК с плотностью 2 (img/<демо>.jpg 1088, @2 2176, t- 272) и телефон 390 px (img/m-<демо>.jpg 780×1560) */
