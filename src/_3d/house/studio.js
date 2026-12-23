@@ -11,7 +11,7 @@ import{LAYER,lifts,bounds as lb,names,lifted}from'./layers.js';
 import{lit}from'./lit.js';
 import{compass}from'./compass.js';
 import{interior,walker}from'./walk.js';
-const HOME={az:28,el:11,zoom:1},EL={lay:17,turn:46};/* высота камеры в разборе и пока поворачивают компас */
+const HOME={az:28,el:9,zoom:1},EL={lay:17,turn:46};/* высота камеры в разборе и пока поворачивают компас */
 /* от чего зависит секция: ключ не изменился — секцию не трогаем */
 const keys=P=>{const d=[P.L,P.W,P.floors,P.shape==='shift'?'s'+[P.deck,P.light]:'',P.win].join(),box=P.ready==='box',br=P.facade==='brick'?P.facadeColor:'',x=[!!P.gar,!!P.sau].join();return{
   site:[P.L,P.W,x,!!P.ter,P.shape].join(),shell:[d,P.walls,P.roof,box].join(),roof:[d,P.roof,P.walls==='frame'].join(),win:box?null:d,facade:box?null:[d,P.facade,P.roof,br,P.acc,P.accColor].join(),out:box?null:[d,P.roof].join(),

@@ -3,14 +3,14 @@
 import{Color,Vector3,Vector4,Mesh,SphereGeometry,ShaderMaterial,BackSide,HemisphereLight,CustomBlending,OneFactor,ZeroFactor}from'three';
 import{clamp,lerp}from'./util.js';
 import{D2R}from'./env.js';
-export const AIR={uZen:{value:new Color},uHor:{value:new Color},uGlo:{value:new Color},uBak:{value:new Color},uRg:{value:.33},uSd:{value:new Vector3(0,.2,1)},uGk:{value:0},uCl:{value:0},uNit:{value:0},uLit:{value:new Color},uAmb:{value:new Color},uSnow:{value:0},uAut:{value:1},uLw:{value:new Vector4(0,0,10,10)},uPv:{value:1},uHz:{value:.0038}};
+export const AIR={uZen:{value:new Color},uHor:{value:new Color},uGlo:{value:new Color},uBak:{value:new Color},uRg:{value:.33},uSd:{value:new Vector3(0,.2,1)},uGk:{value:0},uCl:{value:0},uNit:{value:0},uLit:{value:new Color},uAmb:{value:new Color},uSnow:{value:0},uAut:{value:1},uLw:{value:new Vector4(0,0,10,10)},uPv:{value:1},uHz:{value:.0038},uFar:{value:0}};
 /* мягкий край у листвы и травы: прозрачность уходит в сглаживание, а сам холст остаётся непрозрачным, иначе вокруг листьев светлая кайма */
 export const soft={alphaToCoverage:true,blending:CustomBlending,blendSrc:OneFactor,blendDst:ZeroFactor,blendSrcAlpha:ZeroFactor,blendDstAlpha:OneFactor};
 export const NOISE=`float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}`;
-export const SKY=`uniform vec3 uZen,uHor,uGlo,uBak,uSd;uniform float uRg,uGk,uCl,uNit,uHz;
+export const SKY=`uniform vec3 uZen,uHor,uGlo,uBak,uSd;uniform float uRg,uGk,uCl,uNit,uHz,uFar;
 vec3 skyB(vec3 d){float e=max(d.y,0.),t=smoothstep(-.02,uRg,e),b=dot(normalize(d.xz+1e-5),normalize(uSd.xz+1e-5)),s=max(b,0.);vec3 c=mix(mix(sqrt(uHor),sqrt(uBak),smoothstep(.75,-.45,b)),sqrt(uZen),t);c*=c;return mix(c,uGlo,uGk*s*s*exp(-e*13.));}
-float air(float m){return 1.-exp(-pow(m*uHz,1.8));}`;
+float air(float m){return 1.-exp(-pow(m*uHz,1.8)-uFar*pow(m*.0048,4.));}`;
 /* небо целиком: полосы облаков днём и редкие звёзды ночью */
 const FULL=`vec3 skyF(vec3 d){vec3 c=skyB(d);float e=d.y;if(e>.01){vec2 p=d.xz/(e+.16);float n=vn(p*vec2(.55,2.1)+4.)*.6+vn(p*vec2(1.3,5.2)+9.)*.3+vn(p*vec2(3.,11.))*.1;c=mix(c,mix(mix(uHor,uZen,mix(.86,.3,uCl)),vec3(1.),.3*uCl),smoothstep(.52,.86,n)*smoothstep(.015,.16,e)*(1.-smoothstep(.5,.9,e))*.5*uCl);
 if(uNit>.02){vec2 q=d.xz/(e+.35)*70.,g=floor(q);float r=h21(g+17.);c+=vec3(.75,.82,.9)*uNit*step(.955,r)*smoothstep(.09,0.,length(fract(q)-.5-(vec2(h21(g),h21(g+5.))-.5)*.7))*(r-.95)*16.*smoothstep(.05,.3,e);}}return c;}`;
@@ -82,5 +82,5 @@ export const probe=()=>{const U=new HemisphereLight('#fff','#fff',1),V=new Hemis
     const E=(s,a,b,m)=>s.setRGB(...[0,1,2].map(i=>a*c0[i]*.886227+m*b[i]*1.023328));U.position.set(0,1,0);E(U.color,1,cy,1);E(U.groundColor,1,cy,-1);V.position.set(sx/sl,0,sz/sl);E(V.color,0,ch,1);E(V.groundColor,0,ch,-1);
     U.intensity=V.intensity=k;AIR.uAmb.value.setRGB(c0[0]*.282095*k,c0[1]*.282095*k,c0[2]*.282095*k)}}};
 /* небо и дымка под нынешний свет */
-export const air=(o,snow,aut)=>{const e=o.sel*D2R,a=o.saz*D2R;AIR.uZen.value.copy(o.zen);AIR.uHor.value.copy(o.hor);AIR.uGlo.value.copy(o.glo);AIR.uBak.value.copy(o.bak);AIR.uRg.value=lerp(lerp(.2,.17,o.night),.38,o.day);AIR.uHz.value=lerp(.0033,.0037,o.day);AIR.uSd.value.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
+export const air=(o,snow,aut)=>{const e=o.sel*D2R,a=o.saz*D2R;AIR.uZen.value.copy(o.zen);AIR.uHor.value.copy(o.hor);AIR.uGlo.value.copy(o.glo);AIR.uBak.value.copy(o.bak);AIR.uRg.value=lerp(lerp(.2,.17,o.night),.38,o.day);/* днём воздух прозрачный, в дымке тает только то, что за лесом */AIR.uHz.value=lerp(.0033,.0021,o.day);AIR.uFar.value=o.day*.65;AIR.uSd.value.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
   AIR.uGk.value=lerp(.85,.35,o.day)*(1-o.night*.85);AIR.uCl.value=o.day*.9+.25*(1-o.day)*(1-o.night);AIR.uNit.value=o.night;AIR.uSnow.value=snow;AIR.uAut.value=aut*(1-snow);AIR.uLit.value.copy(o.sc).multiplyScalar(o.i/Math.PI)};

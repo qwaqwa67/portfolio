@@ -11,7 +11,7 @@ export const grove=()=>{const R=rng(20261222),rods=[],lf=[[],[],[]],shade=[],J=k
   return{birch(x,z,h){const lx=J(.05)*h,lz=J(.04)*h,w=h*.013;rod([x,-.05,z],[x+lx*.4,h*.5,z+lz*.3],w,w*.7,'#d8d5cc');rod([x+lx*.4,h*.5,z+lz*.3],[x+lx,h*.95,z+lz],w*.7,w*.2,'#cfcbc1');shade.push([x,z,h*.27]);const c=[x+lx*.6,h*.56,z+lz*.6];
       for(let i=0;i<30;i++){const f=i/29,a=i*2.4+J(.6),y=h*lerp(.27,.95,f),r=h*.2*Math.sin(Math.PI*(.14+.8*(1-f)))*(.7+R()*.45),m=.35+.65*f,X=x+lx*m+Math.cos(a)*r,Q=z+lz*m+Math.sin(a)*r,e=h*(.075+.03*(1-f));if(i<28)rod([x+lx*m*.9,y-h*.1,z+lz*m*.9],[X,y,Q],w*.26,w*.1,'#8f887c');puff(0,c,X,y-e*.5,Q,e*.92,e*1.5,e*.92,16,h*.082)}},
     pine(x,z,h){const w=h*.015,lx=J(.05)*h;rod([x,-.05,z],[x+lx*.5,h*.5,z],w,w*.75,'#6f5241');rod([x+lx*.5,h*.5,z],[x+lx,h*.94,z],w*.75,w*.3,'#a5714a');shade.push([x,z,h*.2]);const c=[x+lx*.8,h*.68,z];
-      for(let i=0;i<22;i++){const f=i/21,a=i*2.4+J(.7),y=h*lerp(.5,.96,f),r=h*.17*Math.sin(Math.PI*(.2+.74*(1-f)))*(.75+R()*.4),X=x+lx*(.5+.5*f)+Math.cos(a)*r,Q=z+Math.sin(a)*r;rod([x+lx*(.5+.45*f),y-h*.045,z],[X,y-h*.005,Q],w*.3,w*.12,'#8a5f43');puff(1,c,X,y,Q,h*.075,h*.026,h*.075,15,h*.085)}},
+      for(let i=0;i<22;i++){const f=i/21,a=i*2.4+J(.7),y=h*lerp(.5,.96,f),r=h*.17*Math.sin(Math.PI*(.2+.74*(1-f)))*(.75+R()*.4),X=x+lx*(.5+.5*f)+Math.cos(a)*r,Q=z+Math.sin(a)*r;rod([x+lx*(.5+.45*f),y-h*.045,z],[X,y-h*.005,Q],w*.3,w*.12,'#8a5f43');puff(1,c,X,y,Q,h*.082,h*.024,h*.082,26,h*.058)}},
     bush(x,z,s){shade.push([x,z,s*.8]);puff(2,[x,s*.2,z],x,s*.5,z,s*.6,s*.44,s*.6,70,s*.36)},
     rods,lf,shade}};
 /* все ветки одной сеткой */

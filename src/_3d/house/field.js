@@ -13,10 +13,10 @@ export const lawnD=(L,x,z)=>{const a=Math.abs(x-L[0])-L[2],b=Math.abs(z-L[1])-L[
 export const lawn=P=>{const B=[...P.fp,P.gar,P.sau,P.ter].filter(Boolean),m=(f,k)=>f(...B.map(b=>b[k])),x0=m(Math.min,'x0')-LAWN,x1=m(Math.max,'x1')+LAWN,z0=m(Math.min,'z0')-LAWN,z1=m(Math.max,'z1')+LAWN-2;return[(x0+x1)/2,(z0+z1)/2,(x1-x0)/2,(z1-z0)/2]};
 export const GROUND=`uniform vec4 uLw;uniform float uSnow,uAut;
 float lawnD(vec2 p){vec2 q=abs(p-uLw.xy)-uLw.zw;return length(max(q,0.))+min(max(q.x,q.y),0.)+.9*sin(p.x*.31+1.)*sin(p.y*.27)+.5*sin(p.x*.8+p.y*.6);}
-const vec3 G0=vec3(.162,.222,.088),G1=vec3(.110,.160,.062),G2=vec3(.262,.296,.117),G3=vec3(.392,.323,.112);
+const vec3 G0=vec3(.158,.246,.078),G1=vec3(.106,.178,.054),G2=vec3(.246,.316,.104),G3=vec3(.392,.323,.112);
 vec3 fieldC(vec2 p){float n=vn(p*.05+3.),m=vn(p*.19+11.),w=smoothstep(-.4,.6,lawnD(p));
-vec3 me=mix(mix(G0,G1,smoothstep(.25,.75,m)),G2,smoothstep(.35,.8,n)*.75);me=mix(me,G3,uAut*.38*smoothstep(.3,.8,vn(p*.33+40.)));
-float st=smoothstep(-.12,.12,sin(p.x*3.6))*2.-1.;vec3 la=mix(G0,G1,.32+.2*m)*(1.+.035*st);la=mix(la,G3,uAut*.08*m);
+vec3 me=mix(mix(G0,G1,smoothstep(.25,.75,m)),G2,smoothstep(.35,.8,n)*.75);me=mix(me,G3,uAut*.24*smoothstep(.3,.8,vn(p*.33+40.)));
+float st=smoothstep(-.12,.12,sin(p.x*3.6))*2.-1.;vec3 la=mix(G0,G1,.32+.2*m)*(1.+.035*st);la=mix(la,G3,uAut*.05*m);
 vec3 c=mix(la,me,w);return mix(c,vec3(.80,.84,.88),uSnow*.97);}`;
 /* ----- земля: кольца от прямоугольника котлована до горизонта ----- */
 const geo=(v,ix)=>{const g=new BufferGeometry,n=new Float32Array(v.length);for(let i=1;i<n.length;i+=3)n[i]=1;g.setAttribute('position',new Float32BufferAttribute(v,3));g.setAttribute('normal',new Float32BufferAttribute(n,3));g.setIndex(ix);return g};
