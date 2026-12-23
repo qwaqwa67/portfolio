@@ -4,7 +4,7 @@ import{Group,Mesh,Shape,Path,ExtrudeGeometry,BoxGeometry,BufferGeometry,Float32B
 import{SIDES,ROW,Y0,FAC,RIM}from'./plan.js';
 import{quat}from'./parts.js';
 import{seg,lerp,rng}from'./util.js';
-import{weld,clad,holes,lamps}from'./skin.js';
+import{weld,clad,holes,lamps,tuck,LAP}from'./skin.js';
 import{railing,boards,SOF,ST,FRAME}from'./roof.js';
 /* высоты: YB — низ верхнего объёма, верх рамы у парапета */
 const lv=P=>({YB:P.floorY(1)-P.slab-.03,YT:P.wallTop+P.para});
@@ -12,15 +12,19 @@ export function*facade(P,{b,inst,solid,keep,lam,tex,each,root,cl,cutP,facMat,FUV
   const SS=SIDES(P),{YB,YT}=lv(P),[a,c]=P.fp,hz=P.W/2,Z=hz+FAC,xl=c.x0-FAC,xr=c.x1+FAC,al=a.x0-FAC,ar=a.x1+FAC;
   const clip=new Plane(new Vector3(0,-1,0),0),fm=mats.facade=facMat({clippingPlanes:cutP?[clip,cutP]:[clip],clipShadows:true}),fac=new Group;root.add(fac);
   /* верхний этаж: четыре стены с проёмами. Проём гостиной начинается от самого низа, поэтому он вырезан в контуре */
-  for(const k in SS[1]){const s=SS[1][k],e=s.ax?s.len/2:s.len/2+FAC,sg=k==='right'||k==='back'?-1:1,ops=P.op.filter(o=>o.fl===1&&o.side===k),sh=new Shape;sh.moveTo(-e,YB);
-    for(const o of ops.filter(o=>o.tall)){const u=o.u*sg,h=P.floorY(1)+o.n*ROW;sh.lineTo(u-o.w/2,YB);sh.lineTo(u-o.w/2,h);sh.lineTo(u+o.w/2,h);sh.lineTo(u+o.w/2,YB)}sh.lineTo(e,YB);sh.lineTo(e,YT);sh.lineTo(-e,YT);sh.closePath();
+  for(const k in SS[1]){const s=SS[1][k],e=s.ax?s.len/2+LAP:s.len/2+FAC-(k==='front'?.05:0),sg=k==='right'||k==='back'?-1:1,ops=P.op.filter(o=>o.fl===1&&o.side===k),sh=new Shape,/* боковые стены цельные до края рамы, передняя кончается внутри них */R1=FAC+RIM-LAP-.006,L=k==='right'?-e-R1:-e,H=k==='left'?e+R1:e;sh.moveTo(L,YB);
+    for(const o of ops.filter(o=>o.tall)){const u=o.u*sg,h=P.floorY(1)+o.n*ROW;sh.lineTo(u-o.w/2,YB);sh.lineTo(u-o.w/2,h);sh.lineTo(u+o.w/2,h);sh.lineTo(u+o.w/2,YB)}sh.lineTo(H,YB);sh.lineTo(H,YT);sh.lineTo(L,YT);sh.closePath();
     for(const o of ops){if(o.tall)continue;const y=P.floorY(1)+o.sill*ROW,h=o.n*ROW,u=o.u*sg,q=new Path;q.moveTo(u-o.w/2,y);q.lineTo(u-o.w/2,y+h);q.lineTo(u+o.w/2,y+h);q.lineTo(u+o.w/2,y);q.closePath();sh.holes.push(q)}
     const g=keep(new ExtrudeGeometry(sh,{depth:FAC,bevelEnabled:false})),uv=g.attributes.uv,q=g.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(q.getX(i)+q.getZ(i))/FUV,q.getY(i)/FUV);
-    const me=new Mesh(g,fm),[x,z]=s.at(0,0);me.position.set(x,0,z);me.rotation.y=s.ry;me.castShadow=me.receiveShadow=true;fac.add(me)}
+    if(k==='back')tuck(g,L,H,1,1);const me=new Mesh(g,fm),[x,z]=s.at(0,0);me.position.set(x,0,z);me.rotation.y=s.ry;me.castShadow=me.receiveShadow=true;fac.add(me)}
   yield;
   /* рама: пол, потолок и бока верхнего объёма выступают вперёд. Над гостиной нижняя балка прервана */
-  const rim=(x0,x1,y0,y1)=>solid(x1-x0,y1-y0,RIM,(x0+x1)/2,(y0+y1)/2,Z+RIM/2,fm,fac,FUV),TH=.27,Tb=.3,sl=P.light?[[xl+TH,P.slot.x0],[P.slot.x1,xr-TH]]:[[xl+TH,xr-TH]];
-  rim(xl,xl+TH,YB,YT);rim(xr-TH,xr,YB,YT);rim(xl+TH,xr-TH,YT-TH,YT);for(const[x0,x1]of sl)rim(x0,x1,YB,YB+Tb);weld(fac,fm,keep);
+  const TH=.27,Tb=.3;{const R=new Shape,go=q=>q.forEach(([x,y],i)=>R[i?'lineTo':'moveTo'](x,y)),yb=YB+Tb,yt=YT-TH,l=xl+TH,r=xr-TH;
+    if(P.light)go([[xl,YB],[P.slot.x0,YB],[P.slot.x0,yb],[l,yb],[l,yt],[r,yt],[r,yb],[P.slot.x1,yb],[P.slot.x1,YB],[xr,YB],[xr,YT],[xl,YT]]);
+    else{go([[xl,YB],[xr,YB],[xr,YT],[xl,YT]]);const q=new Path;q.moveTo(l,yb);q.lineTo(l,yt);q.lineTo(r,yt);q.lineTo(r,yb);q.closePath();R.holes.push(q)}R.closePath();
+    const g=tuck(keep(new ExtrudeGeometry(R,{depth:RIM,bevelEnabled:false})),xl,xr,1,1),n=g.attributes.normal,q=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,(Math.abs(n.getX(i))>.5?q.getZ(i)+Z:q.getX(i))/FUV,(Math.abs(n.getY(i))>.5?q.getZ(i)+Z:q.getY(i))/FUV);
+    const me=new Mesh(g,fm);me.position.z=Z;me.castShadow=me.receiveShadow=true;fac.add(me)}
+  weld(fac,fm,keep);
   each.push(p=>{const k=seg(p,.708,.764);fac.visible=k>0;clip.constant=lerp(YB-.3,YT+.1,k)+getUp()});mats.clip=y=>{clip.constant+=y};
   {const rv=[];for(const o of P.op){const s=SS[o.fl][o.side],y0=P.floorY(o.fl)+o.sill*ROW,h=o.n*ROW,q=quat(0,s.ry,0),up=o.fl,put=(u,y,su,sy)=>{const[x,z]=s.at(u,FAC/2-.11);rv.push({x,y,z,sx:su,sy,sz:.3,q,t0:.716,t1:.726,c:up?P.facadeColor:P.acc==='dark'?FRAME:'#8c6540',own:!up})};
     for(const e of[-1,1])put(o.u+e*(o.w/2-.01),y0+h/2,.025,h);if(!(o.tall&&!up))put(o.u,y0+h-.012,o.w,.025)}const m=mats.reveal=lam({}),pr=inst(keep(new BoxGeometry(1,1,1)),m,rv);

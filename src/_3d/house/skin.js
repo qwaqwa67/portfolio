@@ -5,7 +5,7 @@ import{quat}from'./parts.js';
 import{eaves,FRAME,SOF,ST}from'./roof.js';
 import{seg,lerp,io,rng}from'./util.js';
 /* неподвижные куски с одним материалом рисуются одним вызовом: тени считаются отдельно, поэтому выигрыш двойной */
-export const weld=(g,mat,keep)=>{const V=[],N=[],U=[];for(const m of[...g.children]){if(m.material!==mat)continue;m.updateMatrix();const q=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();q.applyMatrix4(m.matrix);const a=q.attributes;for(const[o,k]of[[V,'position'],[N,'normal'],[U,'uv']])for(const x of a[k].array)o.push(x);q.dispose();g.remove(m)}
+export const weld=(g,mat,keep)=>{const V=[],N=[],U=[];for(const m of[...g.children]){if(m.material!==mat)continue;m.updateMatrix();const q=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();q.applyMatrix4(m.matrix);const a=q.attributes;/* края соседних плит должны совпасть до последнего знака, иначе между ними проскакивает фон */for(const x of a.position.array)V.push(Math.round(x*1e4)/1e4);for(const[o,k]of[[N,'normal'],[U,'uv']])for(const x of a[k].array)o.push(x);q.dispose();g.remove(m)}
   const G=keep(new BufferGeometry);G.setAttribute('position',new Float32BufferAttribute(V,3));G.setAttribute('normal',new Float32BufferAttribute(N,3));G.setAttribute('uv',new Float32BufferAttribute(U,2));const m=new Mesh(G,mat);m.castShadow=m.receiveShadow=true;g.add(m);return m};
 /* планка: рисунок волокон идёт вдоль длинной стороны */
 const plankGeo=()=>{const g=new BoxGeometry(1,1,1),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*.12,uv.getY(i));return g};
@@ -20,6 +20,8 @@ export const clad=(P,{inst,keep,lam,tex,each,root},Z,{t0=.75,more=[]}={})=>{cons
     const xs=[u0,u1];for(const o of ops)for(const e of[o[0],o[1]])if(e>u0+.02&&e<u1-.02)xs.push(e);xs.sort((p,q)=>p-q);for(let k=0;k<xs.length-1;k++){const m=(xs[k]+xs[k+1])/2;let iv=[[y0,y1]];for(const o of ops)if(m>o[0]&&m<o[1])iv=cut(iv,o[2],o[3]);for(const[c,d]of iv)add(xs[k],xs[k+1],c,d)}}
   if(G.children.length){weld(G,back,keep);root.add(G);each.push(p=>{G.visible=p>t0-.005})}
   return W.length?inst(keep(wood?plankGeo():new BoxGeometry(1,1,1)),wood?lam({map:tex.plank}):lam({color:'#ffffff'}),W):null};
+/* внешний угол: боковая стена заходит под переднюю на LAP, а внутренняя кромка передней утоплена на 5 см. Если кромка лежит в плоскости соседней стены или на пару миллиметров глубже, она видна чёрточками: точки экрана округляются */
+export const LAP=.11,tuck=(g,L,H,a,c)=>{const q=g.attributes.position;for(let i=0;i<q.count;i++)if(q.getZ(i)<1e-4){const x=q.getX(i);if(a&&Math.abs(x-L)<1e-4)q.setX(i,L+.05);else if(c&&Math.abs(x-H)<1e-4)q.setX(i,H-.05)}return g};
 /* проёмы стены в абсолютных высотах. Окно второго света продолжает нижнее */
 export const holes=(P,f,k)=>P.op.filter(o=>o.side===k&&(f===null||o.fl===f)).map(o=>{const y=P.floorY(o.fl)+o.sill*ROW;return[o.u-o.w/2,o.u+o.w/2,y,o.tall&&!o.fl?P.floorY(1)+10*ROW:y+o.n*ROW,o]}).filter(h=>!(h[4].tall&&h[4].fl));
 /* где второй материал: полоса у входа и простенки между окнами гостиной. Не больше трети своей стены */
@@ -30,13 +32,13 @@ const zones=(P,SS)=>{if(P.acc==='none'||P.ready==='box')return[];const A=[],add=
   return A.filter(z=>z.u1-z.u0>.15).map(z=>({...z,out:.028,ops:holes(P,null,z.k)}))};
 export function*facade(P,{b,inst,solid,keep,lam,tex,each,root,cl,cutP,facMat,FUV,mats,getUp}){
   const SS=SIDES(P),A=P.pitch,box=keep(new BoxGeometry(1,1,1)),clip=new Plane(new Vector3(0,-1,0),0),fm=mats.facade=facMat({clippingPlanes:cutP?[clip,cutP]:[clip],clipShadows:true}),top=P.ridge+.2,fac=new Group;root.add(fac);
-  for(const k in SS[0]){const s=SS[0][k],lo=-s.len/2-(s.a>0?s.ax?0:FAC:s.ax?-FAC:0),hi=s.len/2+(s.b>0?s.ax?0:FAC:s.ax?-FAC:0),C=crest(P,k,s),yt=P.wallTop+(P.roof==='flat'?P.para:P.roof==='gable'&&C.some(c=>c[1])?.08:.02),
+  for(const k in SS[0]){const s=SS[0][k],/* ax — боковая стена */lo=-s.len/2-(s.a>0?s.ax?LAP:FAC:s.ax?-FAC:0),hi=s.len/2+(s.b>0?s.ax?LAP:FAC:s.ax?-FAC:0),C=crest(P,k,s),yt=P.wallTop+(P.roof==='flat'?P.para:P.roof==='gable'&&C.some(c=>c[1])?.08:.02),
       /* локальный x стены смотрит в другую сторону, чем мировая ось */sg=s.ry===Math.PI||s.ry===Math.PI/2?-1:1,ops=holes(P,null,k).map(o=>[Math.min(o[0]*sg,o[1]*sg),Math.max(o[0]*sg,o[1]*sg),o[2],o[3]]).sort((p,q)=>p[0]-q[0]),L=Math.min(lo*sg,hi*sg),H=Math.max(lo*sg,hi*sg),sh=new Shape;
     /* проёмы от самого пола вырезаны в контуре, остальные — отверстия */sh.moveTo(L,Y0);for(const[a,c,y0,y1]of ops)if(y0<Y0+.01){sh.lineTo(a,Y0);sh.lineTo(a,y1);sh.lineTo(c,y1);sh.lineTo(c,Y0)}sh.lineTo(H,Y0);
     /* верх стены по ломаной, обрезанной по её краям */const pts=C.map(([u,h])=>[u*sg,h]).sort((p,q)=>q[0]-p[0]),up=x=>{for(let i=1;i<pts.length;i++)if(x<=pts[i-1][0]+1e-6&&x>=pts[i][0]-1e-6)return lerp(pts[i][1],pts[i-1][1],(x-pts[i][0])/(pts[i-1][0]-pts[i][0]));return 0};sh.lineTo(H,yt+up(H));for(const[u,h]of pts)if(u<H-.001&&u>L+.001)sh.lineTo(u,yt+h);sh.lineTo(L,yt+up(L));sh.closePath();
     for(const[a,c,y0,y1]of ops)if(y0>=Y0+.01){const q=new Path;q.moveTo(a,y0);q.lineTo(a,y1);q.lineTo(c,y1);q.lineTo(c,y0);q.closePath();sh.holes.push(q)}
     const g=keep(new ExtrudeGeometry(sh,{depth:FAC,bevelEnabled:false})),uv=g.attributes.uv,q=g.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(q.getX(i)+q.getZ(i))/FUV,q.getY(i)/FUV);
-    const me=new Mesh(g,fm),[x,z]=s.at(0,0);me.position.set(x,0,z);me.rotation.y=s.ry;me.castShadow=me.receiveShadow=true;fac.add(me);yield}
+    if(!s.ax)tuck(g,L,H,(sg>0?s.a:s.b)>0,(sg>0?s.b:s.a)>0);const me=new Mesh(g,fm),[x,z]=s.at(0,0);me.position.set(x,0,z);me.rotation.y=s.ry;me.castShadow=me.receiveShadow=true;fac.add(me);yield}
   weld(fac,fm,keep);each.push(p=>{const k=seg(p,.708,.764);fac.visible=k>0;clip.constant=lerp(Y0,top,k)+getUp()});mats.clip=y=>{clip.constant+=y};
   /* откосы */
   {const rv=[],Z=zones(P,SS);for(const o of P.op){const s=SS[o.fl][o.side],y0=P.floorY(o.fl)+o.sill*ROW,h=o.n*ROW,q=quat(0,s.ry,0),put=(u,y,su,sy)=>{const[x,z]=s.at(u,FAC/2-.11);rv.push({x,y,z,sx:su,sy,sz:.3,q,t0:.716,t1:.726})};for(const e of[-1,1])put(o.u+e*(o.w/2-.01),y0+h/2,.025,h);if(!(o.tall&&!o.fl))put(o.u,y0+h-.012,o.w,.025)}
