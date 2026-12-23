@@ -9,14 +9,15 @@ export class Parts{
     const m=this.mesh=new InstancedMesh(geo,mat,n);m.instanceMatrix.setUsage(DynamicDrawUsage);m.castShadow=cast;m.receiveShadow=receive;m.frustumCulled=false;
     this.a=new Float32Array(n).fill(-1);this.b=new Float32Array(n).fill(-1);
     items.forEach((i,k)=>m.setColorAt(k,C.set(i.c||'#ffffff').multiplyScalar(i.v||1)))}
-  update(p){let ch=false;const{items,a,b,mesh}=this;
+  /* рисуются только экземпляры до последнего видимого: детали, до которых очередь не дошла, видеокарта не считает */
+  update(p){let ch=false,last=0;const{items,a,b,mesh}=this;
     for(let k=0;k<items.length;k++){const i=items[k],t=i.t1===undefined?1:seg(p,i.t0,i.t1),o=i.o1===undefined?0:seg(p,i.o0,i.o1);
-      if(t===a[k]&&o===b[k])continue;a[k]=t;b[k]=o;ch=true;
+      if(t>0&&o<1)last=k+1;if(t===a[k]&&o===b[k])continue;a[k]=t;b[k]=o;ch=true;
       const e=out3(t),w=(1-e)+out3(o);let pop=t<=0||o>=1?0:Math.min(1,t*6,(1-o)*6);
       V.set(i.x+(i.dx||0)*w,i.y+(i.dy||0)*w,i.z+(i.dz||0)*w);
       if(i.g===1){const s=Math.max(0,e*(1-o));S.set(i.sx*s,i.sy*s,i.sz*s)}
       else if(i.g===2){const s=Math.max(0,e*(1-o));S.set(i.sx*(s>0?1:0),i.sy*s,i.sz*(s>0?1:0));V.y=i.y-i.sy/2+i.sy*s/2}
       else S.set(i.sx*pop,i.sy*pop,i.sz*pop);
       mesh.setMatrixAt(k,M.compose(V,i.q||Q0,S))}
-    if(ch)mesh.instanceMatrix.needsUpdate=true;return ch}
+    if(mesh.count!==last){mesh.count=last;ch=true}if(ch)mesh.instanceMatrix.needsUpdate=true;return ch}
 }

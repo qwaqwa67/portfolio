@@ -61,10 +61,10 @@ export function*buildHouse(P,{grass=1,only=null,tex=null,cutP=null}={}){
   yield;
   const bl=m.blocks.map(o=>{const t=tr(o.row)+Math.min(1,o.d/(L/2))*.0055+R()*.0008,al=o.ax;return{x:o.x,y:o.y,z:o.z,sx:o.l,sy:o.h||ROW,sz:o.th,q:al?quat(0,Math.PI/2,0):undefined,dy:.9,t0:t,t1:t+.0065,c:'#eeece6',v:vary(.045)}});
   yield;
-  const gas=P.walls==='gas';if(!gas)bl.forEach(i=>i.c=WT[0]);const st=P.walls==='frame'?bl.filter((x,i)=>m.blocks[i].strip):[],main=st.length?bl.filter((x,i)=>!m.blocks[i].strip):bl;
+  const gas=P.walls==='gas';if(!gas)bl.forEach(i=>i.c=WT[0]);const st=P.walls==='frame'?bl.filter((x,i)=>m.blocks[i].strip):[],byT=(p,q)=>p.t0-q.t0,main=(st.length?bl.filter((x,i)=>!m.blocks[i].strip):[...bl]).sort(byT);st.sort(byT);
   let laid=null;const lay=()=>laid||(laid=[inst(box,lam({map:WT[1]}),main),st.length?inst(box,lam({map:tex.grain}),st):0].filter(Boolean));
-  if(!cutP)lay();else{/* в конструкторе вместо тысяч блоков стоят цельные куски стены. Блоки нужны, только пока дом строится, в разборе по слоям и в «Коробке», но тень и там дают цельные куски */
-    const fin=P.ready!=='box',wm=lam({color:'#f1eee8',map:tex.plaster}),g=keep(slabs(m.blocks,P)),W=new Mesh(g,wm),te=bl.reduce((a,i)=>Math.max(a,i.t1),0);W.castShadow=W.receiveShadow=true;root.add(W);let rw=false,lp=-1;yield;
+  {/* вместо тысяч блоков стоят цельные куски стены: в конструкторе сразу, на главной после фасада. Блоки нужны, только пока дом строится, в разборе по слоям и в «Коробке», но тень и там дают цельные куски */
+    const fin=P.ready!=='box',wm=lam({color:'#f1eee8',map:tex.plaster}),g=keep(slabs(m.blocks,P)),W=new Mesh(g,wm),te=cutP?bl.reduce((a,i)=>Math.max(a,i.t1),0):.77;W.castShadow=W.receiveShadow=true;root.add(W);let rw=false,lp=-1;yield;
     /* блоки поверх готовой стены: в середине хватает двух граней, у углов нужен блок целиком */
     let over2=null;const shell=()=>{if(over2)return over2;const pz=keep(box.clone());pz.setIndex([...box.index.array].slice(24));const e=[],f=[];bl.forEach((i,k)=>{const o=m.blocks[k];(o.d<.7&&o.th===T||o.h===P.para?e:f).push({x:i.x,y:i.y,z:i.z,sx:i.sx,sy:i.sy,sz:i.sz+.01,q:i.q,c:i.c,v:i.v})});const w1=lam({map:WT[1]});return over2=[inst(box,w1,e,{cast:false}),inst(pz,w1,f,{cast:false})].filter(Boolean)};
     const show=()=>{const up=lp>=te,b=up&&(rw||!fin);W.visible=up;if(b)wm.color.set(WT[0]).multiplyScalar(.86);else wm.color.set('#f1eee8');if(!up)for(const q of lay())q.update(lp);if(b)for(const q of shell())q.update(1);if(laid)for(const q of laid)q.mesh.visible=!up;if(over2)for(const q of over2)q.mesh.visible=b};
