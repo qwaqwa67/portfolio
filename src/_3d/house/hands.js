@@ -1,13 +1,18 @@
 /* Дом руками: что лежит под пальцем, подсветка детали и контур нового размера.
    Нажатия проверяются по простым выпуклым объёмам из plan(): срезы, анимация и мелкие детали на них не влияют. */
 import{Group,Mesh,InstancedMesh,BoxGeometry,BufferGeometry,Float32BufferAttribute,MeshBasicMaterial,Vector3,Matrix4,Quaternion,DoubleSide}from'three';
-import{Y0,FAC}from'./plan.js';
+import{Y0,FAC,RIM}from'./plan.js';
 /* объём: плоскости [nx,ny,nz,d], точка внутри, если n·p ≤ d */
 const box=(k,x0,x1,y0,y1,z0,z1)=>({k,f:[[1,0,0,x1],[-1,0,0,-x0],[0,1,0,y1],[0,-1,0,-y0],[0,0,1,z1],[0,0,-1,-z0]]});
 const skin=P=>P.ready==='box'?0:FAC;
 /* форма дома без мелочей: стены и крыша */
 const slopes=(P,up)=>{const t=Math.tan(P.pitch),hx=P.L/2,hz=P.W/2,x=hx+P.ov,z=hz+P.ov,c=1/Math.cos(P.pitch),y=P.wallTop+.1+hz*t+up*c;return{t,hx,hz,x,z,y}};
-export const volumes=P=>{const e=skin(P),hx=P.L/2+e,hz=P.W/2+e,T=P.wallTop,V=[],b=Y0+.32,q=.5;
+/* дом со сдвигом: два объёма друг на друге */
+const sides=(k,q,e,y0,y1,z)=>box(k,q.x0-e,q.x1+e,y0,y1,q.z0-e,q.z1+e+(z||0));
+const add=(P,V)=>{if(P.ter)V.push(box('terrace',P.ter.x0,P.ter.x1,0,.62,P.ter.z0,P.ter.z1));if(P.gar)V.push(box('garage',P.gar.x0,P.gar.x1,0,2.66,P.gar.z0,P.gar.z1),box('garage',P.gar.x0-.18,P.gar.x1+.18,2.66,2.93,P.gar.z0-.18,P.gar.z1+.18));
+  if(P.sau){const{x0,x1,z0,z1}=P.sau,c=(x0+x1)/2,h=(x1-x0)/2+.4,k=.627,r=2.4+k*h;V.push(box('sauna',x0-.2,x1+.2,.05,2.4,z0-.2,z1+.2),{k:'sauna',f:[[k,1,0,r+k*c],[-k,1,0,r-k*c],[0,-1,0,-2.2],[0,0,1,z1+.5],[0,0,-1,-z0+.45]]})}return V};
+export const volumes=P=>{if(P.shape==='shift'){const e=skin(P),[a,c]=P.fp,m=P.floorY(1)-P.slab,T=P.wallTop;return add(P,[sides('roof',c,e+.05,T-.05,T+P.para+.06,RIM),sides('wall',c,e,m,T-.05,RIM),sides('wall',a,e,Y0+.32,m),sides('base',a,e+.05,0,Y0+.32)])}
+  const e=skin(P),hx=P.L/2+e,hz=P.W/2+e,T=P.wallTop,V=[],b=Y0+.32,q=.5;
   if(P.roof==='flat')V.push(box('roof',-hx-.1,hx+.1,T-.12,P.ridge+.06,-hz-.1,hz+.1));
   else{const{t,x,z,y}=slopes(P,.3);
     if(P.roof==='hip')V.push({k:'roof',f:[[0,1,t,y],[0,1,-t,y],[t,1,0,y+t*(P.L-P.W)/2],[-t,1,0,y+t*(P.L-P.W)/2],[0,-1,0,-(T+.02-P.ov*t)],[1,0,0,x],[-1,0,0,x],[0,0,1,z],[0,0,-1,z]]});
@@ -15,12 +20,9 @@ export const volumes=P=>{const e=skin(P),hx=P.L/2+e,hz=P.W/2+e,T=P.wallTop,V=[],
       V.push({k:'wall',f:[[0,1,t,y-d],[0,1,-t,y-d],[1,0,0,hx],[-1,0,0,hx],[0,-1,0,-T]]})}}
   V.push(box('wall',-hx,hx,b,T,-hz,hz),box('base',-hx-.05,hx+.05,0,b,-hz-.05,hz+.05));
   for(const sx of[1,-1])for(const sz of[1,-1])V.push(box('base',Math.min(sx*(hx-q),sx*(hx+.05)),Math.max(sx*(hx-q),sx*(hx+.05)),b,T-.1,Math.min(sz*(hz-q),sz*(hz+.05)),Math.max(sz*(hz-q),sz*(hz+.05))));
-  if(P.ter)V.push(box('terrace',P.ter.x0,P.ter.x1,0,.62,P.ter.z0,P.ter.z1));
-  if(P.gar)V.push(box('garage',P.gar.x0,P.gar.x1,0,2.66,P.gar.z0,P.gar.z1),box('garage',P.gar.x0-.18,Math.max(P.gar.x1+.15,-hx-.02),2.66,2.93,P.gar.z0-.18,P.gar.z1+.18));
-  if(P.sau){const{x0,x1,z0,z1}=P.sau,c=(x0+x1)/2,h=(x1-x0)/2+.4,k=.627,r=2.4+k*h;V.push(box('sauna',x0-.2,x1+.2,.05,2.4,z0-.2,z1+.2),{k:'sauna',f:[[k,1,0,r+k*c],[-k,1,0,r-k*c],[0,-1,0,-2.2],[0,0,1,z1+.5],[0,0,-1,-z0+.45]]})}
-  return V};
+  return add(P,V)};
 /* контур будущего дома: коробка и цельная крыша со свесами */
-const outline=P=>{const hx=P.L/2+FAC,hz=P.W/2+FAC,V=[box('o',-hx,hx,Y0,P.roof==='flat'?P.ridge:P.wallTop,-hz,hz)];if(P.roof==='flat')return V;const{t,x,z,y}=slopes(P,.2),f=[[0,1,t,y],[0,1,-t,y],[0,-1,0,-(P.wallTop+.02-P.ov*t)],[1,0,0,x],[-1,0,0,x],[0,0,1,z],[0,0,-1,z]];
+const outline=P=>{if(P.shape==='shift'){const[a,c]=P.fp,m=P.floorY(1)-P.slab;return[sides('o',c,FAC,m,P.wallTop+P.para,RIM),sides('o',a,FAC,Y0,m)]}const hx=P.L/2+FAC,hz=P.W/2+FAC,V=[box('o',-hx,hx,Y0,P.roof==='flat'?P.ridge:P.wallTop,-hz,hz)];if(P.roof==='flat')return V;const{t,x,z,y}=slopes(P,.2),f=[[0,1,t,y],[0,1,-t,y],[0,-1,0,-(P.wallTop+.02-P.ov*t)],[1,0,0,x],[-1,0,0,x],[0,0,1,z],[0,0,-1,z]];
   V.push({k:'o',f:P.roof==='hip'?[...f,[t,1,0,y+t*(P.L-P.W)/2],[-t,1,0,y+t*(P.L-P.W)/2]]:f});return V};
 /* луч и объём: ближняя точка входа */
 const hit=(v,o,d)=>{let a=0,b=1e9;for(const[x,y,z,w]of v.f){const n=x*d.x+y*d.y+z*d.z,s=w-(x*o.x+y*o.y+z*o.z);if(Math.abs(n)<1e-9){if(s<0)return null;continue}const t=s/n;if(n<0){if(t>a)a=t}else if(t<b)b=t;if(a>b)return null}return a};
@@ -49,6 +51,6 @@ export function hands(scene,camera){
       return k?{k,at:v.copy(d).multiplyScalar(t).add(o).toArray()}:null},
     /* углы детали: чтобы карточка её не закрыла */
     corners:k=>part(k).flatMap(q=>faces(q).flatMap(f=>f.p)),
-    ghost(Q){drop(gh);gh=null;if(!Q)return;gh=new Group;const vs=outline(Q),E=[],seen=new Set;gh.add(new Mesh(mesh(vs,0),mF));for(const q of vs)for(const{p}of faces(q))p.forEach((a,i)=>{const b=p[(i+1)%p.length];/* верх стен закрывает крыша, вторая линия рядом только мешает */if(q===vs[0]&&vs[1]&&Math.min(a.y,b.y)>Q.wallTop-.01)return;const k=[a,b].map(c=>c.toArray().map(n=>n.toFixed(2)).join()).sort().join('|');if(!seen.has(k)){seen.add(k);E.push([a,b])}});
+    ghost(Q){drop(gh);gh=null;if(!Q)return;gh=new Group;const vs=outline(Q),E=[],seen=new Set;gh.add(new Mesh(mesh(vs,0),mF));for(const q of vs)for(const{p}of faces(q))p.forEach((a,i)=>{const b=p[(i+1)%p.length];/* верх стен закрывает крыша, вторая линия рядом только мешает */if(Q.shape!=='shift'&&q===vs[0]&&vs[1]&&Math.min(a.y,b.y)>Q.wallTop-.01)return;const k=[a,b].map(c=>c.toArray().map(n=>n.toFixed(2)).join()).sort().join('|');if(!seen.has(k)){seen.add(k);E.push([a,b])}});
       const I=new InstancedMesh(unit,mE,E.length),m=new Matrix4,z=new Vector3(0,0,1),r=new Quaternion;E.forEach(([a,b],i)=>{const e=b.clone().sub(a),l=e.length();m.compose(a.clone().add(b).multiplyScalar(.5),r.setFromUnitVectors(z,e.normalize()),new Vector3(.055,.055,l+.05));I.setMatrixAt(i,m)});I.frustumCulled=false;gh.children[0].renderOrder=9;I.renderOrder=10;gh.add(I);scene.add(gh)},
     dispose(){drop(glow);drop(gh);unit.dispose();mG.dispose();mF.dispose();mE.dispose()}}}

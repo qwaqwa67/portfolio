@@ -958,49 +958,57 @@ window.HOUSE=(()=>{
   roof:{gable:['Двускатная',380],hip:['Вальмовая',460],flat:['Плоская',290]},
   facade:{plaster:['Штукатурка',170],wood:['Дерево',260],brick:['Кирпич',290]},
   ready:{box:'Коробка',warm:'Тёплый контур',eng:'С инженерией'},
-  extra:{terrace:['Терраса',9500],garage:['Гараж',38000],sauna:['Баня',42000]}};
+  extra:{terrace:['Терраса',9500],garage:['Гараж',38000],sauna:['Баня',42000],light:['Гостиная в два света',21000],deck:['Терраса на крыше',26000]},
+  pano:140,acc:45,over:95};
  /* цвета: образец в панели и материал в 3D берутся отсюда */
  const COL={plaster:[['Молочный','#ece7db'],['Белый','#f4f3ef'],['Песочный','#d9c4a0'],['Светло-серый','#b9bbb8'],['Графитовый','#6f7478']],
   wood:[['Сосна','#cfa26c'],['Дуб','#b98d62'],['Орех','#8a5f3f'],['Серая доска','#9a948a'],['Тёмный дуб','#5b4636']],
   brick:[['Красный','#a9583f'],['Тёмно-красный','#84432f'],['Бежевый','#cdb48f'],['Коричневый','#7c5a48'],['Графитовый','#5f6264']]},
   ROOF=[['Графит','#4b4f55'],['Коричневый','#6d4a39'],['Терракота','#a4553a'],['Зелёный','#4f6152']],TWO=100;
- const DEF={area:120,floors:2,walls:'gas',roof:'gable',facade:'plaster',fc:1,rc:1,ready:'eng',face:5,extra:['terrace']},
+ /* формы дома: k — поправка к стенам w, фасаду f и крыше r, lim — площадь по этажам. Остальные формы добавятся на шаге 2 */
+ const SHAPE={rect:{n:'Прямоугольный',k:{w:1,f:1,r:1},lim:{1:[80,250],2:[100,250]}},shift:{n:'Второй этаж со сдвигом',k:{w:1.04,f:1.05,r:1},lim:{2:[160,500]}}},WIN={std:'Обычные',pano:'Панорамные'},ACC={none:'Нет',wood:'Дерево'},
+  /* что бывает только у своей формы */ONLY={light:['shift'],deck:['shift']};
+ const DEF={area:120,floors:2,walls:'gas',roof:'gable',facade:'plaster',fc:1,rc:1,ready:'eng',face:5,extra:['terrace'],shape:'rect',win:'std',acc:'none'},
+  /* дом с первого экрана: с него начинается конструктор */SHOW={area:280,floors:2,walls:'gas',roof:'flat',facade:'plaster',fc:2,rc:1,ready:'eng',face:5,extra:['terrace','light','deck'],shape:'shift',win:'pano',acc:'wood'},
   /* куда смотрит фасад: 0…7 по часовой стрелке от севера, шаг 45°. На цену не влияет */DIR=['север','северо-восток','восток','юго-восток','юг','юго-запад','запад','северо-запад'];
  /* любое состояние (из адреса, из памяти браузера) приводится к возможному дому */
  const fix=x=>{x=x||{};const o={},has=(k,v)=>Object.prototype.hasOwnProperty.call(R[k],v),int=(v,a,b,d)=>{v=v==null||v===''?NaN:Math.round(+v);return v>=a&&v<=b?v:d};
-  const a=+x.area;o.area=a>0?Math.min(250,Math.max(80,Math.round(a/5)*5)):DEF.area;o.floors=int(x.floors,1,2,DEF.floors);if(o.area<TWO)o.floors=1;
-  for(const k of['walls','roof','facade','ready'])o[k]=has(k,x[k])?x[k]:DEF[k];o.fc=int(x.fc,1,5,1);o.rc=int(x.rc,1,4,1);o.face=int(x.face,0,7,5);
-  o.extra=Object.keys(R.extra).filter(e=>(Array.isArray(x.extra)?x.extra:DEF.extra).includes(e));return o};
+  o.shape=Object.prototype.hasOwnProperty.call(SHAPE,x.shape)?x.shape:'rect';const a=+x.area,L=SHAPE[o.shape].lim;o.floors=int(x.floors,1,2,DEF.floors);if(!L[o.floors])o.floors=+Object.keys(L)[0];
+  if(o.shape==='rect'&&a>0&&a<TWO)o.floors=1;const[lo,hi]=o.shape==='rect'?[80,250]:L[o.floors];o.area=a>0?Math.min(hi,Math.max(lo,Math.round(a/5)*5)):Math.min(hi,Math.max(lo,DEF.area));o.win=x.win==='pano'?'pano':'std';o.acc=x.acc==='wood'&&o.shape==='shift'?'wood':'none';
+  for(const k of['walls','roof','facade','ready'])o[k]=has(k,x[k])?x[k]:DEF[k];o.fc=int(x.fc,1,5,1);o.rc=int(x.rc,1,4,1);o.face=int(x.face,0,7,5);if(o.shape==='shift')o.roof='flat';
+  o.extra=Object.keys(R.extra).filter(e=>(Array.isArray(x.extra)?x.extra:DEF.extra).includes(e)&&(!ONLY[e]||ONLY[e].includes(o.shape)));return o};
  /* дом в адресе страницы: ?s=120&e=2&st=gas… */
- const Q={area:'s',floors:'e',walls:'st',roof:'k',facade:'f',fc:'cf',rc:'ck',ready:'g',face:'n'};
- const toQ=o=>{const q={};for(const k in Q)q[Q[k]]=o[k];q.d=o.extra.join('.')||'0';return q};
- const fromQ=q=>{if(!q||q.s==null)return null;const x={};for(const k in Q)x[k]=q[Q[k]];x.extra=String(q.d==null?'0':q.d).split('.');return fix(x)};
- const to3D=o=>({area:o.area,floors:o.floors,roof:o.roof,walls:o.walls,facade:o.facade,facadeColor:COL[o.facade][o.fc-1][1],roofColor:ROOF[o.rc-1][1],ready:o.ready,terrace:o.extra.includes('terrace'),garage:o.extra.includes('garage'),sauna:o.extra.includes('sauna'),guest:!!o.guest,face:o.face??5});
- const calc=o=>{const S=o.area,F=S/o.floors,L=[['Участок и разметка',R.site],['Фундамент',R.found*F],['Стены',R.walls[o.walls][1]*S]];
-  if(o.floors>1)L.push(['Перекрытие',R.slab*F]);L.push(['Крыша',R.roof[o.roof][1]*F]);
-  if(o.ready!=='box')L.push(['Окна и двери',R.win*S],['Фасад',R.facade[o.facade][1]*S]);
+ const Q={area:'s',floors:'e',walls:'st',roof:'k',facade:'f',fc:'cf',rc:'ck',ready:'g',face:'n'},/* новые поля пишутся в адрес, только если дом необычный: старые ссылки не меняются */Q2={shape:'sh',win:'w',acc:'a'};
+ const toQ=o=>{const q={};for(const k in Q)q[Q[k]]=o[k];for(const k in Q2)if(o[k]&&o[k]!==DEF[k])q[Q2[k]]=o[k];q.d=o.extra.join('.')||'0';return q};
+ const fromQ=q=>{if(!q||q.s==null)return null;const x={};for(const k in Q)x[k]=q[Q[k]];for(const k in Q2)x[k]=q[Q2[k]];x.extra=String(q.d==null?'0':q.d).split('.');return fix(x)};
+ const to3D=o=>({area:o.area,floors:o.floors,roof:o.roof,walls:o.walls,facade:o.facade,facadeColor:COL[o.facade][o.fc-1][1],roofColor:ROOF[o.rc-1][1],ready:o.ready,terrace:o.extra.includes('terrace'),garage:o.extra.includes('garage'),sauna:o.extra.includes('sauna'),guest:!!o.guest,face:o.face??5,shape:o.shape||'rect',win:o.win||'std',acc:o.acc||'none',accColor:'#b98d62',deck:o.extra.includes('deck'),light:o.extra.includes('light')});
+ const kf=o=>SHAPE[o.shape||'rect'].k;
+ const calc=o=>{const S=o.area,F=S/o.floors,k=kf(o),L=[['Участок и разметка',R.site],['Фундамент',R.found*F],['Стены',R.walls[o.walls][1]*S*k.w]];
+  if(o.floors>1)L.push(['Перекрытие',R.slab*F*(o.floors-1)]);if(o.shape==='shift')L.push(['Усиление под сдвиг',R.over*F]);L.push(['Крыша',R.roof[o.roof][1]*F*(o.roof==='flat'?1:k.r)]);
+  if(o.ready!=='box'){L.push(['Окна и двери',(R.win+(o.win==='pano'?R.pano:0))*S],['Фасад',R.facade[o.facade][1]*S*k.f]);if(o.acc&&o.acc!=='none')L.push(['Второй материал фасада',R.acc*S])}
   if(o.ready==='eng')L.push(['Свет, вода и тепло',R.eng*S]);
   for(const e of o.extra||[])L.push([R.extra[e][0],R.extra[e][1]]);
   const lines=L.map(([n,v])=>[n,Math.round(v)]),sum=lines.reduce((a,x)=>a+x[1],0);return{lines,sum,m2:Math.round(sum/S)}};
  /* дом по слоям сверху вниз: те же строки расчёта, собранные по частям, которые в 3D разъезжаются. Сумма всегда равна calc().sum, проверка layers.test.cjs.
     k — слой в 3D (eng — строка без слоя), n — название, m — из чего, v — цена, l — строки расчёта внутри */
  const layers=o=>{const L=calc(o).lines,V=Object.fromEntries(L),low=s=>s.toLowerCase(),A=[['roof','Крыша',R.roof[o.roof][0]+', '+low(ROOF[o.rc-1][0]),['Крыша']]];
-  if(o.ready!=='box')A.push(['facade','Окна и фасад',R.facade[o.facade][0]+', '+low(COL[o.facade][o.fc-1][0]),['Окна и двери','Фасад']]);
-  A.push(['walls',o.floors>1?'Стены и перекрытие':'Стены',R.walls[o.walls][0],['Стены','Перекрытие']]);if(o.ready==='eng')A.push(['eng','Свет, вода и тепло','Внутри стен',['Свет, вода и тепло']]);
-  A.push(['base','Участок и фундамент','Плита 300 мм',['Участок и разметка','Фундамент']]);for(const e of o.extra||[])A.push([e,R.extra[e][0],{terrace:'Дощатый настил',garage:'На одну машину',sauna:'Сруб'}[e],[R.extra[e][0]]]);
+  if(o.ready!=='box')A.push(['facade','Окна и фасад',(o.win==='pano'?'Панорамные окна, ':'')+(o.win==='pano'?low(R.facade[o.facade][0]):R.facade[o.facade][0])+(o.acc==='wood'?' и дерево':', '+low(COL[o.facade][o.fc-1][0])),['Окна и двери','Фасад','Второй материал фасада']]);
+  A.push(['walls',o.floors>1?'Стены и перекрытие':'Стены',R.walls[o.walls][0],['Стены','Перекрытие','Усиление под сдвиг']]);if(o.ready==='eng')A.push(['eng','Свет, вода и тепло','Внутри стен',['Свет, вода и тепло']]);
+  A.push(['base','Участок и фундамент','Плита 300 мм',['Участок и разметка','Фундамент']]);if((o.extra||[]).includes('deck'))A[0][3].push(R.extra.deck[0]);if((o.extra||[]).includes('light'))A.find(a=>a[0]==='walls')[3].push(R.extra.light[0]);
+  for(const e of o.extra||[])if(!ONLY[e])A.push([e,R.extra[e][0],{terrace:'Дощатый настил',garage:'На одну машину',sauna:'Сруб'}[e],[R.extra[e][0]]]);
   return A.map(([k,n,m,q])=>{const l=q.filter(x=>x in V).map(x=>[x,V[x]]);return{k,n,m,l,v:l.reduce((a,x)=>a+x[1],0)}})};
  /* стоимость семи этапов стройки на главной; сумма равна цене этого же дома в расчёте */
- const stages=o=>{const v=Object.fromEntries(calc(o).lines),g=n=>v[n]||0;return[g('Участок и разметка'),g('Фундамент'),g('Стены')+g('Перекрытие'),g('Крыша'),0,g('Окна и двери')+g('Фасад')+(o.extra||[]).reduce((a,e)=>a+R.extra[e][1],0),g('Свет, вода и тепло')]};
+ const stages=o=>{const v=Object.fromEntries(calc(o).lines),g=n=>v[n]||0;return[g('Участок и разметка'),g('Фундамент'),g('Стены')+g('Перекрытие')+g('Усиление под сдвиг')+g(R.extra.light[0]),g('Крыша')+g(R.extra.deck[0]),0,g('Окна и двери')+g('Фасад')+g('Второй материал фасада')+(o.extra||[]).reduce((a,e)=>a+(ONLY[e]?0:R.extra[e][1]),0),g('Свет, вода и тепло')]};
  /* сроки в неделях по этапам: участок, фундамент, стены, крыша, окна и фасад, инженерия */
- const term=o=>{const S=o.area,F=S/o.floors,n=x=>Math.max(1,Math.round(x)),f=o.extra||[],w=[1,n(3+F/60),n(S/{gas:24,ceram:20,frame:40}[o.walls]),n((2+F/60)*{gable:1,hip:1.3,flat:.8}[o.roof]),o.ready==='box'?0:n(4+S/40+(o.facade==='brick'?2:0)+(f.includes('garage')?2:0)+(f.includes('sauna')?2:0)),o.ready==='eng'?n(4+S/60):0];return{w,sum:w.reduce((a,b)=>a+b)}};
+ const term=o=>{/* большой дом строят несколько бригад, поэтому после 250 м² срок растёт медленнее */const S=o.area<=250?o.area:250+(o.area-250)*.6,F=o.area/o.floors,k=kf(o),n=x=>Math.max(1,Math.round(x)),f=o.extra||[],h=e=>f.includes(e)?1:0,w=[1,n(3+F/60),n(S*k.w/{gas:24,ceram:20,frame:40}[o.walls]+(o.shape==='shift'?1:0)+h('light')),n((2+F/60)*{gable:1,hip:1.3,flat:.8}[o.roof]*(o.roof==='flat'?1:k.r)+h('deck')),o.ready==='box'?0:n(4+S/40+(o.facade==='brick'?2:0)+(f.includes('garage')?2:0)+(f.includes('sauna')?2:0)+(o.win==='pano'?1:0)),o.ready==='eng'?n(4+S/60):0];return{w,sum:w.reduce((a,b)=>a+b)}};
  /* шесть этапов договора: суммы, оплата 60 % до начала и 40 % после приёмки, даты от понедельника стройки (d — сдвиг этапа в неделях) */
  const parts=o=>{const s=stages(o);return[0,1,2,3,5,6].map(i=>s[i])},pay=v=>{const a=Math.round(v*.6/100)*100;return[a,v-a]},plus=(t,n)=>{const d=new Date(t);d.setDate(d.getDate()+n);return+d};
  const sched=(o,t,d=[])=>term(o).w.map((w,i)=>{const from=plus(t,(d[i]||0)*7);t=plus(from,w*7);return{from,to:t,w}});
  const pays=(S,sc,at,paid)=>S.flatMap((v,i)=>v?pay(v).map((sum,k)=>{const id=i+'ab'[k];return{id,i,k,sum,/* предоплату следующего этапа не торопим, пока не принят текущий */due:k?plus(sc[i].to,2):i>at?Math.max(sc[i].from,plus(new Date().setHours(0,0,0,0),3)):sc[i].from,st:paid.includes(id)?'paid':(k?i<at:i<=at+1)?'due':'later'}}):[]);
  /* все цены списком для кабинета владельца: ключ, раздел, название, цена, единица */
- const PR=[['site','Общее','Участок и разметка','за дом'],['found','Общее','Фундамент','за м² этажа'],['slab','Общее','Перекрытие','за м² этажа'],['win','Общее','Окна и двери','за м²'],['eng','Общее','Свет, вода и тепло','за м²'],...[['walls','Стены','за м²'],['roof','Крыша','за м² этажа'],['facade','Фасад','за м²'],['extra','Пристройки','за штуку']].flatMap(([g,t,u])=>Object.keys(R[g]).map(k=>[g+'.'+k,t,R[g][k][0],u]))];
+ const PR=[['site','Общее','Участок и разметка','за дом'],['found','Общее','Фундамент','за м² этажа'],['slab','Общее','Перекрытие','за м² этажа'],['win','Общее','Окна и двери','за м²'],['eng','Общее','Свет, вода и тепло','за м²'],['pano','Общее','Доплата за панорамные окна','за м²'],['acc','Общее','Второй материал фасада','за м²'],['over','Общее','Усиление под сдвиг','за м² этажа'],...[['walls','Стены','за м²'],['roof','Крыша','за м² этажа'],['facade','Фасад','за м²'],['extra','Пристройки','за штуку']].flatMap(([g,t,u])=>Object.keys(R[g]).map(k=>[g+'.'+k,t,R[g][k][0],u]))];
  const getP=k=>{const[g,x]=k.split('.');return x?R[g][x][1]:R[g]},setP=(k,v)=>{v=Math.round(+v);if(!PR.some(p=>p[0]===k)||!(v>0&&v<=200000))return false;const[g,x]=k.split('.');x?R[g][x][1]=v:R[g]=v;return true},BASE=Object.fromEntries(PR.map(p=>[p[0],getP(p[0])]));
- return{R,COL,ROOF,TWO,DEF,DIR,calc,layers,stages,term,fix,toQ,fromQ,to3D,parts,pay,plus,sched,pays,PR,getP,setP,BASE}})();
+ return{R,COL,ROOF,TWO,DEF,SHOW,SHAPE,WIN,ACC,ONLY,DIR,calc,layers,stages,term,fix,toQ,fromQ,to3D,parts,pay,plus,sched,pays,PR,getP,setP,BASE}})();
 /*/PRICE*/
 /* договор демо-клиента подписан по исходным ценам; новые цены из кабинета владельца действуют только в этом браузере */
 const S0=HOUSE.parts(HOUSE.DEF);if(!window.__kitBake)try{const p=JSON.parse(localStorage.getItem('house-price'))||{};for(const k in p)HOUSE.setP(k,p[k])}catch(e){}

@@ -1,6 +1,6 @@
 /* Прогулка внутри дома. Комнаты строятся только при входе и удаляются при выходе. Свет из окон и от ламп запечён в вершины,
    солнце настоящее: стены и потолки сами отбрасывают тень, поэтому на полу лежат пятна от окон */
-import{Group,Mesh,Sphere,InstancedMesh,PlaneGeometry,CylinderGeometry,RingGeometry,MeshLambertMaterial,MeshBasicMaterial,CanvasTexture,SRGBColorSpace,RepeatWrapping,ClampToEdgeWrapping,Matrix4,Quaternion,Vector3,Color,DoubleSide,BackSide}from'three';
+import{Group,Mesh,Sphere,InstancedMesh,PlaneGeometry,MeshLambertMaterial,MeshBasicMaterial,CanvasTexture,SRGBColorSpace,RepeatWrapping,Matrix4,Quaternion,Vector3,Color,DoubleSide}from'three';
 import{T,ROW,FAC,SIDE,cut}from'./plan.js';
 import{tourSteps,EYE,DOOR,stairBox}from'./layout.js';
 import{Geo,furnish}from'./furnish.js';
@@ -17,8 +17,6 @@ const tileTex=(c,g,nx,ny,seed)=>mk(512,512,(x,w,h)=>{const r=rng(seed),a=w/nx,b=
 const bondTex=(img,osb)=>mk(512,osb?512:428,(x,w,h)=>{if(osb){x.drawImage(img,0,0,w,h);return}x.fillStyle='#b9b4aa';x.fillRect(0,0,w,h);x.drawImage(img,1,1,w-2,h/2-2);for(const o of[-.5,.5])x.drawImage(img,o*w+1,h/2+1,w-2,h/2-2)});
 /* круг на полу, куда можно перейти */
 const ringTex=()=>mk(256,256,(x,w)=>{const c=w/2,q=(r,f)=>{x.beginPath();x.arc(c,c,r,0,7);x.fillStyle=f;x.fill()},g=x.createRadialGradient(c,c,60,c,c,126);g.addColorStop(0,'rgba(20,34,44,.42)');g.addColorStop(1,'rgba(20,34,44,0)');q(126,g);x.clearRect(0,0,0,0);q(84,'rgba(255,255,255,.96)');x.globalCompositeOperation='destination-out';q(64,'#000');x.globalCompositeOperation='source-over';q(64,'rgba(255,255,255,.34)');q(26,'rgba(255,255,255,.98)')});
-const haze=()=>mk(128,128,(x,w)=>{const c=w/2,g=x.createRadialGradient(c,c,0,c,c,c);g.addColorStop(.04,'rgba(255,255,255,0)');g.addColorStop(.3,'rgba(255,255,255,.35)');g.addColorStop(.72,'rgba(255,255,255,.6)');x.fillStyle=g;x.fillRect(0,0,w,w)});
-const forest=()=>mk(1024,128,(x,w,h)=>{const r=rng(9);x.clearRect(0,0,w,h);for(let k=0;k<3;k++)for(let i=0;i<90;i++){const a=r()*w,b=h*(.3+k*.16)+r()*26,s=9+r()*16;x.fillStyle=['#a9b7ae','#8ea093','#74897a'][k];for(const o of[-w,0,w]){x.beginPath();if(r()<.55){x.moveTo(a+o-s*.55,h);x.lineTo(a+o,b);x.lineTo(a+o+s*.55,h)}else x.ellipse(a+o,b+s*1.5,s,s*1.6,0,0,7);x.fill()}x.fillRect(0,h*(.72+k*.05),w,h)}});
 
 /* запечённый свет. Сколько неба видно из точки через окна, плюс отражённый от стен */
 const lightOf=(P,G,box)=>{const N=G.rooms.length,S=SIDE(P),A=G.rooms.map((r,i)=>{const w=[];for(const s of G.walls[i])for(const h of s.holes)if(h.o&&h.t!=='front'){const o=h.o,n=o.w>1.4?3:2;for(let k=0;k<n;k++)for(const e of[.27,.75]){const[x,z]=S[o.side].at(o.u-o.w/2+o.w*(k+.5)/n,-T*.4);w.push({x,z,y:P.floorY(r.fl)+(o.sill+o.n*e)*ROW,a:o.w*o.n*ROW/n/2,nx:s.a===1?1:s.a===3?-1:0,nz:s.a===0?1:s.a===2?-1:0})}}return w}),
@@ -96,16 +94,14 @@ export function*interior(P,tex,lo=false){const box=P.ready==='box',eng=P.ready==
   const lg=keep(new MeshBasicMaterial({color:'#fff'}));if(glow.i.length)root.add(new Mesh(keep(glow.geometry()),lg));
   if(sh.length){const s=new Geo;for(const[R,y,k]of sh){const e=.13,c=[k,k,k],q=[[R.x0-e,R.z1+e,0,0],[R.x1+e,R.z1+e,1,0],[R.x1+e,R.z0-e,1,1],[R.x0-e,R.z0-e,0,1]].map(p=>s.p(p[0],y+.003,p[1],0,1,0,p[2],p[3],c));s.quad(...q)}const me=new Mesh(keep(s.geometry()),keep(new MeshBasicMaterial({map:tex.soft,transparent:true,opacity:.42,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1})));me.renderOrder=1;root.add(me)}
   yield;
-  /* вид из окна: луг и лес вдали */
-  const far=new Group,mGr=keep(new MeshBasicMaterial({color:'#8fae6b'})),mHz=keep(new MeshBasicMaterial({color:'#fff',transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-400,map:keep(haze())})),mTr=keep(new MeshBasicMaterial({map:keep(forest()),alphaTest:.4,side:BackSide}));mTr.map.repeat.set(5,1);mTr.map.wrapT=ClampToEdgeWrapping;{const a=new Mesh(keep(new RingGeometry(3,170,48,6)),mGr);a.rotation.x=-PI/2;a.position.y=-.32;const b=new Mesh(keep(new CylinderGeometry(120,120,15,60,1,true)),mTr);b.position.y=6.6;const c=new Mesh(a.geometry,mHz);c.rotation.x=-PI/2;c.position.y=-.31;c.renderOrder=-1;far.add(a,b,c);root.add(far)}
   /* круги на полу */
   const N=G.pts.map(p=>({x:p.x,z:p.z,fl:p.fl,to:p.id,r:p.r}));const mr=keep(new MeshBasicMaterial({map:keep(ringTex()),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,toneMapped:false})),rings=new InstancedMesh(keep(new PlaneGeometry(1,1)),mr,24);rings.renderOrder=3;rings.frustumCulled=false;rings.count=0;root.add(rings);trash.push(rings);
   const c1=new Color,c2=new Color;
   return{root,G,nodes:N,rings,L,hole,dirty:false,
     /* показать комнаты, видимые из этих */show(A){const S=new Set(A.flatMap(i=>[...seen(i)]));for(const[k,m]of RM){const v=S.has(k),c=v&&(!lo||k<0||A.includes(k));/* на телефоне тень даёт мебель той комнаты, где стоим */if(m.visible!==v||m.castShadow!==c){m.visible=v;m.castShadow=c;this.dirty=true}}},
     /* цвет света внутри: небо, лампы и отражённое солнце */
-    tone(O,snow,sky){const day=lerp(lerp(.66,1,O.day),.15,O.night),on=eng?seg(O.l,.872,.93):0;c1.copy(O.sk).lerp(c2.set('#ffffff'),.55-.35*O.night);const m=Math.max(c1.r,c1.g,c1.b);uS.value.copy(c1).multiplyScalar(PI*day/m*(1-.25*on));uS.value.add(c2.copy(O.sc).multiplyScalar(PI*.05*Math.min(1,O.i/2.7)));uL.value.set('#ffe3c2').multiplyScalar(PI*1.12*on);lg.color.set('#cfcbc2').multiplyScalar(lerp(1,.35,O.night)).lerp(c2.set('#fff1d6'),on);
-      mg.opacity=lerp(.05,.1,O.night);const h=c1.copy(sky.m).lerp(sky.b,.4);mHz.color.copy(h);mGr.color.set('#8aa552').lerp(c2.set('#f3f7fa'),snow*.92).lerp(c2.set('#7fb0a0'),O.night*.6).multiplyScalar(lerp(lerp(.72,1,O.day),.16,O.night));mTr.color.copy(c2.set('#ffffff')).multiplyScalar(lerp(lerp(.75,.95,O.day),.075,O.night)).lerp(h,.35-.2*O.night)},
+    tone(O){const day=lerp(lerp(.66,1,O.day),.15,O.night),on=eng?seg(O.l,.872,.93):0;c1.copy(O.sk).lerp(c2.set('#ffffff'),.55-.35*O.night);const m=Math.max(c1.r,c1.g,c1.b);uS.value.copy(c1).multiplyScalar(PI*day/m*(1-.25*on));uS.value.add(c2.copy(O.sc).multiplyScalar(PI*.05*Math.min(1,O.i/2.7)));uL.value.set('#ffe3c2').multiplyScalar(PI*1.12*on);lg.color.set('#cfcbc2').multiplyScalar(lerp(1,.35,O.night)).lerp(c2.set('#fff1d6'),on);
+      mg.opacity=lerp(.05,.1,O.night)},
     dispose(){root.removeFromParent();trash.forEach(t=>t.dispose&&t.dispose())}}}
 
 /* человек внутри: где стоит, куда смотрит, куда идёт */
