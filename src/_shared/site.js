@@ -600,8 +600,12 @@ const adminPage=()=>{if(!main||!DEMOS[SLUG])return;S.pages.admin={t:'Кабин�
   D.addEventListener('kit:page',e=>{const on=e.detail.page==='admin';$$('.kit-bar-adm').forEach(a=>{a.classList.toggle('on',on);a.dataset.kitGo=on?'home':'admin';a.setAttribute('href',on?(URLOK?href('home'):'#top'):(URLOK?href('admin'):'#admin'));$('span',a).innerHTML=on?'Открыть<i> сайт</i>':'Кабинет<i> владельца</i>'});
     if(on)open()})};
 /* ===== 10. Запуск ===== */
-const theme=()=>{const h=$('main h2')||$('h2'),r=D.documentElement;if(!h)return;const c=getComputedStyle(h);
-  r.style.setProperty('--kit-hf',c.fontFamily);r.style.setProperty('--kit-hw',c.fontWeight);r.style.setProperty('--kit-htt',c.textTransform);const ls=parseFloat(c.letterSpacing)/parseFloat(c.fontSize);r.style.setProperty('--kit-hls',isFinite(ls)&&ls?Math.max(-.025,Math.min(.1,ls)).toFixed(3)+'em':'normal')};
+/* шрифт заголовков демо для общих блоков. Сборка уже записала его в <html style>, поэтому на сайте только сверяем после загрузки:
+   чтение стиля при запуске заставляло браузер лишний раз пересчитать всю страницу. Кавычки одинарные (двойные в атрибуте портит минификация) и без пробелов после запятых, как после неё, иначе значение меняется зря */
+const theme=()=>{const r=D.documentElement,set=()=>{const h=$('main h2')||$('h2');if(!h)return;const c=getComputedStyle(h),ls=parseFloat(c.letterSpacing)/parseFloat(c.fontSize),
+    v={'--kit-hf':c.fontFamily.replace(/"/g,"'").replace(/,\s+/g,','),'--kit-hw':c.fontWeight,'--kit-htt':c.textTransform,'--kit-hls':isFinite(ls)&&ls?Math.max(-.025,Math.min(.1,ls)).toFixed(3)+'em':'normal'};
+    for(const k in v)if(r.style.getPropertyValue(k)!==v[k])r.style.setProperty(k,v[k])};
+  if(!r.style.getPropertyValue('--kit-hf')||window.__kitBake||D.readyState==='complete')set();else window.addEventListener('load',()=>setTimeout(set,200))};
 /* ===== Микроразметка schema.org (JSON-LD) =====
    Один <script type="application/ld+json" id="kit-ld"> в <head>, обновляется на каждой странице (сборка его запекает).
    Организация (тип по сфере, адрес, координаты, часы, телефон, реквизиты) есть на всех страницах; каталог услуг или товаров

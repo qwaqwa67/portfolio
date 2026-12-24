@@ -11,7 +11,7 @@
 <script>/* набор цветов по солнцу, выбранному в прошлый раз, — до первой отрисовки */
 if(!window.__kitBake&&!/\/admin\//.test(location.pathname))try{const s=JSON.parse(localStorage.getItem('house-sun'));if(s&&/^(dawn|dusk|night)$/.test(s.t))document.documentElement.dataset.t=s.t}catch(e){}
 /* страница проекта: картинку дома начинаем грузить сразу, не дожидаясь остальной страницы */
-(function(m){if(!m||window.__kitBake)return;var l=document.createElement('link'),n='img/proj-'+m[1]+(/^(dusk|night)$/.test(document.documentElement.dataset.t)?'-n':'');l.rel='preload';l.as='image';l.href=n+'-s.jpg';l.imageSrcset=n+'-s.jpg 800w, '+n+'.jpg 1600w';l.imageSizes='(max-width:860px) 68vw, 1240px';l.fetchPriority='high';document.head.appendChild(l);window.__pj=[m[1],n]})(/\/proekt\/$/.test(location.pathname)&&/[?&]id=(dom280|dom300|dom360|dom600|ipoteka|dacha|mashina|lestnitsa|ploskij|teshcha|udalenka|rodnya)\b/.exec(location.search))</script>
+(function(m,c){/* c — каталог: заранее грузим картинку первой карточки, порядок сверяет price.test.cjs */if(c)m=[0,'ipoteka'];if(!m||window.__kitBake)return;var l=document.createElement('link'),n='img/proj-'+m[1]+(/^(dusk|night)$/.test(document.documentElement.dataset.t)?'-n':'');l.rel='preload';l.as='image';l.href=n+'-s.jpg';l.imageSrcset=n+'-s.jpg 800w, '+n+'.jpg 1600w';l.imageSizes=c?'(max-width:860px) 62vw, 600px':'(max-width:860px) 68vw, 1240px';l.fetchPriority='high';document.head.appendChild(l);if(!c)window.__pj=[m[1],n]})(/\/proekt\/$/.test(location.pathname)&&/[?&]id=(dom280|dom300|dom360|dom600|ipoteka|dacha|mashina|lestnitsa|ploskij|teshcha|udalenka|rodnya)\b/.exec(location.search),/\/proekty\/$/.test(location.pathname))</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
@@ -541,7 +541,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .pscene .kwait .kno{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:none;padding:9px 14px;background:var(--pap);border-top:1px solid var(--line);font-size:15px}
 .pscene .kwait .btn{position:absolute;z-index:2;right:16px;top:16px;min-height:48px}
 /* 3D рисуется под картинкой, растворяется картинка: пустого кадра между ними нет */
-.p3{position:absolute;inset:0;opacity:0}.p3.in{opacity:1}.pscene .kwait.go{opacity:0;transition:opacity .45s;pointer-events:none}
+.p3{position:absolute;inset:0;opacity:0}.p3.in{opacity:1}/* замена картинки на макет: сначала картинка встаёт ровно на место дома в 3D (viewer, swap), потом исчезает, дом не двоится */.pscene .kwait.go{pointer-events:none;background:none}.pscene .kwait::before,.pscene .kwait::after{transition:opacity .3s}.pscene .kwait.go::before,.pscene .kwait.go::after{opacity:0}.pscene .kwait.go img{transition:transform .42s cubic-bezier(.4,0,.2,1),opacity .3s .42s;opacity:0}.pscene .kwait.go.now img{transition:opacity .4s}
 .klab{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .pact{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
 .pact dl{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0 auto 0 0}
@@ -1092,7 +1092,7 @@ window.HOUSE=(()=>{
 /* договор демо-клиента подписан по исходным ценам; новые цены из кабинета владельца действуют только в этом браузере */
 const S0=HOUSE.parts(HOUSE.DEF);if(!window.__kitBake)try{const p=JSON.parse(localStorage.getItem('house-price'))||{};for(const k in p)HOUSE.setP(k,p[k])}catch(e){}
 {
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],num=n=>Math.round(n).toLocaleString('ru-RU'),H=window.HOUSE,bake=!!window.__kitBake;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],NF=new Intl.NumberFormat('ru-RU'),num=n=>NF.format(Math.round(n)),H=window.HOUSE,bake=!!window.__kitBake;
 const clamp=(x,a,b)=>x<a?a:x>b?b:x,calm=matchMedia('(prefers-reduced-motion:reduce)');
 /* ----- 3D: файл грузится один раз, нужен и главной, и конструктору ----- */
 const SRC='__3D__',small3=()=>innerWidth<1000||(navigator.deviceMemory||8)<=4,net=navigator.connection,eco=net&&(net.saveData||/2g/.test(net.effectiveType||''));
@@ -1104,8 +1104,10 @@ const load=()=>new Promise((ok,no)=>{if(window.House3D)return ok();const s=docum
 const root=document.documentElement,navEl=$('nav'),themeC=$('meta[name=theme-color]');
 /* страница тёмная: солнце село */const dark=()=>/^(dusk|night)$/.test(root.dataset.t||'');
 const setT=(el,v)=>{if((el.dataset.t||'day')!==v)el.dataset.t=v};
-const navPaint=()=>{const n=$('nav')||navEl;if(!n)return;const h=$('#top'),on=h.classList.contains('on3d')&&h.offsetHeight&&h.getBoundingClientRect().bottom>n.getBoundingClientRect().bottom+4,k=on?h.dataset.t||'dusk':root.dataset.t||'day';n.toggleAttribute('data-over',!!on);/* прозрачная шапка только над спокойным вечерним небом первого экрана, дальше у неё своя подложка */n.toggleAttribute('data-clear',!!on&&h.hasAttribute('data-hero'));n.toggleAttribute('data-top',!on&&scrollY<6&&!/^(home|admin)$/.test(root.dataset.kitPage||'home'));setT(n,k);
- const c=getComputedStyle(n).getPropertyValue(on?'--sky':'--pap').trim();if(themeC.content!==c)themeC.content=c};
+/* размеры читаем только на главной: на остальных страницах это заставляло браузер раскладывать страницу раньше времени */
+const isHome=()=>(root.dataset.kitPage||'home')==='home';let tcR=0;
+const navPaint=()=>{const n=$('nav')||navEl;if(!n)return;const h=$('#top'),on=isHome()&&h.classList.contains('on3d')&&h.offsetHeight&&h.getBoundingClientRect().bottom>n.getBoundingClientRect().bottom+4,k=on?h.dataset.t||'dusk':root.dataset.t||'day';n.toggleAttribute('data-over',!!on);/* прозрачная шапка только над спокойным вечерним небом первого экрана, дальше у неё своя подложка */n.toggleAttribute('data-clear',!!on&&h.hasAttribute('data-hero'));n.toggleAttribute('data-top',!on&&scrollY<6&&!/^(home|admin)$/.test(root.dataset.kitPage||'home'));setT(n,k);
+ cancelAnimationFrame(tcR);tcR=requestAnimationFrame(()=>{const c=getComputedStyle(n).getPropertyValue(on?'--sky':'--pap').trim();if(themeC.content!==c)themeC.content=c})};
 if(!bake){addEventListener('scroll',navPaint,{passive:true});addEventListener('resize',navPaint);document.addEventListener('kit:page',()=>requestAnimationFrame(navPaint));requestAnimationFrame(navPaint)}
 /* ----- дуга с солнцем: одна и та же на главной и в конструкторе. d — где закат, move(u,тянут ли) ----- */
 const mkArc=(el,{d,move,keys,name})=>{el.innerHTML='<svg viewBox="0 0 240 94" aria-hidden="true"><path class="h" d="M0 70H240"/><path class="p" d="M12 70A92 58 0 0 1 196 70"/><path class="p n" d="M196 70A34 16 0 0 0 230 86"/><text x="104" y="60"></text><circle class="g" r="17"/><circle class="k" r="10"/></svg>';
@@ -1133,8 +1135,8 @@ if(pinned()){
  rail.innerHTML=lis.map(l=>`<button type="button" aria-label="Этап: ${l.dataset.n}">${l.dataset.n}</button>`).join('');
  const btns=$$('button',rail),stick=$('.stick'),scene=$('#scene'),dots=$('#dots'),sumEl=$('#sum'),mq=matchMedia('(max-aspect-ratio:11/10)');
  let A=null,cur=-9,ls='',state='poster',visible=true,tok=0;
- const navh=()=>{const n=$('nav');n&&top0.style.setProperty('--navh',Math.round(n.offsetHeight)+'px');};navh();
- let lc=-1;const cut=()=>{/* пока сверху видна плашка демо, нижняя строка поднимается, чтобы не уходить за край */const c=Math.max(0,Math.round(stick.getBoundingClientRect().bottom-innerHeight)),v=scrollY<200?c:0;if(v!==lc){lc=v;top0.style.setProperty('--cut',v+'px')}};cut();
+ const navh=()=>{const n=$('nav');n&&top0.style.setProperty('--navh',Math.round(n.offsetHeight)+'px');};
+ let lc=-1;const cut=()=>{/* пока сверху видна плашка демо, нижняя строка поднимается, чтобы не уходить за край */const c=Math.max(0,Math.round(stick.getBoundingClientRect().bottom-innerHeight)),v=scrollY<200?c:0;if(v!==lc){lc=v;top0.style.setProperty('--cut',v+'px')}};
  const span=()=>top0.offsetHeight-stick.offsetHeight,start=()=>top0.getBoundingClientRect().top+scrollY-navH();
  const navH=()=>parseFloat(getComputedStyle(stick).top)||0;
  const prog=()=>clamp((scrollY-start())/Math.max(1,span())*EXTRA,0,1);
@@ -1146,12 +1148,12 @@ if(pinned()){
   let s=0;for(let k=0;k<i;k++)s+=cost[k];s+=(cost[i]||0)*(i?clamp(f*1.12,0,1):1);/* на первом экране — цена всего дома, дальше — сколько вложено к этому дню */const t=i<0?'от '+num(total)+' р.':num(p>=.985?total:Math.round(s/100)*100)+' р.';if(t!==ls){ls=t;sumEl.textContent=t;sumEl.previousElementSibling.textContent=i<0?`Дом ${H.SHOW.area} м²`:'Уже вложено'}theme(A)};
  /* солнце рукой: только на последнем этапе, прокрутка возвращает сценарий */const hs=$('#hsun');let hu=.97,hin=false;const HD=.84,harc=mkArc($('.arc',hs),{d:HD,name:'Время суток',move:u=>{if(u===null||!A)return;hu=u;hset();A.sun(u)},keys:k=>({ArrowLeft:hu-.03,ArrowDown:hu-.03,ArrowRight:hu+.03,ArrowUp:hu+.03,PageDown:hu-.12,PageUp:hu+.12,Home:.02,End:1})[k]}),hset=()=>harc(hu,'',hu<.12?'рассвет':hu<.7?'день':hu<.88?'закат':'ночь');hset();
  const hshow=(p,n)=>{const on=!!A&&p>.93&&!n;if(on===hin)return;hin=on;hs.classList.toggle('in',on);if(on){hu=.97;hset()}};
- let wid=innerWidth,lp=prog();
- const onScroll=()=>{cut();const s=prog(),q=toP(s);if(innerWidth===wid)lp=s;A?A.set(q.p,q.n):paint(q.p,q.n)},now=()=>{const q=toP(prog());paint(q.p,q.n)};
+ let wid=innerWidth,lp=0;
+ const onScroll=()=>{if(!isHome())return;cut();const s=prog(),q=toP(s);if(innerWidth===wid)lp=s;A?A.set(q.p,q.n):paint(q.p,q.n)},now=()=>{const q=toP(prog());paint(q.p,q.n)};
  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{navh();
   /* поворот телефона меняет высоту страницы: остаёмся на том же этапе */if(innerWidth!==wid){wid=innerWidth;if(lp>0&&lp<1)scrollTo({top:start()+lp/EXTRA*span(),behavior:'instant'})}onScroll()});
  btns.forEach((b,i)=>b.addEventListener('click',()=>scrollTo({top:start()+toS(MID[i])/EXTRA*span()+(i===6?span()*.03:0),behavior:'smooth'})));
- now();
+ /* первый расчёт — когда главная на экране: сразу или при переходе на неё с другой страницы */const first=()=>{navh();cut();lp=prog();now()};let shown=isHome();if(shown)first();document.addEventListener('kit:page',e=>{const v=e.detail.page==='home';if(v&&!shown)first();shown=v});
  const frame=(p,a)=>{const n=a.hero;paint(p,n);theme(a);hshow(p,n);const on=!n&&p>.592&&p<.662;dots.classList.toggle('in',on);if(on)a.marks().forEach(([x,y],i)=>{dots.children[i].style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`})};
  const posters=()=>{state='poster';hshow(0);scene.classList.remove('in');dots.classList.remove('in');/* 3D нет: картинки этапов подгружаем заранее */const s=mq.matches?'m':'';for(let i=1;i<8;i++){const m=new Image;m.src=`img/etap-${i}${s}${s||innerWidth<801?'-s':''}.jpg`}now()};
  const mount=()=>{if(state!=='poster')return;state='load';const my=++tok;load().then(()=>my===tok?House3D.story(scene,{cfg:H.to3D(H.SHOW),small:small3(),stacked:()=>mq.matches,pad:()=>{const t=$('.txt',lis[1]);return t.offsetLeft+t.offsetWidth+24},progress:toP(prog()).p,hero:toP(prog()).n,alive:()=>my===tok,onFrame:(p,x)=>{A===x&&frame(p,x)},onLost:()=>{tok++;A=null;posters()}}):null).then(a=>{
@@ -1174,12 +1176,13 @@ const R=H.R,LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return 
 /* ----- солнце посетителя: сезон и место на дуге. Не часть дома, в ссылку и заявку не попадает ----- */
 const sun=(()=>{const s=bake?null:LS.get('house-sun',null),D0=SUN.DEF;return s&&SUN.S[s.s]&&s.u>=0&&s.u<=1?{s:s.s,u:+s.u}:{...D0}})(),sunSubs=new Set;let setNow=root.dataset.t||'day';
 const sunPos=()=>{const n=SUN.S[sun.s][2],m=SUN.time(sun.s,sun.u);return{n,m,snow:sun.s==='winter',...SUN.at(n,m)}},SETN={dawn:'рассвет',day:'день',dusk:'закат',night:'ночь'};
-const sunGo=(patch,fast)=>{Object.assign(sun,patch);const p=sunPos();setNow=SUN.set(p.el,p.morn,setNow);rootT();if(!fast)LS.set('house-sun',{...sun,u:+sun.u.toFixed(4),t:setNow});sunSubs.forEach(f=>f(p,fast));navPaint()};
+let sunUp=false;/* при запуске шапку красит первый кадр, см. navPaint выше */
+const sunGo=(patch,fast)=>{Object.assign(sun,patch);const p=sunPos();setNow=SUN.set(p.el,p.morn,setNow);rootT();if(!fast)LS.set('house-sun',{...sun,u:+sun.u.toFixed(4),t:setNow});sunSubs.forEach(f=>f(p,fast));if(sunUp)navPaint()};
 /* кабинет владельца всегда в дневном наборе: это рабочий инструмент */
 const rootT=()=>setT(root,root.dataset.kitPage==='admin'?'day':setNow);if(!bake)document.addEventListener('kit:page',rootT);
 /* внутренние страницы: картинка первого экрана главной спрятана, сразу её не грузим */if(bake)document.addEventListener('kit:page',e=>{const h=$('.hi picture img');if(h)e.detail.page==='home'?h.removeAttribute('loading'):h.setAttribute('loading','lazy')});
 const noon=()=>sunGo({u:SUN.place(sun.s,sun.s==='winter'?765:900)}),eve=()=>sunGo({u:.94});
-if(!bake)sunGo({},true);
+if(!bake)sunGo({},true);sunUp=true;
 /* на страницах без макета день и вечер переключает кнопка в строке с путём, с теми же словами, что на сцене */
 {const SV={d:'<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>',n:'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/>'};
  const lt=()=>setNow==='day'||setNow==='dawn',paint=()=>{const b=$('.dayb');if(!b)return;const k=lt()?'n':'d',x=lt()?'Показать вечер':'Показать день';if(b.dataset.k===k)return;b.dataset.k=k;b.setAttribute('aria-label',x);b.title=x;b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${SV[k]}</svg><span>${x}</span>`};
@@ -1380,13 +1383,15 @@ const viewer=o=>{const{sc,box,wait,lab,hint}=o,kb=$('.kbar',sc),kv={plan:-1,lay:
   const b=sc.getBoundingClientRect(),got=[mb].map(n=>{const r=n.getBoundingClientRect();return[r.left-b.left,r.top-b.top,r.right-b.left,r.bottom-b.top]}),W=sc.clientWidth,Hh=sc.clientHeight;
   [...lab.children].map((e,i)=>[e,L[i]]).sort((a,b)=>b[1].s-a[1].s).forEach(([e,x])=>{if(!e._z){e._z=[[e.offsetWidth,e.offsetHeight]];e.classList.add('sm');e._z.push([e.offsetWidth,e.offsetHeight]);e.classList.remove('sm')}let ok=false;
    e._z.forEach(([w,h],k)=>{if(ok)return;const q=[x.x-w/2,x.y-h/2,x.x+w/2,x.y+h/2];if(q[0]<2||q[1]<2||q[2]>W-2||q[3]>Hh-2||w>x.w+6||h>x.h+6||got.some(g=>q[0]<g[2]+2&&q[2]>g[0]-2&&q[1]<g[3]+2&&q[3]>g[1]-2))return;ok=true;got.push(q);e.classList.toggle('sm',k===1);e.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`});e.style.visibility=ok?'visible':'hidden'})};
- const hide=()=>{mnu&&mnu(false);kv.walk?walkUI(0):shut(false);lt.hidden=true;o.off&&o.off();tools.hidden=true;lab.innerHTML='';lk='';box.classList.remove('in');wait.classList.remove('go')};
+ /* картинка и макет сняты с одного места, но с разного расстояния: сдвигаем и сжимаем картинку, чтобы дома совпали */
+ const swap=a=>{const im=$('img',wait),m=!calm.matches&&im&&im.complete&&im.offsetWidth?a.match():null;wait.classList.toggle('now',!m);if(m){const s=im.style,k0=im.offsetWidth/800,top=new DOMMatrix(getComputedStyle(im).transform).m42;s.transformOrigin='0 0';s.transform=`translate(0,${top}px)`;im.offsetWidth;wait.classList.add('go');s.transform=`translate(${m.x-im.offsetLeft}px,${m.y-im.offsetTop}px) scale(${m.k/k0})`}else wait.classList.add('go')};
+ const hide=()=>{mnu&&mnu(false);kv.walk?walkUI(0):shut(false);lt.hidden=true;o.off&&o.off();tools.hidden=true;lab.innerHTML='';lk='';box.classList.remove('in');wait.classList.remove('go');const im=$('img',wait);im&&im.removeAttribute('style')};
  const flat=t=>{K=null;state='flat';hide();view();wait.hidden=false;wait.innerHTML=`${o.cover}<p class="kno">${t} ${o.why}</p>`};
  const mount=()=>{if(state==='load'||state==='3d')return;if(!gl())return flat('На вашем устройстве 3D не запускается.');
   state='load';wait.classList.remove('go');wait.hidden=false;wait.innerHTML=o.first;const my=++tok;
   load().then(()=>my===tok?House3D.studio(box,{cfg:H.to3D(o.cfg()),walk:()=>js('__WALK__','HouseWalk'),small:small3(),still:calm.matches,sunAt:SUN.at,sun:sunPos(),touch:TC,
    /* сколько места занято справа, снизу, слева и сверху */inset:()=>{const T=tall(),l=kv.lay;return[!T&&(o.pan||l&&getComputedStyle(ls).position==='absolute')?(o.pan||ls).offsetWidth+16:0,Math.max(44,(kv.mode?mb:tools).offsetHeight)+(T?18:28),l&&!pickd?lw+(T?22:44):0,l?(T?8:20):0]},alive:()=>my===tok,onFrame:a=>{if(K===a){labels(a);if(kv.walk){if(kv.walk===2)plan();return}dial();layDraw(a);o.frame&&o.frame(a)}},onLost:()=>{tok++;flat('3D остановилось: браузеру не хватило памяти. Обновите страницу.')}}):null)
-  .then(a=>{if(!a)return;if(my!==tok)return a.dispose();K=window.__studio=a;state='3d';a.live(vis);wait.hidden=!o.keep;kv.plan=-1;a.time(sunPos());a.set(H.to3D(o.cfg()),{play:false});view();o.ready&&o.ready();cmpT();requestAnimationFrame(()=>{box.classList.add('in');if(o.keep)requestAnimationFrame(()=>{wait.classList.add('go');setTimeout(()=>{if(my===tok&&state==='3d')wait.hidden=true},480)})})})
+  .then(a=>{if(!a)return;if(my!==tok)return a.dispose();K=window.__studio=a;state='3d';a.live(vis);wait.hidden=!o.keep;kv.plan=-1;a.time(sunPos());a.set(H.to3D(o.cfg()),{play:false});view();o.ready&&o.ready();cmpT();requestAnimationFrame(()=>{box.classList.add('in');if(o.keep)requestAnimationFrame(()=>{swap(a);setTimeout(()=>{if(my===tok&&state==='3d')wait.hidden=true},800)})})})
   .catch(()=>{if(my===tok)flat('3D не загрузилось.')})};
  const unmount=()=>{tok++;if(K){K.dispose();K=null;window.__studio=null}state='off';hide();io.disconnect();sunSubs.delete(onSun)};
  const enter=()=>{io.observe(sc);sunSubs.add(onSun);onSun(sunPos(),true);if(eco&&!window.House3D&&state==='off'){wait.innerHTML=(o.keep?o.first:o.cover)+'<button class="btn ghost" type="button">Включить 3D</button><p class="kno">У вас включена экономия трафика. Макет весит около 230 КБ.'+(o.keep?'':' '+o.why)+'</p>';$('button',wait).onclick=mount;return}mount()};
