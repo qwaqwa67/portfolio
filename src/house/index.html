@@ -127,7 +127,7 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 .on3d .hi .txt{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;width:min(1312px,100vw - var(--gut)*2);align-self:start;margin-top:calc(var(--navh) + clamp(16px,5vh,56px));transform:none!important;pointer-events:none}
 .on3d .hi .txt a{pointer-events:auto}
 .hi .lead{max-width:22.5em;margin-top:clamp(16px,2vw,28px)!important}
-.st h1{white-space:nowrap}
+.on3d .st h1{white-space:nowrap}
 .on3d .st h2{font-size:32px}
 .on3d .dwn{display:block;grid-area:1/1;align-self:end;transform:translateY(calc(var(--cut,0px)*-1));position:relative;z-index:2;margin:0 0 22px var(--gut);font-size:15px;color:var(--ink);opacity:0;transition:opacity .3s;pointer-events:none}.on3d[data-hero] .dwn{opacity:1}
 .dots b{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);font:600 14px/1 var(--tf);box-shadow:var(--shs);transition:background .2s,color .2s}
@@ -265,8 +265,8 @@ input[type=range]{accent-color:var(--ink)}
 #k3d{position:absolute;inset:0;opacity:0;transition:opacity .5s}
 #k3d.in{opacity:1}
 .kwait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px 440px 130px 20px;color:var(--ink)}
-.kwait{grid-template-rows:minmax(0,auto) auto}.kwait img{width:min(100%,760px);max-height:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
-.kwait p,.kwait>span{max-width:32em;padding:8px 14px;border-radius:8px;background:var(--card)}
+.kwait{grid-template-rows:minmax(0,auto) auto auto}.kwait img{width:min(100%,760px);max-height:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.kscene .kwait{z-index:1}.kwait p,.kwait noscript span{max-width:32em;padding:8px 14px;border-radius:8px;background:var(--card)}
 #klab{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .klab span,#klab span{position:absolute;left:0;top:0;white-space:nowrap;padding:3px 8px 4px;background:var(--card);border-radius:8px;font-weight:600;font-size:14px;line-height:1.15;text-align:center;box-shadow:var(--shs)}
 .klab .sm,#klab .sm{font-size:0;padding:1px 5px 2px}.klab small,#klab small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
@@ -538,8 +538,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
  .pscene .kwait::before,.pscene .kwait::after{left:-12px;right:-12px;top:-12px;height:calc(50% + 12px);background-position:50% 0;background-size:100% 1600%}.pscene .kwait::after{top:50%;background-position:50% 100%}}
 @container (min-aspect-ratio:1601/1000){.pscene .kwait img{width:auto;max-width:100%;margin:0 auto;aspect-ratio:8/5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
  .pscene .kwait::before,.pscene .kwait::after{top:-12px;bottom:-12px;left:-12px;width:calc(50% + 12px);background-position:0 50%;background-size:1600% 100%}.pscene .kwait::after{left:50%;background-position:100% 50%}}
-.pscene .kwait .kno{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:9px 14px;background:var(--pap);border-top:1px solid var(--line);font-size:15px}
-.pscene .kwait .btn{position:absolute;right:16px;top:16px;min-height:48px}
+.pscene .kwait .kno{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:none;padding:9px 14px;background:var(--pap);border-top:1px solid var(--line);font-size:15px}
+.pscene .kwait .btn{position:absolute;z-index:2;right:16px;top:16px;min-height:48px}
 /* 3D рисуется под картинкой, растворяется картинка: пустого кадра между ними нет */
 .p3{position:absolute;inset:0;opacity:0}.p3.in{opacity:1}.pscene .kwait.go{opacity:0;transition:opacity .45s;pointer-events:none}
 .klab{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -1389,7 +1389,7 @@ const viewer=o=>{const{sc,box,wait,lab,hint}=o,kb=$('.kbar',sc),kv={plan:-1,lay:
   .then(a=>{if(!a)return;if(my!==tok)return a.dispose();K=window.__studio=a;state='3d';a.live(vis);wait.hidden=!o.keep;kv.plan=-1;a.time(sunPos());a.set(H.to3D(o.cfg()),{play:false});view();o.ready&&o.ready();cmpT();requestAnimationFrame(()=>{box.classList.add('in');if(o.keep)requestAnimationFrame(()=>{wait.classList.add('go');setTimeout(()=>{if(my===tok&&state==='3d')wait.hidden=true},480)})})})
   .catch(()=>{if(my===tok)flat('3D не загрузилось.')})};
  const unmount=()=>{tok++;if(K){K.dispose();K=null;window.__studio=null}state='off';hide();io.disconnect();sunSubs.delete(onSun)};
- const enter=()=>{io.observe(sc);sunSubs.add(onSun);onSun(sunPos(),true);if(eco&&!window.House3D&&state==='off'){wait.innerHTML=(o.keep?o.first:'')+'<button class="btn ghost" type="button">Включить 3D</button><p class="kno">У вас включена экономия трафика. Макет весит около 230 КБ.</p>';$('button',wait).onclick=mount;return}mount()};
+ const enter=()=>{io.observe(sc);sunSubs.add(onSun);onSun(sunPos(),true);if(eco&&!window.House3D&&state==='off'){wait.innerHTML=(o.keep?o.first:o.cover)+'<button class="btn ghost" type="button">Включить 3D</button><p class="kno">У вас включена экономия трафика. Макет весит около 230 КБ.'+(o.keep?'':' '+o.why)+'</p>';$('button',wait).onclick=mount;return}mount()};
  tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!K)return;const v=b.dataset.v;if(v!=='more')return open(v);if(b.getAttribute('aria-expanded')==='true')return mnu&&mnu();o.off&&o.off();
   mnu=sheet(b,kb,[['lay','По слоям','<path d="M12 3 3 8l9 5 9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5"/>'],['sun','Солнце и время','<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>'],['face','Стороны света','<circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5z"/>'],['in','Приблизить','<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6M11 8v6"/>'],['out','Отдалить','<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6"/>'],['home','Вернуть вид','<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5"/>'],...(o.cam&&CAM.on()?[['cam','Посмотреть на своём участке','<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 8l4 2.200v4L12 16.500l-4-2.300v-4z"/>']]:[])],v=>{if(!K)return;
    if(v==='in'||v==='out'){K.zoom(v==='in'?1.25:.8);return 1}if(v==='home'){K.home();b.focus({preventScroll:true})}else if(v==='cam')CAM.show({o:o.cfg(),...o.cam(),busy:q=>K&&K.live(!q&&vis)});else open(v)})});
