@@ -97,7 +97,8 @@ async function main(){
     const mt=await pmob.evaluate(()=>{const n=document.querySelector('header,nav');return n?Math.max(0,n.getBoundingClientRect().top):0});
     await jpg(await pmob.screenshot({clip:{x:0,y:mt,width:390,height:780}}),780,1560,path.join(OUT,'img','m-'+d+'.jpg'),.76);
     await pd.goto(u,{waitUntil:'networkidle'});await pd.waitForTimeout(1200);
-    const html=()=>pd.evaluate(()=>'<!DOCTYPE html>\n'+document.documentElement.outerHTML);
+    /* картинки скрытых разделов — ленивые: иначе каждая страница грузит первые экраны всех остальных */
+    const html=()=>pd.evaluate(()=>{const c=document.documentElement.cloneNode(true);c.querySelectorAll('main>[data-kit-off] img:not([loading=lazy])').forEach(i=>{i.removeAttribute('fetchpriority');i.setAttribute('loading','lazy')});return '<!DOCTYPE html>\n'+c.outerHTML});
     fs.writeFileSync(path.join(OUT,d,'index.html'),await html());
     /* внутренние страницы: та же разметка с открытой страницей и <base href="../"> */
     const routes=await pd.evaluate(()=>window.kit&&kit.routes?kit.routes():[]);
