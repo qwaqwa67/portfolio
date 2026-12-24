@@ -562,3 +562,26 @@ b.is-late{font-weight:700}
 @media(max-width:600px){.ahg-r{grid-template-columns:104px minmax(0,1fr)}.ahg-r>b{padding:8px 6px 8px 8px;font-size:13px;overflow-wrap:anywhere}}
 @media(max-width:900px){.adm-house .abt-s,.adm-house .abt-i{min-height:44px}.adm-house .abt-i{min-width:44px}}
 .adm-house .apl li>.ab{flex:none}.adm-house .apl li>.ack{flex:none}
+/* раздел «Аналитика» перерисовывается целиком в своём блоке: отступы как у остальных разделов */
+.ast{display:flex;flex-direction:column;gap:inherit;min-width:0}
+/* «Дом с нуля»: статусы различаются словами и плотностью, а не цветом. Цвет только у линии сегодняшнего дня */
+.adm-house{--ok:#121417;--okb:#e2e6e9;--wr:#121417;--wrb:#e2e6e9;--nw:#121417;--nwb:#e2e6e9;--ht:repeating-linear-gradient(135deg,#121417 0 3px,#fff 3px 6px)}
+.adm-house .ab{border-radius:6px}
+.adm-house :is(.ab-new,.ab-warn){background:#fff;color:#121417;box-shadow:inset 0 0 0 1.5px #121417}
+.adm-house .ab-lost{background:#121417;color:#fff}
+.adm-house :is(.ab-done,.ab-off,.ab-plan,.ab-vip,.ab-site,.ab-work){background:#e2e6e9;color:#33383d}
+.adm-house .ab-work{font-weight:700;color:#121417}
+.adm-house .ak-warn{border-color:#121417;box-shadow:inset 3px 0 0 #121417}
+.adm-house :is(.ak-up,.ak-down) span{color:var(--mu)}
+.adm-house .aat .is-warn button::before{background:#121417}
+.adm-house .aob-i.is-late,.adm-house .ahb2.is-x{border-color:#121417;box-shadow:inset 3px 0 0 #121417}
+.adm-house :is(.is-late,.ahx),.adm-house .apl li.is-late b,.adm-house .akb-o small.is-late{color:#121417}
+.adm-house :is(small,p).is-late{font-weight:600}
+.adm-house .adm-bell i{background:#121417}
+.adm-house .arv-s{color:#121417}
+.adm-house .ad-box.is-warn{border-color:#7b838a}
+.adm-house .ahw .x{background:var(--ht);box-shadow:inset 0 0 0 1.5px #121417}
+.adm-house .ahg-b.x{border-color:#121417;box-shadow:none;background:var(--ht) left bottom/100% 7px no-repeat #fff}
+.adm-house .ahg-b.on.x{background:var(--ht) left bottom/100% 7px no-repeat #16191c}
+.adm-house .ahl .x{border-color:#121417;box-shadow:none;background:var(--ht)}
+.adm-house .ahg-r>div>i{background:#c9431a}

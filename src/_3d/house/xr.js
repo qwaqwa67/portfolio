@@ -17,7 +17,7 @@ export async function show(M,L,p,{root,on=()=>{},end=()=>{}}){
     const R=Math.hypot(M.hi[0]-M.lo[0],M.hi[1],M.hi[2]-M.lo[2])/2*p.s,sun=new DirectionalLight('#fff',2.6),c=sun.shadow.camera;sun.position.set(R*1.1,R*2.2,R*1.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(c,{left:-R*1.3,right:R*1.3,top:R*1.3,bottom:-R*1.3,near:R*.1,far:R*6});sun.shadow.normalBias=R*.0015;home.add(sun,sun.target);scene.add(new HemisphereLight('#fff','#b8ad9c',1.7));
     if(!p.y)sun.target.position.set(0,0,-R);
     const gr=new Mesh(keep(new PlaneGeometry(R*6,R*6).rotateX(-Math.PI/2)),keep(new ShadowMaterial({opacity:.3})));gr.receiveShadow=true;home.add(gr);
-    const k=p.s<1?.09:.35,ring=new Mesh(keep(new RingGeometry(k*.82,k,40).rotateX(-Math.PI/2)),keep(new MeshBasicMaterial({color:'#ffb53a'})));ring.matrixAutoUpdate=false;ring.visible=false;scene.add(ring);
+    const k=p.s<1?.09:.35,ring=new Mesh(keep(new RingGeometry(k*.82,k,40).rotateX(-Math.PI/2)),keep(new MeshBasicMaterial({color:'#c9431a'})));ring.matrixAutoUpdate=false;ring.visible=false;scene.add(ring);
     await r.xr.setSession(S);if(over)return null;const view=await S.requestReferenceSpace('viewer');src=await S.requestHitTestSource({space:view});
     const v=new Vector3,w=new Vector3,m=new Matrix4;let seen=false;
     const set=()=>{if(put||!ring.visible)return;v.setFromMatrixPosition(ring.matrix);w.setFromMatrixPosition(r.xr.getCamera().matrixWorld);home.position.copy(v);home.rotation.y=yaw=Math.atan2(w.x-v.x,w.z-v.z);home.visible=put=true;ring.visible=false;on('put')};
