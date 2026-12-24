@@ -90,12 +90,20 @@ const SIV=Element.prototype.scrollIntoView;
 const scrollEl=(el,smooth)=>SIV.call(el,{behavior:smooth&&!RM.matches?'smooth':'auto',block:'start'});
 const pageFor=el=>{const s=main&&main.contains(el)?el.closest('main>*'):null;if(!s)return null;const ps=pagesOf(s);return ps.includes(cur.p)?cur.p:(ps.find(x=>x!=='home')||ps[0])};
 const focusMain=()=>{const h=$$('main>*:not([data-kit-off]) h1, main>*:not([data-kit-off]) h2').find(x=>x.offsetParent);if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}};
-const go=kit.go=(p,q={},o={})=>{if(!has(p))p='home';const same=p===cur.p&&qs(q)===qs(cur.q);
+/* плавная смена страницы (view transition), только если демо просит: SITE.vt={old(страница,ссылка),new(страница)} — что превращается во что.
+   Новое нажатие обрывает прежний переход и сразу начинает свой */
+let dst=null,vts=0;
+const flip=(p,q,a,run)=>{const v=S.vt;if(!v||!D.startViewTransition||RM.matches||D.hidden||window.__kitBake)return run();
+  dst={p,q};const n=++vts,R=D.documentElement,A=v.old&&v.old(p,a);if(A)A.style.viewTransitionName='scena';R.classList.add('kit-vt');let B=null;
+  const t=D.startViewTransition(()=>{if(A)A.style.viewTransitionName='';dst=null;run();B=A&&v.new(p);if(B)B.style.viewTransitionName='scena'});
+  const end=()=>{if(B)B.style.viewTransitionName='';if(n===vts)R.classList.remove('kit-vt')};t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)};
+const go=kit.go=(p,q={},o={})=>{if(!has(p))p='home';const at=dst||cur,same=p===at.p&&qs(q)===qs(at.q);if(dst&&same)return;
   if(same){if(o.el)scrollEl(o.el,true);else if(!o.keep)scrollTo({top:0,behavior:RM.matches?'auto':'smooth'});return}
   if(URLOK){try{history.replaceState(Object.assign({},history.state,{kitY:scrollY}),'');history[o.replace?'replaceState':'pushState']({kitP:p,kitY:0},'',href(p,q))}catch(e){}}
-  show(p,q);
-  if(o.el)requestAnimationFrame(()=>scrollEl(o.el));else if(!o.keep)scrollTo({top:0,behavior:'instant'});
-  if(!o.el&&!o.keep)focusMain()};
+  const run=()=>{show(p,q);
+    if(o.el)requestAnimationFrame(()=>scrollEl(o.el));else if(!o.keep)scrollTo({top:0,behavior:'instant'});
+    if(!o.el&&!o.keep)focusMain()};
+  o.keep||o.replace?run():flip(p,q,o.a,run)};
 kit.page=()=>cur;kit.href=href;
 /* элемент на другой странице: сначала переход */
 Element.prototype.scrollIntoView=function(o){const p=main&&this.isConnected?pageFor(this):null;
@@ -105,10 +113,11 @@ const jump=id=>{if(!id)return;if(id==='top'||id==='kit-home'){go('home');return}
   if(p&&p!==cur.p)go(p,{},{el});else scrollEl(el,true)};
 kit.jump=jump;
 D.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest('a');if(!a)return;
-  if(a.dataset.kitGo!=null){e.preventDefault();let q={};try{q=a.dataset.kitQ?JSON.parse(a.dataset.kitQ):{}}catch(x){}go(a.dataset.kitGo,q);return}
+  if(a.dataset.kitGo!=null){e.preventDefault();let q={};try{q=a.dataset.kitQ?JSON.parse(a.dataset.kitQ):{}}catch(x){}go(a.dataset.kitGo,q,{a});return}
   const h=a.getAttribute('href');if(!h||h[0]!=='#')return;e.preventDefault();jump(decodeURIComponent(h.slice(1)))});
-addEventListener('popstate',e=>{const {p,q}=fromURL();show(p,q);const y=e.state&&e.state.kitY||0;requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}));
-  if(location.hash)requestAnimationFrame(()=>jump(decodeURIComponent(location.hash.slice(1))))});
+addEventListener('popstate',e=>{const {p,q}=fromURL(),y=e.state&&e.state.kitY||0,run=()=>{show(p,q);scrollTo({top:y,behavior:'instant'});requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}));
+  if(location.hash)requestAnimationFrame(()=>jump(decodeURIComponent(location.hash.slice(1))))};
+  /* жест «назад» на iPhone уже показал свою анимацию */e.hasUAVisualTransition?run():flip(p,q,null,run)});
 kit.routes=()=>Object.keys(S.pages).filter(p=>!pg(p).nostub).map(p=>({p,t:label(p),d:pg(p).d,hidden:!!pg(p).hidden}));
 
 /* ===== 3. Аккаунт: хранилище ===== */

@@ -2,6 +2,7 @@
 import{Scene,PerspectiveCamera,Vector3}from'three';
 import{plan}from'./plan.js';
 import{buildHouse}from'./house.js';
+import{rest as landed}from'./parts.js';
 import{curve,clamp,lerp,io,seg}from'./util.js';
 import{look,lookInit,story as sc,hand,HERO,D2R}from'./env.js';
 import{world,renderer,corners,away,eye}from'./world.js';
@@ -19,6 +20,7 @@ const cam=[1,2,3,4,5,6].map(i=>curve(CAM.map(k=>[k[0],k[i]])));
 const EYE={wide:{az:27,y:2,hf:40,fill:.58,cx:.665,by:.8},tall:{az:44,y:2.4,hf:24,fill:.93,cx:.5,by:.86},/* телефон лёжа: слева текст на половину экрана */low:{az:27,y:2,hf:40,fill:.45,cx:.745,by:.8}},LOW='(max-height:480px) and (min-aspect-ratio:16/9)';
 export async function story(box,{cfg,small=false,onFrame,onLost,stacked,pad,shot=false,progress=0,hero=0,alive=()=>true}={}){
   /* работа кусками: не дольше ~8 мс подряд, потом кадр странице. shot — без пауз */let t0=performance.now();const rest=async()=>{if(shot||performance.now()-t0<8)return;await new Promise(f=>{const c=new MessageChannel;c.port1.onmessage=()=>{c.port1.close();requestAnimationFrame(()=>setTimeout(f,0))};c.port2.postMessage(0)});t0=performance.now()};
+  landed(0);/* на главной детали летят вместе с прокруткой */
   const{canvas,r}=renderer(),scene=new Scene,camera=new PerspectiveCamera(26,1,.5,420),O=lookInit();
   /* солнце рукой: hw — сколько от ручного света осталось, прокрутка возвращает сценарий */let hu=.6,hv=.6,hw=0,hg=0,hp=0,S=HERO;const mx=(a,b,k)=>({el:lerp(a.el,b.el,k),az:lerp(a.az,b.az,k),morn:k>.5?b.morn:a.morn}),mix=(q,H)=>{let a=sc(q);if(H)a=mx(a,HERO,io(H));return hw?mx(a,hand(hu),io(hw)):a};
   const W=await world(scene,{small,shot,rest}),P=plan(cfg),G=buildHouse(P,{grass:small&&!shot?.4:1});let H;for(;;){const s=G.next();if(s.done){H=s.value;break}await rest()}scene.add(H.root);
@@ -62,4 +64,4 @@ export async function story(box,{cfg,small=false,onFrame,onLost,stacked,pad,shot
   if(!alive()||lost){api.dispose();return null}
   Object.assign(canvas.style,{position:'absolute',inset:0,width:'100%',height:'100%'});boot=false;box.appendChild(canvas);ro.observe(box);draw(goal,gh);return api;
 }
-/* части для прогулки, которая грузится отдельным файлом */export{$}from'share:walk';
+/* части для прогулки и разрезов, которые грузятся отдельными файлами */export{$}from'share:walk';

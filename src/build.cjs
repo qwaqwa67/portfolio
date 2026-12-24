@@ -45,10 +45,10 @@ async function main(){
     if(t.split('</head>').length!==2||t.split('</body>').length!==2)throw new Error(d+': нужен ровно один </head> и </body>');
     fs.writeFileSync(f,t.replace('</head>',()=>css).replace('</body>',()=>js))}
   /* 3D-сцены: src/_3d/<демо>/ → assets/3d-<демо>.<хэш>.js; в демо адрес вместо __3D__, грузится скриптом демо после первой отрисовки */
-  const ARF=[];/* _3d/<демо>/ar.js и xr.js — дом через камеру, walk.js — прогулка внутри: свои файлы вместо __AR__, __XR__, __WALK__, готовые проекты для Android в assets/ar-<хэш>/ вместо __GLB__ */
+  const ARF=[];/* _3d/<демо>/ar.js и xr.js — дом через камеру, walk.js — прогулка внутри, cut.js — разрезы: свои файлы вместо __AR__, __XR__, __WALK__, __CUT__, готовые проекты для Android в assets/ar-<хэш>/ вместо __GLB__ */
   for(const d of DEMOS){if(!fs.existsSync(path.join(SRC,'_3d',d,'index.js')))continue;
     if(fs.existsSync(path.join(SRC,'_3d',d,'ar.js'))){const f=path.join(OUT,d,'index.html'),F=require('./_3d/'+d+'/files.cjs');let t=rd(f),code;
-      for(const[k,g]of[['ar','HouseAR'],['xr','HouseXR'],['walk','HouseWalk']]){const c=await require('./_3d/build.cjs')(d,g,k+'.js'),n='3d-'+d+'-'+k+'.'+md5(c)+'.js';fs.writeFileSync(path.join(OUT,'assets',n),c);t=t.replace(new RegExp('__'+k.toUpperCase()+'__','g'),'../assets/'+n);if(k==='ar')code=c}
+      for(const[k,g]of[['ar','HouseAR'],['xr','HouseXR'],['walk','HouseWalk'],['cut','HouseCut']]){const c=await require('./_3d/build.cjs')(d,g,k+'.js'),n='3d-'+d+'-'+k+'.'+md5(c)+'.js';fs.writeFileSync(path.join(OUT,'assets',n),c);t=t.replace(new RegExp('__'+k.toUpperCase()+'__','g'),'../assets/'+n);if(k==='ar')code=c}
       const dir='ar-'+md5(code+JSON.stringify(F.list()));fs.writeFileSync(f,t.replace(/__GLB__/g,'../assets/'+dir+'/'));ARF.push([F,code,dir])}
     const c=await require('./_3d/build.cjs')(d),n='3d-'+d+'.'+md5(c)+'.js',f=path.join(OUT,d,'index.html');
     fs.writeFileSync(path.join(OUT,'assets',n),c);fs.writeFileSync(f,rd(f).replace(/__3D__/g,'../assets/'+n));console.log('3D',d,Math.round(c.length/1024)+' КБ, сжато',Math.round(require('zlib').gzipSync(c).length/1024)+' КБ')}

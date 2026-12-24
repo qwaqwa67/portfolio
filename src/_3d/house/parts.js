@@ -2,6 +2,8 @@
 import{InstancedMesh,Matrix4,Quaternion,Vector3,Euler,Color,DynamicDrawUsage}from'three';
 import{seg,out3}from'./util.js';
 const M=new Matrix4,V=new Vector3,S=new Vector3,E=new Euler,C=new Color,Q0=new Quaternion;
+/* ползунок недель остановился: детали, которые были в пути, садятся на место, ничего не висит в воздухе. 0 — летят, 1 — все на месте */
+let R=0;export const rest=v=>{R=v};
 export const quat=(x=0,y=0,z=0)=>new Quaternion().setFromEuler(E.set(x,y,z));
 /* деталь: x,y,z — центр; sx,sy,sz — размер; q — поворот; dx,dy,dz — откуда приезжает; g: 0 — сразу, 1 — растёт целиком, 2 — растёт вверх от низа; c — цвет */
 export class Parts{
@@ -11,7 +13,7 @@ export class Parts{
     items.forEach((i,k)=>m.setColorAt(k,C.set(i.c||'#ffffff').multiplyScalar(i.v||1)))}
   /* рисуются только экземпляры до последнего видимого: детали, до которых очередь не дошла, видеокарта не считает */
   update(p){let ch=false,last=0;const{items,a,b,mesh}=this;
-    for(let k=0;k<items.length;k++){const i=items[k],t=i.t1===undefined?1:seg(p,i.t0,i.t1),o=i.o1===undefined?0:seg(p,i.o0,i.o1);
+    for(let k=0;k<items.length;k++){const i=items[k];let t=i.t1===undefined?1:seg(p,i.t0,i.t1),o=i.o1===undefined?0:seg(p,i.o0,i.o1);if(R){if(t>0)t+=(1-t)*R;if(o>0)o+=(1-o)*R}
       if(t>0&&o<1)last=k+1;if(t===a[k]&&o===b[k])continue;a[k]=t;b[k]=o;ch=true;
       const e=out3(t),w=(1-e)+out3(o);let pop=t<=0||o>=1?0:Math.min(1,t*6,(1-o)*6);
       V.set(i.x+(i.dx||0)*w,i.y+(i.dy||0)*w,i.z+(i.dz||0)*w);
