@@ -362,7 +362,7 @@ const phonePush=()=>{const L=st.leads[0]||{};const p=D.createElement('div');p.cl
   D.body.appendChild(p);requestAnimationFrame(()=>p.classList.add('on'));setTimeout(()=>{p.classList.remove('on');setTimeout(()=>p.remove(),400)},3600)};
 /* сводка */
 V.dash={t:'Сводка',ic:'home',grp:'',draw(el){const h=new Date().getHours(),own=OWN()[0].split(' ')[0];
-  const att=[];const nl=st.leads.filter(l=>l.st==='new').length;if(nl)att.push([nl+' '+ru(nl,'новая заявка','новые заявки','новых заявок'),'Ответьте в течение 15 минут — так записывается вдвое больше людей','warn',()=>go('inbox',{f:'new'})]);
+  const att=[];const nl=st.leads.filter(l=>l.st==='new').length;if(nl)att.push([nl+' '+ru(nl,'новая заявка','новые заявки','новых заявок'),'Ответьте в течение 15 минут, пока человек ждёт','warn',()=>go('inbox',{f:'new'})]);
   (C.att?C.att():[]).forEach(x=>att.push(x));const nr=st.reviews.filter(r=>r.st==='new').length;if(nr)att.push([nr+' '+ru(nr,'отзыв ждёт','отзыва ждут','отзывов ждут')+' проверки','Опубликуйте или ответьте','',()=>go('reviews')]);
   const ch=C.chart?C.chart():null,td=C.today?C.today():null;
   el.innerHTML=`<div class="adh"><div><h2>${h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'}, ${esc(own)}</h2><p>${esc(dfull(Date.now()))}. ${esc(C.hello?C.hello():'')}</p></div>${C.quick?`<div class="adh-a">${C.quick.map(([t,i,v],k)=>`<button type="button" class="abt${k?' abt-2':''}" data-q="${k}">${ic(i)}${esc(t)}</button>`).join('')}</div>`:''}</div>

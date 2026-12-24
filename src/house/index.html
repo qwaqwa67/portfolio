@@ -469,7 +469,7 @@ html[data-kit-page=konstruktor] .kit-bc{padding-top:0;padding-bottom:2px}
 .mine img,.done img{border-radius:8px;width:100%;aspect-ratio:8/5;object-fit:cover;margin-bottom:12px}
 .mine a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#fff}.mine a.ph{display:block;position:relative}.mine a.ph img{display:block;height:auto;margin-bottom:0}
 /* заявка отправлена: картинка дома одна — рядом на широком экране, в самом сообщении на телефоне */
-.sent .nxs{display:none}@media(min-width:900px){.sent .done img{display:none}}@media(max-width:899px){.sent #mine{display:none}}.mine .cp{margin:6px 0 10px;font-size:15px}.mine a.ph+p:not(.cp){margin-top:12px}
+.sent .nxs{display:none}@media(min-width:900px){.sent .done img{display:none}}@media(max-width:899px){.sent #mine{display:none}}.mine .cp{margin:6px 0 10px;font-size:15px}.mine a.ph+p:not(.cp){margin-top:12px}@media(max-width:860px){.mine{margin-top:18px}.mine a.ph img{aspect-ratio:2/1}.mine p{margin-bottom:0}.mine summary{color:#fff}}
 .done ol{margin:14px 0 0;padding-left:1.2em}.done li{margin-top:6px}
 .done h3{font-size:27px}.done p{margin-top:12px}
 @media(max-width:860px){.calc,.ask .wrap,.nxs{grid-template-columns:1fr}}
@@ -1672,7 +1672,7 @@ const WALLS={gas:'Газобетон 300 мм. Ровные блоки, стен
 
  /* ----- заявка: параметры, цена и картинка дома ----- */
  const subj=()=>{const g=window.kit&&kit.page&&kit.page(),p=g&&g.p==='proekt'&&projById(g.q.id);return p?{o:own[p.id]||p.o,n:'Проект «'+p.n+'»',u:`img/proj-${p.id}-s.jpg`,to:'#ps'}:{o:cfg,n:'Ваш дом',u:pic.k===JSON.stringify(cfg)?pic.u:EXACT(cfg),to:here()?'#ks':'#konstruktor'}};
- const mine=()=>{const s=subj(),u=s.u||`img/proj-${LIKE(s.o)}-s.jpg`;$('#mine').innerHTML=`<a class="ph" href="${s.to}" aria-label="${s.n}: вернуться к макету"><img src="${u}" alt="${s.u?s.n:'Похожий дом из готовых проектов'}" width="640" height="400" loading="lazy" decoding="async"></a>${s.u?'':'<p class="cp">На картинке похожий дом. Цена посчитана для вашего.</p>'}<p><b>${s.n}:</b> ${words(s.o)}. <b>От ${num(H.calc(s.o).sum)} р.</b></p><a href="${s.to}">${s.to==='#konstruktor'?'Изменить в конструкторе':'Вернуться к дому'}</a>`};
+ const mine=()=>{/* на телефоне — главное, остальное по нажатию: иначе поля формы уезжают за край */const op=$('#mine details')?.open,s=subj(),u=s.u||`img/proj-${LIKE(s.o)}-s.jpg`;$('#mine').innerHTML=`<a class="ph" href="${s.to}" aria-label="${s.n}: вернуться к макету"><img src="${u}" alt="${s.u?s.n:'Похожий дом из готовых проектов'}" width="640" height="400" loading="lazy" decoding="async"></a>${s.u?'':'<p class="cp">На картинке похожий дом. Цена посчитана для вашего.</p>'}<p><b>${s.n}:</b> ${innerWidth>860?words(s.o):list(s.o).slice(0,3).map((x,i)=>i<2?x[1]:low(x[1])).join(', ')}. <b>От ${num(H.calc(s.o).sum)} р.</b></p>${innerWidth>860?'':`<details class="kdet"${op?' open':''}><summary>Все параметры</summary><p>${words(s.o)}.</p></details>`}<a href="${s.to}">${s.to==='#konstruktor'?'Изменить в конструкторе':'Вернуться к дому'}</a>`};
  saves.mine=mine;subs.push(mine);mine();document.addEventListener('kit:page',mine);
  new IntersectionObserver(async e=>{if(e[e.length-1].isIntersecting&&V.K){await snapNow();mine()}}).observe($('#mine'));
  const zf=$('#zf');
