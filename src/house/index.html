@@ -131,9 +131,9 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 /* времена года */
 .sez{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px 40px}.sez h3{font-size:clamp(26px,2.4vw,38px)}.sez p{margin-top:6px}
 @media screen{
-.mv .sc{--vh:100vh;--sv:100vh;z-index:1;transition:--card .4s,--ink .4s,--mut .4s,--lnk .4s,--line .4s,--btn .4s,--btn-t .4s,--glass .4s;height:calc(var(--vh) + var(--pin)*var(--sv))}
+.mv .sc{--vh:100vh;--sv:100vh;z-index:1;height:calc(var(--vh) + var(--pin)*var(--sv))}
 @supports(height:100lvh){.mv .sc{--vh:100lvh;--sv:100svh}}
-.mv nav{transition:--sky .4s,--ink .4s,--mut .4s,--line .4s,--btn .4s,--btn-t .4s}
+/* вечер в сцене и в шапке наступает плавно; шапка — только пока она над сценами, первая отрисовка сразу верная */.mv .sc[data-soft]{transition:--card .4s,--ink .4s,--mut .4s,--lnk .4s,--line .4s,--btn .4s,--btn-t .4s,--glass .4s}.mv nav[data-soft]{transition:--sky .4s,--ink .4s,--mut .4s,--line .4s,--btn .4s,--btn-t .4s}
 /* data-und: следующий раздел наезжает на неподвижную картинку, как лист */
 .mv .sc[data-und]{height:calc(var(--vh)*2 + var(--pin)*var(--sv))}.mv .sc[data-und]:not([data-kit-off])+section:not([data-kit-off]){position:relative;z-index:2;margin-top:calc(var(--vh)*-1);border-radius:20px 20px 0 0;transition:border-radius .3s}.mv .sc[data-pin]:not([data-kit-off]){border-radius:0!important}
 .mv #top{margin-top:calc(var(--navh)*-1)}
@@ -865,7 +865,7 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}html .cs-btn:focus-visible{bo
 <main>
 
 <header class="sc" id="top" data-sc="vhod" data-t="dusk" data-und><script>/* сцены включаются до первой отрисовки, чтобы страница не прыгала. В готовый HTML не запекается: без скрипта остаются обычные разделы */
-(function(n){if(!window.__kitBake&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(n&&(n.saveData||/2g/.test(n.effectiveType||'')))&&window.fetch&&window.Promise)document.documentElement.classList.add('mv')})(navigator.connection)</script><div class="stg">
+(function(n){if(!window.__kitBake&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(n&&(n.saveData||/2g/.test(n.effectiveType||'')))&&window.fetch&&window.Promise){document.documentElement.classList.add('mv');/* шапка над первым экраном сразу прозрачная */const t=document.getElementById('top'),h=document.querySelector('nav');if(h&&!t.hasAttribute('data-kit-off')){h.dataset.t='dusk';h.setAttribute('data-over','');h.setAttribute('data-clear','')}}})(navigator.connection)</script><div class="stg">
   <picture class="po"><source media="(max-aspect-ratio:11/10)" srcset="img/hero-m-s.jpg 800w, img/hero-m.jpg 1080w" sizes="max(100vw,56vh)"><img src="img/hero.jpg" srcset="img/hero-s.jpg 800w, img/hero.jpg 1600w" sizes="max(100vw,178vh)" alt="Дом 280 м² вечером: белый второй этаж сдвинут над деревянным первым, в окнах горит свет" fetchpriority="high"></picture>
   <canvas aria-hidden="true"></canvas>
   <div class="hi"><h1>Дом, который видно<br> до стройки</h1><div><p class="lead">Соберите его в 3D, зайдите внутрь и узнайте цену. Строим от 80 до 600 м² в Минске и области.</p><div class="cta"><a class="btn" href="#konstruktor">Собрать свой дом</a><a class="btn ghost" href="#proekty">Готовые проекты</a></div></div></div>
@@ -1226,7 +1226,7 @@ const root=document.documentElement,navEl=$('nav'),themeC=$('meta[name=theme-col
 const setT=(el,v)=>{if((el.dataset.t||'day')!==v)el.dataset.t=v};
 /* размеры читаем только на главной: на остальных страницах это заставляло браузер раскладывать страницу раньше времени */
 const isHome=()=>(root.dataset.kitPage||'home')==='home';let tcR=0;
-const navPaint=()=>{const n=$('nav')||navEl;if(!n)return;const s=isHome()?scUnder(n.getBoundingClientRect().bottom+2):null,k=s?s.dataset.t||root.dataset.t||'day':root.dataset.t||'day',sky=s?getComputedStyle(s).getPropertyValue('--sky').trim():'';n.toggleAttribute('data-over',!!s);/* над сценами шапка прозрачная, под ней дымка цвета сцены */n.toggleAttribute('data-clear',!!s);n.toggleAttribute('data-top',!s&&scrollY<6&&!/^(home|admin)$/.test(root.dataset.kitPage||'home'));setT(n,k);if(n._sky!==sky){n._sky=sky;sky?n.style.setProperty('--sky',sky):n.style.removeProperty('--sky')}
+const navPaint=()=>{const n=$('nav')||navEl;if(!n)return;const s=isHome()?scUnder(n.getBoundingClientRect().bottom+2):null,/* последний раздел и подвал главной тёмные, шапка над ними тоже */z=!s&&isHome()&&root.classList.contains('mv')&&$('#zayavka'),k=s?s.dataset.t||root.dataset.t||'day':z&&z.getBoundingClientRect().top<=n.getBoundingClientRect().bottom+2?'night':root.dataset.t||'day',soft=!!s&&n.hasAttribute('data-over'),sky=s?getComputedStyle(s).getPropertyValue('--sky').trim():'';n.toggleAttribute('data-soft',soft);n.toggleAttribute('data-over',!!s);/* над сценами шапка прозрачная, под ней дымка цвета сцены */n.toggleAttribute('data-clear',!!s);n.toggleAttribute('data-top',!s&&scrollY<6&&!/^(home|admin)$/.test(root.dataset.kitPage||'home'));setT(n,k);if(n._sky!==sky){n._sky=sky;sky?n.style.setProperty('--sky',sky):n.style.removeProperty('--sky')}
  cancelAnimationFrame(tcR);tcR=requestAnimationFrame(()=>{const c=sky||getComputedStyle(n).getPropertyValue('--pap').trim();if(themeC.content!==c)themeC.content=c})};
 if(!bake){addEventListener('scroll',navPaint,{passive:true});addEventListener('resize',navPaint);document.addEventListener('kit:page',()=>requestAnimationFrame(navPaint));requestAnimationFrame(navPaint)}
 /* ----- дуга с солнцем: одна и та же на главной и в конструкторе. d — где закат, move(u,тянут ли) ----- */
@@ -1279,7 +1279,7 @@ if(MV){
    on(n){if(live&&n===id)return;if(n!==id){P&&P.cb.delete(news);free();id=n;P=pack(n);P.cb.add(news);W=H0=0}live=true;size();P.n||P.er?news():0},
    off(){live=false;free();key=''},size(){size();draw()},set(v){if(!P||!P.n)return;v=clamp(v,0,P.n-1);if(v!==f){dir=v>f?1:-1;f=v}fill();draw()}}};
  /* ----- сцены: draw(p) подписывает кадр, fr(p, n) — какой кадр показать ----- */
- const D={},html=(e,v)=>{if(e.textContent!==v)e.textContent=v},theme=(s,t)=>{if(s.el.dataset.t!==t){s.el.dataset.t=t;navPaint()}};
+ const D={},html=(e,v)=>{if(e.textContent!==v)e.textContent=v},theme=(s,t)=>{if(s.el.dataset.t!==t){s.el.toggleAttribute('data-soft',s.p>=0&&s.vis&&!!s.seen);s.el.dataset.t=t;navPaint()}};
  {const hi=$('.hi'),o=$('#top');D.top={fr:(p,n)=>seg(p,0,.94)*(n-1),draw(p,s){const k=1-seg(p,.01,.13);hi.style.opacity=k;hi.style.transform=k<1?`translateY(${(-p*260).toFixed(1)}px)`:'';hi.style.visibility=k?'':'hidden';o.style.setProperty('--o',k);/* на месте видна чёткая картинка, на ходу кадры */s.pl.cv.style.opacity=Math.min(1,s.f);o.toggleAttribute('data-go',p>.01);o.toggleAttribute('data-in',p>.7);theme(s,p>.7?'day':'dusk')}}}
  D.sloi={fr:(p,n)=>seg(p,.02,.95)*(n-1),draw(p){let v=0;for(const l of RCP)v+=l.v*seg(p,l.at,l.at+.07);html($('#rcpS'),v>=TOT-1?'от '+num(TOT)+RUB:num(v)+RUB)}};
  {let hand=null,idx=-1,last=0;const r=$('#rR');D.rost={fr:(p,n)=>{const v=p<.7?io3(seg(p,.03,.7))*68:mix(68,24,io3(seg(p,.72,.97)));if(hand!==null&&Math.abs(p-last)>.02)hand=null;return hand===null?v:hand},
@@ -1309,14 +1309,14 @@ if(MV){
  const tick=t=>{raf=0;const dt=clamp(t-lt,8,60);lt=t;const still=t-moved>130;let go=false;const A=S.filter(s=>s.near);for(const s of A){const r=s.el.getBoundingClientRect(),n=r.height-vh*(1+s.und);s.q=n>0?clamp(-r.top/n,0,1):0;const v=r.top<vh&&r.bottom>0;if(s.vis!==v){s.vis=v;s.last=-1;s.pl&&s.pl.near(v)}const pin=r.top<=1;if(s.pin!==pin){s.pin=pin;s.el.toggleAttribute('data-pin',pin)}}
   for(const s of A){const e=s.q-s.p;if(s.p<0||Math.abs(e)<3e-4)s.p=s.q;else{s.p+=e*(1-Math.exp(-dt/70));go=true}
    if(s.pl&&s.pl.n){let v=s.d.fr(s.p,s.pl.n);if(still)v=Math.round(v);const g=v-s.f;if(Math.abs(g)<.02||s.jump){s.f=v;s.jump=false}else{s.f+=g*(1-Math.exp(-dt/(still?90:45)));go=true}/* ждём остановки: на месте остаётся один чёткий кадр */if(!still&&Math.abs(s.f-Math.round(s.f))>.02)go=true;s.pl.set(s.f)}
-   if(s.last!==s.p||s.lf!==s.f){s.last=s.p;s.lf=s.f;s.d.draw(s.p,s);for(const c of s.caps){const on=s.p>=c.r[0]&&s.p<c.r[1];if(c.on!==on){c.on=on;c.e.classList.toggle('on',on)}}}}
+   if(s.last!==s.p||s.lf!==s.f){s.last=s.p;s.lf=s.f;s.d.draw(s.p,s);s.seen=true;for(const c of s.caps){const on=s.p>=c.r[0]&&s.p<c.r[1];if(c.on!==on){c.on=on;c.e.classList.toggle('on',on)}}}}
   for(const s of A)if(s.vis&&s.d.step&&s.d.step(still,dt))go=true;if(go)kick()};
  const size=()=>{const g=S[0].el.offsetParent?$('.stg',S[0].el):null;if(!isHome()||!g)return;vh=g.offsetHeight;const n=$('nav');if(n)root.style.setProperty('--navh',n.offsetHeight+'px');const b=$('.kit-bar,.demo');S[0].el.style.setProperty('--bar',(b?b.offsetHeight:0)+'px');tall=mqP.matches;
   for(const s of S){if(s.d.size)s.d.size(s);if(s.pl){if(s.near)s.pl.on(name(s));s.pl.size()}s.last=-1}kick()};
  const name=s=>({top:'vhod',strojka:'stroika'}[s.id]||s.id)+(tall?'-p':'-l');
  /* набор следующей сцены начинаем качать, как только пришёл набор этой и страницу листают */
  const ids=s=>s.pl?[name(s)]:s.id==='doma'?$$('.tp').map(e=>e.dataset.id+'-d'):[],ahead=s=>{const n=S[S.indexOf(s)+1];if(!n||!moved||!isHome())return;const L=ids(s).map(pack);if(L.every(P=>P.done))return ids(n).forEach(pack);const f=()=>{if(L.every(P=>P.done)){L.forEach(P=>P.cb.delete(f));ahead(s)}};L.forEach(P=>P.cb.add(f))};
- const near=(s,on)=>{if(s.near===on)return;s.near=on;if(on){ahead(s);s.p=-1;s.jump=true;s.last=-1;if(s.pl)s.pl.on(name(s));s.d.on&&s.d.on(s);if(!s.caps.length)caps(s);kick()}else{s.pl&&s.pl.off();s.d.off&&s.d.off(s)}};
+ const near=(s,on)=>{if(s.near===on)return;s.near=on;if(on){s.seen=false;ahead(s);s.p=-1;s.jump=true;s.last=-1;if(s.pl)s.pl.on(name(s));s.d.on&&s.d.on(s);if(!s.caps.length)caps(s);kick()}else{s.pl&&s.pl.off();s.d.off&&s.d.off(s)}};
  const IO=new IntersectionObserver(E=>{for(const e of E){const s=S.find(s=>s.el===e.target);near(s,e.isIntersecting)}},{rootMargin:'160% 0px'});
  /* шапка красится под сцену, которая сейчас под ней */
  scUnder=y=>{let r=null;for(const e of document.querySelectorAll('main>section,main>header')){if(e.offsetParent===null&&!e.offsetHeight)continue;const b=e.getBoundingClientRect();if(b.top<=y&&b.bottom>y)r=e}return r&&r.classList.contains('sc')?r:null};
