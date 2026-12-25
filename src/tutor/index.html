@@ -55,6 +55,7 @@ p{margin:0}
 nav{position:sticky;top:0;z-index:30;background:rgba(246,245,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max(5vw,16px);max-width:1280px}
 .logo{display:flex;align-items:center;gap:10px;font:700 19px/1 Ubuntu,sans-serif;text-decoration:none;white-space:nowrap;flex:none}
+.kit-flogo{font-family:Ubuntu,sans-serif;font-weight:700}
 .links{display:flex;gap:clamp(14px,1.6vw,24px);margin-left:auto}
 .links a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut);white-space:nowrap;flex:none}
 .links a:hover{color:var(--ind)}
@@ -445,7 +446,7 @@ $('#qf').addEventListener('change',()=>{if(q>QN)drawRc()});
 const T=[['online','Онлайн-группа','из дома, урок в записи',45,['8 занятий в месяц','Запись каждого урока','Пробный тест раз в месяц','Чат с преподавателем'],['Тетради и распечатки']],['group','Очная группа','Минск, ул. Платонова, 10',60,['8 занятий в месяц','Группа до 8 человек','Пробный тест раз в месяц','Тетради и распечатки','Отчёт родителям'],[]],['solo','Индивидуально','свой темп и расписание',24,['Время под ваш график','План под пробелы ученика','Пробный тест раз в месяц','Отчёт после каждого урока'],[]]];
 let per='m',subs=1;
 const drawTars=()=>{const months=5;$('#tars').innerHTML=T.map(t=>{const solo=t[0]==='solo',base=solo?t[3]*8:t[3];const k=1+(subs-1)*.8;const m=base*k,course=m*months*.85;const val=per==='m'?m:course;
- return `<article class="tar${t[0]===recT?' rec':''}"><span class="flag">Подходит по ответам</span><h3>${t[1]}</h3><p class="who">${t[2]}</p><div class="pr"><b>${Math.round(val)} р.</b><span>${per==='m'?'в месяц':'за 5 месяцев'}</span>${per==='c'?`<s>${Math.round(m*months)} р.</s>`:''}</div><p class="per">${(val/(per==='m'?8:40)/subs).toFixed(2).replace('.',',')} р. за занятие${subs>1?' по предмету':''}</p><ul>${t[4].map(x=>`<li>${x}</li>`).join('')}${t[5].map(x=>`<li class="no">${x}</li>`).join('')}</ul><button class="btn${t[0]===recT?'':' ghost'}" type="button" data-t="${t[0]}">Записаться</button></article>`}).join('')};
+ return `<article class="tar${t[0]===recT?' rec':''}"><span class="flag">Подходит по ответам</span><h3>${t[1]}</h3><p class="who">${t[2]}</p><div class="pr"><b>${Math.round(val)} р.</b><span>${per==='m'?'в месяц':'за 5 месяцев'}</span>${per==='c'?`<s>${Math.round(m*months)} р.</s>`:''}</div><p class="per">${(val/(per==='m'?8:40)/subs).toFixed(2).replace('.',',')} р. за занятие${subs>1?' по предмету':''}</p><ul>${t[4].map(x=>`<li>${x}</li>`).join('')}${t[5].map(x=>`<li class="no">${x}</li>`).join('')}</ul><button class="btn${t[0]===recT?'':' ghost'}" type="button" data-t="${t[0]}">Записаться</button></article>`}).join('')};
 $('#tog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;$$('#tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTars()});
 const drawSubs=()=>{$('#sO').textContent=subs;$('#sM').disabled=subs<=1;$('#sP').disabled=subs>=3;drawTars()};
 $('#sM').onclick=()=>{subs--;drawSubs()};$('#sP').onclick=()=>{subs++;drawSubs()};
@@ -478,7 +479,7 @@ const TT=[
  {id:'gurskaya',edu:"БГУ, филологический факультет, 2002",ab:"Работает по схеме «правило — пример — ловушка»: к каждому правилу даёт типичные ошибки из тестов. На каждом занятии диктант на 10 минут. За месяц до ЦТ интенсив по самым частым темам: «н» и «нн», слитно-раздельно, запятые в сложных предложениях.",rt:'5,0',rn:52,rv2:[["Пунктуацию наконец понимаю, а не угадываю.", "Злата, 11 класс"], ["Дочь писала диктанты на 4, после курса на 9.", "Мама Софии, 10 класс"]],n:'Гурская Елена Николаевна',sb:'rus',cl:'9–11 класс',y:22,g:['r11'],a:{bg:'#ffe1dd',sk:'#f6d0b4',hc:'#b45a3c',h:'long',sh:'#e8473c'},
   d:'Знает все ловушки тестов про «н» и «нн» и учит видеть их с первого раза. Диктанты проверяет в тот же вечер, ошибки разбирает на следующем занятии.',
   q:'Запятые ставятся не «по ощущениям», а по правилам. Их меньше, чем кажется.',
-  m:['Высшая категория, 22 года в школе','Автор тренажёра «Запятые на своих местах»','Ученики пишут ЦТ в среднем на 17 баллов выше входного теста'],
+  m:['Высшая категория, 22 года в школе','Автор тренажёра «Запятые на своих местах»','Ученики пишут ЦТ в среднем на 17 баллов выше входного теста'],
   st:[['22','года стажа'],['81','средний балл ЦТ учеников'],['+17','баллов к входному тесту']],
   rv:[['С 54 баллов на входном до 83 на ЦТ. Без зубрёжки.','Даша, выпуск 2026'],['Строгая, но ни разу не повысила голос.','Мама Яны, 11 класс']]},
  {id:'dubovik',edu:"БГПУ, филологический факультет, 2017",ab:"Каждое занятие начинается с живой мовы: обсуждаем новости, фильмы и книги. Правила объясняет через сравнение с русским, чтобы не путаться. Тесты ЦТ разбирает по блокам: орфография, лексика, синтаксис.",rt:'4,9',rn:23,rv2:[["Перестала путать «і» и «й». Смешно, но правда.", "Алёна, 11 класс"], ["Сыну понравился клуб книги, теперь читает и на мове.", "Мама Кирилла, 9 класс"]],n:'Дубовик Алеся Михайловна',sb:'bel',cl:'9–11 класс',y:9,g:['b11'],a:{bg:'#fff1d6',sk:'#f3cdb0',hc:'#c9a15e',h:'long',sh:'#3b2bd1'},
@@ -525,8 +526,8 @@ const DN=['пн','вт','ср','чт','пт','сб'];
 const slots=str=>{const out=[];let pend=[],last='';str.split(',').map(x=>x.trim()).forEach(tk=>{const m=/^(пн|вт|ср|чт|пт|сб|вс)?\s*(\d{1,2}:\d\d)?$/.exec(tk);if(!m)return;if(m[1]&&!m[2]){pend.push(m[1]);return}
  const d=m[1]||last;if(m[2]){pend.concat(d?[d]:[]).forEach(x=>out.push([x,m[2]]));pend=[]}last=d||last});return out};
 let tpCur='';
-const drawTP=()=>{const W=$('#tpW');if(!W||!tpCur)return;const t=TT.find(x=>x.id===tpCur);
- if(!t){W.innerHTML='<p>Преподаватель не найден. <a href="#prepodavateli">Все преподаватели</a></p>';return}
+const drawTP=()=>{const W=$('#tpW');if(!W)return;const t=TT.find(x=>x.id===tpCur);
+ if(!t){W.innerHTML='<p style="padding:24px 0 56px">Преподаватель не найден. <a href="#prepodavateli">Все преподаватели</a></p>';return}
  const gs=t.g.map(id=>G.find(g=>g[0]===id)),wk={};gs.forEach(g=>slots(g[3]).forEach(([d,tm])=>(wk[d]=wk[d]||[]).push([tm,g[2]])));
  const rv=t.rv.concat(t.rv2);
  W.innerHTML=`<div class="tp-hero"><div class="tp-ava">${ava(t.a)}</div><div><div class="tp-tags"><span class="s">${SB[t.sb]}</span><span>${t.cl}</span><span>стаж ${t.y} ${pl(t.y,['год','года','лет'])}</span><span class="r">★ ${t.rt} · ${t.rn} ${pl(t.rn,['отзыв','отзыва','отзывов'])}</span></div><h1>${t.n}</h1></div><blockquote>«${t.q}»</blockquote></div>
@@ -543,7 +544,8 @@ $('#gfil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(
 $('#groups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;signup(G.find(g=>g[0]===b.dataset.g))});
 function signup(g,tar){if(!window.kit)return;const full=g&&g[5]-g[6]<=0;
  const m=kit.modal(`<div class="sg"><h3>${full?'Лист ожидания':'Бесплатное пробное занятие'}</h3><div class="sm">${g?`<b>${SB[g[1]]}, ${g[2]}</b><br>${g[3]} · ${g[4]}${full?'<br>Напишу, как только освободится место':''}`:`Тариф <b>${esc(tar)}</b>. Подберу группу по расписанию и позвоню.`}</div><form novalidate data-g="${g?g[0]:''}"><input type="text" placeholder="Имя ученика" required data-err="Как зовут ученика?" aria-label="Имя ученика"><input type="tel" placeholder="Телефон родителя" required data-err="Нужен номер, чтобы подтвердить" aria-label="Телефон родителя"><button class="btn" type="submit">${full?'Встать в очередь':'Записаться'}</button></form></div>`);
- kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;const n=e.target.querySelector('input').value.trim();if(g&&!full){g[6]++;saveG();drawGroups();drawSeats();drawT();drawTP()}m.close();kit.toast(full?'Вы в листе ожидания':'Записали на пробное',full?'Сообщу, когда освободится место':`${esc(n)}, ждём на первом занятии${g?': '+g[3].split(',')[0]:''}`)})}
+ /* «вт, чт 18:00» → «вт 18:00» */const wd1=t=>{const d=t.split(',')[0].trim();return/\d:/.test(d)?d:d+' '+((t.match(/\d+:\d\d/)||[''])[0])};
+ kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;const n=e.target.querySelector('input').value.trim();if(g&&!full){g[6]++;saveG();drawGroups();drawSeats();drawT();drawTP()}m.close();kit.toast(full?'Вы в листе ожидания':'Записали на пробное',full?'Сообщу, когда освободится место':`${esc(n)}, ждём на первом занятии${g?': '+wd1(g[3]):''}`)})}
 drawSeats();drawFil();drawGroups();showQ();drawTars();drawTF();drawT();
 
 /* данные для кабинета владельца (_shared/admin.js) */

@@ -7,14 +7,15 @@ const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 let box;
 kit.toast=(title,text='',ms=4200)=>{if(!box){box=document.createElement('div');box.className='kit-toasts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
   const t=document.createElement('div');t.className='kit-toast';t.innerHTML=`<i>${CHK}</i><div><b></b><span></span></div>`;t.querySelector('b').textContent=title;t.querySelector('span').textContent=text;box.appendChild(t);
-  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320)},ms)};
+  const born=performance.now(),off=()=>{TOS.delete(old);t.classList.add('out');setTimeout(()=>t.remove(),320)},old=()=>{if(performance.now()-born>200)off()};TOS.add(old);setTimeout(off,ms);return off};
+const TOS=new Set();/* прежние уведомления убираем, когда открывается окно: они закрывали его кнопки */
 /* модальное окно */
 let lastFocus=null;
-const MST=[];kit.modal=(html,cls='')=>{const m=document.createElement('div');m.className='kit-modal '+cls;m.innerHTML=`<div role="dialog" aria-modal="true"><button class="kit-x" type="button" aria-label="Закрыть">${X}</button>${html}</div>`;document.body.appendChild(m);lastFocus=document.activeElement;document.body.classList.add('kit-lock');
-  const prev=lastFocus;MST.push(m);let shut=0;
+const MST=[];kit.modal=(html,cls='')=>{[...TOS].forEach(f=>f());const m=document.createElement('div');m.className='kit-modal '+cls;m.innerHTML=`<div role="dialog" aria-modal="true"><button class="kit-x" type="button" aria-label="Закрыть">${X}</button>${html}</div>`;document.body.appendChild(m);lastFocus=document.activeElement;document.body.classList.add('kit-lock');
+  const prev=lastFocus,born=performance.now();MST.push(m);let shut=0;
   const close=()=>{if(shut)return;shut=1;m.classList.remove('on');const i=MST.indexOf(m);i>-1&&MST.splice(i,1);MST.length||document.body.classList.remove('kit-lock');setTimeout(()=>m.remove(),260);prev&&prev.focus&&prev.focus({preventScroll:true});removeEventListener('keydown',esc);m.dispatchEvent(new Event('kit:close'))};
   const esc=e=>{if(e.key==='Escape'&&MST[MST.length-1]===m){e.stopImmediatePropagation();close()}};addEventListener('keydown',esc);
-  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.kit-x,[data-kit-close]'))close()});
+  m.addEventListener('click',e=>{if(e.target===m?performance.now()-born>450:e.target.closest('.kit-x,[data-kit-close]'))close()});/* второе касание двойного нажатия не закрывает окно, которое только что открылось */
   requestAnimationFrame(()=>{m.classList.add('on');m.querySelector('.kit-x').focus({preventScroll:true})});
   m.close=close;return m};
 /* подтверждение записи: при предоплате сначала шаг оплаты, затем номер записи и файл для календаря.
@@ -38,14 +39,32 @@ kit.book=o=>{const e=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
     if(b.classList.contains('kit-bk-pay')){if(kit.pay){const x=box.querySelector('.kit-x').outerHTML;box.innerHTML=x+'<div class="kit-bk-host"></div>';kit.pay({amount:o.pay,order:'Предоплата по записи № '+no,methods:['card'],into:box.querySelector('.kit-bk-host')}).then(r=>show(!!r.paid))}
       else{b.disabled=true;b.textContent='Оплата…';setTimeout(()=>show(true),900)}}});
   return m};
+/* двойное нажатие «Отправить»: повтор той же формы в течение 0,7 с не считается (иначе две брони или два окна оплаты) */
+const SUB=new WeakMap();document.addEventListener('submit',e=>{const t=performance.now(),l=SUB.get(e.target);if(l&&t-l<700){e.preventDefault();e.stopImmediatePropagation();return}SUB.set(e.target,t)},true);
 /* маска телефона +375 (XX) XXX-XX-XX */
-const fmt=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('375'))d=d.slice(3);else if(d.startsWith('80'))d=d.slice(2);d=d.slice(0,9);let s='+375';if(d.length)s+=' ('+d.slice(0,2);if(d.length>=2)s+=')';if(d.length>2)s+=' '+d.slice(2,5);if(d.length>5)s+='-'+d.slice(5,7);if(d.length>7)s+='-'+d.slice(7,9);return s};
+/* d — цифры без кода страны */
+const fmt=d=>{let s='+375 ('+d.slice(0,2);if(d.length>=2)s+=')';if(d.length>2)s+=' '+d.slice(2,5);if(d.length>5)s+='-'+d.slice(5,7);if(d.length>7)s+='-'+d.slice(7,9);return s};
+const dig=v=>v.replace(/\D/g,''),nat=d=>{for(let m;(m=d.match(/^(375|80)/));)d=d.slice(m[0].length);return d};/* +375 и 80 в начале вставленного номера */
+/* подставить значение и не сдвинуть курсор: справа от него остаётся столько же букв и цифр */
+kit.put=(i,v)=>{const n=i.selectionStart===i.value.length?0:i.value.slice(i.selectionStart).replace(/[^\p{L}\d]/gu,'').length;i.value=v;if(document.activeElement!==i)return;let p=v.length;for(let c=n;c&&p;)if(/[\p{L}\d]/u.test(v[--p]))c--;i.setSelectionRange(p,p)};
 kit.phoneOk=v=>v.replace(/\D/g,'').replace(/^375/,'').length===9;
 const masked=new WeakSet();
 const mask=i=>{if(masked.has(i))return;masked.add(i);i.inputMode='tel';
-  i.addEventListener('focus',()=>{if(i.value)return;i.value='+375 (';const e=()=>{if(i.value==='+375 (')i.setSelectionRange(6,6)};e();requestAnimationFrame(e)});/* фокус из скрипта ставит курсор в начало */
-  i.addEventListener('blur',()=>{if(i.value.replace(/\D/g,'').length<=3)i.value=''});
-  i.addEventListener('input',()=>{const end=i.selectionStart===i.value.length;i.value=fmt(i.value);if(end)i.setSelectionRange(i.value.length,i.value.length)})};
+  let was='';const P='+375';/* was — что было в поле до правки */
+  i.addEventListener('focus',()=>{if(!i.value){i.value='+375 (';const e=()=>{if(i.value==='+375 (')i.setSelectionRange(6,6)};e();requestAnimationFrame(e)}was=i.value});/* фокус из скрипта ставит курсор в начало */
+  i.addEventListener('blur',()=>{if(dig(i.value).length<=3)i.value=''});
+  i.addEventListener('beforeinput',()=>{was=i.value});
+  i.addEventListener('input',e=>{const v=i.value,at=i.selectionStart,my=document.activeElement===i,old=was.startsWith(P),n=v.length-was.length;if(!v){was='';return}
+    let d,left,k=0;/* left — сколько цифр слева от курсора */
+    if(v.startsWith(P)){d=dig(v.slice(4));left=dig(v.slice(4,Math.max(4,at))).length}
+    else{while(k<v.length&&v[k]===was[k])k++;
+      if(old&&n>0&&v.slice(k+n)===was.slice(k)){const t=dig(v.slice(k,k+n));d=t+dig(was.slice(4));left=t.length}/* набрали перед кодом страны или внутри него */
+      else if(old&&n<0&&(was.startsWith(v)||v.endsWith(was.slice(4)))){d=was.startsWith(v)?'':dig(was.slice(4));left=0}/* стирают сам код страны: он остаётся */
+      else{d=dig(v);left=dig(v.slice(0,at)).length}}
+    const all=d.length;d=nat(d);left=Math.max(0,left-all+d.length);
+    if(old&&n<0&&v.startsWith(P)&&d===dig(was.slice(4))){if(e.inputType==='deleteContentForward')d=d.slice(0,left)+d.slice(left+1);else if(left){d=d.slice(0,left-1)+d.slice(left);left--}}/* стёрли скобку или дефис — стираем цифру рядом */
+    d=d.slice(0,9);const s=d||my?fmt(d):'';i.value=was=s;if(!my)return;
+    let p=s.length;if(left<d.length){p=6;for(let c=left;c;p++)if(/\d/.test(s[p]))c--}i.setSelectionRange(p,p)})};
 /* проверка форм: показывает подсказку у поля */
 kit.check=form=>{let first=null;form.querySelectorAll('.kit-err').forEach(e=>e.remove());
   form.querySelectorAll('input,textarea').forEach(el=>{el.removeAttribute('aria-invalid');if(el.disabled||el.type==='radio'||el.type==='hidden')return;let msg='';

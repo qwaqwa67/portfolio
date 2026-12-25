@@ -235,7 +235,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.013em;text-wrap:balance}
   .ft-c .col2{grid-column:auto}.ft-c .col2 .fl{columns:1}
   .ft-c b{display:none}
   .ft-c .fh{display:flex;width:100%;justify-content:space-between;align-items:center;padding:12px 0;border:0;background:none;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
-  .ft-c .fh::after{content:"";width:7px;height:7px;border:solid var(--ink2);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);transition:transform .3s}
+  .ft-c .fh::after{content:"";width:7px;height:7px;margin-right:4px;border:solid var(--ink2);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);transition:transform .3s}
   .ft-c .op .fh::after{transform:rotate(-135deg)}
   .ft-c .fl{display:none;padding:0 0 12px 12px}
   .ft-c .op .fl{display:block}
@@ -247,7 +247,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.013em;text-wrap:balance}
 .tile.txt .pic{margin-top:0;padding-top:clamp(36px,4vw,48px)}
 .mp{list-style:none;margin:0 auto;padding:0;max-width:400px;text-align:left;border-top:1px solid var(--line)}
 .mp li{display:flex;justify-content:space-between;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:17px}
-.mp li span{color:var(--ink2)}.mp li b{font-weight:600;white-space:nowrap;letter-spacing:-.005em}
+.mp li span{color:var(--ink2)}.mp li b{flex:none;font-weight:600;white-space:nowrap;letter-spacing:-.005em}
 .me{display:flex;flex-direction:column;align-items:center;gap:24px}
 .me .mono{width:88px;height:88px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:40px;font-weight:600;letter-spacing:-.013em}
 .mf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:440px}
@@ -364,7 +364,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.013em;text-wrap:balance}
 .nt.out{animation:ntOut .4s var(--ease) both}
 .nt.old{transform:scale(.97);opacity:.9}
 @media(max-width:833px){.lock{width:min(320px,88%)}}
-.me .mp b{white-space:normal;text-align:right}
+.me .mp b{flex:0 1 auto;white-space:normal;text-align:right;text-wrap:balance}.me .mp span{flex:none}
 .me .mp li{align-items:baseline}
 .why .wide{max-width:1180px}
 @media(max-width:600px){.lock{width:min(300px,92%)}.lk-top{padding-top:54px}}
@@ -491,7 +491,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.013em;text-wrap:balance}
 @media(max-width:833px){.adm{grid-template-columns:minmax(0,1fr)}}
 .chips2{display:flex;flex-wrap:wrap;gap:10px}
 .chips2 a{display:inline-flex;align-items:baseline;gap:8px;padding:12px 18px;border-radius:980px;background:var(--bg2);color:var(--ink);font-size:15px;font-weight:500;transition:background .25s,transform .35s var(--spring)}
-.chips2 a small{font-size:13px;color:var(--ink2);font-weight:400}
+.chips2 a small{flex:none;font-size:13px;color:var(--ink2);font-weight:400}
 .gray .chips2 a{background:#fff}
 @media(hover:hover){.chips2 a:hover{background:#e8e8ed;text-decoration:none}}
 .card>a.shot{display:block}
@@ -546,7 +546,7 @@ a.card .more{margin-top:auto;padding-top:14px;font-size:15px}
 </section>
 
 <section class="sec" id="funkcii"><div class="in"><div class="hd rv"><h2>Что будет на сайте.</h2><p>Функции из демо Зоомагазин «Миска полна». Набор подбираю под вашу задачу: лишнее убираю, недостающее добавляю.</p></div>
-  <div class="bento"><div class="bx w4 dk rv" style="--d:0s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>«Кто у вас дома?»</b><span>Подбор корма по виду питомца, возрасту и особенностям: стерилизация, аллергия, чувствительное пищеварение.</span></div><div class="bx rv" style="--d:0.06s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>Подписка на корм</b><span>Корм приходит раз в 2, 4 или 6 недель со скидкой. Покупатель не забывает заказать вовремя.</span></div><div class="bx w3 rv" style="--d:0.12s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>Повтор заказа</b><span>Прошлый заказ повторяется одной кнопкой из личного кабинета.</span></div><div class="bx w3 rv" style="--d:0s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>Каталог с фасовками</b><span>У каждого корма фасовки с ценами и остатками: 400 г, 2 кг, 12 кг.</span></div><div class="bx w3 rv" style="--d:0.06s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>Доставка и самовывоз</b><span>Курьер, Европочта, Белпочта или самовывоз из магазина.</span></div><div class="bx w3 rv" style="--d:0.12s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>Онлайн-оплата</b><span>Карта, ЕРИП или оплата при получении.</span></div></div>
+  <div class="bento"><div class="bx w4 dk rv" style="--d:0s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>«Кто у вас дома?»</b><span>Подбор корма по виду питомца, возрасту и особенностям: стерилизация, аллергия, чувствительное пищеварение.</span></div><div class="bx rv" style="--d:0.06s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>Подписка на корм</b><span>Корм приходит раз в 2, 4 или 6 недель со скидкой. Покупатель не забывает заказать вовремя.</span></div><div class="bx w3 rv" style="--d:0.12s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>Повтор заказа</b><span>Прошлый заказ повторяется одной кнопкой из личного кабинета.</span></div><div class="bx w3 rv" style="--d:0s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>Каталог с фасовками</b><span>У каждого корма фасовки с ценами и остатками: 400 г, 2 кг, 12 кг.</span></div><div class="bx w3 rv" style="--d:0.06s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>Доставка и самовывоз</b><span>Курьер, Европочта, Белпочта или самовывоз из магазина.</span></div><div class="bx w3 rv" style="--d:0.12s"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>Онлайн-оплата</b><span>Карта, ЕРИП или оплата при получении.</span></div></div>
 </div></section>
 
 <section class="sec dark" id="kabinet"><div class="in adm">

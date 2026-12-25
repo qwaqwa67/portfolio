@@ -20,6 +20,21 @@ const boostCss=css=>{css=css.replace(/\/\*[\s\S]*?\*\//g,'');let o='',cur='';con
       o+=(raw?sel:splitSel(sel).map(x=>/^(html|:root)\b/.test(x)?x:':not(#\\#) '+x).join(','))+'{';st.push(sel)}
     else if(ch==='}'){o+=cur.trim()+'}';cur='';st.pop()}else cur+=ch}
   if(st.length)throw new Error('admin.css: несбалансированные скобки');return (o+cur).replace(/\s*\n\s*/g,' ')};
+/* эффекты наведения — только там, где есть мышь: на iPhone кнопка после касания «залипает» в чужом цвете.
+   Каждое правило с :hover вне @media(hover:hover) оборачивается в него; остальные селекторы того же правила (:focus-visible и т. п.) остаются как были. */
+const hoverCss=(css,inH=false)=>{let o='',p='',i=0;const n=css.length;
+  const skip=j=>{const c=css[j];if(c==='"'||c==="'"){let k=j+1;while(k<n&&css[k]!==c)k+=css[k]==='\\'?2:1;return k+1}if(c==='/'&&css[j+1]==='*'){const k=css.indexOf('*/',j+2);return k<0?n:k+2}if(css.startsWith('url(',j)&&!/["']/.test(css[j+4])){const k=css.indexOf(')',j);return k<0?n:k+1}return j};
+  while(i<n){const k=skip(i);if(k>i){if(css[i]!=='/')p+=css.slice(i,k);i=k;continue}const c=css[i];
+    if(c===';'){o+=p+';';p='';i++;continue}
+    if(c!=='{'){p+=c;i++;continue}
+    let j=i+1,d=1;while(j<n&&d){const m=skip(j);if(m>j){j=m;continue}if(css[j]==='{')d++;else if(css[j]==='}')d--;j++}
+    if(d)throw new Error('стили демо: несбалансированные скобки');
+    const sel=p.trim(),body=css.slice(i+1,j-1);p='';i=j;
+    if(/^@(media|supports|layer|container)\b/.test(sel)){o+=sel+'{'+hoverCss(body,inH||/hover\s*:\s*hover/.test(sel))+'}';continue}
+    const H=inH||sel[0]==='@'?[]:splitSel(sel).filter(x=>x.includes(':hover'));
+    if(!H.length){o+=sel+'{'+body+'}\n';continue}
+    const R=splitSel(sel).filter(x=>!x.includes(':hover'));if(R.length)o+=R.join(',')+'{'+body+'}';o+='@media(hover:hover){'+H.join(',')+'{'+body+'}}\n'}
+  return o+p};
 async function main(){
   /* 0. страницы Ильи (главная, raboty/, zapis/, magaziny/, lendingi/, kompanii/, ceny/, obo-mne/, voprosy/, 404) из _seo/site.cjs и по сферам src/sajt/** из _seo/niches.cjs — всё делает _seo/gen.cjs */
   const NICHE=require('./_seo/gen.cjs')(SRC);console.log('страницы портфолио и по сферам:',NICHE.length);
@@ -36,13 +51,14 @@ async function main(){
   /* общие стили и скрипты (cselect, kit, site) — отдельными файлами assets/kit.<хэш>.css|js: один раз в кэш браузера на все 160 страниц,
      вместо ~180 КБ в каждой странице; порядок прежний — стили перед </head>, скрипты перед </body> после скриптов демо */
   const md5=x=>require('crypto').createHash('md5').update(x).digest('hex').slice(0,8);
-  const shCss=new (require('clean-css'))({level:1}).minify(['cselect.css','kit.css','site.css'].map(sh).join('\n')).styles;
+  const shCss=new (require('clean-css'))({level:1}).minify(hoverCss(['cselect.css','kit.css','site.css'].map(sh).join('\n'))).styles;
   const shJs=(await require('terser').minify(['cselect.js','kit.js','site.js'].map(sh).join(';\n').replace("'__ADMV__'",JSON.stringify(ADMV)),{compress:{passes:2},mangle:true,format:{comments:false}})).code;
   const KC='kit.'+md5(shCss)+'.css',KJ='kit.'+md5(shJs)+'.js';
   fs.writeFileSync(path.join(OUT,'assets',KC),shCss);fs.writeFileSync(path.join(OUT,'assets',KJ),shJs);
   const css=`<link rel="stylesheet" href="../assets/${KC}">\n</head>`,js=`<script src="../assets/${KJ}" defer></script>\n</body>`;
   for(const d of DEMOS){const f=path.join(OUT,d,'index.html');let t=rd(f);
     if(t.split('</head>').length!==2||t.split('</body>').length!==2)throw new Error(d+': нужен ровно один </head> и </body>');
+    t=t.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g,(_,x,y,z)=>x+hoverCss(y)+z);
     fs.writeFileSync(f,t.replace('</head>',()=>css).replace('</body>',()=>js))}
   /* 3D-сцены: src/_3d/<демо>/ → assets/3d-<демо>.<хэш>.js; в демо адрес вместо __3D__, грузится скриптом демо после первой отрисовки */
   const ARF=[];/* _3d/<демо>/ar.js и xr.js — дом через камеру, walk.js — прогулка внутри, cut.js — разрезы: свои файлы вместо __AR__, __XR__, __WALK__, __CUT__, готовые проекты для Android в assets/ar-<хэш>/ вместо __GLB__ */
@@ -133,7 +149,7 @@ async function main(){
   /* Яндекс Метрика и согласие на cookie (_shared/metrika.js) — в <head> каждой страницы */
   const METRIKA='<script>'+(await require('terser').minify(sh('metrika.js'),{compress:{passes:2},mangle:true,format:{comments:false}})).code+'</script>';
   for(const f of [path.join(OUT,'index.html'),path.join(OUT,'404.html'),...DEMOS.map(d=>path.join(OUT,d,'index.html')),...SUB.map(x=>path.join(OUT,x.d,x.p,'index.html')),...NICHE.map(x=>path.join(OUT,x.rel,'index.html'))]){let a=rd(f);if(!a.includes('</head>'))throw new Error('нет </head>: '+f);a=a.replace('</head>',()=>METRIKA+'</head>');
-    const m=await minify(a,{collapseWhitespace:true,conservativeCollapse:true,removeComments:true,minifyCSS:true,minifyJS:{module:false},removeRedundantAttributes:true,useShortDoctype:true});
+    const m=await minify(a,{collapseWhitespace:true,conservativeCollapse:true,removeComments:true,minifyCSS:true,minifyJS:{module:false},removeRedundantAttributes:false,useShortDoctype:true});
     fs.writeFileSync(f,m);tot+=m.length;if(f.split(path.sep).length-OUT.split(path.sep).length<3)console.log(path.relative(OUT,f),a.length,'->',m.length)}
   console.log('страниц:',2+DEMOS.length+SUB.length+NICHE.length,'из них внутренних:',SUB.length,'по сферам:',NICHE.length,'всего KB:',Math.round(tot/1024))
   /* 4. в корень репозитория: заменяем собранные файлы, src/ и служебные не трогаем */

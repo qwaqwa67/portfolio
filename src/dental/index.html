@@ -43,6 +43,8 @@ p{margin:0}
 nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max(5vw,16px);max-width:1300px}
 .logo{display:flex;align-items:center;gap:10px;font:700 19px/1 Geologica,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.kit-flogo{font-family:Geologica,sans-serif;font-weight:700;letter-spacing:-.02em}
+.kit-flogo small{display:block;font:500 11px Rubik,sans-serif;letter-spacing:.02em;margin-top:3px;opacity:.75}
 .logo i{width:36px;height:36px;border-radius:10px;background:var(--sea);display:grid;place-items:center}
 .logo small{display:block;font:500 11px Rubik,sans-serif;color:var(--mut);letter-spacing:.02em;margin-top:3px}
 .links{display:flex;gap:22px;margin-left:auto}
@@ -264,7 +266,7 @@ footer a{color:#fff;text-decoration:none}
   <h1>Стоматология на&nbsp;Притыцкого,&nbsp;32</h1>
   <p class="lead">Терапия, гигиена, хирургия, ортопедия, брекеты и детский врач. Найдите услугу и узнайте цену до визита.</p>
   <div class="hs" role="search">
-    <label class="hs-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="vh">Поиск по услугам и ценам</span><input type="search" id="hq" placeholder="Пломба, чистка, имплант, брекеты…" autocomplete="off" aria-controls="hr" aria-expanded="false"></label>
+    <label class="hs-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="vh">Поиск по услугам и ценам</span><input type="search" id="hq" placeholder="Пломба, чистка" autocomplete="off" aria-controls="hr" aria-expanded="false"></label>
     <ul class="hs-r" id="hr" role="listbox" hidden></ul>
   </div>
   <div class="hs-chips" id="hchips"><span>Часто ищут:</span><button type="button">Болит зуб</button><button type="button">Чистка</button><button type="button">Имплант</button><button type="button">Брекеты</button><button type="button">Ребёнку</button></div>
@@ -277,7 +279,7 @@ footer a{color:#fff;text-decoration:none}
   <div class="pr">
     <div class="ptabs" role="tablist" aria-label="Разделы прайса" id="ptabs"></div>
     <div class="pbox">
-      <div class="psearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="pq" placeholder="Найти услугу: пломба, чистка, имплант…" aria-label="Поиск по прайсу"></div>
+      <div class="psearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="pq" placeholder="Пломба, чистка" aria-label="Поиск по прайсу"></div>
       <ul class="plist" id="plist" aria-live="polite"></ul>
       <p class="pnote">Точную стоимость врач называет после осмотра и фиксирует в плане лечения. Без сюрпризов в чеке.</p>
     </div>
@@ -333,7 +335,7 @@ footer a{color:#fff;text-decoration:none}
     <aside class="sum" aria-live="polite">
       <h3>Ваша запись</h3>
       <dl><div><dt>Направление</dt><dd id="sSp">—</dd></div><div><dt>Врач</dt><dd id="sDc">—</dd></div><div><dt>Когда</dt><dd id="sWh">—</dd></div><div><dt>Приём</dt><dd id="sVt">—</dd></div></dl>
-      <div class="tot"><small>Стоимость приёма</small><span id="sPr">0 р.</span></div>
+      <div class="tot"><small>Стоимость приёма</small><span id="sPr">0 р.</span></div>
       <button class="btn" type="submit" form="bf">Подтвердить запись</button>
       <p>Напоминание придёт за сутки и за 2 часа до приёма. Отменить можно ответом на сообщение.</p>
     </aside>
@@ -402,7 +404,7 @@ window.SITE={type:'booking',name:'Стоматология «Тридцать д
     return{book:[{no:5532,title:'Профессиональная гигиена',rows:[['Врач','Мария Жук, гигиенист']],start:at(6,10),min:60,st:'soon'},
       {no:5108,title:'Лечение кариеса',rows:[['Врач','Павел Новик, терапевт']],start:at(-40,17,30),min:60,st:'done'},
       {no:4876,title:'Консультация и снимок',rows:[['Врач','Ирина Ковальчук, терапевт']],start:at(-55,9),min:30,st:'done'}],
-     med:[{t:'Лечение кариеса',d:+d(-40),doc:'Павел Новик',z:'36, 37',p:'190 р.',n:'Пломбы из светоотверждаемого композита. Контроль через 6 месяцев.'},{t:'Консультация, ОПТГ',d:+d(-55),doc:'Ирина Ковальчук',z:'—',p:'45 р.',n:'План лечения: кариес 36, 37; гигиена раз в полгода.'}]}}
+     med:[{t:'Лечение кариеса',d:+d(-40),doc:'Павел Новик',z:'36, 37',p:'190 р.',n:'Пломбы из светоотверждаемого композита. Контроль через 6 месяцев.'},{t:'Консультация, ОПТГ',d:+d(-55),doc:'Ирина Ковальчук',z:'—',p:'45 р.',n:'План лечения: кариес 36, 37; гигиена раз в полгода.'}]}}
 };
 </script>
 <script>
@@ -425,11 +427,11 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 const hl=(s,q)=>{s=esc(s);if(!q)return s;const i=s.toLowerCase().indexOf(q);return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+q.length)+'</mark>'+s.slice(i+q.length)};
 const drawP=()=>{const q=pq.value.trim().toLowerCase();let rows=q?P.flatMap(p=>p[2].map(r=>[...r,p[0]])).filter(r=>(r[0]+' '+r[1]).toLowerCase().includes(q)):P[pt][2];
   ptabs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',!q&&i===pt));
-  plist.innerHTML=rows.length?rows.map(r=>`<li><span>${hl(r[0],q)}</span>${r[1]||r[3]?`<small>${esc(r[1])}${q&&r[3]?(r[1]?' · ':'')+r[3]:''}</small>`:''}<b>${r[2]?(r[0]==='Элайнеры'?'от ':'')+sp(r[2])+' р.':'0 р.'}</b></li>`).join(''):`<li class="pempty">Ничего не нашлось. Напишите, что нужно, и администратор подскажет цену.</li>`};
+  plist.innerHTML=rows.length?rows.map(r=>`<li><span>${hl(r[0],q)}</span>${r[1]||r[3]?`<small>${esc(r[1])}${q&&r[3]?(r[1]?' · ':'')+r[3]:''}</small>`:''}<b>${r[2]?(r[0]==='Элайнеры'?'от ':'')+sp(r[2])+' р.':'0 р.'}</b></li>`).join(''):`<li class="pempty">Ничего не нашлось. Напишите, что нужно, и администратор подскажет цену.</li>`};
 ptabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pt=+b.dataset.i;pq.value='';drawP()});
 pq.addEventListener('input',drawP);drawP();
 /* врачи: один массив для карточек и формы записи */
-const SP=[['Терапевт','Лечение кариеса и каналов',45],['Гигиенист','Чистка и отбеливание',110],['Хирург','Удаление и имплантация',50],['Ортопед','Коронки и протезы',50],['Ортодонт','Брекеты и элайнеры',40],['Детский врач','Зубы до 14 лет',30]];
+const SP=[['Терапевт','Лечение кариеса и каналов',45],['Гигиенист','Чистка и отбеливание',110],['Хирург','Удаление и имплантация',50],['Ортопед','Коронки и протезы',50],['Ортодонт','Брекеты и элайнеры',40],['Детский врач','Зубы до 14 лет',30]];
 const D=[
  ['Ирина Ковальчук','Терапевт',14,'Лечение каналов под микроскопом, перелечивание, эстетические реставрации.','#5fc4c9',0],
  ['Павел Новик','Терапевт',8,'Лечение кариеса и художественные реставрации передних зубов.','#9ad3cf',1],
@@ -459,7 +461,7 @@ const nearest=list=>{for(let dy=0;dy<DAYS.length;dy++)for(let ti=0;ti<T.length;t
 const when=(dy,ti)=>(dy===0?'сегодня':dy===1?'завтра':dn[DAYS[dy].getDay()]+', '+DAYS[dy].getDate()+' '+mn[DAYS[dy].getMonth()])+' в '+T[ti];
 /* карточки врачей и фильтр */
 const docs=$('#docs'),chips=$('#chips');
-docs.innerHTML=D.map((d,i)=>{const n=nearest([i]);return `<article class="doc" data-sp="${d[1]}">${avatar(d)}<div class="db"><span class="sp">${d[1]}</span><h3>${d[0]}</h3><p>${d[3]}</p><span class="nx">Стаж ${d[2]} лет · свободно ${n?when(n.dy,n.ti):'по записи'}</span><button class="btn ghost" type="button" data-doc="${i}">Записаться к врачу</button></div></article>`}).join('');
+docs.innerHTML=D.map((d,i)=>{const n=nearest([i]);return `<article class="doc" data-sp="${d[1]}">${avatar(d)}<div class="db"><span class="sp">${d[1]}</span><h3>${d[0]}</h3><p>${d[3]}</p><span class="nx">Стаж ${d[2]} лет · свободно ${n?when(n.dy,n.ti):'по записи'}</span><button class="btn ghost" type="button" data-doc="${i}">Записаться к врачу</button></div></article>`}).join('');
 chips.innerHTML=['Все',...SP.map(s=>s[0])].map((s,i)=>`<button type="button" aria-pressed="${i===0}" data-f="${s}">${s}</button>`).join('');
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));docs.querySelectorAll('.doc').forEach(c=>c.hidden=b.dataset.f!=='Все'&&c.dataset.sp!==b.dataset.f)});
 /* форма записи */
@@ -477,8 +479,8 @@ const who=()=>{const ti=+(slots.querySelector('input:checked')||{}).value;if(isN
 const VT={first:['Первичный',40],repeat:['Повторный',30],pain:['Острая боль',30]};
 const vmin=(s,vt)=>VT[vt][1]+(s==='Гигиенист'?30:0);
 const sum=()=>{const s=SP.find(x=>x[0]===spS.value),ti=(slots.querySelector('input:checked')||{}).value,di=who(),vt=bf.querySelector('[name=vt]:checked').value;
-  $('#sSp').textContent=s[0];$('#sDc').textContent=di==null?'—':D[di][0];$('#sWh').textContent=ti==null||selDay<0?'—':when(selDay,+ti);$('#sVt').textContent=VT[vt][0]+', '+vmin(s[0],vt)+' мин';
-  $('#sPr').textContent=vt==='first'?'бесплатно':sp(s[2])+' р.'};
+  $('#sSp').textContent=s[0];$('#sDc').textContent=di==null?'—':D[di][0];$('#sWh').textContent=ti==null||selDay<0?'—':when(selDay,+ti);$('#sVt').textContent=VT[vt][0]+', '+vmin(s[0],vt)+' мин';
+  $('#sPr').textContent=vt==='first'?'бесплатно':sp(s[2])+' р.'};
 let quiet=false;/* программная смена значений: только обновить вид списков */
 spS.addEventListener('change',()=>{if(quiet)return;fillDocs();drawDays();drawSlots()});
 dcS.addEventListener('change',()=>{if(quiet)return;drawDays();drawSlots()});
@@ -497,7 +499,7 @@ const ALL=P.flatMap((p,pi)=>p[2].map(r=>({n:r[0],d:r[1],c:r[2],pi})));
 const SYN={'болит':'кариес пульпит канал','ребён':'детск молочн','дет':'детск молочн','мудр':'мудрости','чистк':'чистка гигиен','бел':'отбел'};
 const find=q=>{q=q.toLowerCase().trim();if(!q)return[];let w=q;for(const k in SYN)if(q.includes(k))w+=' '+SYN[k];const ws=w.split(/\s+/).filter(x=>x.length>2).map(x=>x.slice(0,Math.max(4,x.length-2)));
   return ALL.map(r=>{const t=(r.n+' '+r.d+' '+P[r.pi][0]).toLowerCase();return [ws.filter(x=>t.includes(x)).length,r]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])};
-const price=c=>c?'от '+sp(c)+' р.':'бесплатно';
+const price=c=>c?'от '+sp(c)+' р.':'бесплатно';
 const show=()=>{const q=hq.value,res=find(q);
   if(!q.trim()){hr.hidden=true;hq.setAttribute('aria-expanded','false');return}
   hr.innerHTML=(res.length?res.slice(0,5).map(r=>`<li role="option"><span><b>${r.n}</b><small>${[P[r.pi][0],r.d].filter(Boolean).join(' · ')}</small></span><em>${price(r.c)}</em><button type="button" data-pi="${r.pi}">Записаться</button></li>`).join('')+(res.length>5?`<li class="all" data-all>Все результаты: ${res.length}</li>`:''):`<li class="none">Не нашли «${q.replace(/[<>&]/g,'')}». Опишите проблему в анкете, врач подскажет.</li>`);
@@ -508,7 +510,7 @@ hq.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();toPrice
 hr.addEventListener('click',e=>{if(e.target.closest('[data-all]'))return toPrice();const b=e.target.closest('[data-pi]');if(!b)return;
   spS.value=SP[+b.dataset.pi][0];spS.dispatchEvent(new Event('change'));hr.hidden=true;$('#zapis').scrollIntoView({behavior:'smooth'});window.kit&&kit.toast('Направление выбрано',SP[+b.dataset.pi][0]+': выберите день и время.')});
 document.addEventListener('click',e=>{if(!e.target.closest('.hs,#hchips'))hr.hidden=true});
-$('#hcat').innerHTML=P.map((p,i)=>{const m=Math.min(...p[2].map(r=>r[2]).filter(Boolean));return `<li><button type="button" data-i="${i}"><b>${p[0]}</b><span>от ${sp(m)} р. · ${p[2].length} ${pl(p[2].length,['услуга','услуги','услуг'])}</span></button></li>`}).join('');
+$('#hcat').innerHTML=P.map((p,i)=>{const m=Math.min(...p[2].map(r=>r[2]).filter(Boolean));return `<li><button type="button" data-i="${i}"><b>${p[0]}</b><span>от ${sp(m)} р. · ${p[2].length} ${pl(p[2].length,['услуга','услуги','услуг'])}</span></button></li>`}).join('');
 $('#hcat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pt=+b.dataset.i;pq.value='';drawP();$('#ceny').scrollIntoView({behavior:'smooth'})});
 $('#hchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hq.value=b.textContent;show();hq.focus({preventScroll:true})})}
 bf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(bf))return;const di=who();if(di==null){kit.toast('Выберите время','Свободное время отмечено без зачёркивания');return}
@@ -524,6 +526,7 @@ const FN=['Всё спокойно, работаем в обычном режи�
 const fr=$('#fr'),drawF=()=>{$('#fo').textContent=fr.value+' из 5';$('#fn').textContent=FN[fr.value-1]};fr.addEventListener('input',drawF);drawF();
 const showQ=()=>{qs.forEach(s=>s.classList.toggle('on',+s.dataset.q===q));$('#qn').textContent=q<4?`Шаг ${q} из 3`:'Готово';$('#qi').style.width=Math.min(q,3)/3*100+'%';qb.disabled=q===1;qx.textContent=q===3?'Готово':'Дальше';$('#qd').classList.toggle('on',q===4);$('#qnav').hidden=q===4};
 $('#chr').addEventListener('change',e=>{const all=$$('#chr input');if(e.target.value==='Ничего'&&e.target.checked)all.forEach(c=>{if(c!==e.target)c.checked=false});else if(e.target.checked)all.find(c=>c.value==='Ничего').checked=false});
+qf.addEventListener('submit',e=>{e.preventDefault();qx.click()});
 qb.addEventListener('click',()=>{if(q>1){q--;showQ()}});
 qx.addEventListener('click',()=>{if(q<3){q++;showQ();return}
   if(!$('#qc').checked){$('#qcs').style.color='#c62828';kit&&kit.toast&&kit.toast('Нужно согласие','Без него анкета не прикрепится к записи',3000);return}$('#qcs').style.color='';

@@ -33,7 +33,8 @@ h3{font-size:20px}
 nav{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;border-bottom:4px solid var(--red)}
 nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);flex-wrap:wrap}
 .logo{font-family:"Russo One",sans-serif;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{font-style:normal;background:var(--red);padding:2px 8px;border-radius:4px}
+.kit-flogo{font-family:"Russo One",sans-serif}
+.logo i,.kit-flogo i{font-style:normal;background:var(--red);color:#fff;padding:2px 8px;border-radius:4px}
 .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 .links a{text-decoration:none;color:var(--st);font-weight:500}
 .links a:hover{color:#fff}
@@ -226,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <h3>Заказ-наряд</h3>
       <ul id="ol"></ul>
       <div class="gauge"><svg viewBox="0 0 200 112" role="img" aria-label="Шкала суммы заказа"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#dde2e6" stroke-width="14"/><path d="M155 43a80 80 0 0 1 25 57" fill="none" stroke="#e2262b" stroke-width="14"/><g stroke="#1d2125" stroke-width="2"><path d="M20 100h10M100 20v10M170 100h10M43 43l7 7M157 43l-7 7"/></g><g id="ndl" transform="rotate(-90 100 100)"><path d="M97 100L100 28l3 72z" fill="#e2262b"/></g><circle cx="100" cy="100" r="9" fill="#1d2125"/></svg><span id="gz">Тахометр чека</span></div>
-      <div class="big" id="tot">0 р.</div>
+      <div class="big" id="tot">0 р.</div>
       <div class="meta" id="tm"></div>
       <a class="btn" href="#zapis" id="tobook" style="width:100%">Записаться с этим набором</a>
     </aside>
@@ -251,13 +252,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <form class="tof" id="tof" novalidate>
       <label for="km">Пробег сейчас, км<input type="text" id="km" inputmode="numeric" value="148 300"></label>
       <label for="kml">Пробег на прошлом ТО, км<input type="text" id="kml" inputmode="numeric" value="139 800"></label>
-      <label for="ivl">Интервал замены масла<select id="ivl" data-cs data-ic="wrench"><option value="7500">7 500 км, тяжёлые условия</option><option value="10000" selected>10 000 км</option><option value="15000">15 000 км, по регламенту</option></select></label>
-      <label for="mon">Пробег в месяц<select id="mon" data-cs data-ic="clock"><option value="800">до 1 000 км</option><option value="1500" selected>около 1 500 км</option><option value="2500">около 2 500 км</option><option value="4000">больше 3 000 км</option></select></label>
+      <label for="ivl">Интервал замены масла<select id="ivl" data-cs data-ic="wrench"><option value="7500">7 500 км, тяжёлые условия</option><option value="10000" selected>10 000 км</option><option value="15000">15 000 км, по регламенту</option></select></label>
+      <label for="mon">Пробег в месяц<select id="mon" data-cs data-ic="clock"><option value="800">до 1 000 км</option><option value="1500" selected>около 1 500 км</option><option value="2500">около 2 500 км</option><option value="4000">больше 3 000 км</option></select></label>
     </form>
   </div>
   <div class="tores" aria-live="polite">
     <p>До замены масла</p>
-    <div class="big" id="tol">0 км</div>
+    <div class="big" id="tol">0 км</div>
     <div class="bar"><i id="tobar"></i></div>
     <ul id="toli"></ul>
     <a class="btn" href="#zapis" id="tobk" style="width:100%">Записаться на ТО</a>
@@ -298,14 +299,14 @@ window.SITE={type:'booking',name:'Автосервис «Подкапотье»'
   pages:{uslugi:'Услуги и цены',kalkulyator:'Калькулятор ремонта',to:'Расчёт ТО',zapis:'Запись в бокс'},
   home:['uslugi'],again:'Записаться снова',
   cab:['zapisi',{id:'garazh',t:'Гараж',draw(el){const u=kit.user(),ui=kit.ui,x=u.extra||{},L=kit.db('service');
-      el.innerHTML=`<h3 class="kit-h3">Мои машины</h3>${x.car?`<article class="kit-card"><header><b>${ui.esc(x.car)}</b>${x.plate?ui.badge(x.plate,'mute'):''}</header>${ui.kv([['Год',x.year],['VIN',x.vin],['Пробег',x.km?x.km+' км':'']])}<footer>${ui.go('to','Рассчитать следующее ТО',null,'kit-lnk')}${ui.go('zapis','Записать машину',null,'kit-lnk')}</footer></article>`:ui.empty('Машина не добавлена','Укажите марку и госномер в профиле, и в записи их не придётся вводить.',ui.go('kabinet','Заполнить профиль',{tab:'profil'}))}
-<h3 class="kit-h3">Сервисная книжка</h3>${L.length?`<ul class="kit-log">${L.map(r=>`<li><span>${ui.esc(r.t)}<small>${ui.dt(r.d,{day:'numeric',month:'long',year:'numeric'})} · ${ui.esc(r.km)} км</small></span><em>${ui.esc(r.p)}</em></li>`).join('')}</ul>`:'<p class="kit-note">Здесь появятся работы, которые сделали в нашем сервисе, с пробегом и ценой.</p>'}`}},'profil'],
+      el.innerHTML=`<h3 class="kit-h3">Мои машины</h3>${x.car?`<article class="kit-card"><header><b>${ui.esc(x.car)}</b>${x.plate?ui.badge(x.plate,'mute'):''}</header>${ui.kv([['Год',x.year],['VIN',x.vin],['Пробег',x.km?x.km+' км':'']])}<footer>${ui.go('to','Рассчитать следующее ТО',null,'kit-lnk')}${ui.go('zapis','Записать машину',null,'kit-lnk')}</footer></article>`:ui.empty('Машина не добавлена','Укажите марку и госномер в профиле, и в записи их не придётся вводить.',ui.go('kabinet','Заполнить профиль',{tab:'profil'}))}
+<h3 class="kit-h3">Сервисная книжка</h3>${L.length?`<ul class="kit-log">${L.map(r=>`<li><span>${ui.esc(r.t)}<small>${ui.dt(r.d,{day:'numeric',month:'long',year:'numeric'})} · ${ui.esc(r.km)} км</small></span><em>${ui.esc(r.p)}</em></li>`).join('')}</ul>`:'<p class="kit-note">Здесь появятся работы, которые сделали в нашем сервисе, с пробегом и ценой.</p>'}`}},'profil'],
   auth:{birth:false,extra:[{n:'car',l:'Машина',a:'placeholder="VW Passat B6"'},{n:'plate',l:'Госномер, необязательно',a:'placeholder="1234 AB-7" autocapitalize="characters"'}],extraDemo:{car:'Skoda Octavia A7',plate:'4821 KE-7'},notifyText:'Напоминания о записи и о следующем ТО по пробегу.'},
   demoUser:{name:'Андрей Ковалёв',extra:{car:'VW Passat B6',plate:'7314 AM-7',year:'2008',vin:'WVWZZZ3CZ8E1•••••',km:'214 300'}},
   foot:{about:'Ремонт и ТО легковых машин и микроавтобусов. Цена до начала работ, гарантия 12 месяцев.',addr:'Минск, ул. Тимирязева, 114',hours:'Пн–Сб 8:00–20:00',mail:'service@podkapotie.by',tel:'+375290000017'},
   sample(){const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return t},at=(n,h)=>{const t=d(n);t.setHours(h,0,0,0);return+t};
-    return{book:[{no:7716,title:'Замена колодок и дисков',rows:[['Машина','VW Passat B6'],['Стоимость','от 85 р.']],start:at(2,10),min:120,st:'soon'},{no:7203,title:'Плановое ТО',rows:[['Машина','VW Passat B6'],['Стоимость','210 р.']],start:at(-96,9),min:180,st:'done'}],
-     service:[{t:'ТО: масло, фильтры, свечи',d:+d(-96),km:'205 100',p:'210 р.'},{t:'Замена ремня ГРМ с помпой',d:+d(-300),km:'190 400',p:'380 р.'},{t:'Развал-схождение',d:+d(-340),km:'188 900',p:'40 р.'}]}}
+    return{book:[{no:7716,title:'Замена колодок и дисков',rows:[['Машина','VW Passat B6'],['Стоимость','от 85 р.']],start:at(2,10),min:120,st:'soon'},{no:7203,title:'Плановое ТО',rows:[['Машина','VW Passat B6'],['Стоимость','210 р.']],start:at(-96,9),min:180,st:'done'}],
+     service:[{t:'ТО: масло, фильтры, свечи',d:+d(-96),km:'205 100',p:'210 р.'},{t:'Замена ремня ГРМ с помпой',d:+d(-300),km:'190 400',p:'380 р.'},{t:'Развал-схождение',d:+d(-340),km:'188 900',p:'40 р.'}]}}
 };
 </script>
 <script>
@@ -318,21 +319,21 @@ const ic={
  susp:'<path d="M24 4v6M14 10h20M16 14h16M14 18h20M16 22h16M14 26h20M16 30h16M24 30v12" stroke="#1d2125" stroke-width="3"/><rect x="18" y="38" width="12" height="6" fill="#e2262b"/>',
  ac:'<path d="M24 4v40M7 14l34 20M41 14L7 34" stroke="#1d2125" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="6" fill="#e2262b"/>'
 };
-const svc=[['oil','Замена масла и фильтров','Масло ваше или наше, сброс сервисного интервала.','от 25 р.'],['diag','Компьютерная диагностика','Читаем ошибки, объясняем, что срочно, а что подождёт.','40 р.'],['brake','Тормозная система','Колодки, диски, суппорты, замена жидкости.','от 35 р.'],['tire','Шиномонтаж','Сезонная переобувка, балансировка, хранение колёс.','от 40 р.'],['susp','Ходовая часть','Сход-развал, рычаги, амортизаторы, ступицы.','от 30 р.'],['ac','Кондиционер','Заправка, поиск утечки, чистка испарителя.','от 60 р.']];
+const svc=[['oil','Замена масла и фильтров','Масло ваше или наше, сброс сервисного интервала.','от 25 р.'],['diag','Компьютерная диагностика','Читаем ошибки, объясняем, что срочно, а что подождёт.','40 р.'],['brake','Тормозная система','Колодки, диски, суппорты, замена жидкости.','от 35 р.'],['tire','Шиномонтаж','Сезонная переобувка, балансировка, хранение колёс.','от 40 р.'],['susp','Ходовая часть','Сход-развал, рычаги, амортизаторы, ступицы.','от 30 р.'],['ac','Кондиционер','Заправка, поиск утечки, чистка испарителя.','от 60 р.']];
 const SPH={oil:1,diag:2,brake:3,tire:4,susp:5,ac:6};
 document.getElementById('svc').innerHTML=svc.map(s=>`<article class="s"><img src="img/auto-0${SPH[s[0]]}-s.jpg" srcset="img/auto-0${SPH[s[0]]}-t.jpg 400w, img/auto-0${SPH[s[0]]}-s.jpg 800w" sizes="(max-width:600px) 92vw, 340px" alt="${s[1]}" loading="lazy" decoding="async"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p><b>${s[3]}</b></article>`).join('');
 const cls=[['Легковой',1],['Кроссовер',1.2],['Внедорожник',1.4],['Микроавтобус',1.5]];
 const jobs=[['Замена масла и фильтра',25,0.5,1],['Компьютерная диагностика',40,0.5,1],['Замена передних колодок',35,0.7,0],['Замена тормозной жидкости',30,0.6,0],['Шиномонтаж, 4 колеса',40,0.8,1],['Сход-развал',45,0.8,0],['Заправка кондиционера',60,0.7,0],['Замена ремня ГРМ',140,3,0]];
 document.getElementById('cls').innerHTML=cls.map((c,i)=>`<label><input type="radio" name="cl" value="${i}" ${i===1?'checked':''}><span>${c[0]}</span></label>`).join('');
-document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<label><input type="checkbox" value="${i}" ${j[3]?'checked':''}><span>${j[0]}</span><b>от ${j[1]} р.</b></label>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<label><input type="checkbox" value="${i}" ${j[3]?'checked':''}><span>${j[0]}</span><b>от ${j[1]} р.</b></label>`).join('');
 const cf=document.getElementById('cf');
 const calc=()=>{const k=cls[+cf.querySelector('[name=cl]:checked').value][1];const sel=[...cf.querySelectorAll('#jobs input:checked')].map(x=>jobs[+x.value]);const ol=document.getElementById('ol');
- ol.innerHTML=sel.length?sel.map(j=>`<li><span>${j[0]}</span><b>${Math.round(j[1]*k)} р.</b></li>`).join(''):'<li><span>Отметьте хотя бы одну работу</span></li>';
+ ol.innerHTML=sel.length?sel.map(j=>`<li><span>${j[0]}</span><b>${Math.round(j[1]*k)} р.</b></li>`).join(''):'<li><span>Отметьте хотя бы одну работу</span></li>';
  const t=sel.reduce((s,j)=>s+Math.round(j[1]*k),0),h=sel.reduce((s,j)=>s+j[2],0);
  const disc=sel.length>=3?Math.round(t*.1):0;
- document.getElementById('tot').textContent=(t-disc)+' р.';
+ document.getElementById('tot').textContent=(t-disc)+' р.';
  const fr=Math.min((t-disc)/400,1);document.getElementById('ndl').setAttribute('transform',`rotate(${Math.round(-90+180*fr)} 100 100)`);document.getElementById('gz').textContent=fr>=.8?'Красная зона. Может, начнём с диагностики?':fr>=.4?'Едем уверенно':'Холостой ход, чек лёгкий';
- document.getElementById('tm').textContent=sel.length?`Около ${h.toFixed(1).replace('.',',')} ч в боксе`+(disc?` · скидка 10% за 3 работы и больше: −${disc} р.`:''):'';};
+ document.getElementById('tm').textContent=sel.length?`Около ${h.toFixed(1).replace('.',',')} ч в боксе`+(disc?` · скидка 10% за 3 работы и больше: −${disc} р.`:''):'';};
 cf.addEventListener('change',calc);calc();
 /* первый экран: схема машины, узел → работы и цена для выбранного кузова */
 {const ZN={eng:['Двигатель',[0,7]],diag:['Электрика и диагностика',[1]],brk:['Тормоза',[2,3]],tyr:['Шины и развал',[4,5]],ac:['Кондиционер',[6]]};
@@ -340,7 +341,7 @@ let z='eng',ci=0;const dgp=document.getElementById('dgp'),dgc=document.getElemen
 dgc.innerHTML=cls.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${i===ci}">${c[0]}</button>`).join('');
 const show=()=>{const k=cls[ci][1],js=ZN[z][1].map(i=>jobs[i]),t=js.reduce((s,j)=>s+Math.round(j[1]*k),0),h=js.reduce((s,j)=>s+j[2],0);
   document.querySelectorAll('.hs').forEach(g=>g.classList.toggle('on',g.dataset.z===z));document.querySelectorAll('#dgz button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.z===z)));
-  dgp.innerHTML=`<h2>${ZN[z][0]}</h2><ul>${js.map(j=>`<li><span>${j[0]}</span><b>от ${Math.round(j[1]*k)} р.</b></li>`).join('')}</ul><p class="tm">${cls[ci][0]} · около ${h.toFixed(1).replace('.',',')} ч в боксе${js.length>1?` · вместе от ${t} р.`:''}</p><div class="acts"><button class="btn" type="button" data-go="calc">Добавить в расчёт</button><a class="btn ghost" href="#zapis">Записаться в бокс</a></div>`};
+  dgp.innerHTML=`<h2>${ZN[z][0]}</h2><ul>${js.map(j=>`<li><span>${j[0]}</span><b>от ${Math.round(j[1]*k)} р.</b></li>`).join('')}</ul><p class="tm">${cls[ci][0]} · около ${h.toFixed(1).replace('.',',')} ч в боксе${js.length>1?` · вместе от ${t} р.`:''}</p><div class="acts"><button class="btn" type="button" data-go="calc">Добавить в расчёт</button><a class="btn ghost" href="#zapis">Записаться в бокс</a></div>`};
 const pick=v=>{z=v;show()};
 document.querySelectorAll('.hs').forEach(g=>{g.addEventListener('click',()=>pick(g.dataset.z));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.z)}})});
 document.getElementById('dgz').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.z)});
@@ -349,7 +350,7 @@ dgp.addEventListener('click',e=>{if(!e.target.closest('[data-go]'))return;cf.que
   document.getElementById('kalkulyator').scrollIntoView({behavior:'smooth'});window.kit&&kit.toast('Добавлено в расчёт',ZN[z][0]+': работы отмечены в калькуляторе.')});
 show()}
 const bj=document.getElementById('bj');
-const hfmt=h=>{const m=Math.round(h*60/10)*10;return m<60?m+' мин':Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':'')};
+const hfmt=h=>{const m=Math.round(h*60/10)*10;return m<60?m+' мин':Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':'')};
 const bhrs=()=>{const v=[...cf.querySelectorAll('#jobs input:checked')].reduce((a,x)=>a+jobs[+x.value][2],0);return v||1};
 const setJobs=()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')].map(x=>jobs[+x.value][0]);bj.innerHTML=sel.length?`Работы из калькулятора: <b>${sel.join(', ').toLowerCase()}</b> · ${document.getElementById('tot').textContent} · в боксе около ${hfmt(bhrs())}`:'Работы: <b>плановое ТО</b>. Отметьте работы в калькуляторе, и они появятся здесь.'};
 document.getElementById('tobook').addEventListener('click',()=>{const sel=[...cf.querySelectorAll('#jobs input:checked')];document.getElementById('bw').value=sel.length&&jobs[+sel[0].value][0].includes('Шиномонтаж')?'Шиномонтаж':'Плановое ТО';document.getElementById('bw').dispatchEvent(new Event('change'));setJobs()});
@@ -371,11 +372,11 @@ drawDays();drawSlots();
 const tof=document.getElementById('tof'),num=v=>+String(v).replace(/\D/g,'')||0,sp=n=>n.toLocaleString('ru-RU');
 const calcTo=()=>{const km=num(document.getElementById('km').value),last=num(document.getElementById('kml').value),iv=+document.getElementById('ivl').value,mon=+document.getElementById('mon').value;
   const used=Math.max(0,km-last),left=iv-used,p=Math.min(100,Math.round(used/iv*100));
-  document.getElementById('tol').textContent=left>0?sp(left)+' км':'пора на ТО';
+  document.getElementById('tol').textContent=left>0?sp(left)+' км':'пора на ТО';
   document.getElementById('tobar').style.setProperty('--p',p+'%');
   const months=left>0?left/mon:0,d=new Date();d.setDate(d.getDate()+Math.round(months*30.4));
   const ml=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
-  document.getElementById('toli').innerHTML=`<li><span>Пройдено с прошлого ТО</span><b>${sp(used)} км</b></li><li><span>Следующее ТО на пробеге</span><b>${sp(last+iv)} км</b></li><li><span>Примерно</span><b>${left>0?ml[d.getMonth()]+' '+d.getFullYear():'в ближайшие дни'}</b></li><li><span>Ориентир по цене</span><b>от ${Math.round(25*cls[+cf.querySelector('[name=cl]:checked').value][1])} р. за работу</b></li>`};
+  document.getElementById('toli').innerHTML=`<li><span>Пройдено с прошлого ТО</span><b>${sp(used)} км</b></li><li><span>Следующее ТО на пробеге</span><b>${sp(last+iv)} км</b></li><li><span>Примерно</span><b>${left>0?ml[d.getMonth()]+' '+d.getFullYear():'в ближайшие дни'}</b></li><li><span>Ориентир по цене</span><b>от ${Math.round(25*cls[+cf.querySelector('[name=cl]:checked').value][1])} р. за работу</b></li>`};
 ['km','kml'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',()=>{const n=num(el.value);el.value=n?sp(n):'';calcTo()})});
 tof.addEventListener('change',calcTo);cf.addEventListener('change',calcTo);calcTo();
 document.getElementById('tobk').addEventListener('click',()=>{const bw=document.getElementById('bw');bw.value='Плановое ТО';bw.dispatchEvent(new Event('change'))});

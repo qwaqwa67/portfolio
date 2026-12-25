@@ -44,7 +44,8 @@ p{margin:0}
 nav{position:sticky;top:0;z-index:30;background:rgba(42,37,34,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--cream)}
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max(5vw,16px);max-width:1340px}
 .logo{font:500 24px/1 Cormorant,serif;text-decoration:none;letter-spacing:.01em}
-.logo i{font-style:italic;color:var(--gold)}
+.kit-flogo{font-family:Cormorant,serif;font-weight:500}
+.logo i,.kit-flogo i{font-style:italic;color:var(--gold)}.kit-foot .kit-flogo{gap:.25em}
 .links{display:flex;gap:28px;margin-left:auto}
 .links a{text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c9b8a4;transition:color .2s}
 .links a:hover{color:#fff}
@@ -80,12 +81,13 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 .kit-gal button span{z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .kit-gal button::after{z-index:1;text-shadow:0 1px 4px rgba(0,0,0,.5)}
 .ph{break-inside:avoid;margin:0 0 14px;position:relative;cursor:zoom-in;overflow:hidden;background:var(--esp);display:block;width:100%;border:0;padding:0}
-.ph img{width:100%;height:auto;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
-.ph:hover img{transform:scale(1.04);filter:brightness(1.05)}
+.ph img{width:100%;height:auto;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+/* без filter: в Safari анимация яркости при открытом просмотре роняла страницу */
+.ph:hover img{transform:scale(1.04)}
 .ph span{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(23,20,18,.75));color:#fff;font:italic 500 20px Cormorant,serif;text-align:left;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
 .ph:hover span,.ph:focus-visible span{opacity:1;transform:none}
 /* лайтбокс */
-.lb{position:fixed;inset:0;z-index:100;background:rgba(14,12,11,.97);display:grid;grid-template-rows:auto 1fr auto;opacity:0;pointer-events:none;transition:opacity .25s}
+.lb{position:fixed;inset:0;z-index:145;background:rgba(14,12,11,.97);display:grid;grid-template-rows:auto 1fr auto;opacity:0;pointer-events:none;transition:opacity .25s}
 .lb.on{opacity:1;pointer-events:auto}
 .lb .top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#c9b8a4;font-size:13px;letter-spacing:.1em}
 .lb .stage{display:grid;place-items:center;padding:0 64px;min-height:0}
@@ -243,7 +245,7 @@ window.SITE={type:'landing',name:'Алина Вспышкина, фотогра�
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
-const rub=n=>Math.round(n).toLocaleString('ru-RU')+' р.';
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' р.';
 /* фотографии лежат в img/photo-NN*.jpg (сборка делает 1600, 800 и 400 px) */
 const ph=(n,sz,alt,lazy,w,h)=>`<img src="img/${n}-s.jpg" srcset="img/${n}-t.jpg 400w, img/${n}-s.jpg 800w, img/${n}.jpg 1600w" sizes="${sz}"${w?` width="${w}" height="${h}"`:''} alt="${alt}"${lazy?' loading="lazy"':''} decoding="async">`;
 /* снимки: жанр, подпись, тип людей, небо, размеры */
@@ -286,7 +288,7 @@ $('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(
 const PK=[['short','Регистрация и прогулка','4 часа, 250+ фото',620],['half','Полдня','6 часов, сборы и банкет до торта, 400+ фото',890],['full','Весь день','10 часов, от сборов до последнего танца, 700+ фото',1290]];
 const EX=[['sec','Второй фотограф',260],['book','Фотокнига 30×30, 40 страниц',240],['teaser','Тизер 60 секунд из снимков',90],['fast','30 лучших фото через 3 дня',70]];
 $('#pk').innerHTML=PK.map((p,i)=>`<label><input type="radio" name="pk" value="${p[0]}"${i===1?' checked':''}><span><b>${p[1]}</b><em id="pk-${p[0]}"></em><small>${p[2]}</small></span></label>`).join('');
-$('#ex').innerHTML=EX.map(x=>`<label><span><input type="checkbox" value="${x[0]}">${x[1]}</span><em>+${x[2]} р.</em></label>`).join('');
+$('#ex').innerHTML=EX.map(x=>`<label><span><input type="checkbox" value="${x[0]}">${x[1]}</span><em>+${x[2]} р.</em></label>`).join('');
 let total=0;
 const drawBk=()=>{const k=sel?dayPrice(sel):1,pk=PK.find(p=>p[0]===$('[name=pk]:checked').value),ex=EX.filter(x=>$(`#ex [value=${x[0]}]`).checked);
  PK.forEach(p=>$('#pk-'+p[0]).textContent=rub(p[3]*k));
@@ -305,7 +307,7 @@ const nearest=()=>{const d=new Date(today),out=[];for(let i=1;i<400&&out.length<
 $('#near').addEventListener('click',e=>{const b=e.target.closest('[data-near]');if(!b)return;const [y,m,dd]=b.dataset.near.split('-').map(Number);sel=new Date(y,m-1,dd);vm=new Date(y,m-1,1);drawCal();drawBk();$('#daty').scrollIntoView({behavior:'smooth',block:'start'})});
 nearest();drawCal();drawBk();
 /* данные для кабинета владельца (_shared/admin.js) */
-window.ADM={lead(x){if(!sel)return;const pk=PK.find(p=>p[0]===(document.querySelector('[name=pk]:checked')||{}).value)||PK[1],i=x.querySelectorAll('input[type=text]');return{start:+sel,hold:status(sel)==='hold',pk:pk[1],sum:total,ex:EX.filter(x=>(document.querySelector(`#ex [value=${x[0]}]`)||{}).checked).map(x=>[x[1],x[2]]),place:i[1]?i[1].value.trim():'',rows:[['Дата',sel.toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'long'})],['Пакет',pk[1]+', '+pk[2]],['Стоимость',total.toLocaleString('ru-RU')+' р.']]}},get PK(){return PK},get EX(){return EX},get mine(){return mine},get drawCal(){return drawCal},get nearest(){return nearest}};
+window.ADM={lead(x){if(!sel)return;const pk=PK.find(p=>p[0]===(document.querySelector('[name=pk]:checked')||{}).value)||PK[1],i=x.querySelectorAll('input[type=text]');return{start:+sel,hold:status(sel)==='hold',pk:pk[1],sum:total,ex:EX.filter(x=>(document.querySelector(`#ex [value=${x[0]}]`)||{}).checked).map(x=>[x[1],x[2]]),place:i[1]?i[1].value.trim():'',rows:[['Дата',sel.toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'long'})],['Пакет',pk[1]+', '+pk[2]],['Стоимость',total.toLocaleString('ru-RU')+' р.']]}},get PK(){return PK},get EX(){return EX},get mine(){return mine},get drawCal(){return drawCal},get nearest(){return nearest}};
 }
 </script>
 </body>

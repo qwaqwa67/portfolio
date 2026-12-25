@@ -32,6 +32,7 @@ h3{font-size:22px}
 nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);flex-wrap:wrap}
 .logo{font-family:Prata,serif;font-size:24px;text-decoration:none;color:var(--deep);display:flex;align-items:center;gap:10px}
+.kit-flogo{font-family:Prata,serif}
 .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 .links a{text-decoration:none;color:var(--mut);font-weight:500}
 .links a:hover{color:var(--deep)}
@@ -253,7 +254,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <button class="btn" type="submit">Оформить сертификат</button>
     </form>
   </div>
-  <div class="card-g" id="gcard"><div class="top"><span>Чёлка и Ко</span><small>сертификат</small></div><div><div class="sum" id="gs">100 р.</div><div class="to" id="gt">Для самого красивого человека</div></div><small id="gn">№ CK-0000 · действует 6 месяцев</small></div>
+  <div class="card-g" id="gcard"><div class="top"><span>Чёлка и Ко</span><small>сертификат</small></div><div><div class="sum" id="gs">100 р.</div><div class="to" id="gt">Для самого красивого человека</div></div><small id="gn">№ CK-0000 · действует 6 месяцев</small></div>
 </div></section>
 
 <section class="band" id="zapis"><div class="wrap how">
@@ -279,7 +280,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
     <fieldset class="pay"><legend>Оплата</legend>
       <label><input type="radio" name="pay" value="0" checked><span><b>В студии</b>картой или наличными после процедуры</span></label>
-      <label><input type="radio" name="pay" value="20"><span><b>Предоплата 20 р.</b>окно закрепляется за вами, сумма вычитается</span></label>
+      <label><input type="radio" name="pay" value="20"><span><b>Предоплата 20 р.</b>окно закрепляется за вами, сумма вычитается</span></label>
     </fieldset>
     <button class="btn" type="submit">Записаться</button>
   </form>
@@ -311,31 +312,31 @@ window.SITE={type:'booking',name:'Студия «Чёлка и Ко»',
   foot:{about:'Студия красоты рядом с метро «Молодёжная»: стрижки и окрашивание, маникюр и педикюр, брови и уход за лицом.',addr:'Минск, ул. Кальварийская, 17',hours:'Ежедневно 9:00–21:00',mail:'hello@chelka.by',tel:'+375290000001'},
   sample(){const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return t},at=(n,h,m=0)=>{const t=d(n);t.setHours(h,m,0,0);return+t};
     return{book:[
-      {no:4127,title:'Маникюр с покрытием',rows:[['Мастер','Ольга'],['Стоимость','50 р.']],start:at(3,15),min:90,st:'soon'},
-      {no:3984,title:'Женская стрижка',rows:[['Мастер','Дарья'],['Стоимость','45 р.']],start:at(-24,11),min:60,st:'done'},
-      {no:3511,title:'Окрашивание в один тон',rows:[['Мастер','Дарья'],['Стоимость','95 р.']],start:at(-63,12,30),min:120,st:'done'},
-      {no:3307,title:'Коррекция и окрашивание бровей',rows:[['Мастер','Алина'],['Стоимость','25 р.']],start:at(-90,18),min:45,st:'done'}],
+      {no:4127,title:'Маникюр с покрытием',rows:[['Мастер','Ольга'],['Стоимость','50 р.']],start:at(3,15),min:90,st:'soon'},
+      {no:3984,title:'Женская стрижка',rows:[['Мастер','Дарья'],['Стоимость','45 р.']],start:at(-24,11),min:60,st:'done'},
+      {no:3511,title:'Окрашивание в один тон',rows:[['Мастер','Дарья'],['Стоимость','95 р.']],start:at(-63,12,30),min:120,st:'done'},
+      {no:3307,title:'Коррекция и окрашивание бровей',rows:[['Мастер','Алина'],['Стоимость','25 р.']],start:at(-90,18),min:45,st:'done'}],
      bonus:{bal:86,spent:540,card:'5021 0418 7731',log:[{t:'Визит 4 ноября, стрижка',d:+d(-24),v:2},{t:'Списано при оплате окрашивания',d:+d(-63),v:-20},{t:'Визит 7 октября, окрашивание',d:+d(-63),v:5},{t:'Приветственные бонусы',d:+d(-120),v:100}]}}}
 };
 </script>
 <script>
 {
 const svc=[
-  {t:'Волосы',d:'Стрижки, укладки и окрашивание любой сложности.',p:[['Женская стрижка','от 45 р.',60],['Мужская стрижка','30 р.',40],['Окрашивание в один тон','от 90 р.',120],['Сложное окрашивание','от 180 р.',240],['Укладка','от 35 р.',45]]},
-  {t:'Ногти',d:'Маникюр и педикюр с покрытием, держится до 3 недель.',p:[['Маникюр с покрытием','50 р.',90],['Маникюр без покрытия','30 р.',45],['Педикюр с покрытием','70 р.',90],['Наращивание','от 85 р.',150]]},
-  {t:'Лицо и брови',d:'Уход, чистки и архитектура бровей.',p:[['Уходовая процедура','от 70 р.',60],['Комбинированная чистка','85 р.',75],['Коррекция и окрашивание бровей','35 р.',40],['Ламинирование ресниц','60 р.',60]]}
+  {t:'Волосы',d:'Стрижки, укладки и окрашивание любой сложности.',p:[['Женская стрижка','от 45 р.',60],['Мужская стрижка','30 р.',40],['Окрашивание в один тон','от 90 р.',120],['Сложное окрашивание','от 180 р.',240],['Укладка','от 35 р.',45]]},
+  {t:'Ногти',d:'Маникюр и педикюр с покрытием, держится до 3 недель.',p:[['Маникюр с покрытием','50 р.',90],['Маникюр без покрытия','30 р.',45],['Педикюр с покрытием','70 р.',90],['Наращивание','от 85 р.',150]]},
+  {t:'Лицо и брови',d:'Уход, чистки и архитектура бровей.',p:[['Уходовая процедура','от 70 р.',60],['Комбинированная чистка','85 р.',75],['Коррекция и окрашивание бровей','35 р.',40],['Ламинирование ресниц','60 р.',60]]}
 ];
 const im=(n,sz,alt,lazy)=>`<img src="img/${n}-s.jpg" srcset="img/${n}-t.jpg 400w, img/${n}-s.jpg 800w, img/${n}.jpg 1600w" sizes="${sz}" alt="${alt}"${lazy?' loading="lazy"':''} decoding="async">`;
 const SP=[['salon-08','Мастер стрижёт волосы'],['salon-10','Маникюр'],['salon-13','Уход за лицом']];
-const dur=m=>m<60?m+' мин':Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':''),svAll=svc.flatMap(s=>s.p),svOf=n=>svAll.find(r=>r[0]===n);
+const dur=m=>m<60?m+' мин':Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':''),svAll=svc.flatMap(s=>s.p),svOf=n=>svAll.find(r=>r[0]===n);
 /* мастера: единый источник для раздела «Мастера» и формы записи */
 const ppl=[
- ['Ольга','Колорист, 12 лет','#e2738c',0,'h','4,9',212,['Женская стрижка','Окрашивание в один тон','Сложное окрашивание','Укладка']],
- ['Мария','Стилист по стрижкам, 8 лет','#c9a6ea',1,'h','5,0',184,['Женская стрижка','Мужская стрижка','Укладка']],
- ['Дарья','Мастер маникюра, 6 лет','#f4c7a0',2,'n','4,9',256,['Маникюр с покрытием','Маникюр без покрытия','Наращивание']],
- ['Елена','Косметолог, 10 лет','#a678cf',3,'f','4,8',143,['Уходовая процедура','Комбинированная чистка']],
- ['Анна','Мастер маникюра и педикюра, 5 лет','#f4a3b5',1,'n','4,9',97,['Маникюр с покрытием','Маникюр без покрытия','Педикюр с покрытием']],
- ['Вера','Бровист и лешмейкер, 7 лет','#7d4fa8',0,'f','5,0',165,['Коррекция и окрашивание бровей','Ламинирование ресниц','Уходовая процедура']]
+ ['Ольга','Колорист, 12 лет','#e2738c',0,'h','4,9',212,['Женская стрижка','Окрашивание в один тон','Сложное окрашивание','Укладка']],
+ ['Мария','Стилист по стрижкам, 8 лет','#c9a6ea',1,'h','5,0',184,['Женская стрижка','Мужская стрижка','Укладка']],
+ ['Дарья','Мастер маникюра, 6 лет','#f4c7a0',2,'n','4,9',256,['Маникюр с покрытием','Маникюр без покрытия','Наращивание']],
+ ['Елена','Косметолог, 10 лет','#a678cf',3,'f','4,8',143,['Уходовая процедура','Комбинированная чистка']],
+ ['Анна','Мастер маникюра и педикюра, 5 лет','#f4a3b5',1,'n','4,9',97,['Маникюр с покрытием','Маникюр без покрытия','Педикюр с покрытием']],
+ ['Вера','Бровист и лешмейкер, 7 лет','#7d4fa8',0,'f','5,0',165,['Коррекция и окрашивание бровей','Ламинирование ресниц','Уходовая процедура']]
 ];
 document.getElementById('svc').innerHTML=svc.map((s,i)=>`<article class="card"><div class="cp">${im(SP[i][0],'(max-width:860px) 100vw, 380px',SP[i][1],1)}</div><h3>${s.t}</h3><p>${s.d}</p><ul class="price">${s.p.map(r=>`<li><span>${r[0]}<i class="dur">${dur(r[2])}</i></span><b>${r[1]}</b></li>`).join('')}</ul></article>`).join('');
 const hair=['M60 120q0-70 60-72t60 72v90H60z','M66 110q6-62 54-62t54 62q-20-20-54-18t-54 18z','M60 130q0-82 60-82t60 82l10 80H50z','M70 112q0-64 50-64 46 0 52 56-30-10-60 10-26-4-42-2z'];
@@ -390,10 +391,10 @@ document.getElementById('wk').addEventListener('click',e=>{const b=e.target.clos
 whenKit(()=>{showW(0);window.kit&&kit.preBA&&kit.preBA(W.map(w=>w[0]))});
 /* сертификат */
 const sums=[50,100,150,200,300],cols=[['#4b2a6b','Сирень'],['#e2738c','Роза'],['#2f1846','Ночь'],['#b08a5a','Золото']];
-document.getElementById('gsum').innerHTML=sums.map((v,i)=>`<label><input type="radio" name="gs" value="${v}" ${i===1?'checked':''}><span>${v} р.</span></label>`).join('');
+document.getElementById('gsum').innerHTML=sums.map((v,i)=>`<label><input type="radio" name="gs" value="${v}" ${i===1?'checked':''}><span>${v} р.</span></label>`).join('');
 document.getElementById('gcol').innerHTML=cols.map((c,i)=>`<label title="${c[1]}"><input type="radio" name="gc" value="${c[0]}" ${i===0?'checked':''} aria-label="${c[1]}"><span class="sw" style="--c:${c[0]}"></span></label>`).join('');
 const gf=document.getElementById('gf'),gcard=document.getElementById('gcard');
-const gup=()=>{const v=gf.querySelector('[name=gs]:checked').value,c=gf.querySelector('[name=gc]:checked').value,to=document.getElementById('gto').value.trim();document.getElementById('gs').textContent=v+' р.';document.getElementById('gt').textContent=to?'Для '+to:'Для самого красивого человека';gcard.style.setProperty('--gc',c)};
+const gup=()=>{const v=gf.querySelector('[name=gs]:checked').value,c=gf.querySelector('[name=gc]:checked').value,to=document.getElementById('gto').value.trim();document.getElementById('gs').textContent=v+' р.';document.getElementById('gt').textContent=to?'Для '+to:'Для самого красивого человека';gcard.style.setProperty('--gc',c)};
 gf.addEventListener('input',gup);gf.addEventListener('change',gup);gup();
 gf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(gf))return;const n='CK-'+(1000+Math.floor(Math.random()*8999));document.getElementById('gn').textContent='№ '+n+' · действует 6 месяцев';kit.toast('Сертификат '+n+' оформлен','Администратор пришлёт ссылку на оплату. Это демо, оплата не нужна.',6000)});
 /* данные для кабинета владельца (_shared/admin.js) */

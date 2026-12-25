@@ -16,7 +16,7 @@ const shapes=()=>{let k=0;const W=Object.keys(R.walls),F=Object.keys(R.facade),G
 all();shapes();/* владелец поменял все цены в кабинете */for(const p of H.PR)assert(H.setP(p[0],Math.round(H.getP(p[0])*1.37)+3));all();
 /* мусор в ссылке не ломает дом, а человек видит, что изменилось */
 for(const q of[{s:'1e9',sh:'uu',e:'-3',k:'hip'},{s:'abc',sh:'zzz',e:'9'},{s:'300',sh:'ell',e:'1.4',d:'deck.pool.<b>'},{s:'0',sh:'shift',e:'3',k:'gable',w:'x',a:'y'},{s:'',sh:'__proto__',st:'constructor'}])one(H.fromQ(q));
-{const x={...H.DEF,shape:'uu',area:150,roof:'hip',floors:3},o=H.fix(x);assert.equal(o.area,200);assert(H.told(x,o).startsWith('Для буквы П нужно от 200 м², поставили 200.'),H.told(x,o));assert.equal(H.told(o,o),'')}
+{const x={...H.DEF,shape:'uu',area:150,roof:'hip',floors:3},o=H.fix(x);assert.equal(o.area,200);assert(H.told(x,o).replace(/\u00a0/g,' ').startsWith('Для буквы П нужно от 200 м², поставили 200.'),H.told(x,o));assert.equal(H.told(o,o),'')}
 /* сторона света: ссылка, старые записи без неё, мусор */
 for(let face=0;face<8;face++){const o=H.fix({...H.DEF,face}),q=H.toQ(o);assert.equal(q.n,face);assert.deepEqual(H.fromQ(Object.fromEntries(Object.entries(q).map(([k,v])=>[k,String(v)]))),o);assert.equal(H.to3D(o).face,face);assert.equal(H.calc(o).sum,H.calc(H.DEF).sum)}
 const old=H.toQ(H.DEF);delete old.n;assert.equal(H.fromQ(old).face,5);for(const x of[undefined,null,'','99','-1','abc'])assert.equal(H.fix({...H.DEF,face:x}).face,5);

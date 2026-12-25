@@ -31,6 +31,7 @@ h2{font-size:clamp(28px,3.8vw,44px)}
 nav{position:sticky;top:0;z-index:5;background:var(--y);border-bottom:2px solid var(--ch)}
 nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);flex-wrap:wrap}
 .logo{font-family:Unbounded,sans-serif;font-weight:700;font-size:22px;text-decoration:none;color:var(--ch)}
+.kit-flogo{font-family:Unbounded,sans-serif;font-weight:700}
 .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 .links a{text-decoration:none;font-weight:500}
 .links a:hover{text-decoration:underline}
@@ -147,7 +148,7 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 .pm .st{display:flex;align-items:center;gap:4px;border:2px solid var(--ch);border-radius:12px;padding:2px}
 .pm .st button{width:40px;height:38px;border:0;background:none;font:inherit;font-size:20px;font-weight:700;cursor:pointer;color:var(--ch)}
 .pm .st output{min-width:24px;text-align:center;font-weight:700}
-.pm .ft .btn{flex:1;gap:6px}
+.pm .ft .btn{flex:1;gap:8px;padding-inline:12px;white-space:nowrap}
 .co{padding:28px 24px 24px;display:grid;gap:14px;color:var(--ch)}
 .co h3{font-size:22px;padding-right:44px}
 .co label{display:grid;gap:6px;font-weight:700;font-size:14px}
@@ -242,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <h3>Заказ навынос</h3>
       <div class="card6"><div class="stamps" id="stamps"></div><p id="sth"></p></div>
       <div id="cl"></div>
-      <div class="tot"><span>Итого</span><span id="sum">0,00 р.</span></div>
+      <div class="tot"><span>Итого</span><span id="sum">0,00 р.</span></div>
       <label for="when" style="display:block;font-size:14px;margin-bottom:6px;color:#e9d3bf">Когда заберёте</label>
       <select id="when" data-cs data-ic="clock"><option>Через 15 минут</option><option>Через 30 минут</option><option>Через час</option></select>
       <button class="btn" id="go" type="button">Оформить заказ</button>
@@ -256,7 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <h2>Торт на заказ</h2>
     <p style="font-size:18px;color:var(--mut);margin-top:14px">Соберите торт: вес, начинку и декор. Цена считается сразу, кондитер перезвонит и уточнит детали. Готовим за 2 дня.</p>
     <form class="cb" id="cb" novalidate>
-      <div><span class="lb">Вес</span><div class="rng"><input type="range" id="kg" min="1.5" max="4" step=".5" value="2" aria-label="Вес торта, кг"><output id="kgo" for="kg">2 кг</output></div></div>
+      <div><span class="lb">Вес</span><div class="rng"><input type="range" id="kg" min="1.5" max="4" step=".5" value="2" aria-label="Вес торта, кг"><output id="kgo" for="kg">2 кг</output></div></div>
       <fieldset><legend>Начинка</legend><div class="opts" id="fill"></div></fieldset>
       <fieldset><legend>Декор</legend><div class="opts" id="dec"></div></fieldset>
       <div class="row2">
@@ -269,7 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
   <div>
     <div class="cvis"><svg viewBox="0 40 400 250" id="cv" role="img" aria-label="Предпросмотр торта"></svg></div>
-    <div class="ctot"><span>Стоимость торта</span><b id="ctot">0 р.</b></div>
+    <div class="ctot"><span>Стоимость торта</span><b id="ctot">0 р.</b></div>
     <figure class="cfp"><img id="cfi" src="img/bakery-12-t.jpg" alt="Торт в разрезе" decoding="async"><figcaption><b id="cfn"></b>начинка в разрезе</figcaption></figure>
   </div>
   <div class="cgal"><figure><img src="img/bakery-17-1-s.jpg" srcset="img/bakery-17-1-t.jpg 400w, img/bakery-17-1-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Торт с ягодами и цветами" loading="lazy" decoding="async"></figure><figure><img src="img/bakery-17-2-s.jpg" srcset="img/bakery-17-2-t.jpg 400w, img/bakery-17-2-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Шоколадный торт с ягодами" loading="lazy" decoding="async"></figure><figure><img src="img/bakery-17-3-s.jpg" srcset="img/bakery-17-3-t.jpg 400w, img/bakery-17-3-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Торт с макарунами" loading="lazy" decoding="async"></figure><figure><img src="img/bakery-17-4-s.jpg" srcset="img/bakery-17-4-t.jpg 400w, img/bakery-17-4-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Торт с кремовыми шапками" loading="lazy" decoding="async"></figure></div>
@@ -284,7 +285,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <li><b>3 дня</b>на слоёное тесто для круассана</li>
     <li><b>16 мест</b>в зале и 4 столика на летней террасе</li>
     <li><b>Wi-Fi</b>и розетки у каждого столика</li>
-    <li><b>Торты</b>на заказ от 1,5 кг за 2 дня, <a href="#tort" style="color:var(--tom);font-weight:700">собрать свой</a></li>
+    <li><b>Торты</b>на заказ от 1,5 кг за 2 дня, <a href="#tort" style="color:var(--tom);font-weight:700">собрать свой</a></li>
   </ul>
   <div class="pgal"><figure><img src="img/bakery-18-s.jpg" srcset="img/bakery-18-t.jpg 400w, img/bakery-18-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Витрина" loading="lazy" decoding="async"><figcaption>Витрина</figcaption></figure><figure><img src="img/bakery-19-s.jpg" srcset="img/bakery-19-t.jpg 400w, img/bakery-19-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Зал на 16 мест" loading="lazy" decoding="async"><figcaption>Зал на 16 мест</figcaption></figure><figure><img src="img/bakery-20-s.jpg" srcset="img/bakery-20-t.jpg 400w, img/bakery-20-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Летняя терраса" loading="lazy" decoding="async"><figcaption>Летняя терраса</figcaption></figure><figure><img src="img/bakery-22-s.jpg" srcset="img/bakery-22-t.jpg 400w, img/bakery-22-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Бариста за работой" loading="lazy" decoding="async"><figcaption>Бариста за работой</figcaption></figure></div>
 </div></section>
@@ -313,7 +314,7 @@ window.SITE={type:'company',name:'«Пышка и Чашка»',
   foot:{about:'Пекарня-кофейня на Сурганова, 43: круассаны, хлеб на закваске, торты на заказ и кофе собственной обжарки.',addr:'Минск, ул. Сурганова, 43',hours:'Пн–Чт 7:00–21:00, Пт 7:00–22:00, Сб 8:00–22:00, Вс 8:00–20:00',mail:'hello@pyshka.by',tel:'+375297000007',pay:1},
   sample(){const d=n=>Date.now()+n*864e5;return{
     orders:[{no:'4112',date:d(-2),sum:14.6,st:'done',step:3,flow:['Принят','Готовим','Готов к выдаче','Получен'],items:[{t:'Круассан классический',q:2,p:3.2},{t:'Капучино M',q:2,p:4.1}],ship:'Самовывоз, ул. Сурганова, 43',pay:'Картой онлайн'},
-      {no:'3970',date:d(-16),sum:92,st:'done',step:3,flow:['Заявка','Подтверждён','Готовим','Готов к выдаче'],items:[{t:'Торт «Медовик», 2,5 кг, надпись',q:1,p:92}],ship:'Самовывоз к субботе, 12:00',pay:'Предоплата 50% картой'}],
+      {no:'3970',date:d(-16),sum:92,st:'done',step:3,flow:['Заявка','Подтверждён','Готовим','Готов к выдаче'],items:[{t:'Торт «Медовик», 2,5 кг, надпись',q:1,p:92}],ship:'Самовывоз к субботе, 12:00',pay:'Предоплата 50% картой'}],
     stamps:4,bonus:{bal:12.4,spent:248,card:'7700 0418',log:[{t:'Заказ № 4112',d:d(-2),v:.73},{t:'Торт № 3970',d:d(-16),v:4.6},{t:'Приветственные бонусы',d:d(-40),v:5}]}}}
 };
 </script>
@@ -326,7 +327,7 @@ const menu={
  'Завтраки':[['Сырники','Со сметаной и ягодным соусом',11.5,'plate','хит'],['Яйцо бенедикт','На бриоши, с голландским соусом',14.9,'plate'],['Каша дня','Овсяная на молоке с бананом и орехами',8.9,'plate','новинка']]
 };
 const pics={cup:'<rect width="250" height="130" fill="#ffcf4a"/><ellipse cx="125" cy="112" rx="60" ry="8" fill="#2b170d" opacity=".25"/><path d="M90 50h70l-6 54q-1 8-9 8h-40q-8 0-9-8z" fill="#fff" stroke="#2b170d" stroke-width="3"/><path d="M160 62q22 0 18 18t-22 14" stroke="#2b170d" stroke-width="5" fill="none"/><ellipse cx="125" cy="50" rx="35" ry="6" fill="#7a4524" stroke="#2b170d" stroke-width="3"/>',cro:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 78) scale(1.4)"><use href="#cro"/></g>',bun:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 72) scale(1.5)"><use href="#bun"/></g>',loaf:'<rect width="250" height="130" fill="#ffcf4a"/><g transform="translate(125 70)"><use href="#loaf"/></g>',plate:'<rect width="250" height="130" fill="#ffcf4a"/><ellipse cx="125" cy="70" rx="80" ry="34" fill="#fff" stroke="#2b170d" stroke-width="3"/><ellipse cx="110" cy="66" rx="22" ry="12" fill="#e9b05a"/><ellipse cx="140" cy="70" rx="22" ry="12" fill="#e9b05a"/><circle cx="160" cy="60" r="8" fill="#e5452e"/>'};
-const fmt=n=>n.toFixed(2).replace('.',',')+' р.';
+const fmt=n=>n.toFixed(2).replace('.',',')+' р.';
 const PH={'Капучино':'01','Флэт уайт':'02','Раф с корицей':'03','Фильтр-кофе':'04','Круассан':'05','Синнабон':'06','Хлеб на закваске':'07','Пирог с вишней':'08','Сырники':'09','Яйцо бенедикт':'10','Каша дня':'11'};
 const mimg=(n,sz,lazy)=>`<img src="img/bakery-${PH[n]}-s.jpg" srcset="img/bakery-${PH[n]}-t.jpg 400w, img/bakery-${PH[n]}-s.jpg 800w" sizes="${sz}" alt="${n}"${lazy?' loading="lazy"':''} decoding="async">`;
 const all={};Object.values(menu).flat().forEach(i=>all[i[0]]=i);
@@ -339,7 +340,7 @@ const nut={cup:['120 ккал','6 г','5 г','10 г'],cro:['310 ккал','6 г'
 const drawItems=()=>{let list=tag?Object.values(menu).flat().filter(i=>(i[4]||'').includes(tag)):menu[cur];items.innerHTML=list.length?list.map(i=>`<article class="it">${i[4]?`<span class="tag${/новинка/.test(i[4])&&!/хит/.test(i[4])?' n':''}">${/хит/.test(i[4])?'Хит':/новинка/.test(i[4])?'Новинка':'Постное'}</span>`:''}<button type="button" class="open" data-o="${i[0]}" aria-label="Подробнее: ${i[0]}">${mimg(i[0],'(max-width:600px) 100vw, 280px',1)}</button><div class="b"><h3>${i[0]}</h3><p>${i[1]}</p><div class="r"><span class="pr">${fmt(i[2])}</span><button class="add" data-a="${i[0]}" aria-label="Добавить ${i[0]}">+</button></div></div></article>`).join(''):'<p class="nores">Ничего не нашлось.</p>'};
 document.getElementById('fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;document.querySelectorAll('#fl button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));tabs.style.opacity=tag?'.45':'';drawItems()});
 items.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(!o)return;const it=all[o.dataset.o],isCup=it[3]==='cup';let q=1,k=1;
-  const m=kit.modal(`<div class="pm">${mimg(it[0],'(max-width:700px) 100vw, 520px')}<div class="in"><h3>${it[0]}</h3><p>${it[1]}</p><div class="kb">${nut[it[3]].map((v,i)=>`<div><b>${v.split(' ')[0]}</b>${['ккал','белки','жиры','углеводы'][i]}</div>`).join('')}</div>${isCup?'<div class="sz" role="radiogroup" aria-label="Объём"><label><input type="radio" name="sz" value="1" checked><span>S</span></label><label><input type="radio" name="sz" value="1.2"><span>M +20%</span></label><label><input type="radio" name="sz" value="1.4"><span>L +40%</span></label></div>':''}<div class="ft"><div class="st"><button type="button" data-d="-1" aria-label="Меньше">−</button><output>1</output><button type="button" data-d="1" aria-label="Больше">+</button></div><button class="btn" type="button" data-add>Добавить · <span>${fmt(it[2])}</span></button></div></div></div>`);
+  const m=kit.modal(`<div class="pm">${mimg(it[0],'(max-width:700px) 100vw, 520px')}<div class="in"><h3>${it[0]}</h3><p>${it[1]}</p><div class="kb">${nut[it[3]].map((v,i)=>`<div><b>${v.split(' ')[0]}</b>${['ккал','белки','жиры','углеводы'][i]}</div>`).join('')}</div>${isCup?'<div class="sz" role="radiogroup" aria-label="Объём"><label><input type="radio" name="sz" value="1" checked><span>S</span></label><label><input type="radio" name="sz" value="1.2"><span>M +20%</span></label><label><input type="radio" name="sz" value="1.4"><span>L +40%</span></label></div>':''}<div class="ft"><div class="st"><button type="button" data-d="-1" aria-label="Меньше">−</button><output>1</output><button type="button" data-d="1" aria-label="Больше">+</button></div><button class="btn" type="button" data-add>Добавить <span>${fmt(it[2])}</span></button></div></div></div>`);
   const up=()=>{m.querySelector('output').textContent=q;m.querySelector('[data-add] span').textContent=fmt(it[2]*k*q)};
   m.addEventListener('change',e=>{if(e.target.name==='sz'){k=+e.target.value;up()}});
   m.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){q=Math.max(1,Math.min(20,q+ +d.dataset.d));up()}if(e.target.closest('[data-add]')){const name=k>1?`${it[0]} ${k>1.3?'L':'M'}`:it[0];if(!all[name])all[name]=[name,it[1],Math.round(it[2]*k*10)/10,it[3],it[4]];cart[name]=(cart[name]||0)+q;drawCart();m.close();kit.toast('Добавлено в заказ',`${name} × ${q}`,2400)}})});
@@ -365,22 +366,22 @@ document.getElementById('go').addEventListener('click',()=>{const m=document.get
     Object.keys(cart).forEach(k=>cart[k]=0);drawCart()};
    if(card){md.close();kit.pay({amount:num,order:'Заказ навынос, '+items.length+' '+(items.length===1?'позиция':items.length<5?'позиции':'позиций'),methods:['card']}).then(r=>{if(r.paid)fin(true)})}else fin(false)})});
 window.pyshkaAgain=o=>{(o.items||[]).forEach(i=>{if(all[i.t])cart[i.t]=(cart[i.t]||0)+i.q});drawCart();if(window.kit&&kit.go)kit.go('menu');kit.toast&&kit.toast('Добавили в заказ','Проверьте корзину и выберите время')};
-window.pyshkaCard=el=>{const st=+kit.db('stamps')||0,b=kit.db('bonus')||{};el.innerHTML=`<div class="kit-bcard" style="background:#2b170d;color:#fffaf0"><small>Карта гостя</small><b>${(b.bal||0).toFixed(2).replace('.',',')} р. бонусами</b><span>№ ${b.card||'—'}</span></div>
+window.pyshkaCard=el=>{const st=+kit.db('stamps')||0,b=kit.db('bonus')||{};el.innerHTML=`<div class="kit-bcard" style="background:#2b170d;color:#fffaf0"><small>Карта гостя</small><b>${(b.bal||0).toFixed(2).replace('.',',')} р. бонусами</b><span>№ ${b.card||'—'}</span></div>
  <div class="kit-card" style="margin-top:14px"><header><b>Кофейная карта</b><span class="kit-badge info">${st} из 6</span></header><p style="font-size:15px">Шестой кофе в подарок. Штамп ставится автоматически за каждый кофе в заказе.</p><div class="stamps" style="margin-top:10px;display:flex;gap:8px">${Array.from({length:6},(_,i)=>`<i style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid #2b170d;background:${i<st?'#ffcf4a':i===5?'#fff1f0':'#fff'};font-style:normal;font-weight:700">${i===5?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#e5452e" stroke-width="2" stroke-linecap="round"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6-1 6-1.5S14 5 12 9"/></svg>':i<st?'✓':''}</i>`).join('')}</div></div>
  <div class="kit-card"><header><b>Как работают бонусы</b></header><ul class="kit-items"><li><span>5% с каждого заказа на сайте</span></li><li><span>Скидка 10% на торт в неделю дня рождения</span></li><li><span>Бонусами можно оплатить до 30% заказа</span></li></ul></div>`};
 /* торт на заказ */
 const fills=[['Шоколад и вишня',42,'#5a2d1c'],['Медовик',36,'#d8a14a'],['Морковный',38,'#e08a3c'],['Красный бархат',44,'#b3283a'],['Фисташка и малина',48,'#93b36a']];
 const decs=[['Свежие ягоды',14],['Надпись',5],['Шоколадный декор',9],['Фигурки',18]];
 document.getElementById('fill').innerHTML=fills.map((f,i)=>`<label><input type="radio" name="cf" value="${i}" ${i===0?'checked':''}><span><i style="--c:${f[2]}"></i>${f[0]}</span></label>`).join('');
-document.getElementById('dec').innerHTML=decs.map((d,i)=>`<label><input type="checkbox" name="cd" value="${i}" ${i===0?'checked':''}><span>${d[0]} +${d[1]} р.</span></label>`).join('');
+document.getElementById('dec').innerHTML=decs.map((d,i)=>`<label><input type="checkbox" name="cd" value="${i}" ${i===0?'checked':''}><span>${d[0]} +${d[1]} р.</span></label>`).join('');
 const cdt=document.getElementById('cdt'),wdn=['вс','пн','вт','ср','чт','пт','сб'];
 cdt.innerHTML=Array.from({length:10},(_,i)=>{const d=new Date();d.setDate(d.getDate()+2+i);return `<option>${wdn[d.getDay()]}, ${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}</option>`}).join('');
 const cbf=document.getElementById('cb'),ctx=document.getElementById('ctx');
 const drawCake=()=>{const kg=+document.getElementById('kg').value,fi=+cbf.querySelector('[name=cf]:checked').value,ds=[...cbf.querySelectorAll('[name=cd]:checked')].map(x=>+x.value);
   if(ctx.value.trim()&&!ds.includes(1)){cbf.querySelector('[name=cd][value="1"]').checked=true;ds.push(1)}
   document.getElementById('cfi').src='img/bakery-'+(12+fi)+'-t.jpg';document.getElementById('cfn').textContent=fills[fi][0];document.getElementById('cfi').alt='Торт «'+fills[fi][0]+'» в разрезе';
-  document.getElementById('kgo').textContent=String(kg).replace('.',',')+' кг';
-  const tot=Math.round(kg*fills[fi][1]+ds.reduce((a,i)=>a+decs[i][1],0));document.getElementById('ctot').textContent=tot+' р.';
+  document.getElementById('kgo').textContent=String(kg).replace('.',',')+' кг';
+  const tot=Math.round(kg*fills[fi][1]+ds.reduce((a,i)=>a+decs[i][1],0));document.getElementById('ctot').textContent=tot+' р.';
   const tiers=kg>=3.5?3:kg>=2.5?2:1,c=fills[fi][2];let y=262,w=250,svg='<ellipse cx="200" cy="270" rx="170" ry="16" fill="#2b170d" opacity=".2"/><rect x="40" y="258" width="320" height="12" rx="6" fill="#fff" stroke="#2b170d" stroke-width="3"/>';
   for(let t=0;t<tiers;t++){const h=62-t*6;y-=h;svg+=`<rect x="${200-w/2}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fffaf0" stroke="#2b170d" stroke-width="3"/><path d="M${200-w/2} ${y+12}q${w/8} 18 ${w/4} 0t${w/4} 0t${w/4} 0t${w/4} 0v-4q0-8-8-8H${200-w/2+8}q-8 0-8 8z" fill="${c}" stroke="#2b170d" stroke-width="3"/><rect x="${200-w/2}" y="${y+h-12}" width="${w}" height="6" fill="${c}" opacity=".35"/>`;w-=70}
   const topY=y,topW=w+70;
@@ -392,7 +393,7 @@ const drawCake=()=>{const kg=+document.getElementById('kg').value,fi=+cbf.queryS
 cbf.addEventListener('input',drawCake);cbf.addEventListener('change',drawCake);drawCake();
 cbf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(cbf))return;const kg=document.getElementById('kgo').textContent,fi=fills[+cbf.querySelector('[name=cf]:checked').value][0],tot=parseInt(document.getElementById('ctot').textContent),pre=Math.ceil(tot/2),txt=ctx.value.trim();
  const t=`Торт «${fi}», ${kg}${txt?', надпись':''}`;
- const md=kit.modal(`<div class="co"><h3>Заказ торта</h3><p style="margin:0;color:var(--mut)">${t}. Самовывоз ${cdt.value}, ул. Сурганова, 43.</p><div class="sumr"><span>Стоимость</span><span>${tot} р.</span></div><p class="lg" style="margin-top:-6px">Чтобы закрепить дату, нужна предоплата 50%. Остаток оплачивается при получении. Кондитер позвонит в течение часа и уточнит детали.</p><button class="btn" type="button" data-pre>Внести предоплату ${pre} р.</button><button class="btn alt" type="button" data-call style="background:#fff">Без предоплаты, жду звонка</button></div>`);
+ const md=kit.modal(`<div class="co"><h3>Заказ торта</h3><p style="margin:0;color:var(--mut)">${t}. Самовывоз ${cdt.value}, ул. Сурганова, 43.</p><div class="sumr"><span>Стоимость</span><span>${tot} р.</span></div><p class="lg" style="margin-top:-6px">Чтобы закрепить дату, нужна предоплата 50%. Остаток оплачивается при получении. Кондитер позвонит в течение часа и уточнит детали.</p><button class="btn" type="button" data-pre>Внести предоплату ${pre} р.</button><button class="btn alt" type="button" data-call style="background:#fff">Без предоплаты, жду звонка</button></div>`);
  const fin=paid=>{const o=kit.order({no:String(1000+Math.floor(Math.random()*8999)),sum:tot,items:[{t,q:1,p:tot}],ship:'Самовывоз '+cdt.value,pay:paid?'Предоплата 50% картой':'После звонка кондитера',st:paid?'paid':'new',step:paid?1:0,flow:['Заявка','Подтверждён','Готовим','Готов к выдаче']});
   kit.modal(`<div class="okb"><h3 style="font-size:22px">Торт заказан</h3><span class="no">${o.no}</span><p>${paid?'Предоплата получена, дата закреплена. ':''}Кондитер перезвонит на ${cbf.querySelector('#cph').value} и уточнит декор.</p><button class="btn" type="button" data-kit-close>Хорошо</button></div>`);cbf.reset();drawCake()};
  md.addEventListener('click',ev=>{if(ev.target.closest('[data-call]')){md.close();fin(false)}if(ev.target.closest('[data-pre]')){md.close();kit.pay({amount:pre,order:'Предоплата: '+t,methods:['card','erip']}).then(r=>{if(r.paid)fin(true)})}})});

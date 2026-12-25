@@ -10,7 +10,7 @@ const LIVE='https://ilyaweb.by/';
 const ADMV='__ADMV__';
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const money=n=>(Math.round(n*100)/100).toLocaleString('ru-RU',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})+' р.';
+const money=n=>(Math.round(n*100)/100).toLocaleString('ru-RU',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})+' р.';
 const ru=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c};
 const dt=(t,o={day:'numeric',month:'long'})=>new Date(t).toLocaleDateString('ru-RU',o);
 const I={
@@ -115,7 +115,9 @@ kit.jump=jump;
 D.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest('a');if(!a)return;
   if(a.dataset.kitGo!=null){e.preventDefault();let q={};try{q=a.dataset.kitQ?JSON.parse(a.dataset.kitQ):{}}catch(x){}go(a.dataset.kitGo,q,{a});return}
   const h=a.getAttribute('href');if(!h||h[0]!=='#')return;e.preventDefault();jump(decodeURIComponent(h.slice(1)))});
-addEventListener('popstate',e=>{const {p,q}=fromURL(),y=e.state&&e.state.kitY||0,run=()=>{show(p,q);scrollTo({top:y,behavior:'instant'});requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}));
+/* «Назад» закрывает открытые окна, корзину и меню: иначе они остаются висеть над другой страницей */
+addEventListener('popstate',e=>{document.querySelectorAll('.kit-modal').forEach(m=>m.close&&m.close());document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  const {p,q}=fromURL(),y=e.state&&e.state.kitY||0,run=()=>{show(p,q);scrollTo({top:y,behavior:'instant'});requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}));
   if(location.hash)requestAnimationFrame(()=>jump(decodeURIComponent(location.hash.slice(1))))};
   /* жест «назад» на iPhone уже показал свою анимацию */e.hasUAVisualTransition?run():flip(p,q,null,run)});
 kit.routes=()=>Object.keys(S.pages).filter(p=>!pg(p).nostub).map(p=>({p,t:label(p),d:pg(p).d,hidden:!!pg(p).hidden}));
@@ -165,12 +167,12 @@ kit.auth.open=(mode='in',why='')=>new Promise(res=>{let done=null;
   const sms=(phone,back,ok,title='Введите код из SMS')=>{let code=smsCode(),left=59,t;
     box.innerHTML=`${head(title,`Отправили 4-значный код на номер <b>${esc(phone)}</b>`)}<form class="kit-f kit-noconsent" novalidate><label class="kit-fld kit-code"><span>Код из SMS</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="\\d{4}" required></label>
 <p class="kit-au-demo">Это демо: SMS не отправляется. Ваш код <b class="kit-c">${code}</b></p><button class="btn kit-go" type="submit">Подтвердить</button><div class="kit-au-row"><button type="button" class="kit-lnk kit-back">Изменить номер</button><button type="button" class="kit-lnk kit-re" disabled>Новый код через <span>59</span> с</button></div></form>`;
-    kit.toast('SMS-код: '+code,'Демо: сообщение не отправлено, код показан здесь',6000);
+    let off=kit.toast('SMS-код: '+code,'Демо: сообщение не отправлено, код показан здесь',6000);
     const f=$('form',box),i=f.elements.code,re=$('.kit-re',box);
-    const tick=()=>{clearInterval(t);left=59;re.disabled=true;re.innerHTML='Новый код через <span>59</span> с';t=setInterval(()=>{left--;if(!box.isConnected||left<=0){clearInterval(t);if(box.isConnected){re.disabled=false;re.textContent='Отправить код ещё раз'}return}re.querySelector('span').textContent=left},1000)};tick();
-    re.addEventListener('click',()=>{code=smsCode();$('.kit-c',box).textContent=code;kit.toast('Новый SMS-код: '+code,'Демо: код показан здесь',6000);tick();i.focus()});
+    const tick=()=>{clearInterval(t);left=59;re.disabled=true;re.textContent='Новый код через 59 с';t=setInterval(()=>{left--;if(!box.isConnected||left<=0){clearInterval(t);if(box.isConnected){re.disabled=false;re.textContent='Отправить код ещё раз'}return}re.textContent=`Новый код через ${left} с`},1000)};tick();
+    re.addEventListener('click',()=>{code=smsCode();$('.kit-c',box).textContent=code;off();off=kit.toast('Новый SMS-код: '+code,'Демо: код показан здесь',6000);tick();i.focus()});
     $('.kit-back',box).addEventListener('click',()=>{clearInterval(t);back()});
-    const check=()=>{clr(f);if(i.value.replace(/\D/g,'')!==code)return err(f,'code',i.value.length<4?'Введите 4 цифры из SMS':'Неверный код. Проверьте SMS или запросите новый');clearInterval(t);ok()};
+    const check=()=>{clr(f);if(i.value.replace(/\D/g,'')!==code)return err(f,'code',i.value.length<4?'Введите 4 цифры из SMS':'Неверный код. Проверьте SMS или запросите новый');clearInterval(t);off();ok()};
     i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'').slice(0,4);if(i.value.length===4)check()});
     f.addEventListener('submit',e=>{e.preventDefault();check()});setTimeout(()=>i.focus(),60)};
   /* анкета нового клиента */
@@ -252,7 +254,7 @@ const TABS={
     el.innerHTML=L.length?`${fut.length?`<h3 class="kit-h3" aria-level="2">Предстоящие</h3>${fut.map(card).join('')}`:''}${past.length?`<h3 class="kit-h3" aria-level="2">История</h3>${past.map(card).join('')}`:''}`:ui.empty('Записей пока нет','Запишитесь онлайн, запись появится здесь. Отменить или перенести её можно без звонка.',ui.go(S.bookPage||'zapis','Записаться'));
     el.onclick=e=>{const b=e.target.closest('[data-act=cancel]');if(!b)return;const no=+b.closest('[data-no]').dataset.no;if(!confirm('Отменить запись № '+no+'?'))return;kit.db('book',kit.db('book').map(r=>r.no===no?Object.assign(r,{st:'cancel'}):r));kit.toast('Запись отменена','Время освободилось для других клиентов');TABS.zapisi.draw(el)}}},
   zakazy:{t:'Мои заказы',draw(el){const L=kit.db('orders');
-    el.innerHTML=L.length?L.map(o=>{const st=ST[o.st]||ST.new;const flow=o.flow||['Принят','Собираем','В пути','Получен'];return `<article class="kit-card" data-no="${esc(o.no)}"><header><b>Заказ № ${esc(o.no)}</b>${ui.badge(st[0],st[1])}</header><p class="kit-when">${dt(o.date,{day:'numeric',month:'long',year:'numeric'})} · ${money(o.sum)}</p>
+    el.innerHTML=L.length?L.map(o=>{const st=ST[o.st]||ST.new;const flow=o.flow||['Принят','Собираем','В пути','Получен'];return `<article class="kit-card" data-no="${esc(o.no)}"><header><b>Заказ № ${esc(o.no)}</b>${ui.badge(st[0],st[1])}</header><p class="kit-when">${dt(o.date,{day:'numeric',month:'long',year:'numeric'})} · ${money(o.sum)}</p>
 <ul class="kit-items">${(o.items||[]).map(i=>`<li><span>${esc(i.t)}</span><em>${i.q>1?i.q+' × ':''}${money(i.p)}</em></li>`).join('')}</ul>${o.st!=='cancel'?ui.steps(flow,o.step??0):''}${ui.kv([['Доставка',o.ship],['Оплата',o.pay]])}
 <footer>${o.st==='wait'?`<button type="button" class="kit-lnk" data-act="pay">Оплатить ${money(o.sum)}</button>`:''}${S.reorder?`<button type="button" class="kit-lnk" data-act="again">Повторить заказ</button>`:''}</footer></article>`}).join(''):ui.empty('Заказов пока нет','Оформленные заказы появятся здесь вместе со статусом доставки.',ui.go(S.shopPage||'katalog','Перейти в каталог'));
     el.onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const no=b.closest('[data-no]').dataset.no,o=kit.db('orders').find(x=>String(x.no)===no);if(!o)return;
@@ -298,7 +300,7 @@ const drawCab=()=>{const s=$('#kabinet');if(!s)return;const w=$('.wrap',s),u=kit
     w.onclick=e=>{if(e.target.closest('[data-in]'))kit.auth.open('in');if(e.target.closest('[data-up]'))kit.auth.open('up')};return}
   const tabs=(S.cab||['profil']).map(t=>typeof t==='string'?Object.assign({id:t},TABS[t]):t).filter(t=>t&&t.draw);if(!tabs.some(t=>t.id==='profil'))tabs.push(Object.assign({id:'profil'},TABS.profil));
   const at=tabs.find(t=>t.id===cur.q.tab)||tabs[0];
-  w.innerHTML=`<div class="kit-cab-h"><div class="kit-ava">${esc(u.name.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div><div><h1 class="kit-h1">${esc(u.name)}</h1><p>${esc(u.phone)}${u.email?' · '+esc(u.email):''}${u.cid&&(AU.kind==='contract'||AU.kind==='company')?' · '+esc(AU.idShort||'договор')+' № '+esc(u.cid):''}</p></div><button type="button" class="kit-lnk kit-out" aria-label="Выйти">${I.out}<span>Выйти</span></button></div>
+  w.innerHTML=`<div class="kit-cab-h"><div class="kit-ava">${esc(u.name.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div><div><h1 class="kit-h1">${esc(u.name)}</h1><p class="kit-cab-c"><span>${esc(u.phone)}</span>${u.email?`<span>${esc(u.email)}</span>`:''}${u.cid&&(AU.kind==='contract'||AU.kind==='company')?`<span>${esc(AU.idShort||'договор')} № ${esc(u.cid)}</span>`:''}</p></div><button type="button" class="kit-lnk kit-out" aria-label="Выйти">${I.out}<span>Выйти</span></button></div>
 <div class="kit-cab-g"><div class="kit-tabs" role="tablist" aria-label="Разделы кабинета">${tabs.map(t=>`<button type="button" role="tab" id="kt-${t.id}" aria-controls="kp" aria-selected="${t===at}" data-tab="${t.id}">${esc(t.t)}</button>`).join('')}</div><div class="kit-panel" id="kp" role="tabpanel" aria-labelledby="kt-${at.id}"></div></div>`;
   head=()=>{const h=$('.kit-cab-h .kit-h1',w);if(h)h.textContent=kit.user().name};
   $('.kit-out',w).onclick=()=>kit.auth.logout();
@@ -321,7 +323,7 @@ kit.order=o=>{const rec=Object.assign({no:String(Math.floor(100000+Math.random()
   if(o.bonus!==false&&AU.bonus!==false){const b=kit.db('bonus');const add=Math.floor(rec.sum*((AU.cash||3)/100));if(add>0){b.bal=(b.bal||0)+add;b.spent=(b.spent||0)+rec.sum;b.log=[{t:'Заказ № '+rec.no,d:Date.now(),v:add}].concat(b.log||[]);kit.db('bonus',b)}}}return rec};
 
 /* ===== 6. Оплата: bePaid, ЕРИП, рассрочка, при получении ===== */
-const MARK={visa:'<span class="kit-pm visa">VISA</span>',mc:'<span class="kit-pm mc"><i></i><i></i></span>',belkart:'<span class="kit-pm bk">БЕЛКАРТ</span>',erip:'<span class="kit-pm erip">ЕРИП</span>',bepaid:'<span class="kit-pm bp">bePaid</span>'};
+const MARK={visa:'<span class="kit-pm p-visa">VISA</span>',mc:'<span class="kit-pm p-mc"><i></i><i></i></span>',belkart:'<span class="kit-pm p-bk">БЕЛКАРТ</span>',erip:'<span class="kit-pm p-erip">ЕРИП</span>',bepaid:'<span class="kit-pm p-bp">bePaid</span>'};
 kit.payMarks=()=>`<div class="kit-pms" aria-label="Принимаем к оплате">${MARK.visa}${MARK.mc}${MARK.belkart}${MARK.erip}${MARK.bepaid}</div>`;
 const METH={card:['Картой онлайн','Visa, Mastercard, Белкарт через bePaid'],erip:['ЕРИП','В банкинге, банкомате или кассе банка'],halva:['Рассрочка 0%','Картой «Халва» или «Карта покупок»'],cod:['При получении','Наличными или картой курьеру']};
 kit.payLabel=m=>(METH[m]||[m])[0];
@@ -344,10 +346,10 @@ kit.pay=o=>new Promise(res=>{let done={paid:false,method:null};const meth=(o.met
 <button class="btn kit-go" type="submit">${I.lock}Оплатить ${sum}</button></form><p class="kit-pay-sec">Данные карты передаются по защищённому соединению и не хранятся на сайте продавца. 3-D Secure.</p>${back()}`;bindBack();
     const f=$('form',host),cn=f.elements.cn,ex=f.elements.ex,cvc=f.elements.cvc,br=$('.kit-brand',host);
     const brand=v=>/^4/.test(v)?'visa':/^(5[1-5]|2[2-7])/.test(v)?'mc':/^9112/.test(v)?'belkart':'';
-    cn.addEventListener('input',()=>{const d=cn.value.replace(/\D/g,'').slice(0,19);cn.value=d.replace(/(\d{4})(?=\d)/g,'$1 ');const b=brand(d);br.innerHTML=b?MARK[b]:'';if(d.length===16)ex.focus()});
+    cn.addEventListener('input',()=>{const d=cn.value.replace(/\D/g,'').slice(0,19);kit.put(cn,d.replace(/(\d{4})(?=\d)/g,'$1 '));const b=brand(d);br.innerHTML=b?MARK[b]:'';if(d.length===16)ex.focus()});
     ex.addEventListener('input',e=>{let d=ex.value.replace(/\D/g,'').slice(0,4);if(d.length===1&&+d>1)d='0'+d;ex.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d;if(d.length===4)cvc.focus()});
     cvc.addEventListener('input',()=>{cvc.value=cvc.value.replace(/\D/g,'').slice(0,3)});
-    f.elements.hn.addEventListener('input',e=>{const i=e.target;i.value=i.value.toUpperCase().replace(/[^A-Z\s-]/g,'')});
+    f.elements.hn.addEventListener('input',e=>{const i=e.target;kit.put(i,i.value.toUpperCase().replace(/[^A-Z\s-]/g,''))});
     $('.kit-test',host).onclick=()=>{cn.value='4200 0000 0000 0000';cn.dispatchEvent(new Event('input'));const d=new Date();ex.value='12/'+String(d.getFullYear()+2).slice(2);cvc.value='123';f.elements.hn.value='IVAN IVANOV';clr(f)};
     const luhn=d=>{let s=0;for(let i=0;i<d.length;i++){let n=+d[d.length-1-i];if(i%2){n*=2;if(n>9)n-=9}s+=n}return s%10===0};
     f.addEventListener('submit',e=>{e.preventDefault();clr(f);const d=cn.value.replace(/\D/g,'');if(d.length<16||!luhn(d))return err(f,'cn','Проверьте номер карты');
@@ -364,7 +366,7 @@ kit.pay=o=>new Promise(res=>{let done={paid:false,method:null};const meth=(o.met
 <ol class="kit-path"><li>Система «Расчёт» (ЕРИП)</li><li>Интернет-магазины и сервисы</li><li>${esc(AU.eripGroup||'B')}</li><li>bePaid</li><li>${esc(NAME)}</li></ol><button type="button" class="btn kit-go">Я оплатил, проверить</button><button type="button" class="kit-lnk kit-later">Оплачу позже, заказ сохранится</button>${back()}`;bindBack();
     $('.kit-cp',host).onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(no).catch(()=>{});e.target.textContent='Скопировано'};
     $('.kit-later',host).onclick=()=>end({paid:false,method:'erip',label:'ЕРИП, счёт № '+no,pending:true,erip:no});
-    $('.kit-go',host).onclick=e=>{const b=e.currentTarget;b.disabled=true;b.innerHTML='<span class="kit-spin"></span>Проверяем оплату…';setTimeout(()=>{host.innerHTML=`<div class="kit-paid"><i>${I.ok}</i><b>Оплата получена</b><p>ЕРИП, счёт № ${no}. Демо: оплата имитирована.</p></div>`;end({paid:true,method:'erip',label:'ЕРИП, счёт № '+no,erip:no})},1100)}}
+    $('.kit-go',host).onclick=e=>{const b=e.currentTarget;b.disabled=true;b.innerHTML='<span class="kit-spin"></span>Проверяем оплату…';setTimeout(()=>{host.innerHTML=`<div class="kit-paid"><i>${I.ok}</i><b>Оплата получена</b><p>ЕРИП, счёт № ${no}. Демо: оплата имитирована.</p></div>`;end({paid:true,method:'erip',label:'ЕРИП, счёт № '+no,erip:no})},1100)}}
   function halva(){const plans=AU.plans||[['Халва',[2,3]],['Карта покупок',[2,3,4]]];let pi=0,mi=0;
     const draw=()=>{const [n,ms]=plans[pi];mi=Math.min(mi,ms.length-1);const per=o.amount/ms[mi];
       host.innerHTML=`${top}<div class="kit-seg" role="tablist">${plans.map((p,i)=>`<button type="button" role="tab" aria-selected="${i===pi}" data-p="${i}">${p[0]}</button>`).join('')}</div><p class="kit-note">Без переплаты, сумма делится на равные платежи. Нужна рассрочная карта банка-партнёра.</p>
@@ -421,7 +423,7 @@ ${fld('cm','Комментарий к заказу','text','maxlength="200" plac
     const fin=r=>{const rec={no,items:o.items,sum,ship:sh.text,pay:r.label,st:r.paid?'paid':r.pending?'wait':'new',step:r.paid?1:0,flow:o.flow};
       admIn('order',Object.assign({},rec,{name:f.elements.name.value.trim(),phone:f.elements.phone.value,email:f.elements.email.value.trim(),rows:f.elements.cm.value.trim()?[['Комментарий',f.elements.cm.value.trim()]]:[]}));
       result=kit.user()?kit.order(rec):(pendOrder.push(rec),rec);o.done&&o.done(rec);
-      box.innerHTML=`<div class="kit-bk"><div class="kit-bk-ic">${I.ok}</div><h3>Заказ № ${no} принят</h3><p class="kit-bk-no">${r.paid?'Оплачен':r.pending?'Ожидает оплаты в ЕРИП':'Оплата при получении'}</p><dl class="kit-bk-dl"><dt>Сумма</dt><dd>${money(sum)}</dd><dt>Доставка</dt><dd>${esc(sh.text)}</dd><dt>Получатель</dt><dd>${esc(f.elements.name.value)}, ${esc(f.elements.phone.value)}</dd></dl><p class="kit-bk-n">${esc(o.note||'Менеджер позвонит, чтобы подтвердить заказ. Это демо: заказ никуда не отправлен.')}</p><div class="kit-bk-acc"></div><div class="kit-bk-a"><button type="button" class="kit-bk-ok">Готово</button></div></div>`;
+      box.innerHTML=`<div class="kit-bk"><div class="kit-bk-ic">${I.ok}</div><h3>Заказ № ${no} принят</h3><p class="kit-bk-no">${r.paid?'Оплачен':r.pending?'Ожидает оплаты в ЕРИП':'Оплата при получении'}</p><dl class="kit-bk-dl"><dt>Сумма</dt><dd>${money(sum)}</dd><dt>Доставка</dt><dd>${esc(sh.text)}</dd><dt>Получатель</dt><dd>${esc(f.elements.name.value)}, ${esc(f.elements.phone.value)}</dd></dl><p class="kit-bk-n">${esc(o.note||'Менеджер позвонит, чтобы подтвердить заказ. Это демо: заказ никуда не отправлен.')}</p><div class="kit-bk-acc"></div><div class="kit-bk-a"><button type="button" class="kit-bk-ok">Готово</button></div></div>`;
       const sl=$('.kit-bk-acc',box);
       if(kit.user())sl.innerHTML=`<p class="kit-bk-saved">${I.ok}Заказ и его статус в <a href="${URLOK?href('kabinet',{tab:'zakazy'}):'#'}" data-kit-go="kabinet" data-kit-q='{"tab":"zakazy"}'>личном кабинете</a>.</p>`;
       else{sl.innerHTML=`<div class="kit-bk-save"><p><b>Следите за заказом в кабинете</b>Статус доставки, история и бонусы с этой покупки.</p><button type="button" class="kit-lnk">Создать аккаунт</button></div>`;
@@ -440,7 +442,7 @@ const INFO={
 <li><b>ЕРИП</b><p>После заказа придёт номер для оплаты. Путь в дереве: Интернет-магазины и сервисы → bePaid → ${esc(NAME)}. Счёт действует 3 дня.</p>${MARK.erip}</li>
 <li><b>Рассрочка 0%</b><p>Картами «Халва» и «Карта покупок» на 2–4 месяца без переплаты.</p></li>
 <li><b>При получении</b><p>Наличными или картой курьеру и в пункте самовывоза.</p></li></ul></div>
-<div><h2 class="kit-h2">Доставка</h2><table class="kit-tbl"><thead><tr><th>Способ</th><th>Срок</th><th>Стоимость</th></tr></thead><tbody>${ms.map(k=>`<tr><td>${SHIPS[k][0]}</td><td>${esc((sh.days||{})[k]||SHIPS[k][1])}</td><td>${P[k]?money(P[k]):'бесплатно'}</td></tr>`).join('')}</tbody></table>${sh.free?`<p class="kit-note">Бесплатная доставка ${(sh.methods||[]).some(m=>m==='europost'||m==='belpost')?'курьером и в отделения':'курьером'} от ${money(sh.free)}.</p>`:''}${sh.note?`<p class="kit-note">${esc(sh.note)}</p>`:''}</div></div>`}],
+<div><h2 class="kit-h2">Доставка</h2><table class="kit-tbl"><thead><tr><th>Способ</th><th>Срок</th><th>Стоимость</th></tr></thead><tbody>${ms.map(k=>`<tr><td>${SHIPS[k][0]}</td><td>${esc((sh.days||{})[k]||SHIPS[k][1])}</td><td>${P[k]?money(P[k]):'бесплатно'}</td></tr>`).join('')}</tbody></table>${sh.free?`<p class="kit-note">Бесплатная доставка ${(sh.methods||[]).some(m=>m==='europost'||m==='belpost')?'курьером и в отделения':'курьером'} от ${money(sh.free)}</p>`:''}${sh.note?`<p class="kit-note">${esc(sh.note)}</p>`:''}</div></div>`}],
   vozvrat:['Обмен и возврат',()=>`<div class="kit-doc kit-docp">${S.returns||`<p>Обмен и возврат товаров проводятся по Закону Республики Беларусь «О защите прав потребителей».</p><h4>Товар надлежащего качества</h4><p>Можно вернуть или обменять в течение 14 дней, не считая дня покупки, если товар не был в использовании, сохранены вид, ярлыки и чек. Деньги вернём тем же способом, которым вы платили, в течение 7 дней.</p><h4>Товар с недостатком</h4><p>Заменим, починим или вернём деньги. Напишите нам, приложите фото и номер заказа: ответим в течение рабочего дня.</p><h4>Как оформить</h4><p>Позвоните или напишите в мессенджер, укажите номер заказа. Курьер заберёт товар бесплатно, либо привезите его в пункт самовывоза.</p>`}</div>`],
   oferta:['Публичный договор',()=>`<div class="kit-doc kit-docp"><p>${esc(kit.LG[0])}, УНП ${kit.LG[1]} (далее продавец) предлагает заключить договор розничной купли-продажи товаров через сайт на следующих условиях.</p><h4>1. Предмет договора</h4><p>Продавец передаёт товар в собственность покупателя, а покупатель оплачивает и принимает его. Описание и цены указаны на сайте.</p><h4>2. Заказ</h4><p>Заказ считается принятым после подтверждения на сайте или звонком менеджера. Цена фиксируется на момент оформления.</p><h4>3. Оплата</h4><p>Банковской картой через bePaid, через ЕРИП, в рассрочку или при получении. Чек отправляется на e-mail.</p><h4>4. Доставка</h4><p>Сроки и стоимость доставки указаны на странице «Оплата и доставка». Риск случайной гибели переходит к покупателю с момента передачи товара.</p><h4>5. Возврат</h4><p>Обмен и возврат по Закону «О защите прав потребителей», подробно на странице «Обмен и возврат».</p><h4>6. Персональные данные</h4><p>Обрабатываются по политике конфиденциальности, только для выполнения заказа.</p><p class="kit-muted">Демо-сайт из портфолио: продавец и реквизиты вымышлены, договор не заключается.</p></div>`]};
 const infoPages=()=>{if(!main)return;const want=(S.info||(TYPE==='shop'?['oplata','vozvrat','oferta','politika']:['politika'])).filter(k=>INFO[k]);
@@ -480,6 +482,8 @@ const MI={pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const yRoute=(p,rt)=>`https://yandex.by/maps/?rtext=~${p.ll[1]},${p.ll[0]}&rtt=${rt||'auto'}`;
 const yOpen=p=>`https://yandex.by/maps/?ll=${p.ll[0]},${p.ll[1]}&z=17&pt=${p.ll[0]},${p.ll[1]},pm2${G.pm}l`;
 const yWidget=p=>`https://yandex.by/map-widget/v1/?ll=${p.ll[0]},${p.ll[1]}&z=16&pt=${p.ll[0]},${p.ll[1]},pm2${G.pm}l&lang=ru_RU`;
+/* часы: день и время не разрываются на две строки */
+const hrs=s=>String(s).split(', ').map((x,i,a)=>`<span class="kit-nw">${esc(x)}${i<a.length-1?',':''}</span>`).join(' ');
 const metro=p=>p.m?`<span class="kit-metro"><i style="background:${MLINE[p.m[2]][0]}" title="${MLINE[p.m[2]][1]}"></i>м. ${esc(p.m[0])} · ${p.m[1]} м</span>`:'';
 kit.geo=G?{pts:G.pts.map(p=>Object.assign({},p)),route:p=>yRoute(p,G.rt),open:yOpen}:null;
 const mapBox=el=>{if(!G||!el)return;let k=Math.min(+(el.dataset.kitPoint||0),G.pts.length-1);const one=el.hasAttribute('data-kit-one')||G.pts.length<2;
@@ -489,7 +493,7 @@ const mapBox=el=>{if(!G||!el)return;let k=Math.min(+(el.dataset.kitPoint||0),G.p
 <div class="kit-map-bar"><div class="kit-map-a"><b></b><span></span></div><div class="kit-map-btns"><a class="btn kit-map-go" target="_blank" rel="noopener">${MI.route}Построить маршрут</a><a class="kit-map-open" target="_blank" rel="noopener">${MI.ext}Открыть в Яндекс Картах</a></div></div>`;
   const f=$('.kit-map-f',el);let on=false;
   const set=i=>{k=i;const p=G.pts[i];$$('.kit-map-tabs button',el).forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.i===i)));
-    $('.kit-map-a b',el).textContent=p.a;$('.kit-map-a span',el).innerHTML=[p.n?esc(p.n):'',metro(p),!one&&p.h?esc(p.h):''].filter(Boolean).join('<em>·</em>');
+    $('.kit-map-a b',el).textContent=p.a;$('.kit-map-a span',el).innerHTML=[p.n?esc(p.n):'',metro(p),!one&&p.h?esc(p.h):''].filter(Boolean).map(x=>x.startsWith('<')?x:`<i>${x}</i>`).join('');
     $('.kit-map-go',el).href=yRoute(p,G.rt);$('.kit-map-open',el).href=yOpen(p);if(on)load()};
   const load=()=>{on=true;const p=G.pts[k];let fr=$('iframe',f);if(!fr){fr=D.createElement('iframe');fr.title='Карта: '+p.a;fr.loading='lazy';fr.setAttribute('allowfullscreen','');fr.referrerPolicy='no-referrer-when-downgrade';fr.onload=()=>f.classList.add('on');f.appendChild(fr)}
     const u=yWidget(p);if(fr.getAttribute('src')!==u){f.classList.remove('on');fr.title='Карта: '+p.a;fr.src=u}};
@@ -505,14 +509,14 @@ const contacts=()=>{if(!main||!G)return;const st=$$('[data-kit-map]');st.forEach
   S.pages.kontakty={t:'Контакты',foot:1};MP='kontakty';let s=ex;if(!s){s=D.createElement('section');s.id='kontakty';s.className='band kit-infop';s.dataset.page='kontakty';s.dataset.kitGen='';main.appendChild(s)}
   D.addEventListener('kit:page',e=>{if(e.detail.page!=='kontakty'||s.dataset.done)return;s.dataset.done=1;const F=S.foot||{},p=G.pts[0];
     const tel=F.tel||'',telH=tel.replace(/^\+375(\d\d)(\d{3})(\d\d)(\d\d)$/,'+375 ($1) $2-$3-$4');
-    s.innerHTML=`<div class="wrap"><h1 class="kit-h1">Контакты</h1><div class="kit-ct">
+    s.innerHTML=`<div class="wrap"><h1 class="kit-h1">Контакты</h1><div class="kit-ct"><div>
 <ul class="kit-ct-l"><li>${MI.pin}<div><small>Адрес</small><b>${esc(p.a)}</b>${p.n||p.m?`<span>${[p.n?esc(p.n):'',metro(p)].filter(Boolean).join(' · ')}</span>`:''}</div></li>
 ${tel?`<li>${I.ph}<div><small>Телефон</small><a href="tel:${tel}">${telH}</a></div></li>`:''}
-${F.hours?`<li>${MI.clock}<div><small>Часы работы</small><b>${esc(F.hours)}</b></div></li>`:''}
+${F.hours?`<li>${MI.clock}<div><small>Часы работы</small><b>${hrs(F.hours)}</b></div></li>`:''}
 ${F.mail?`<li>${MI.mail}<div><small>Почта</small><a href="mailto:${F.mail}">${F.mail}</a></div></li>`:''}</ul>
 <div class="kit-ct-b"><button type="button" class="btn kit-ct-cb">Заказать звонок</button></div>
 <p class="kit-note">${esc(kit.LG[0])}, УНП ${kit.LG[1]}. Юридический адрес: ${esc(kit.LG[2])}.</p></div>
-<div data-kit-map data-kit-one></div></div>`;
+<div data-kit-map data-kit-one></div></div></div>`;
     $('.kit-ct-cb',s).onclick=()=>kit.callback();mapBox($('[data-kit-map]',s))})};
 /* ===== 9. Подвал ===== */
 const foot=()=>{const ft=$('body>footer');if(!ft||S.foot===false)return;const F=S.foot||{};
@@ -524,25 +528,25 @@ const foot=()=>{const ft=$('body>footer');if(!ft||S.foot===false)return;const F=
   const w=D.createElement('div');w.className='wrap kit-foot';w.dataset.kitGen='';
   w.innerHTML=`<div class="kit-fcols"><div class="kit-fbrand">${logo?`<a class="kit-flogo" href="${URLOK?href('home'):'#'}" data-kit-go="home" aria-label="${esc(NAME)}, на главную">${logo.innerHTML}</a>`:''}<p>${esc(F.about||'')}</p><div class="kit-soc">${(F.soc||['ig','tg','vb']).map(k=>`<a href="#" class="kit-s" aria-label="${{ig:'Instagram',tg:'Telegram',vb:'Viber'}[k]}" data-demo-link>${I[k]}</a>`).join('')}</div></div>
 <div><p class="kit-fh">${esc(F.navTitle||'Разделы')}</p><ul>${nav.length?nav.map(p=>`<li><a href="${URLOK?href(p):'#'}" data-kit-go="${p}">${esc(pg(p).t)}</a></li>`).join(''):$$('nav .links a:not(.kit-cta):not(.kit-acc-l)').map(a=>`<li><a href="${esc(a.getAttribute('href'))}">${esc(a.textContent.trim())}</a></li>`).join('')}</ul></div>
-<div><p class="kit-fh">${esc(F.svcTitle||(TYPE==='shop'?'Покупателям':'Клиентам'))}</p><ul>${svc.map(([p,t])=>`<li><a href="${URLOK?href(p):'#'}" data-kit-go="${p}">${esc(t)}</a></li>`).join('')}${(F.links||[]).map(([h,t])=>`<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></div>
-<div class="kit-fc"><p class="kit-fh">Контакты</p>${tel?`<a class="kit-ftel" href="tel:${tel}">${telH(tel)}</a>`:''}${F.tel2?`<a href="tel:${F.tel2}">${telH(F.tel2)}</a>`:''}${MP?`<p><a class="kit-faddr" href="${URLOK?href(MP):'#'}" data-kit-go="${MP}">${esc(F.addr||kit.LG[2])}</a></p>`:`<p>${esc(F.addr||kit.LG[2])}</p>`}${F.hours?`<p>${esc(F.hours)}</p>`:''}${F.mail?`<a href="mailto:${F.mail}">${F.mail}</a>`:''}<button type="button" class="kit-cb">Заказать звонок</button></div></div>
+<div><p class="kit-fh">${esc(F.svcTitle||(TYPE==='shop'?'Покупателям':'Клиентам'))}</p><ul>${svc.map(([p,t])=>`<li><a href="${URLOK?href(p):'#'}" data-kit-go="${p}">${esc(t).replace('конфиденциальности','конфиденци&shy;альности')}</a></li>`).join('')}${(F.links||[]).map(([h,t])=>`<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></div>
+<div class="kit-fc"><p class="kit-fh">Контакты</p>${tel?`<a class="kit-ftel" href="tel:${tel}">${telH(tel)}</a>`:''}${F.tel2?`<a href="tel:${F.tel2}">${telH(F.tel2)}</a>`:''}${MP?`<p><a class="kit-faddr" href="${URLOK?href(MP):'#'}" data-kit-go="${MP}">${esc(F.addr||kit.LG[2])}</a></p>`:`<p>${esc(F.addr||kit.LG[2])}</p>`}${F.hours?`<p>${hrs(F.hours)}</p>`:''}${F.mail?`<a href="mailto:${F.mail}">${F.mail}</a>`:''}<button type="button" class="kit-cb">Заказать звонок</button></div></div>
 <div class="kit-fbot"><span>© ${new Date().getFullYear()} ${esc(NAME)}. ${esc(kit.LG[0])}, УНП ${kit.LG[1]}, ${esc(kit.LG[2])}${F.reg?'. '+esc(F.reg):''}</span>${TYPE==='shop'||F.pay?kit.payMarks():''}<a class="kit-fadm" href="${URLOK?href('admin'):'#admin'}" data-kit-go="admin">${I.key}Вход для владельца</a><a class="kit-made" href="../">Сайт сделал Илья · хочу такой же</a></div>`;
   ft.appendChild(w);ft.classList.add('kit-ft');
   $('.kit-cb',w).onclick=()=>kit.callback();
   w.addEventListener('click',e=>{if(e.target.closest('[data-demo-link]')){e.preventDefault();kit.toast('Здесь будет ссылка на соцсеть','В демо-сайте соцсетей нет')}})};
 /* обратный звонок */
-kit.callback=(t='Перезвоним за 15 минут')=>{const m=kit.modal(`<div class="kit-au"><h3>${esc(t)}</h3><p class="kit-au-s">${esc((S.foot||{}).hours?'Работаем: '+S.foot.hours:'Оставьте номер, администратор позвонит и ответит на вопросы')}</p><form class="kit-f" novalidate data-adm-t="Обратный звонок">${fld('name','Имя','text','required autocomplete="given-name"')}${fld('phone','Телефон','tel','required autocomplete="tel"')}<div class="kit-seg kit-when-s" role="radiogroup" aria-label="Когда позвонить">${['Сейчас','Через час','Вечером'].map((x,i)=>`<label><input type="radio" name="when" value="${x}"${i?'':' checked'}><span>${x}</span></label>`).join('')}</div><button class="btn kit-go" type="submit">Жду звонка</button></form></div>`,'kit-auth');
+kit.callback=(t='Перезвоним за 15 минут')=>{const m=kit.modal(`<div class="kit-au"><h3>${esc(t)}</h3><p class="kit-au-s">${(h=>!h?'Оставьте номер, администратор позвонит и ответит на вопросы':/^(Пн|Вт|Ср|Чт|Пт|Сб|Вс|Ежедневно)/.test(h)?'Работаем: '+hrs(h.replace(/^Е/,'е')):hrs(h))((S.foot||{}).hours)}</p><form class="kit-f" novalidate data-adm-t="Обратный звонок">${fld('name','Имя','text','required autocomplete="given-name"')}${fld('phone','Телефон','tel','required autocomplete="tel"')}<div class="kit-seg kit-when-s" role="radiogroup" aria-label="Когда позвонить">${['Сейчас','Через час','Вечером'].map((x,i)=>`<label><input type="radio" name="when" value="${x}"${i?'':' checked'}><span>${x}</span></label>`).join('')}</div><button class="btn kit-go" type="submit">Жду звонка</button></form></div>`,'kit-auth');
   const f=$('form',m),u=kit.user();if(u){f.elements.name.value=u.name.split(' ')[0];f.elements.phone.value=u.phone}setTimeout(()=>f.elements.name.focus(),60);
   f.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(f))return;m.close();kit.toast('Заявка принята','Перезвоним '+f.elements.when.value.toLowerCase()+'. Это демо: звонка не будет.')})};
 
 /* шапка на ПК: если пункты не помещаются в строку, сначала прячем подпись кабинета, потом телефон, потом сжимаем меню */
 const nfit=()=>{const nav=$('nav'),w=nav&&$('.wrap',nav);if(!w)return;nav.classList.remove('kit-c1','kit-c2','kit-c3','kit-m1');
   if(innerWidth<=900){kit.fit&&kit.fit();const lg=$('.logo',w);if(w.scrollWidth>w.clientWidth+1||(lg&&lg.style.fontSize)){nav.classList.add('kit-m1');kit.fit&&kit.fit()}
-    /* кнопка в шапке скрыта на телефоне — к правому краю прижимаются вход и меню */const ac=$('.kit-acc',w);if(ac)ac.style.marginLeft=[...w.children].some(e=>e.matches('.btn')&&e.offsetWidth)?'':'auto';return}
-  {const ac=$('.kit-acc',w);if(ac)ac.style.marginLeft=''}
+    /* кнопка в шапке скрыта на телефоне — к правому краю прижимаются вход и меню */const ac=$('.kit-acc',w);if(ac)ac.style.marginLeft=[...w.children].some(e=>e.matches('.btn')&&e.offsetWidth)?'':'auto';const bg=$('.kit-burger',w);if(bg)bg.style.marginLeft=ac&&ac.offsetWidth&&ac.style.marginLeft?'0':'';return}
+  {const ac=$('.kit-acc',w),bg=$('.kit-burger',w);if(ac)ac.style.marginLeft='';if(bg)bg.style.marginLeft=''}
   const bad=()=>{const k=[...w.children].filter(n=>n.offsetParent&&getComputedStyle(n).position!=='absolute').map(n=>n.getBoundingClientRect()).filter(r=>r.height);if(!k.length)return false;return Math.max(...k.map(r=>r.top))>=Math.min(...k.map(r=>r.bottom))-2||w.scrollWidth>w.clientWidth+1};
   for(const c of ['kit-c1','kit-c2','kit-c3']){if(!bad())break;nav.classList.add(c)}};
-addEventListener('resize',nfit);D.fonts&&D.fonts.ready.then(nfit);setTimeout(nfit,0);
+kit.refit=nfit;/* позвать, если в шапке появилось что-то новое */addEventListener('resize',nfit);D.fonts&&D.fonts.ready.then(nfit);setTimeout(nfit,0);
 /* ===== 9. Кабинет владельца: страница admin и заявки с сайта ===== */
 /* Заявки, записи, заказы и регистрации из этого браузера складываются в kit-adm-in-<демо>; кабинет (assets/admin.js)
    забирает их при открытии и по событию storage, если открыт в соседней вкладке. Данные формы берутся в момент успешной
