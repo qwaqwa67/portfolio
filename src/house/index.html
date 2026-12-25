@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!--фото: hero hero-m hero-w proj-dom280 proj-dom280-n proj-ipoteka proj-dacha proj-mashina proj-lestnitsa proj-ploskij proj-teshcha proj-udalenka proj-rodnya dog-1 dog-2 dog-3 dog-4 dog-5 dog-6 proj-ipoteka-n proj-dacha-n proj-mashina-n proj-lestnitsa-n proj-ploskij-n proj-teshcha-n proj-udalenka-n proj-rodnya-n proj-dom300 proj-dom300-n proj-dom360 proj-dom360-n proj-dom600 proj-dom600-n foto-1 foto-2 foto-3 foto-4 foto-5 foto-6 etap-1 etap-2 etap-3 etap-4 etap-5 etap-6 etap-7 etap-1m etap-2m etap-3m etap-4m etap-5m etap-6m etap-7m start-sbor start-sbor-n extra-terrace extra-garage extra-garage2 extra-sauna extra-pool extra-deck extra-light -->
+<!--фото: hero hero-m k-gost k-sloi k-rost k-god proj-dom280 proj-dom280-n proj-ipoteka proj-dacha proj-mashina proj-lestnitsa proj-ploskij proj-teshcha proj-udalenka proj-rodnya dog-1 dog-2 dog-3 dog-4 dog-5 dog-6 proj-ipoteka-n proj-dacha-n proj-mashina-n proj-lestnitsa-n proj-ploskij-n proj-teshcha-n proj-udalenka-n proj-rodnya-n proj-dom300 proj-dom300-n proj-dom360 proj-dom360-n proj-dom600 proj-dom600-n foto-1 foto-2 foto-3 foto-4 foto-5 foto-6 etap-1 etap-2 etap-3 etap-4 etap-5 etap-6 etap-7 etap-1m etap-2m etap-3m etap-4m etap-5m etap-6m etap-7m start-sbor start-sbor-n extra-terrace extra-garage extra-garage2 extra-sauna extra-pool extra-deck extra-light -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>«Дом с нуля»: строительство домов под ключ</title>
@@ -31,6 +31,8 @@ if(!window.__kitBake&&!/\/admin\//.test(location.pathname))try{const s=JSON.pars
 [data-t=dawn]{--sky:#b8c6d2;--hor:#e9e4df}
 [data-t=dusk],[data-t=night]{--sky:#1c222e;--hor:#6d5a52;--pap:#0f1214;--card:#1a1e21;--ink:#f3f5f6;--mut:#a7aeb4;--lnk:#f3f5f6;--line:#343a3f;--fld:#7f878e;--soft:#262b2f;--on:#121417;--inv:#1a1e21;--ok:#f3f5f6;--er:#ff9a94;--shc:0,0,0;--gls:20,23,26;--fig:#262b2f;--figp:#2c3136;--plan:#1a1e21;--ter:#262b2f;--wa:#a7aeb4;--wab:#262b2f;--dim:brightness(.88);--btn:#f3f5f6;--btn-h:#fff;--btn-t:#121417;color-scheme:dark}
 [data-t=night]{--sky:#070a0f;--hor:#25323d}
+/* цвета объявлены цветами, чтобы на главной вечер наступал плавно, а не одним кадром (.mv .sc и шапка) */
+@property --sky{syntax:'<color>';inherits:true;initial-value:#fff}@property --card{syntax:'<color>';inherits:true;initial-value:#fff}@property --ink{syntax:'<color>';inherits:true;initial-value:#121417}@property --mut{syntax:'<color>';inherits:true;initial-value:#121417}@property --lnk{syntax:'<color>';inherits:true;initial-value:#121417}@property --line{syntax:'<color>';inherits:true;initial-value:#121417}@property --btn{syntax:'<color>';inherits:true;initial-value:#121417}@property --btn-t{syntax:'<color>';inherits:true;initial-value:#fff}@property --glass{syntax:'<color>';inherits:true;initial-value:#fff}
 :root,[data-t]{--skyg:linear-gradient(180deg,var(--sky),var(--hor) 62%,var(--soft));--shd:0 24px 60px -28px rgba(var(--shc),.5);--shs:0 0 0 1px var(--line);--glass:rgba(var(--gls),.88);
   --cs-accent:var(--lnk);--cs-onaccent:var(--on);--cs-ring:color-mix(in srgb,var(--lnk) 32%,transparent);--cs-border:1px solid var(--fld);--cs-radius:8px;--cs-icbg:var(--soft);--cs-hl:var(--soft);--cs-bg:var(--card);--cs-pop:var(--card);--cs-ink:var(--ink);--cs-shadow:0 20px 44px -16px rgba(var(--shc),.45),0 0 0 1px var(--line);
   --k-card:var(--card);--k-ink:var(--ink);--k-mut:var(--mut);--k-line:var(--line);--k-ring:var(--line);--k-soft:var(--soft);--k-fld:var(--fld);--k-er:var(--er);--k-erg:color-mix(in srgb,var(--er) 26%,transparent);--k-ok:var(--ok);--k-okb:color-mix(in srgb,var(--ok) 15%,var(--card));--k-in:var(--lnk);--k-inb:var(--soft);--k-wa:var(--wa);--k-wab:var(--wab)}
@@ -63,7 +65,7 @@ nav{position:sticky;top:0;z-index:30;background:var(--pap);color:var(--ink);box-
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav:not([data-clear]){background:color-mix(in srgb,var(--pap) 90%,transparent)}nav:not([data-clear])::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
 nav[data-clear]{background:none;box-shadow:none}
 /* дымка цвета неба: пункты меню читаются и на фоне стены */
-nav[data-clear]::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 72%,transparent),transparent)}
+nav[data-clear]::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 80%,transparent),color-mix(in srgb,var(--sky) 62%,transparent) 48%,transparent)}
 nav[data-over].kit-open{background:var(--pap)}
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 var(--gut);max-width:1440px}
 .logo{display:flex;align-items:center;gap:12px;font:600 19px/1 var(--hf);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
@@ -86,123 +88,127 @@ html[data-kit-page=konstruktor] [data-my]:is(.myh,.mym){display:none!important}
 /* главная кнопка на экране одна: пока ниже есть другая, кнопка в шапке обычная */
 nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@media(hover:hover){nav[data-main] .ncta:hover{background:var(--btn-h)}}
 
-/* ===== стройка: без скрипта и при «уменьшить движение» — обычный список этапов с картинками ===== */
-.build{position:relative;background:var(--pap);color:var(--ink)}
-.st{list-style:none;margin:0;padding:0}
-.st li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(20px,3vw,40px) var(--gut)}
-.pic img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
-.st h1{font-size:clamp(40px,6.3vw,112px);line-height:.98;letter-spacing:-.025em}
-.st h2{font-size:clamp(28px,3vw,42px)}
-.txt p{margin-top:12px}
-.lead{font-size:clamp(17px,1.35vw,21px);line-height:1.45;color:var(--ink)}
+/* ===== главная: сцены прокрутки =====
+   Без скрипта, при «уменьшить движение» и экономии трафика это обычные разделы: заголовок, картинка, текст.
+   html.mv — сцены закреплены, картинку ведёт прокрутка (кадры готовые, живой 3D на главной нет) */
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.kv{display:flex;gap:28px;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line)}
-.kv dt{font-size:14px;color:var(--mut)}
-.kv dd{margin:2px 0 0;font:600 22px/1.2 var(--hf);font-variant-numeric:tabular-nums;white-space:nowrap}
-.lay{display:grid;gap:4px;margin:14px 0 0;padding:0;list-style:none}
-.st .lay li{display:block;padding:0}
-.lay button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 10px 4px 6px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left;font-weight:600;cursor:pointer}
-.lay i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 var(--tf);background:var(--soft);color:var(--ink)}
-.lay button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}.lay button[aria-pressed=true] i{background:var(--ink);color:var(--on)}
-@media(hover:hover){.lay button:not([aria-pressed=true]):hover{background:var(--soft)}}
-.layt{min-height:3.1em;color:var(--mut);font-size:16px}
-.stamp,.scene,.dots,.ask3d,.hsun,.dwn{display:none}
-@media(max-width:860px){.st li{grid-template-columns:1fr}}
-
-/* ===== с прокруткой ===== */
-.on3d.build{height:800svh;margin-top:calc(var(--navh)*-1);background:var(--pap)}
-.on3d .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);background:var(--pap)}
-.on3d .st{display:contents}
-.on3d .st>li{display:contents}
-.on3d .pic{display:none;grid-area:1/1;overflow:hidden}
-.on3d .st>li.act .pic{display:block}
-.on3d .pic img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-position:50% 50%}.hi .pic img,.on3d .hi .pic img{object-position:50% 80%}@media(max-aspect-ratio:11/10){.hi .pic img,.on3d .hi .pic img{object-position:50% 86%}}
-.on3d .scene{display:block;grid-area:1/1;position:relative;overflow:hidden;opacity:0;transition:opacity .6s}
-.on3d .scene.in{opacity:1}
-.scene canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
-.scene canvas:active{cursor:grabbing}
-.on3d .txt{grid-area:1/1;align-self:center;position:relative;z-index:2;margin:var(--navh) 0 0 var(--gut);width:392px;padding:28px 28px 26px;background:var(--card);border-radius:12px;box-shadow:var(--shd);transform:translateY(16px);opacity:0;visibility:hidden;transition:opacity .28s,transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s .28s}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.on3d .txt{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
-.on3d li.act .txt{opacity:1;visibility:visible;transform:none;transition:opacity .35s .08s,transform .5s .05s cubic-bezier(.2,.7,.2,1)}
-.on3d .hi .txt{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;width:min(1312px,100vw - var(--gut)*2);align-self:start;margin-top:calc(var(--navh) + clamp(16px,5vh,56px));transform:none!important;pointer-events:none}
-.on3d .hi .txt a{pointer-events:auto}
-.hi .lead{max-width:22.5em;margin-top:clamp(16px,2vw,28px)!important}
-.on3d .st h1{white-space:nowrap}
-.on3d .st h2{font-size:32px}
-.on3d .dwn{display:block;grid-area:1/1;align-self:end;transform:translateY(calc(var(--cut,0px)*-1));position:relative;z-index:2;margin:0 0 22px var(--gut);font-size:15px;color:var(--ink);opacity:0;transition:opacity .3s;pointer-events:none}.on3d[data-hero] .dwn{opacity:1}
-.dots b{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);font:600 14px/1 var(--tf);box-shadow:var(--shs);transition:background .2s,color .2s}
-.dots b.on{background:var(--ink);color:var(--on)}
-.on3d .dots{display:block;grid-area:1/1;position:relative;overflow:hidden;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s}
-.on3d .dots.in{opacity:1}
-.on3d .ask3d{display:block;position:relative;grid-area:1/1;place-self:end;z-index:3;margin:0 var(--gut) 16px 0;transform:translateY(calc(var(--cut,0px)*-1))}
-/* последний этап: солнце двигают рукой */
-.on3d .hsun{display:grid;grid-area:1/1;place-self:end;position:relative;z-index:3;margin:0 var(--gut) 14px 0;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
-.on3d .hsun.in{opacity:1;visibility:visible;transition:opacity .4s .1s}
-/* строка этапов */
-.on3d .stamp{position:relative;z-index:3;grid-area:2/1;transform:translateY(calc(var(--cut,0px)*-1));display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 32px;background:var(--pap);padding:6px var(--gut) 8px}
-.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.rail button{position:relative;min-height:56px;padding:10px 4px 0 0;border:0;background:none;color:var(--mut);font-weight:500;font-size:14.5px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rail button::before,.rail button::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line)}
-.rail button::after{background:var(--acc);transform:scaleX(var(--f,0));transform-origin:0 0}
-.rail button[aria-current]{color:var(--ink)}
-.sum{display:grid;align-content:center;min-width:150px;font-size:14px;color:var(--mut);line-height:1.25}
-.sum b{font:600 23px/1.1 var(--hf);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
-.skip{display:flex;align-items:center;min-height:44px;font-weight:500;font-size:15px;color:var(--lnk);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;white-space:nowrap}
-@media(hover:hover){.skip:hover{text-decoration-thickness:2px}.rail button:hover{color:var(--ink)}}
-@media(max-width:1180px){.rail button{font-size:13px}}
-/* телефон и планшет: сцена сверху, лист снизу, друг друга не закрывают */
-@media(max-aspect-ratio:11/10){
- nav[data-clear]::before{bottom:0}
- .on3d.build{height:640svh}
- .on3d .stick{grid-template-rows:minmax(0,1fr) auto auto}
- .on3d .txt,.on3d .hi .txt{grid-area:2/1;align-self:stretch;margin:0;width:auto;transform:translateY(calc(var(--cut,0px)*-1))!important;padding:16px var(--gut) 12px;background:var(--pap);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
- .on3d .txt p{margin-top:7px;font-size:16px;line-height:1.4}
- .on3d .st h2{font-size:25px}
- /* заголовок лежит на сцене: отсчёт от закреплённого блока, поэтому карточка здесь без position и transform */
- .on3d .hi .txt{padding-top:10px;position:static;transform:none!important;margin:calc(var(--cut,0px)*-1) 0 var(--cut,0px)}
- .on3d .hi h1{position:absolute;z-index:2;left:var(--gut);right:var(--gut);top:var(--navh);padding-top:6px;font-size:clamp(32px,10.2vw,52px);line-height:1.02;white-space:normal;pointer-events:none}.hi br{display:none}
- .on3d .hi .lead{margin-top:0!important;max-width:none}.on3d .hi .txt a{pointer-events:auto}.on3d .dwn{grid-area:2/1;margin:0 0 10px var(--gut);font-size:15px;color:var(--mut)}
- .on3d .cta{margin-top:12px;gap:8px}
- .on3d .cta .btn{flex:1 1 auto;min-height:48px;padding:0 10px;font-size:15.5px}
- .on3d .kv{margin-top:10px;gap:24px}
- .on3d .kv dd{font-size:18px}
- .on3d .lay{grid-template-columns:repeat(5,auto);gap:6px;margin-top:10px}
- .on3d .lay button{flex-direction:column;justify-content:center;min-height:56px;padding:5px 3px 4px;gap:4px;font:600 12px/1 var(--tf);letter-spacing:-.02em;white-space:nowrap}
- .on3d .lay i{width:22px;height:22px;font-size:13px}
- .on3d .layt{min-height:4.2em;font-size:15px;line-height:1.4}
- .on3d .stamp{grid-area:3/1;grid-template-columns:minmax(0,1fr) auto;gap:0;padding:0 var(--gut);padding-bottom:env(safe-area-inset-bottom,0)}
- .on3d .hsun{place-self:end center;margin:0 0 6px;padding:8px 14px 5px;border-radius:12px}.hsun .arc{width:176px}.hsun p{margin:0;font-size:14px;line-height:1.3}
- .rail{grid-column:1/3;gap:5px}
- .rail button{min-height:44px;font-size:0;margin-top:-20px}
- .rail button::before,.rail button::after{top:20px}
- .sum{display:flex;align-items:baseline;gap:8px;padding:0 0 10px;min-width:0;position:relative;pointer-events:none}
- .sum b{font-size:19px}
- .skip{padding:10px 0;margin-top:-10px;position:relative;align-items:baseline;min-height:44px}
+.lead{font-size:clamp(17px,1.35vw,21px);line-height:1.45;color:var(--ink)}
+.sc{position:relative;background:var(--bg,var(--pap));color:var(--ink)}
+.stg{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,32px);max-width:1440px;margin:0 auto;padding:clamp(44px,6.1vw,88px) var(--gut)}
+.stg>canvas,.dwn{display:none}
+.po{order:1}.po img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:12px}
+.sc h1{font-size:clamp(40px,6.3vw,112px);line-height:.98;letter-spacing:-.025em}
+.sc h2{font-size:clamp(30px,3.6vw,56px)}@media(max-width:860px){.sc h1 br{display:none}}
+.sc .sub{color:var(--mut)}
+.hi .lead{max-width:22.5em;text-wrap:pretty;margin-top:clamp(16px,2vw,28px)}
+.cap{order:2}.cap img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:12px;margin-bottom:clamp(18px,2.4vw,32px)}.cap p{margin-top:10px;max-width:32em}.cap .btn{margin-top:18px}
+/* слои: смета собирается по мере разбора дома */
+.rcp{list-style:none;margin:18px 0 0;padding:0;max-width:440px;font-variant-numeric:tabular-nums}
+.rcp li>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}
+.rcp b{font-weight:500;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;max-width:440px;padding-top:12px;border-top:2px solid var(--ink);font-variant-numeric:tabular-nums}
+.tot b{font:600 clamp(26px,2.4vw,36px)/1.05 var(--hf);white-space:nowrap}
+/* проекты */
+.trk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(20px,3vw,40px);margin-top:28px}
+.tp{position:relative}.tp .im{border-radius:12px;overflow:hidden}.tp .im img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}.tp canvas{display:none}
+.tp h3{font-size:clamp(26px,2.4vw,38px);margin-top:14px}.tp h3 a{text-decoration:none}.tp h3 a::after{content:"";position:absolute;inset:0}.tp a:focus-visible{outline:0}.tp:focus-within:has(a:focus-visible){outline:3px solid var(--lnk);outline-offset:4px;border-radius:8px}
+.tp .d{margin-top:4px;color:var(--mut)}.tp .f{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;align-items:baseline;font-variant-numeric:tabular-nums}.tp .f b{font:600 20px/1.2 var(--hf)}.tp .f *{white-space:nowrap}
+.own{display:grid;align-content:center;justify-items:start;padding:clamp(24px,3vw,44px);border-radius:12px;background:#14181c;color:#f3f5f6;--btn:#f3f5f6;--btn-h:#fff;--btn-t:#121417;--lnk:#f3f5f6}.own h3{margin:0}.own p{margin-top:10px;color:#a7aeb4}.own .more{margin-top:8px;color:inherit}
+@media(max-width:699px){.trk{grid-template-columns:1fr}}
+/* площадь и цена метра */
+.num{margin-top:28px;font-variant-numeric:tabular-nums}.num dl{display:flex;gap:clamp(20px,3vw,44px);margin:0}.num dt{font-size:15px;color:var(--mut)}.num dd{margin:2px 0 0;font:600 clamp(25px,2.7vw,42px)/1.05 var(--hf);white-space:nowrap}
+.rul{position:relative;margin-top:14px}.rul input{display:block;width:100%;height:44px;margin:0}.rul p{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+/* стройка */
+.bst{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 40px}.bst h3{font-size:clamp(24px,2vw,32px)}.bst p{margin-top:8px}
+.kv{display:flex;gap:28px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}.kv dt{font-size:14px;color:var(--mut)}.kv dd{margin:2px 0 0;font:600 21px/1.2 var(--hf);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg6,.now{display:none}
+/* договор: лист, который заполняется */
+.sht{position:relative;width:min(100%,460px);margin:0;padding:clamp(20px,2.4vw,36px) clamp(18px,2.4vw,36px) clamp(18px,2vw,28px);background:#fff;color:#121417;border-radius:3px;box-shadow:0 1px 0 #cbd1d6,0 30px 70px -34px rgba(18,20,23,.55)}
+.sht>b{display:block;font:600 21px/1.2 var(--hf);padding-bottom:12px;border-bottom:2px solid #121417}
+.sht dl{margin:0}.sht dl>div{position:relative;padding:11px 0}.sht dt{font-weight:600}.sht dd{margin:2px 0 0;color:#50565c;font-size:15.5px;line-height:1.38}.sht dl>div::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#cbd1d6}
+.sgn{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:6px;font-size:14px;color:#50565c}.sgn svg{flex:none;width:150px;height:62px;overflow:visible}.sgn path{fill:none;stroke:#1d2f6f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.sgn span{padding-top:4px}
+#dogovor .stg{align-items:start}
+/* времена года */
+.sez{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px 40px}.sez h3{font-size:clamp(26px,2.4vw,38px)}.sez p{margin-top:6px}
+@media screen{
+.mv .sc{--vh:100vh;--sv:100vh;z-index:1;transition:--card .4s,--ink .4s,--mut .4s,--lnk .4s,--line .4s,--btn .4s,--btn-t .4s,--glass .4s;height:calc(var(--vh) + var(--pin)*var(--sv))}
+@supports(height:100lvh){.mv .sc{--vh:100lvh;--sv:100svh}}
+.mv nav{transition:--sky .4s,--ink .4s,--mut .4s,--line .4s,--btn .4s,--btn-t .4s}
+/* data-und: следующий раздел наезжает на неподвижную картинку, как лист */
+.mv .sc[data-und]{height:calc(var(--vh)*2 + var(--pin)*var(--sv))}.mv .sc[data-und]:not([data-kit-off])+section:not([data-kit-off]){position:relative;z-index:2;margin-top:calc(var(--vh)*-1);border-radius:20px 20px 0 0;transition:border-radius .3s}.mv .sc[data-pin]:not([data-kit-off]){border-radius:0!important}
+.mv #top{margin-top:calc(var(--navh)*-1)}
+.mv .stg{position:sticky;top:0;display:block;height:var(--vh);max-width:none;padding:0;overflow:hidden;background:var(--bg,var(--pap));border-radius:inherit;--low:calc(var(--vh) - var(--sv) + 20px + env(safe-area-inset-bottom,0px));--lft:max(var(--gut),50vw - 656px)}
+.mv .stg>canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.mv .po{position:absolute;inset:0;display:none}.mv .po img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-position:var(--fx,50%) var(--fy,50%)}.mv #top .po,.mv .er .po{display:block}.mv .er .po img{object-fit:contain}.mv #top .po img{object-fit:cover}
+/* подписи: data-a="с какого по какое место прокрутки" */
+.mv [data-a]{opacity:0;translate:0 14px;transition:opacity .3s,translate .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}.mv [data-a].vk{visibility:hidden;transition:opacity .3s,translate .45s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
+.mv [data-a].on{opacity:1;translate:none;pointer-events:auto;visibility:visible;transition-delay:0s}
+.mv .cap,.mv .low{position:absolute;z-index:2;left:var(--lft);top:50%;transform:translateY(-50%);width:min(400px,33vw)}
+.mv .cap img,.mv .sc .vh{display:none}.mv .cap.crd{padding:24px 26px 26px;border-radius:12px;background:var(--card);box-shadow:var(--shd)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mv .cap.crd{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
+.mv [data-a][data-l]{opacity:1;translate:none}
+/* подписи на одном месте: старая уходит, потом появляется новая */
+.mv :is(.bst,.sez) li{transition:opacity .13s,translate 0s .13s}.mv :is(.bst,.sez) li.on{transition:opacity .28s .13s,translate .45s .13s cubic-bezier(.2,.7,.2,1)}
+/* вход */
+.mv .sc{--fx:50%;--fy:50%}.mv #top{--pin:1.7;--fx:78%;--fy:62%}.mv #top[data-in]{--sky:#efe3d2}
+.mv .hi{position:absolute;z-index:2;left:var(--lft);right:var(--gut);top:calc(var(--navh) + clamp(20px,9vh,96px));will-change:opacity,transform}
+.mv .hi h1{text-shadow:0 0 40px rgba(15,18,20,.4)}
+.mv .dwn{display:block;position:absolute;z-index:2;left:var(--lft);bottom:calc(var(--low) + var(--bar,0px));font-size:15px;transition:opacity .3s}.mv #top[data-go] .dwn{opacity:0}
+/* слои */
+.mv #sloi{--pin:1.9;--bg:#12161a;--sky:#171c21;--fx:80%}
+.mv #sloi .low{width:min(400px,33vw)}.mv .rcp{margin-top:26px}.mv .rcp li{display:grid;grid-template-rows:0fr;opacity:0;translate:none;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .35s .1s}.mv .rcp li.on{grid-template-rows:1fr}.mv .rcp li>div{overflow:hidden;min-height:0;padding-block:0}.mv .rcp li.on>div{padding-block:9px}
+/* проекты: прокрутка вниз двигает ленту вбок */
+.mv #doma{--bg:#e6e9ea;--sky:#e6e9ea;touch-action:pan-y}
+.mv #doma .stg{display:flex;flex-direction:column;justify-content:center;gap:0;height:var(--vh);padding:var(--navh) 0 calc(var(--vh) - var(--sv))}
+.mv #doma h2{padding:0 var(--gut) 0 var(--lft)}
+.mv .trk{display:flex;gap:clamp(20px,3vw,56px);width:max-content;margin:0;padding:0 var(--gut) 0 var(--lft);will-change:transform}
+.mv .tp{flex:none;width:min(46vw,calc(var(--sv)*.86),760px)}.mv .tp .im{border-radius:0;aspect-ratio:4/3;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}.mv .tp canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .4s}.mv .tp canvas.in{opacity:1}.mv .tp .im img{display:none}.mv .tp.er canvas{display:none}.mv .tp.er .im{-webkit-mask:none;mask:none}.mv .tp.er .im img{display:block;height:100%;aspect-ratio:auto}
+.mv .tp h3{margin-top:0}
+.mv .own{flex:none;align-self:center;width:min(38vw,480px);min-height:min(56vh,460px)}
+/* площадь */
+.mv #rost{--pin:1.6;--bg:#e9eced;--sky:#eceff0;--fx:58%}
+.mv #rost .num{margin-top:28px}@media not all and (max-aspect-ratio:11/10){.mv #rost .low{width:min(490px,34.5vw)}.mv #rost .num dl{gap:clamp(14px,2vw,32px)}.mv #rost .num dd{font-size:clamp(20px,2.3vw,36px)}}
+/* стройка */
+.mv #strojka{--pin:2.8;--fx:78%}.mv .bst{display:block}.mv .bst li{position:absolute;z-index:2;left:var(--lft);top:50%;width:min(400px,33vw);padding:24px 26px 100px;border-radius:12px;translate:0 calc(-50% + 14px)}.mv .bst li.on{translate:0 -50%}.mv .bst .kv{display:none}
+.mv .bpl{position:absolute;z-index:1;left:var(--lft);top:50%;width:min(400px,33vw);height:326px;transform:translateY(-50%);border-radius:12px;background:var(--card);box-shadow:var(--shd)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mv .bpl{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
+.mv .now{display:flex;gap:28px;position:absolute;left:26px;right:26px;bottom:42px;margin:0;font-variant-numeric:tabular-nums}.now dt{font-size:14px;color:var(--mut)}.now dd{margin:2px 0 0;font:600 22px/1.15 var(--hf);white-space:nowrap}
+.mv .seg6{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;position:absolute;left:26px;right:26px;bottom:24px}.seg6 i{height:3px;border-radius:2px;background:linear-gradient(var(--acc),var(--acc)) 0 0/calc(var(--f,0)*100%) 100% no-repeat,var(--line)}
+/* договор */
+.mv #dogovor{--pin:1.25;--bg:var(--pap);--sky:var(--pap);--p:0}
+.mv #dogovor .stg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(28px,5vw,80px);padding:var(--navh) var(--gut) calc(var(--vh) - var(--sv)) var(--lft);perspective:1500px}
+.mv .sht{justify-self:center;--a:clamp(0,calc(1 - var(--p)*4.2),1);transform:translateY(calc(var(--a)*34vh)) rotateX(calc(var(--a)*52deg)) rotateZ(calc(var(--a)*-7deg));transform-origin:50% 100%}
+.mv .sht dl>div{--k:clamp(0,calc((var(--p) - var(--s))*9),1);opacity:var(--k)}.mv .sht dl>div::after{transform:scaleX(var(--k));transform-origin:0 0;background:#121417}
+.mv .sgn path{stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,calc((var(--p) - .74)*5),1));opacity:min(1,calc((var(--p) - .74)*90))}
+/* времена года */
+.mv #god{--pin:2.1;--fx:80%}/* дымка под надписью: днём светлая, вечером тёмная */.mv #god .stg::before,.mv #god .stg::after{content:"";position:absolute;inset:0 48% 0 0;z-index:1;pointer-events:none;transition:opacity .5s;background:linear-gradient(90deg,rgba(226,234,239,.86),rgba(226,234,239,.62) 45%,transparent)}.mv #god .stg::after{opacity:0;background:linear-gradient(90deg,rgba(13,16,19,.66),rgba(13,16,19,.4) 45%,transparent)}.mv #god[data-t=night] .stg::before{opacity:0}.mv #god[data-t=night] .stg::after{opacity:1}.mv .sez{display:block}.mv .sez li{position:absolute;z-index:2;left:var(--lft);top:50%;width:min(430px,34vw);translate:0 calc(-50% + 14px)}.mv .sez li.on{translate:0 -50%}.mv .sez h3{font-size:clamp(56px,7.6vw,128px);line-height:.95;letter-spacing:-.035em}.mv .sez p{text-wrap:balance;margin-top:16px;font-size:clamp(17px,1.35vw,21px)}
+/* вопросы и расчёт выезжают снизу при прокрутке */
+.mv .rv0{opacity:0;translate:0 26px;transition:opacity .6s,translate .8s cubic-bezier(.2,.7,.2,1)}.mv .rv0.on{opacity:1;translate:none}
+.mv .faq .rv0{transition-delay:calc(var(--i,0)*70ms)}
+/* низкий широкий экран: телефон боком */
+@media(max-height:560px) and (min-aspect-ratio:11/10){.sc h1{font-size:34px}.mv .sc h2{font-size:24px}.mv .hi .lead{font-size:15px;line-height:1.36;margin-top:9px;max-width:16.5em}.mv .hi .cta{margin-top:12px;flex-direction:column;align-items:flex-start;gap:8px}.mv .hi .btn{min-height:44px;min-width:180px;padding:0 16px;font-size:15.5px}.mv .dwn,.mv .cap p,.mv #sloi .sub,.mv #rost .sub{display:none}.mv :is(#sloi,#rost) .low{top:calc(50% + var(--navh)/2 - 4px)}.mv #sloi h2{font-size:21px}.mv .rcp{margin-top:6px;font-size:14px}.mv .rcp li.on>div{padding-block:3px}.mv .tot{padding-top:7px}.tot b{font-size:21px}.mv .bst li{padding:14px 16px 70px}.mv .bst h3{font-size:20px}.mv .bst p{font-size:14px;line-height:1.35;margin-top:4px}.mv .bpl{height:236px}.mv .bst li,.mv .bpl{top:calc(50% + var(--navh)/2 - 8px)}.mv .now{bottom:30px;left:16px;right:12px;gap:18px}.mv .now dt{font-size:12.5px;white-space:nowrap}.mv .now dd{font-size:17px}.mv .seg6{left:16px;right:16px;bottom:14px}.mv #doma .stg{justify-content:flex-start;padding-top:calc(var(--navh) + 8px)}.mv .tp{width:min(46vw,calc(var(--sv)*.7))}.mv .tp h3{font-size:19px}.mv .tp .d{display:none}.mv .tp .f{margin-top:1px;font-size:13.5px;gap:10px;flex-wrap:nowrap;white-space:nowrap}.mv .tp .f b{font-size:17px}.mv .own{min-height:0;padding:18px 22px}.mv .num{margin-top:12px!important}.mv .num dt{white-space:nowrap}.mv .rul{margin-top:2px}.sht{padding:12px 18px}.sht>b{font-size:16px;padding-bottom:6px}.sht dl>div{padding:4px 0}.sht dd{font-size:12.5px;line-height:1.25}.sht dt{font-size:14px}.sgn svg{height:38px;width:92px}.mv .sez h3{font-size:48px}.mv .sez p{font-size:15px;margin-top:8px}}
+@media(max-height:345px) and (min-aspect-ratio:11/10){.mv .hi .lead,.mv #dogovor .sub,.mv .sht dd{display:none}.mv #sloi .low{width:268px}.mv #sloi h2{font-size:17px;white-space:nowrap}.mv .rcp{font-size:13px;margin-top:2px}.mv .rcp li.on>div{padding-block:2px}.mv .tot{padding-top:5px}.tot b{font-size:18px}.mv #rost .low{width:278px}.mv #rost .num dl{gap:12px}.mv #rost .num dd{font-size:18px}.mv #rost .num dt{font-size:12.5px}.mv .sht dl>div{padding:7px 0}}
 }
-@media(max-width:699px){.dots b{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:13px}.dots b:nth-child(even){margin-top:-33px}.sum span,.skip{white-space:nowrap;font-size:14px}}
-@media(max-height:620px){.on3d .hsun{padding:6px 10px 3px}.hsun .arc{width:132px}.hsun p{font-size:13px}}
-@media(max-width:409px){.skip span{display:none}}
-@media(max-width:374px){.sum{gap:5px}.sum span,.skip{font-size:12.5px}.sum b{font-size:17px}.on3d .hi .cta .btn{padding:0 6px;font-size:14px}.on3d .lay button{font-size:11px}.on3d .lay{gap:2px}}
-@media(min-width:700px) and (max-aspect-ratio:11/10){.on3d .txt p{max-width:44em}.on3d .hi h1{font-size:72px}.on3d .lay button{font-size:15px}}
-@media(max-height:560px) and (max-aspect-ratio:11/10){.on3d .st>li:not(.hi) .txt>p:not(.layt){display:none}.on3d .hi h1{font-size:30px;padding-top:4px}.on3d .hi .lead{font-size:15px}}
-@media(max-height:720px) and (max-aspect-ratio:11/10){.on3d .dwn{display:none}}
-/* низкий телефон: на сцене заголовку тесно, он уходит в лист под ней */
-@media(max-height:620px) and (max-width:480px){.on3d .hi h1{position:static;padding:0 0 8px;font-size:30px}.on3d .hi .lead{font-size:15px}}
-/* телефон боком: карточка сбоку, компактнее */
-@media(max-height:560px) and (min-aspect-ratio:11/10){
- .on3d .txt{width:min(300px,42vw);padding:12px 14px;border-radius:12px;margin-top:calc(var(--navh) - 14px)}
- .on3d .hi .txt{margin-top:calc(var(--navh) + 2px);width:min(440px,60vw)}.on3d .dwn{display:none}
- .on3d .st h1{font-size:30px}.on3d .st h2{font-size:22px}
- .on3d .txt p{margin-top:6px;font-size:15px;line-height:1.35}
- .on3d .cta{margin-top:10px;gap:8px}.on3d .cta .btn{min-height:44px;padding:0 14px;font-size:15px}
- .on3d .kv{margin-top:8px;gap:18px}.on3d .kv dt{font-size:13px}.on3d .kv dd{font-size:17px}
- .on3d .lay{grid-template-columns:repeat(5,auto);gap:2px;margin-top:8px}
- .on3d .lay button{flex-direction:column;justify-content:center;min-height:50px;padding:4px 2px 3px;gap:3px;font:600 11px/1 var(--tf);letter-spacing:-.02em;white-space:nowrap}
- .on3d .lay i{width:20px;height:20px;font-size:12px}
- .on3d .layt{min-height:4em}
- .on3d .stamp{padding-top:0;padding-bottom:2px}
- .rail button{min-height:44px;font-size:0}.sum{min-width:0;font-size:12px}.sum b{font-size:17px}.skip{font-size:14px}
+@media screen and (max-aspect-ratio:11/10){
+.mv .sc{--fx:50%;--fy:50%}
+/* телефон и планшет стоя: заголовок над домом, текст под домом */
+.mv .cap,.mv .low{left:var(--gut);right:var(--gut);top:auto;bottom:var(--low);width:auto;max-width:560px;transform:none}.mv .cap.crd{left:12px;right:12px;padding:16px 18px 18px;max-width:none}.mv .cap p{margin-top:6px}.mv .cap .btn{margin-top:14px;width:100%}/* размытие под карточкой дорого для телефона: картинка под ней меняется каждый кадр */.mv .cap.crd,.mv .bpl{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+.mv #top{--fx:50%;--fy:60%}.mv .hi{top:calc(var(--navh) + 8px);bottom:calc(var(--low) + var(--bar,0px));right:var(--gut);display:flex;flex-direction:column;justify-content:space-between}.mv .hi h1{font-size:clamp(33px,10.2vw,64px);line-height:1.02}.mv .hi h1 br{display:none}.mv .hi .lead{margin:0;max-width:32em}.mv .hi .cta{margin-top:14px;gap:8px}.mv .hi .cta .btn{flex:1 1 auto;padding:0 10px}.mv .dwn{display:none}
+.mv #top .stg::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(12,15,17,.72) 62%);opacity:var(--o,1);pointer-events:none}
+.mv #sloi{--fx:50%}.mv :is(#sloi,#rost) .low{display:contents}.mv :is(#sloi,#rost) h2{position:absolute;z-index:2;left:var(--gut);right:var(--gut);top:calc(var(--navh) + 14px)}.mv :is(#sloi,#rost) .sub{display:none}.mv .rw{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:var(--low);max-width:560px}.mv [data-a][data-l]:not(.on){opacity:0;translate:0 14px}.mv .rcp{margin:0;max-width:none;font-size:15.5px}.mv .rcp li.on>div{padding-block:7px}.mv .tot{max-width:none;padding-top:9px}
+.mv #doma .stg{justify-content:flex-start;padding-top:calc(var(--navh) + 14px)}.mv #doma h2{padding:0 var(--gut)}.mv .trk{gap:14px;padding:0 var(--gut);margin:auto 0}.mv .tp{width:min(88vw,calc(var(--sv)*.72))}.mv .tp .im{margin:0 calc(var(--gut)*-.5)}.mv .tp h3{font-size:clamp(34px,10vw,56px);margin-top:10px}.mv .tp .d{font-size:16.5px}.mv .tp .f{margin-top:14px}.mv .tp .f b{font-size:24px;flex-basis:100%}.mv .own{width:min(84vw,440px);min-height:calc(var(--sv)*.56)}
+.mv #rost{--fx:50%}.mv #rost .num{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:var(--low);margin:0}.num dl{justify-content:space-between;gap:10px}.num dd{font-size:clamp(21px,6.2vw,40px)}.num dt{font-size:14px}
+.mv #strojka{--fx:50%}.mv .bpl{left:12px;right:12px;top:auto;bottom:var(--low);width:auto;height:226px;transform:none}.mv .bst li{left:12px;right:12px;top:auto;bottom:calc(var(--low) + 226px);width:auto;padding:15px 18px 0;translate:0 calc(100% + 12px)}.mv .bst li.on{translate:0 100%}.mv .bst p{font-size:15.5px;line-height:1.38;margin-top:5px}.mv .now{left:18px;right:18px;bottom:32px}.mv .now dd{font-size:20px}.mv .seg6{left:18px;right:18px;bottom:17px}
+.mv #dogovor .stg{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:calc(var(--navh) + 14px) var(--gut) calc(var(--vh) - var(--sv) + 14px)}.mv #dogovor .sub{display:none}.mv #dogovor .more{margin-top:2px}.mv .sht{align-self:center}
+.mv #god{--fx:50%}.mv #god .stg::before,.mv #god .stg::after{display:none}.mv .sez li{left:var(--gut);right:var(--gut);top:calc(var(--navh) + 18px);width:auto;max-width:560px;translate:0 14px}.mv .sez li.on{translate:none}.mv .sez h3{font-size:clamp(54px,17vw,120px)}.mv .sez p{margin-top:10px;font-size:17px;max-width:24em}
 }
+/* iPhone с панелями Safari: лист договора занимает место ссылки */
+@media screen and (max-aspect-ratio:11/10) and (max-height:720px){.mv #dogovor .more{display:none}.mv .sht dl>div{padding-block:9px}}
+@media screen and (max-aspect-ratio:11/10) and (max-height:600px){.mv .hi .lead{font-size:15.5px;line-height:1.38}.mv .sc h2{font-size:26px}.mv .rcp{font-size:14.5px}.mv .rcp li.on>div{padding-block:5px}.sht{padding:14px 18px 12px}.sht dd{font-size:14px;line-height:1.28}.mv .sht dl>div{padding:5px 0 6px}.sht>b{font-size:18px;padding-bottom:7px}.sgn svg{height:38px;width:100px}.mv .bst p{font-size:14.5px}.mv .bpl{height:212px}.mv .bst li{bottom:calc(var(--low) + 212px)}}
+/* планшет стоя */
+@media screen and (max-aspect-ratio:11/10) and (min-width:700px){.mv .sht{width:min(620px,80vw);max-width:none;padding:36px 42px 30px}.mv .sht>b{font-size:30px;padding-bottom:16px}.mv .sht dl>div{padding:17px 0}.mv .sht dt{font-size:21px}.mv .sht dd{font-size:18px;line-height:1.4}.mv .sgn svg{height:78px;width:180px}}
+@media(max-width:359px){.mv .hi .cta{gap:6px}.mv .hi .cta .btn{font-size:14px;padding:0 4px}.num dd{font-size:19px}}
+@media(min-width:700px) and (max-aspect-ratio:11/10){.mv .bpl,.mv .bst li,.mv .cap.crd{max-width:560px}.mv .hi .cta .btn{flex:none;padding:0 24px}.mv .cap .btn{width:auto}}
 /* ===== дуга солнца ===== */
 .arc{position:relative;display:block;width:236px;touch-action:none;cursor:grab;border-radius:8px;-webkit-user-select:none;user-select:none}
 .arc:active{cursor:grabbing}
@@ -214,10 +220,8 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 .arc .g{fill:none}
 .arc.moon .k{fill:var(--mut)}
 .arc text{font:600 21px/1 var(--hf);fill:var(--ink);text-anchor:middle;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.hsun{padding:12px 18px 10px;border-radius:12px;background:var(--card);text-align:center;font-weight:600}
-.hsun p{margin-top:2px;font-size:15px}
 .sunb{display:flex;align-items:center;gap:14px;padding:10px 14px 8px;border-radius:12px;background:var(--card)}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sunb,.hsun{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sunb{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
 .seas{display:grid;gap:4px}
 .seas button{display:flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
 .seas svg{width:20px;height:20px;flex:none}
@@ -250,12 +254,6 @@ input[type=range]{accent-color:var(--ink)}
 .res td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
 .res small{display:block;margin-top:14px;font-size:15px;color:var(--mut);line-height:1.45}
 :is(.kdet,.cdet) summary{list-style:none;gap:10px}.kdet summary::-webkit-details-marker{display:none}.kdet summary::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.kdet[open] summary::after{transform:translateY(4px) rotate(225deg)}.res .btn{width:100%;margin-top:22px}.res .cdet{margin-top:10px}.res .cdet table{margin:0}
-/* с чего начать: два входа */
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,52px)}
-/* условия договора: слева заголовок, справа строки */
-.dgv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}.dgv .more{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-weight:600}
-.dgv dl{margin:0}.dgv dl>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 24px;padding:20px 0;border-top:1px solid var(--line)}.dgv dl>div:last-child{border-bottom:1px solid var(--line)}.dgv dt{font:600 20px/1.25 var(--hf)}.dgv dd{margin:0;color:var(--mut)}
-@media(max-width:860px){.duo,.dgv{grid-template-columns:minmax(0,1fr)}.duo{gap:36px}.dgv dl>div{padding:16px 0}}@media(max-width:560px){.dgv dl>div{grid-template-columns:minmax(0,1fr)}}
 /* ===== конструктор: сцена во всю ширину, панель поверх неё ===== */
 .kon,.kon.kit-first{padding:0!important}
 .kw{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 416px;height:calc(100svh - var(--ktop,120px));min-height:540px}
@@ -488,9 +486,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .more{font-weight:600;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
 @media(hover:hover){.more:hover{color:var(--lnk)}}
 .pg .cta,.none .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-/* проекты: на главной один крупный и два рядом */
-.trio{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:28px clamp(20px,3vw,40px);margin-top:clamp(24px,3vw,44px)}
-.trio .pc:first-child{grid-row:1/3}
 .pc{position:relative;display:grid;align-content:start}
 .pc .im{background:var(--soft);overflow:hidden;border-radius:12px;isolation:isolate}
 .pc img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -502,11 +497,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .pc .f{display:flex;flex-wrap:wrap;gap:4px clamp(9px,1.25vw,18px);margin-top:12px;padding-top:11px;border-top:1px solid var(--line);align-items:baseline}
 .pc .f b{font:600 19px/1.15 var(--hf);font-variant-numeric:tabular-nums;margin-right:auto;white-space:nowrap}
 .pc .f span{white-space:nowrap}
-.trio .pc:first-child h3{font-size:37px}
-.trio .pc:not(:first-child) .d{display:none}
 @media(hover:hover){.pc:hover img{transform:scale(1.025)}.pc:hover h2 a,.pc:hover h3 a{color:var(--lnk)}}
 .pc a:focus-visible{outline:0}.pc:focus-within:has(a:focus-visible){outline:3px solid var(--lnk);outline-offset:6px}
-@media(max-width:860px){.trio{grid-template-columns:1fr}.trio .pc:first-child{grid-row:auto}.trio .pc:first-child h3{font-size:30px}}
 .flt{display:grid;grid-template-columns:auto auto;justify-content:start;gap:20px clamp(28px,5vw,72px);margin-top:32px}
 .flt fieldset{border:0;margin:0;padding:0}
 .flt legend,.flt .lb{display:block;padding:0;margin-bottom:9px;font-weight:600}
@@ -834,7 +826,7 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}html .cs-btn:focus-visible{bo
  html,html[data-t],[data-t]{--sky:#fff;--hor:#fff;--pap:#fff;--card:#fff;--ink:#121417;--mut:#50565c;--lnk:#121417;--line:#cbd1d6;--soft:#fff;--on:#fff;--inv:#fff;--fig:#fff;--figp:#fff;--plan:#fff;--ter:#e2e6e9;--dim:none;--shd:none;--shs:none;--glass:#fff;color-scheme:light}
  @page{margin:14mm 12mm}
  html,body{background:#fff!important}body{font-size:11pt;line-height:1.4}
- .demo,.kit-bar,nav,body footer.kit-ft,.kit-foot,.kit-legal,main>.kit-bc,.pf-ck,.kit-toasts,.dayb,#zayavka,.btn,.ib,.cta,.ktools,.kbar,.kfl,.khint,.cmpb,.sunb,.hsun,.lrs,.ltags,.klab,.p3,.hnd,.kabs,.kit-tabs,.kit-x,.nxt,.pjs:has(>.nxt),.fbar,.flt,.fo,#sravnenie{display:none!important}
+ .demo,.kit-bar,nav,body footer.kit-ft,.kit-foot,.kit-legal,main>.kit-bc,.pf-ck,.kit-toasts,.dayb,#zayavka,.btn,.ib,.cta,.ktools,.kbar,.kfl,.khint,.cmpb,.sunb,.lrs,.ltags,.klab,.p3,.hnd,.kabs,.kit-tabs,.kit-x,.nxt,.pjs:has(>.nxt),.fbar,.flt,.fo,#sravnenie{display:none!important}
  .band{padding:0 0 6mm!important}.wrap{max-width:none!important;padding:0!important}
  main h1{font-size:24pt}main h2{font-size:15pt}.pjs{margin-top:7mm}
  .plans svg,.tc figure,.pies svg,.team svg,.who{box-shadow:none!important;border:1px solid var(--line)}.who{background:#fff!important}.who h3,.who,.who p,.hc-w,.hc-c li.me{color:var(--ink)!important}
@@ -845,23 +837,20 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}html .cs-btn:focus-visible{bo
  .pc .nt,:where(html):is([data-t=dusk],[data-t=night]) .pc .nt{display:none!important}.pc .im img:not(.nt),:where(html):is([data-t=dusk],[data-t=night]) .pc .im img:not(.nt){display:block!important}
  .faq details::details-content{content-visibility:visible;block-size:auto}
  a{text-decoration:none!important}
- /* главная: заголовок, картинка и этапы списком, без закреплённой сцены */
- #top:not([data-kit-off]),#top .stick{margin:0!important;display:block!important;position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;background:none!important}
- #top :is(.scene,.dots,.dwn,.stamp,.ask3d,.lay,.layt){display:none!important}
- #top .st{display:grid!important;grid-template-columns:1fr 1fr;gap:6mm 9mm;margin:0;padding:0}
- #top .st>li{display:block!important;min-height:0!important;height:auto!important;padding:0!important}#top .st>li[data-n=Разрез]{display:none!important}
- #top .st>li.hi{grid-column:1/-1;display:flex!important;flex-direction:column-reverse}#top .st>li.hi .pic{display:block!important;position:static!important;width:100%!important;height:auto!important;aspect-ratio:16/9;margin-top:5mm}#top .hi .pic img{position:static!important;width:100%!important;height:100%!important;object-fit:cover}#top .hi .pic::after,#top .hi .pic::before{display:none!important}
- #top .st>li:not(.hi) .pic{display:none!important}
- #top .txt{display:block!important;position:static!important;visibility:visible!important;opacity:1!important;transform:none!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;color:var(--ink)!important}#top .txt *{color:inherit}#top .st :is(h1,h2,.lead){position:static!important;padding:0!important;margin:0 0 2mm!important;max-width:none!important;text-shadow:none!important}#top .st h1{font-size:24pt;white-space:normal}#top .st h2{font-size:13pt}
+ /* главная: сцены печатаются обычными разделами, стили закреплённых сцен только для экрана */
+ .sc,.stg{height:auto!important;background:none!important;color:var(--ink)!important}.stg{display:block!important;max-width:none!important;padding:0 0 6mm!important}
+ .sc :is(canvas,.dwn,.bpl,.rul),#sloi .po,#rost,#strojka .po,#god{display:none!important}.po img{aspect-ratio:16/9;border-radius:0;margin-top:4mm}#top h1{font-size:24pt}#top .cap{display:none}
+ .trk,.bst{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5mm 9mm!important;margin:3mm 0 0!important;transform:none!important}.tp{break-inside:avoid}.tp .im img{display:block!important}.tp h3,.bst h3{font-size:13pt!important}.own{display:none!important}
+ .rcp,.tot,.sht{max-width:none;width:auto!important;box-shadow:none!important;transform:none!important;padding-left:0;padding-right:0}.sht dl>div{opacity:1!important}.sgn{display:none}
  /* карточки домов по две в ряд */
- .plist,.trio,.duo{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6mm!important;margin-top:5mm!important}.trio .pc:first-child{grid-row:auto}.trio .pc h3,.trio .pc:first-child h3,.pc h3{font-size:14pt!important}.pc{break-inside:avoid}#cena{display:none}
+ .plist{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6mm!important;margin-top:5mm!important}.pc h3{font-size:14pt!important}.pc{break-inside:avoid}#cena{display:none}
  .kit-map-f{display:none!important}
  /* кабинет и открытый в окне документ */
  .kit-cab-h button,.hc-q,.hc-o .a{display:none!important}.kit-cab-g{display:block!important}.kit-cab-p,.hc{box-shadow:none!important;border:0!important;padding:0!important}.hc-w p{color:var(--ink)!important}.hc-s{display:none!important}.kit-panel{padding:0!important;border:0!important;box-shadow:none!important;background:none!important}.hc,.hc-n{display:block!important}.hc>*+*{margin-top:5mm}.hc-w,.myb{display:none!important}
  body:has(>.kit-modal.on)>:not(.kit-modal.on){display:none!important}.kit-modal.on{position:static!important;display:block!important;padding:0!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.kit-modal.on>div{width:auto!important;max-width:none!important;max-height:none!important;overflow:visible!important;border-radius:0!important;box-shadow:none!important}.hc-m{padding:0!important}
 }
 .csun{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:2px 13px}
-@media(forced-colors:active){.opt input:checked+span,.ktools button[aria-pressed=true],.ktools button.on,.kfl button[aria-pressed=true],.seas button[aria-pressed=true],.col input:checked+span,.lay button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-3px}.btn,.ib,.hnd{border:1px solid ButtonText}}
+@media(forced-colors:active){.opt input:checked+span,.ktools button[aria-pressed=true],.ktools button.on,.kfl button[aria-pressed=true],.seas button[aria-pressed=true],.col input:checked+span{outline:3px solid Highlight;outline-offset:-3px}.btn,.ib,.hnd{border:1px solid ButtonText}}
 ::placeholder{font-weight:400;color:var(--mut);opacity:1}
 </style>
 </head>
@@ -875,51 +864,37 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}html .cs-btn:focus-visible{bo
 </div></nav>
 <main>
 
-<header class="build" id="top" data-cover="0" data-hero><div class="stick">
-  <ol class="st" id="st">
-    <li class="hi act"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/hero-m-s.jpg 800w, img/hero-m.jpg 1200w" sizes="100vw"><source media="(max-height:480px) and (min-aspect-ratio:16/9)" srcset="img/hero-w-s.jpg 800w, img/hero-w.jpg 1600w" sizes="100vw"><img src="img/hero.jpg" srcset="img/hero-s.jpg 800w, img/hero.jpg 1600w" sizes="100vw" alt="Дом 280 м² вечером: белый второй этаж сдвинут над деревянным первым, в окнах горит свет" fetchpriority="high"></picture></div>
-      <div class="txt"><h1>Дом, который видно<br> до стройки</h1><p class="lead">Соберите его в 3D, зайдите внутрь и узнайте цену. Строим от 80 до 600 м² в Минске и области.</p><div class="cta"><a class="btn" href="#konstruktor">Собрать свой дом</a><a class="btn ghost" href="#proekty">Готовые проекты</a></div></div></li>
-    <li data-n="Участок"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/etap-1m-s.jpg 800w, img/etap-1m.jpg 1200w" sizes="100vw"><img src="img/etap-1.jpg" srcset="img/etap-1-s.jpg 800w, img/etap-1.jpg 1600w" sizes="100vw" alt="Участок утром: колышки и шнур по контуру будущего дома" loading="lazy"></picture></div>
-      <div class="txt"><h2>Участок</h2><p>Проверяем грунт, размечаем оси дома, готовим подъезд. С этого дня идёт срок по договору.</p><dl class="kv"><div><dt>Срок</dt><dd data-wk="0">от 1 недели</dd></div><div><dt>Стоимость</dt><dd data-c="0">от 3 500 р.</dd></div></dl></div></li>
-    <li data-n="Фундамент"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/etap-2m-s.jpg 800w, img/etap-2m.jpg 1200w" sizes="100vw"><img src="img/etap-2.jpg" srcset="img/etap-2-s.jpg 800w, img/etap-2.jpg 1600w" sizes="100vw" alt="Котлован в разрезе: песок, щебень, утеплитель, опалубка и сетка арматуры" loading="lazy"></picture></div>
-      <div class="txt"><h2>Фундамент</h2><p>Плита 300 мм с двумя сетками арматуры. Под ней песок, щебень и утеплитель: подушка раздаёт вес дома на грунт и отводит воду.</p><dl class="kv"><div><dt>Срок</dt><dd data-wk="1">от 4 недель</dd></div><div><dt>Стоимость</dt><dd data-c="1">от 25 200 р.</dd></div></dl></div></li>
-    <li data-n="Стены"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/etap-3m-s.jpg 800w, img/etap-3m.jpg 1200w" sizes="100vw"><img src="img/etap-3.jpg" srcset="img/etap-3-s.jpg 800w, img/etap-3.jpg 1600w" sizes="100vw" alt="Стены из газобетонных блоков: первый этаж закрыт плитой с вылетом, растёт второй" loading="lazy"></picture></div>
-      <div class="txt"><h2>Стены</h2><p>Газобетон 300 мм. Плита между этажами выступает на 2,4 м, на неё опирается сдвинутый второй этаж.</p><dl class="kv"><div><dt>Срок</dt><dd data-wk="2">от 5 недель</dd></div><div><dt>Стоимость</dt><dd data-c="2">от 67 200 р.</dd></div></dl></div></li>
-    <li data-n="Крыша"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/etap-4m-s.jpg 800w, img/etap-4m.jpg 1200w" sizes="100vw"><img src="img/etap-4.jpg" srcset="img/etap-4-s.jpg 800w, img/etap-4.jpg 1600w" sizes="100vw" alt="Плоская крыша: плита, утеплитель и мембрана" loading="lazy"></picture></div>
-      <div class="txt"><h2>Крыша</h2><p>Плоская крыша: плита, утеплитель с уклоном к водостокам, мембрана. По краю парапет с металлической крышкой.</p><dl class="kv"><div><dt>Срок</dt><dd data-wk="3">от 3 недель</dd></div><div><dt>Стоимость</dt><dd data-c="3">от 22 800 р.</dd></div></dl></div></li>
-    <li data-n="Разрез"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/etap-5m-s.jpg 800w, img/etap-5m.jpg 1200w" sizes="100vw"><img src="img/etap-5.jpg" srcset="img/etap-5-s.jpg 800w, img/etap-5.jpg 1600w" sizes="100vw" alt="Угол дома: стена разложена на блок, клей, утеплитель, сетку и штукатурку" loading="lazy"></picture></div>
-      <div class="txt"><h2>Что внутри стены</h2><ol class="lay" id="lay"></ol><p class="layt" id="layt">Пять слоёв. Выберите слой, чтобы узнать, зачем он нужен.</p></div></li>
-    <li data-n="Фасад"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/etap-6m-s.jpg 800w, img/etap-6m.jpg 1200w" sizes="100vw"><img src="img/etap-6.jpg" srcset="img/etap-6-s.jpg 800w, img/etap-6.jpg 1600w" sizes="100vw" alt="Дом с панорамными окнами, белой штукатуркой, деревом на первом этаже и террасой" loading="lazy"></picture></div>
-      <div class="txt"><h2>Окна и фасад</h2><p>Панорамные окна, утепление, белая штукатурка и дерево на первом этаже. Затем крыльцо и терраса.</p><dl class="kv"><div><dt>Срок</dt><dd data-wk="4">от 7 недель</dd></div><div><dt>Стоимость</dt><dd data-c="5">от 52 700 р.</dd></div></dl></div></li>
-    <li data-n="Готовый дом"><div class="pic"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/etap-7m-s.jpg 800w, img/etap-7m.jpg 1200w" sizes="100vw"><img src="img/etap-7.jpg" srcset="img/etap-7-s.jpg 800w, img/etap-7.jpg 1600w" sizes="100vw" alt="Ночь: готовый дом с горящими окнами и подсветкой дорожки" loading="lazy"></picture></div>
-      <div class="txt"><h2>Дом готов</h2><p>Подключены свет, вода и тепло. 280 м², два этажа, терраса на крыше.</p><dl class="kv"><div><dt>Срок</dt><dd data-term>от 44 недель</dd></div><div><dt>Стоимость</dt><dd data-total>от 585 056 р.</dd></div></dl><div class="cta"><a class="btn" href="konstruktor/" data-kit-go="konstruktor" data-show>Собрать этот дом</a></div></div></li>
-  </ol>
-  <p class="dwn">Листайте, покажем стройку с первого дня</p>
-  <div class="scene" id="scene"></div><div class="dots" id="dots" aria-hidden="true"></div>
-  <div class="hsun" id="hsun"><div class="arc"></div><p>Подвиньте солнце</p></div>
-  <button class="btn ghost ask3d" id="ask3d" type="button" hidden>Включить 3D</button>
-  <div class="stamp"><div class="rail" id="rail" role="group" aria-label="Этапы стройки"></div><div class="sum"><span>Дом 280 м²</span><b id="sum">от 585 056 р.</b></div><a class="skip" href="#nachat">Пропустить<span>&nbsp;стройку</span></a></div>
+<header class="sc" id="top" data-sc="vhod" data-t="dusk" data-und><script>/* сцены включаются до первой отрисовки, чтобы страница не прыгала. В готовый HTML не запекается: без скрипта остаются обычные разделы */
+(function(n){if(!window.__kitBake&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(n&&(n.saveData||/2g/.test(n.effectiveType||'')))&&window.fetch&&window.Promise)document.documentElement.classList.add('mv')})(navigator.connection)</script><div class="stg">
+  <picture class="po"><source media="(max-aspect-ratio:11/10)" srcset="img/hero-m-s.jpg 800w, img/hero-m.jpg 1080w" sizes="max(100vw,56vh)"><img src="img/hero.jpg" srcset="img/hero-s.jpg 800w, img/hero.jpg 1600w" sizes="max(100vw,178vh)" alt="Дом 280 м² вечером: белый второй этаж сдвинут над деревянным первым, в окнах горит свет" fetchpriority="high"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <div class="hi"><h1>Дом, который видно<br> до стройки</h1><div><p class="lead">Соберите его в 3D, зайдите внутрь и узнайте цену. Строим от 80 до 600 м² в Минске и области.</p><div class="cta"><a class="btn" href="#konstruktor">Собрать свой дом</a><a class="btn ghost" href="#proekty">Готовые проекты</a></div></div></div>
+  <p class="dwn" aria-hidden="true">Листайте вниз, чтобы войти в дом</p>
+  <div class="cap crd vk" data-a=".86 2"><img src="img/k-gost-s.jpg" srcset="img/k-gost-s.jpg 800w, img/k-gost.jpg 1600w" sizes="(max-width:1440px) 92vw, 1312px" width="1600" height="1000" alt="Гостиная дома: обеденный стол и раздвижные окна в сад" loading="lazy" decoding="async"><h2>Гостиная в&nbsp;два света</h2><p>45 м² и окно во всю высоту стены. Любой проект можно обойти изнутри до начала стройки.</p><a class="btn" href="proekt/?id=dom280" data-kit-go="proekt" data-kit-q='{"id":"dom280"}' data-in3d>Зайти внутрь</a></div>
 </div></header>
-<script>
-/* закреплённая сцена включается до первой отрисовки, чтобы страница не прыгала. В готовый HTML не запекается: без скрипта остаётся список этапов */
-if(!window.__kitBake&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('top').classList.add('on3d')
-</script>
 
-<section class="band" id="nachat"><div class="wrap">
-  <h2>С чего начать</h2>
-  <div class="duo">
-    <article class="pc"><div class="im"><img src="img/proj-dom600-s.jpg" srcset="img/proj-dom600-t.jpg 400w, img/proj-dom600-s.jpg 800w, img/proj-dom600.jpg 1600w" sizes="(max-width:860px) 62vw, 640px" width="800" height="500" alt="" loading="lazy" decoding="async"><img class="nt" src="img/proj-dom600-n-s.jpg" srcset="img/proj-dom600-n-t.jpg 400w, img/proj-dom600-n-s.jpg 800w, img/proj-dom600-n.jpg 1600w" sizes="(max-width:860px) 62vw, 640px" width="800" height="500" alt="" loading="lazy" decoding="async"></div><h3><a href="#proekty">Выбрать готовый дом</a></h3><p class="d"><span id="ncN">12</span> проектов от 80 до 600 м²: планировка, срок и смета по частям.</p></article>
-    <article class="pc"><div class="im"><img src="img/start-sbor-s.jpg" srcset="img/start-sbor-t.jpg 400w, img/start-sbor-s.jpg 800w, img/start-sbor.jpg 1600w" sizes="(max-width:860px) 62vw, 640px" width="800" height="500" alt="" loading="lazy" decoding="async"><img class="nt" src="img/start-sbor-n-s.jpg" srcset="img/start-sbor-n-t.jpg 400w, img/start-sbor-n-s.jpg 800w, img/start-sbor-n.jpg 1600w" sizes="(max-width:860px) 62vw, 640px" width="800" height="500" alt="" loading="lazy" decoding="async"></div><h3><a href="#konstruktor">Собрать свой</a></h3><p class="d">Форма, площадь, стены, крыша и дополнения. Цена меняется вместе с домом.</p></article>
-  </div>
+<section class="sc" id="sloi" data-t="night" aria-label="Из чего складывается цена"><div class="stg">
+  <picture class="po"><img src="img/k-sloi-s.jpg" srcset="img/k-sloi-s.jpg 800w, img/k-sloi.jpg 1600w" sizes="(max-width:1440px) 92vw, 1312px" width="1600" height="1000" alt="Дом, разобранный по слоям: крыша, фасад с окнами, стены, плита" loading="lazy" decoding="async"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <div class="low"><h2 data-a="-1 .13" data-l>Из чего складывается цена</h2><p class="sub">Дом 280 м², второй этаж со сдвигом, терраса на крыше.</p>
+    <div class="rw"><ul class="rcp" id="rcp"></ul><p class="tot"><span>Дом 280 м²</span><b id="rcpS">от 585 056 р.</b></p></div></div>
 </div></section>
 
-<section class="band alt" id="doma"><div class="wrap">
-  <div class="hrow"><h2>Готовые проекты</h2><a class="more" href="#proekty">Все проекты</a></div>
-  <div class="trio" id="trio"></div>
+<section class="sc" id="doma" data-t="day"><div class="stg">
+  <h2>Проекты от 80 до 600 м²</h2>
+  <div class="trk" id="trk"></div>
+</div></section>
+
+<section class="sc" id="rost" data-t="day" aria-label="Цена и площадь"><div class="stg">
+  <picture class="po"><img src="img/k-rost-s.jpg" srcset="img/k-rost-s.jpg 800w, img/k-rost.jpg 1600w" sizes="(max-width:1440px) 92vw, 1312px" width="1600" height="1000" alt="Дом 280 м² на сетке с шагом один метр" loading="lazy" decoding="async"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <div class="low"><h2>Чем больше дом, тем дешевле метр</h2><p class="sub">Клетка на полу один метр. Дом в два этажа, готов к чистовой отделке.</p>
+    <div class="num"><dl><div><dt>Площадь</dt><dd id="rA">280 м²</dd></div><div><dt>Цена метра</dt><dd id="rM">2 089 р.</dd></div><div><dt>Весь дом от</dt><dd id="rS">585 056 р.</dd></div></dl>
+      <div class="rul"><input type="range" id="rR" min="160" max="500" step="5" value="280" aria-label="Площадь дома"><p aria-hidden="true"><span>160 м²</span><span>500 м²</span></p></div></div></div>
 </div></section>
 
 <section class="band" id="cena"><div class="wrap">
-  <h2>Сколько стоит дом</h2>
+  <h2>Рассчитайте свой дом</h2>
   <form class="calc" id="calc" onsubmit="return false">
     <div>
       <fieldset><legend>Форма</legend><div class="opt" data-k="shape"></div></fieldset>
@@ -932,10 +907,26 @@ if(!window.__kitBake&&!matchMedia('(prefers-reduced-motion:reduce)').matches)doc
   </form>
 </div></section>
 
-<section class="band alt" id="dogovor"><div class="wrap"><div class="dgv">
+<section class="sc" id="strojka" data-t="day" data-und aria-label="Стройка по этапам"><div class="stg">
+  <picture class="po"><img src="img/etap-4-s.jpg" srcset="img/etap-4-s.jpg 800w, img/etap-4.jpg 1600w" sizes="(max-width:1440px) 92vw, 1312px" width="1600" height="900" alt="Стройка дома: стены из газобетона, перекрытие и крыша" loading="lazy" decoding="async"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <h2 class="vh">Как идёт стройка</h2>
+  <ol class="bst" id="bst">
+    <li><h3>Участок</h3><p>Проверяем грунт, размечаем оси дома, готовим подъезд. С этого дня идёт срок по договору.</p></li>
+    <li><h3>Фундамент</h3><p>Плита 300 мм с двумя сетками арматуры. Под ней песок, щебень и утеплитель.</p></li>
+    <li><h3>Стены</h3><p>Газобетон 300 мм. Плита между этажами выступает на 2,4 м, на неё опирается сдвинутый второй этаж.</p></li>
+    <li><h3>Крыша</h3><p>Плоская: плита, утеплитель с уклоном к водостокам, мембрана. По краю парапет с металлической крышкой.</p></li>
+    <li><h3>Окна и фасад</h3><p>Панорамные окна, утепление, белая штукатурка и дерево на первом этаже. Затем терраса.</p></li>
+    <li><h3>Дом готов</h3><p>Подключены свет, вода и тепло. Проверяем дом вместе с вами и передаём ключи.</p></li>
+  </ol>
+  <div class="bpl" aria-hidden="true"><dl class="now"><div><dt>Идёт неделя</dt><dd id="bW">1 из 44</dd></div><div><dt>Уже вложено</dt><dd id="bS">0 р.</dd></div></dl><div class="seg6" id="bF"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div></section>
+
+<section class="sc" id="dogovor"><div class="stg">
   <div><h2>Что закрепляем в договоре</h2><p class="sub">Договор подписываем после осмотра участка. До него платить не нужно.</p><a class="more" href="#etapy">Этапы, суммы и порядок оплаты</a></div>
-  <dl><div><dt>Смета</dt><dd>Стоимость каждого этапа фиксируется до начала работ.</dd></div><div><dt>Сроки</dt><dd>Даты начала и окончания по каждому этапу.</dd></div><div><dt>Оплата</dt><dd>60 % до начала этапа, 40 % после приёмки.</dd></div><div><dt>Гарантия</dt><dd>Отдельный срок на фундамент и стены, крышу, окна и инженерию.</dd></div></dl>
-</div></div></section>
+  <div class="sht"><b>Договор подряда</b><dl><div style="--s:.2"><dt>Смета</dt><dd>Стоимость каждого этапа фиксируется до начала работ.</dd></div><div style="--s:.32"><dt>Сроки</dt><dd>Даты начала и окончания по каждому этапу.</dd></div><div style="--s:.44"><dt>Оплата</dt><dd>60 % до начала этапа, 40 % после приёмки.</dd></div><div style="--s:.56"><dt>Гарантия</dt><dd>Отдельный срок на фундамент и стены, крышу, окна и инженерию.</dd></div></dl>
+    <div class="sgn"><span>Подпись заказчика</span><svg viewBox="0 0 150 62" aria-hidden="true"><path pathLength="1" d="M8 44C18 20 30 6 34 12c5 8-15 36-12 38 4 3 16-24 24-24 6 0-4 18 2 19 6 0 11-15 17-15 5 0-2 14 4 14 7 0 10-21 18-26 6-3 5 7-2 14-5 6-2 13 6 9 11-5 19-17 28-19 6-1 3 7 8 8 6 1 12-5 20-8"/></svg></div></div>
+</div></section>
 
 <section class="kon" id="konstruktor"><div class="kw">
   <div class="kscene" id="ks" role="group" tabindex="0" aria-label="Макет дома. Стрелки вращают дом, плюс и минус приближают и отдаляют">
@@ -1058,6 +1049,13 @@ if(window.__pj)(function(){var p=document.getElementById('pj'),d=JSON.parse(docu
 <section class="band" id="chasto"><div class="wrap">
   <div class="hrow"><h2>Что спрашивают до стройки</h2><a class="more" href="#voprosy">Все вопросы</a></div>
   <div class="faq" id="qhome"></div>
+</div></section>
+
+<section class="sc" id="god" data-t="day" data-und aria-label="Дом в разное время года"><div class="stg">
+  <picture class="po"><img src="img/k-god-s.jpg" srcset="img/k-god-s.jpg 800w, img/k-god.jpg 1600w" sizes="(max-width:1440px) 92vw, 1312px" width="1600" height="1000" alt="Зимний вечер: вокруг дома снег, в окнах горит свет" loading="lazy" decoding="async"></picture>
+  <canvas aria-hidden="true"></canvas><canvas class="snw" aria-hidden="true"></canvas>
+  <h2 class="vh">Дом круглый год</h2>
+  <ul class="sez" id="sez"><li data-a="-1 .19"><h3>Лето</h3><p>Раздвижная дверь открывает гостиную на террасу 33 м².</p></li><li data-a=".21 .47"><h3>Осень</h3><p>Вода с крыши уходит по уклону к водостокам.</p></li><li data-a=".5 .775"><h3>Зима</h3><p>Тепло держат газобетон 300 мм и утеплитель 100 мм.</p></li><li data-a=".8 2"><h3>Вечер</h3><p>Свет, вода и тепло подключены до передачи ключей.</p></li></ul>
 </div></section>
 
 <section class="band ask" id="zayavka"><div class="wrap">
@@ -1228,8 +1226,8 @@ const root=document.documentElement,navEl=$('nav'),themeC=$('meta[name=theme-col
 const setT=(el,v)=>{if((el.dataset.t||'day')!==v)el.dataset.t=v};
 /* размеры читаем только на главной: на остальных страницах это заставляло браузер раскладывать страницу раньше времени */
 const isHome=()=>(root.dataset.kitPage||'home')==='home';let tcR=0;
-const navPaint=()=>{const n=$('nav')||navEl;if(!n)return;const h=$('#top'),on=isHome()&&h.classList.contains('on3d')&&h.offsetHeight&&h.getBoundingClientRect().bottom>n.getBoundingClientRect().bottom+4,k=on?h.dataset.t||'dusk':root.dataset.t||'day';n.toggleAttribute('data-over',!!on);/* прозрачная шапка только над спокойным вечерним небом первого экрана, дальше у неё своя подложка */n.toggleAttribute('data-clear',!!on&&h.hasAttribute('data-hero'));n.toggleAttribute('data-top',!on&&scrollY<6&&!/^(home|admin)$/.test(root.dataset.kitPage||'home'));setT(n,k);
- cancelAnimationFrame(tcR);tcR=requestAnimationFrame(()=>{const c=getComputedStyle(n).getPropertyValue(on?'--sky':'--pap').trim();if(themeC.content!==c)themeC.content=c})};
+const navPaint=()=>{const n=$('nav')||navEl;if(!n)return;const s=isHome()?scUnder(n.getBoundingClientRect().bottom+2):null,k=s?s.dataset.t||root.dataset.t||'day':root.dataset.t||'day',sky=s?getComputedStyle(s).getPropertyValue('--sky').trim():'';n.toggleAttribute('data-over',!!s);/* над сценами шапка прозрачная, под ней дымка цвета сцены */n.toggleAttribute('data-clear',!!s);n.toggleAttribute('data-top',!s&&scrollY<6&&!/^(home|admin)$/.test(root.dataset.kitPage||'home'));setT(n,k);if(n._sky!==sky){n._sky=sky;sky?n.style.setProperty('--sky',sky):n.style.removeProperty('--sky')}
+ cancelAnimationFrame(tcR);tcR=requestAnimationFrame(()=>{const c=sky||getComputedStyle(n).getPropertyValue('--pap').trim();if(themeC.content!==c)themeC.content=c})};
 if(!bake){addEventListener('scroll',navPaint,{passive:true});addEventListener('resize',navPaint);document.addEventListener('kit:page',()=>requestAnimationFrame(navPaint));requestAnimationFrame(navPaint)}
 /* ----- дуга с солнцем: одна и та же на главной и в конструкторе. d — где закат, move(u,тянут ли) ----- */
 const mkArc=(el,{d,move,keys,name})=>{el.innerHTML='<svg viewBox="0 0 240 94" aria-hidden="true"><path class="h" d="M0 70H240"/><path class="p" d="M12 70A92 58 0 0 1 196 70"/><path class="p n" d="M196 70A34 16 0 0 0 230 86"/><text x="104" y="60"></text><circle class="g" r="17"/><circle class="k" r="10"/></svg>';
@@ -1240,57 +1238,100 @@ const mkArc=(el,{d,move,keys,name})=>{el.innerHTML='<svg viewBox="0 0 240 94" ar
  return(u,txt,say)=>{const a=Math.PI*(1-Math.min(u,d)/d),q=u>d?(u-d)/(1-d)*Math.PI/2:0,x=u>d?230-34*Math.cos(q):104+92*Math.cos(a),y=u>d?70+16*Math.sin(q):70-58*Math.sin(a);C.forEach(c=>{c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1))});
   el.classList.toggle('moon',u>d+.02);if(T.textContent!==txt)T.textContent=txt;el.setAttribute('aria-valuenow',Math.round(u*100));el.setAttribute('aria-valuetext',say)}};
 
-/* ----- этапы и прокрутка ----- */
-/* прокрутка s и шкала стройки p — разные вещи: s 0…HOLD готовый дом на закате, до BACK он разбирается обратно до участка, дальше стройка по этапам. Шкалой p пользуются ещё кабинет и съёмка картинок, её не менять */
-const top0=$('#top'),all=$$('#st>li'),lis=all.slice(1),rail=$('#rail'),FROM=[0,.1,.24,.42,.56,.68,.82,1],MID=[.03,.2,.36,.51,.625,.8,1],HOLD=.05,BACK=.14,SF=[BACK,.22,.34,.52,.64,.74,.86,1];
-const toP=s=>{if(s<BACK)return{p:1-clamp((s-HOLD)/(BACK-HOLD),0,1),n:1-clamp((s-HOLD)/(BACK-HOLD),0,1)};let i=6;while(i>0&&s<SF[i])i--;return{p:clamp(FROM[i]+(s-SF[i])/(SF[i+1]-SF[i])*(FROM[i+1]-FROM[i]),0,1),n:0}},toS=p=>{let i=6;while(i>0&&p<FROM[i])i--;return SF[i]+(p-FROM[i])/(FROM[i+1]-FROM[i])*(SF[i+1]-SF[i])};
-const cost=H.stages(H.SHOW),total=H.calc(H.SHOW).sum,EXTRA=1.035; /* хвост прокрутки: последний кадр держится */
-$$('[data-c]').forEach(e=>e.textContent='от '+num(cost[+e.dataset.c])+'\u00a0р.');$$('[data-wk]').forEach(e=>{const n=H.term(H.SHOW).w[+e.dataset.wk];e.textContent='от '+n+(n===1?' недели':' недель')});$('[data-total]').textContent='от\u00a0'+num(total)+'\u00a0р.';$('[data-term]').textContent='от '+H.term(H.SHOW).sum+' недель';$('[data-show]').dataset.kitQ=JSON.stringify(H.toQ(H.SHOW));
-const LAY=[['Блок','Газобетон 300 мм. Несёт нагрузку и сам держит тепло.'],['Клей','Тонкий слой на цементной основе. Держит утеплитель, дополнительно ставим дюбели.'],['Утеплитель','Минеральная вата 100 мм. Пропускает пар, поэтому подходит газобетону.'],['Сетка','Стеклосетка в слое клея. Забирает на себя натяжение, чтобы фасад не трескался.'],['Штукатурка','Защищает от дождя и солнца. Цвет выбираете вы.']];
-$('#lay').innerHTML=LAY.map(([n],i)=>`<li><button type="button" aria-pressed="false"><i aria-hidden="true">${i+1}</i><span>${n}</span></button></li>`).join('');
-const pick=i=>{$$('#lay button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));$$('#dots b').forEach((b,k)=>b.classList.toggle('on',k===i));$('#layt').textContent=(top0.classList.contains('on3d')?LAY[i][0]+'. ':'')+LAY[i][1]};
-$('#lay').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick($$('#lay button').indexOf(b))});
-
-const pinned=()=>top0.classList.contains('on3d');
-if(pinned()){
- $('#dots').innerHTML=LAY.map((x,i)=>`<b>${i+1}</b>`).join('');
- rail.innerHTML=lis.map(l=>`<button type="button" aria-label="Этап: ${l.dataset.n}">${l.dataset.n}</button>`).join('');
- const btns=$$('button',rail),stick=$('.stick'),scene=$('#scene'),dots=$('#dots'),sumEl=$('#sum'),mq=matchMedia('(max-aspect-ratio:11/10)');
- let A=null,cur=-9,ls='',state='poster',visible=true,tok=0;
- const navh=()=>{const n=$('nav');n&&top0.style.setProperty('--navh',Math.round(n.offsetHeight)+'px');};
- let lc=-1;const cut=()=>{/* пока сверху видна плашка демо, нижняя строка поднимается, чтобы не уходить за край */const c=Math.max(0,Math.round(stick.getBoundingClientRect().bottom-innerHeight)),v=scrollY<200?c:0;if(v!==lc){lc=v;top0.style.setProperty('--cut',v+'px')}};
- const span=()=>top0.offsetHeight-stick.offsetHeight,start=()=>top0.getBoundingClientRect().top+scrollY-navH();
- const navH=()=>parseFloat(getComputedStyle(stick).top)||0;
- const prog=()=>clamp((scrollY-start())/Math.max(1,span())*EXTRA,0,1);
- /* пока 3D нет, набор берём по этапу картинки, потом по высоте солнца в сцене */const POST=['dawn','day','day','day','day','dusk','night'];let ht='dusk';
- const theme=a=>{ht=a?SUN.set(a.light.el,a.light.morn,ht):POST[cur]||'dusk';if(top0.dataset.t!==ht){top0.dataset.t=ht;navPaint()}};
- const paint=(p,n)=>{let i=6;/* -1 — первый экран, back — дом разбирается обратно: на сцене ни заголовка, ни карточки */const back=!!A&&n>0&&n<.93;if(A?n>=.93:n>.35)i=-1;else if(!A&&n>0)p=i=0;else while(i>0&&p<FROM[i])i--;const c=back?-2:i;
-  if(c!==cur){cur=c;all.forEach((l,k)=>l.classList.toggle('act',k===c+1));top0.toggleAttribute('data-hero',c===-1);navPaint();btns.forEach((b,k)=>k===c?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))}
-  const f=i<0?0:clamp((p-FROM[i])/(FROM[i+1]-FROM[i]),0,1);btns.forEach((b,k)=>{const v=k<i?1:k>i?0:f;if(b._f!==v){b._f=v;b.style.setProperty('--f',v.toFixed(3))}});
-  let s=0;for(let k=0;k<i;k++)s+=cost[k];s+=(cost[i]||0)*(i?clamp(f*1.12,0,1):1);/* на первом экране — цена всего дома, дальше — сколько вложено к этому дню */const t=i<0?'от '+num(total)+' р.':num(p>=.985?total:Math.round(s/100)*100)+' р.';if(t!==ls){ls=t;sumEl.textContent=t;sumEl.previousElementSibling.textContent=i<0?`Дом ${H.SHOW.area} м²`:'Уже вложено'}theme(A)};
- /* солнце рукой: только на последнем этапе, прокрутка возвращает сценарий */const hs=$('#hsun');let hu=.97,hin=false;const HD=.84,harc=mkArc($('.arc',hs),{d:HD,name:'Время суток',move:u=>{if(u===null||!A)return;hu=u;hset();A.sun(u)},keys:k=>({ArrowLeft:hu-.03,ArrowDown:hu-.03,ArrowRight:hu+.03,ArrowUp:hu+.03,PageDown:hu-.12,PageUp:hu+.12,Home:.02,End:1})[k]}),hset=()=>harc(hu,'',hu<.12?'рассвет':hu<.7?'день':hu<.88?'закат':'ночь');hset();
- const hshow=(p,n)=>{const on=!!A&&p>.93&&!n;if(on===hin)return;hin=on;hs.classList.toggle('in',on);if(on){hu=.97;hset()}};
- let wid=innerWidth,lp=0;
- const onScroll=()=>{if(!isHome())return;cut();const s=prog(),q=toP(s);if(innerWidth===wid)lp=s;A?A.set(q.p,q.n):paint(q.p,q.n)},now=()=>{const q=toP(prog());paint(q.p,q.n)};
- addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{navh();
-  /* поворот телефона меняет высоту страницы: остаёмся на том же этапе */if(innerWidth!==wid){wid=innerWidth;if(lp>0&&lp<1)scrollTo({top:start()+lp/EXTRA*span(),behavior:'instant'})}onScroll()});
- btns.forEach((b,i)=>b.addEventListener('click',()=>scrollTo({top:start()+toS(MID[i])/EXTRA*span()+(i===6?span()*.03:0),behavior:'smooth'})));
- /* первый расчёт — когда главная на экране: сразу или при переходе на неё с другой страницы */const first=()=>{navh();cut();lp=prog();now()};let shown=isHome();if(shown)first();document.addEventListener('kit:page',e=>{const v=e.detail.page==='home';if(v&&!shown)first();shown=v});
- const frame=(p,a)=>{const n=a.hero;paint(p,n);theme(a);hshow(p,n);const on=!n&&p>.592&&p<.662;dots.classList.toggle('in',on);if(on)a.marks().forEach(([x,y],i)=>{dots.children[i].style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`})};
- const posters=()=>{state='poster';hshow(0);scene.classList.remove('in');dots.classList.remove('in');/* 3D нет: картинки этапов подгружаем заранее */const s=mq.matches?'m':'';for(let i=1;i<8;i++){const m=new Image;m.src=`img/etap-${i}${s}${s||innerWidth<801?'-s':''}.jpg`}now()};
- const mount=()=>{if(state!=='poster')return;ONE.free();state='load';const my=++tok;load().then(()=>my===tok?House3D.story(scene,{cfg:H.to3D(H.SHOW),small:small3(),stacked:()=>mq.matches,pad:()=>{const t=$('.txt',lis[1]);return t.offsetLeft+t.offsetWidth+24},progress:toP(prog()).p,hero:toP(prog()).n,alive:()=>my===tok,onFrame:(p,x)=>{A===x&&frame(p,x)},onLost:()=>{tok++;A=null;posters()}}):null).then(a=>{
-   if(!a)return;if(my!==tok){a.dispose();return}A=window.__house3d=a;state='3d';{const q=toP(prog());a.set(q.p,q.n)}a.live(visible);requestAnimationFrame(()=>scene.classList.add('in'))}).catch(e=>{console.info('3D не загрузилось, показываю картинки');A=null;posters()})};
- const unmount=()=>{tok++;if(A){A.dispose();A=null;window.__house3d=null}state='poster';hshow(0);scene.classList.remove('in');dots.classList.remove('in')};
- new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;A&&A.live(visible)},{rootMargin:'80px'}).observe(stick);
- let want=!eco;const boot=()=>{if(!gl()){want=false;return posters()}
-  if(eco){const b=$('#ask3d');b.hidden=false;b.onclick=()=>{b.hidden=true;want=true;mount()};return}
-  /* файл сцены качаем сразу, а строим при первом движении посетителя или через 3,5 с: до этого на экране картинка с того же ракурса */
-  const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=SRC;document.head.appendChild(l);
-  const ev=['scroll','pointerdown','pointermove','touchstart','keydown'],go=()=>{clearTimeout(t);ev.forEach(e=>removeEventListener(e,go));mount()},t=setTimeout(go,3500);
-  if(scrollY>80)go();else ev.forEach(e=>addEventListener(e,go,{passive:true}))};
- const home=()=>!window.kit||!kit.page||kit.page().p==='home';
- if(document.readyState==='complete')home()&&boot();else addEventListener('load',()=>setTimeout(()=>home()&&boot(),60));
- document.addEventListener('kit:page',e=>{if(e.detail.page!=='home')unmount();else if(want&&document.readyState==='complete')mount()});
+/* ===== главная: сцены прокрутки. Кадры готовы заранее (_3d/house/kadry.cjs), здесь их только показывают: живой 3D на главной нет ===== */
+const MV=root.classList.contains('mv'),seg=(x,a,b)=>clamp((x-a)/(b-a),0,1),io3=x=>x*x*(3-2*x),mix=(a,b,k)=>a+(b-a)*k,RUB='\u00a0р.';
+/* смета по слоям, проекты и подписи: одинаковы и в сценах, и без них */
+const RCP=(()=>{const L=Object.fromEntries(H.layers(H.SHOW).map(l=>[l.k,l]));return[['roof',.1],['facade',.36],['walls',.66],['base',.8],['eng',.88],['terrace',.92]].map(([k,at])=>({n:L[k].n,v:L[k].v,at}))})(),TOT=H.calc(H.SHOW).sum;
+$('#rcp').innerHTML=RCP.map(l=>`<li data-a="${l.at} 2"><div><span>${l.n}</span><b>${num(l.v)}${RUB}</b></div></li>`).join('');$('#rcpS').textContent='от '+num(TOT)+RUB;
+/* площадь → цена дома со сдвигом, шаг 5 м²: 69 кадров */
+const R0=160,RP=[],rp=i=>RP[i]||(RP[i]=H.calc(H.fix({...H.SHOW,area:R0+i*5})).sum),rText=i=>{const a=R0+i*5,s=rp(i);$('#rA').textContent=num(a)+' м²';$('#rM').textContent=num(s/a)+RUB;$('#rS').textContent=num(s)+RUB};
+/* стройка: шкала p та же, что у кабинета (0…1), недели и суммы — из расчёта */
+const BS=[[0,.1],[.1,.24],[.24,.42],[.42,.56],[.56,.83],[.83,1]],BT=[[0,.05],[.1,.1],[.28,.24],[.52,.42],[.66,.56],[.68,.67],[.88,.83],[1,1]]/* та же таблица, что в _3d/house/scenes.js */,BW=H.term(H.SHOW),BC=H.parts(H.SHOW),
+ tab=(x,a,b)=>{let i=1;while(i<BT.length-1&&x>BT[i][a])i++;const p=BT[i-1],q=BT[i];return p[b]+(x-p[a])/(q[a]-p[a])*(q[b]-p[b])},b2t=p=>tab(p,1,0),t2b=t=>tab(t,0,1);
+$$('#bst li').forEach((l,i)=>{const at=j=>(.01+.97*b2t(BS[j][0])).toFixed(3);l.dataset.a=`${i?at(i):-1} ${i<5?at(i+1):2}`;l.querySelector('.kv')||l.insertAdjacentHTML('beforeend',`<dl class="kv"><div><dt>Срок</dt><dd>от ${BW.w[i]} ${BW.w[i]===1?'недели':'недель'}</dd></div><div><dt>Стоимость</dt><dd>от ${num(BC[i])}${RUB}</dd></div></dl>`)});
+if(!MV){const r=$('#rR'),f=()=>rText((r.value-R0)/5);r.addEventListener('input',f);if(!bake)f()}
+/* какая сцена сейчас под шапкой: от неё цвет шапки */
+let scUnder=()=>null,mvInit=()=>{};
+if(MV){
+ const KD='__KADRY__',mqP=matchMedia('(max-aspect-ratio:11/10)'),PK={},ready=document.readyState==='complete'?Promise.resolve():new Promise(ok=>addEventListener('load',()=>setTimeout(ok,30)));
+ /* набор кадров приходит потоком, от редких к частым: показывать можно с первых килобайт */
+ const pack=id=>{let P=PK[id];if(P)return P;P=PK[id]={n:0,w:0,h:0,F:[],cb:new Set,er:false,done:false};const say=()=>P.cb.forEach(f=>f());
+  const get=async()=>{const r=await fetch(KD+id+'.bin');if(!r.ok)throw new Error(r.status);let b=new Uint8Array(+r.headers.get('content-length')||1<<17),l=0,h=0,k=0,at=0;
+   const add=c=>{if(l+c.length>b.length){const q=new Uint8Array(Math.max(b.length*2,l+c.length));q.set(b.subarray(0,l));b=q}b.set(c,l);l+=c.length;const d=new DataView(b.buffer);if(!h){if(l<12)return;h=12+8*d.getUint32(0,true)}if(l<h)return;if(!at){P.w=d.getUint32(4,true);P.h=d.getUint32(8,true);at=h;P.n=(h-12)/8}
+    let ok=0;while(k<P.n){const s=d.getUint32(16+k*8,true);if(at+s>l)break;P.F[d.getUint32(12+k*8,true)]=new Blob([b.subarray(at,at+s)],{type:'image/jpeg'});at+=s;k++;ok=1}ok&&say()};
+   if(r.body&&r.body.getReader){const q=r.body.getReader();for(;;){const{done,value}=await q.read();if(done)break;add(value)}}else add(new Uint8Array(await r.arrayBuffer()));if(!P.n||k<P.n)throw new Error('short')};
+  ready.then(get).catch(()=>new Promise(ok=>setTimeout(ok,2500)).then(get)).then(()=>{P.done=true;say()},()=>{P.er=true;say()});return P};
+ const dec=b=>window.createImageBitmap?createImageBitmap(b):new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(b);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=no;i.src=u});
+ /* один холст: рядом с нужным местом держим несколько раскрытых кадров, остальные отпускаем */
+ const player=(cv,{st,first,fail,wide=6})=>{const x=cv.getContext('2d',{alpha:false}),B=new Map,Q=new Set;let P=null,id='',f=0,dir=1,live=false,key='',W=0,H0=0,fx=.5,fy=.5,shown=false,R=0;
+  const free=()=>{for(const b of B.values())b.close&&b.close();B.clear()},drop=()=>{const c=Math.round(f);for(const[k,b]of B)if(Math.abs(k-c)>R+2){b.close&&b.close();B.delete(k)}};
+  const size=()=>{const w=cv.offsetWidth,h=cv.offsetHeight;if(!P||!P.n||!w||!h)return;const s=Math.max(w/P.w,h/P.h),a=Math.round(w/s),b=Math.round(h/s);if(st){const c=getComputedStyle(st);const g=k=>{const v=parseFloat(c.getPropertyValue(k));return v>=0?v/100:.5};fx=g('--fx');fy=g('--fy')}if(a!==W||b!==H0){W=cv.width=a;H0=cv.height=b}key=''};
+  const put=(b,a)=>{x.globalAlpha=a;x.drawImage(b,-Math.round((P.w-W)*fx),-Math.round((P.h-H0)*fy))};
+  const draw=()=>{if(!live||!P||!P.n||!W)return;const i=Math.floor(f),a=f-i,A=B.get(i),C=B.get(i+1);let k='';
+   if(A&&(a<.03||C&&a<=.97)){k=i+':'+(a<.03?0:a.toFixed(2));if(k!==key){put(A,1);if(a>=.03)put(C,a)}}
+   else{let n=-1,d=1e9;for(const j of B.keys()){const q=Math.abs(j-f);if(q<d){d=q;n=j}}if(n<0)return;k=n+':0';if(k!==key)put(B.get(n),1)}key=k;if(!shown){shown=true;first&&first()}};
+  const fill=()=>{if(!live||!P||!P.n)return;drop();const c=Math.round(f);while(Q.size<3){let j=-1;for(let d=0;d<=R&&j<0;d++)for(const i of d?[c+d*dir,c-d*dir]:[c])if(i>=0&&i<P.n&&P.F[i]&&!B.has(i)&&!Q.has(i)){j=i;break}
+    /* пока набор не докачан, берём ближайший из пришедших */if(j<0&&!B.size&&!Q.size){let m=1e9;P.F.forEach((q,i)=>{if(q&&Math.abs(i-c)<m){m=Math.abs(i-c);j=i}})}if(j<0)break;
+    const my=P;Q.add(j);dec(P.F[j]).then(b=>{Q.delete(j);if(!live||P!==my){b.close&&b.close();return}B.set(j,b);draw();fill()},()=>{Q.delete(j)})}};
+  const news=()=>{if(P.er&&!P.F.length)return fail&&fail();if(!W)size();fill()};
+  return{cv,get n(){return P?P.n:0},get shown(){return shown},/* нужный кадр уже раскрыт (для проверок и съёмки) */get ok(){const i=Math.floor(f);return!live||!!(P&&P.n)&&B.has(i)&&(f-i<.03||B.has(i+1))},
+   /* на экране держим запас кадров в обе стороны, за экраном только один */near(v){const r=v?wide:0;if(r!==R){R=r;fill()}},
+   on(n){if(live&&n===id)return;if(n!==id){P&&P.cb.delete(news);free();id=n;P=pack(n);P.cb.add(news);W=H0=0}live=true;size();P.n||P.er?news():0},
+   off(){live=false;free();key=''},size(){size();draw()},set(v){if(!P||!P.n)return;v=clamp(v,0,P.n-1);if(v!==f){dir=v>f?1:-1;f=v}fill();draw()}}};
+ /* ----- сцены: draw(p) подписывает кадр, fr(p, n) — какой кадр показать ----- */
+ const D={},html=(e,v)=>{if(e.textContent!==v)e.textContent=v},theme=(s,t)=>{if(s.el.dataset.t!==t){s.el.dataset.t=t;navPaint()}};
+ {const hi=$('.hi'),o=$('#top');D.top={fr:(p,n)=>seg(p,0,.94)*(n-1),draw(p,s){const k=1-seg(p,.01,.13);hi.style.opacity=k;hi.style.transform=k<1?`translateY(${(-p*260).toFixed(1)}px)`:'';hi.style.visibility=k?'':'hidden';o.style.setProperty('--o',k);/* на месте видна чёткая картинка, на ходу кадры */s.pl.cv.style.opacity=Math.min(1,s.f);o.toggleAttribute('data-go',p>.01);o.toggleAttribute('data-in',p>.7);theme(s,p>.7?'day':'dusk')}}}
+ D.sloi={fr:(p,n)=>seg(p,.02,.95)*(n-1),draw(p){let v=0;for(const l of RCP)v+=l.v*seg(p,l.at,l.at+.07);html($('#rcpS'),v>=TOT-1?'от '+num(TOT)+RUB:num(v)+RUB)}};
+ {let hand=null,idx=-1,last=0;const r=$('#rR');D.rost={fr:(p,n)=>{const v=p<.7?io3(seg(p,.03,.7))*68:mix(68,24,io3(seg(p,.72,.97)));if(hand!==null&&Math.abs(p-last)>.02)hand=null;return hand===null?v:hand},
+  draw(p,s){const i=clamp(Math.round(s.f),0,68);if(i!==idx){idx=i;rText(i);if(hand===null)r.value=R0+i*5}}};
+  /* ползунок двигает дом сам, пока страницу снова не прокрутят */r.addEventListener('input',()=>{const s=S.find(s=>s.id==='rost');hand=(r.value-R0)/5;last=s.p;kick()})}
+ {const F=$$('#bF i');D.strojka={fr:(p,n)=>seg(p,.01,.98)*(n-1),draw(p,s){theme(s,p>.95?'dusk':'day');const t=seg(p,.01,.98),b=t2b(t);let i=5;while(i&&b<BS[i][0])i--;const k=t>=1?1:seg(b,i?BS[i][0]:.05,BS[i][1]);F.forEach((e,j)=>{const v=j<i?1:j>i?0:+k.toFixed(3);if(e._v!==v){e._v=v;e.style.setProperty('--f',v)}});
+   let w=0,c=0;for(let j=0;j<i;j++){w+=BW.w[j];c+=BC[j]}html($('#bW'),Math.min(BW.sum,Math.floor(w+BW.w[i]*k)+1)+' из '+BW.sum);html($('#bS'),num(t>=1?TOT:Math.round((c+BC[i]*k)/100)*100)+RUB)}}}
+ D.dogovor={draw(p,s){s.el.style.setProperty('--p',p.toFixed(4))}};
+ /* снег идёт поверх кадров, пока на экране зима: лёгкий слой из сотни точек */
+ {const cv=$('.snw'),x=cv.getContext('2d'),dot=document.createElement('canvas');dot.width=dot.height=16;{const q=dot.getContext('2d'),g=q.createRadialGradient(8,8,0,8,8,8);g.addColorStop(0,'#fff');g.addColorStop(.45,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=g;q.fillRect(0,0,16,16)}
+  let goal=0,k=0,r=0,l=0,seen=false,F=[];const step=t=>{r=0;const dt=clamp((t-l)/1000,0,.05),w=cv.offsetWidth,h=cv.offsetHeight;l=t;k+=((seen?goal:0)-k)*Math.min(1,dt*4);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;F=[...Array(Math.min(130,Math.round(w*h/5200)))].map(()=>{const z=Math.random();return{x:Math.random()*w,y:Math.random()*h,z,s:2.5+z*z*6,v:34+z*70,k:Math.random()*6.3}})}
+   x.clearRect(0,0,w,h);if(k<.01&&!(seen&&goal))return;for(const f of F){f.y+=f.v*dt;f.x+=(Math.sin(t/1500+f.k)*14-9*f.z)*dt;if(f.y>h+8){f.y=-8;f.x=Math.random()*w}if(f.x<-8)f.x=w+8;x.globalAlpha=k*(.35+.6*f.z);x.drawImage(dot,f.x,f.y,f.s,f.s)}r=requestAnimationFrame(step)};
+  const go=()=>{if(!r&&seen&&goal){l=performance.now();r=requestAnimationFrame(step)}};new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go()}).observe(cv);
+  D.god={fr:(p,n)=>seg(p,.02,.96)*(n-1),draw(p,s){theme(s,p>.785?'night':'day');goal=seg(p,.47,.62);go()}}}
+ /* проекты: лента едет вбок, каждый дом поворачивается, пока проходит экран */
+ {const tr=$('#trk');let cards=[],dist=0;D.doma={make(){cards=$$('.tp',tr).map(e=>({e,id:e.dataset.id,pl:player($('canvas',e),{first:()=>$('canvas',e).classList.add('in'),fail:()=>e.classList.add('er'),wide:3})}))},
+   size(s){dist=Math.max(0,tr.scrollWidth-s.el.clientWidth);const h=Math.round(dist*1.05+vh);if(s.h!==h){s.h=h;s.el.style.height=h+'px'}for(const c of cards){c.x=c.e.offsetLeft;c.w=c.e.offsetWidth;c.pl.size()}},
+   ok:()=>cards.every(c=>!c.v||c.pl.ok),on(){for(const c of cards)c.pl.on(c.id+'-d')},off(){for(const c of cards)c.pl.off()},
+   draw(p,s){const x=-p*dist,w=s.el.clientWidth;tr.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`;for(const c of cards){const l=c.x+x,v=l<w&&l+c.w>0;c.v=v&&s.vis;c.k=clamp(1-(l+c.w)/(w+c.w),0,1);c.pl.near(c.v)}},
+   /* на ходу соседние кадры смешиваются, на месте остаётся один чёткий */step(still,dt){let go=false;for(const c of cards){if(!c.v||!c.pl.n)continue;let v=c.k*(c.pl.n-1);if(still)v=Math.round(v);const g=v-(c.f===undefined?v:c.f);if(Math.abs(g)<.02)c.f=v;else{c.f+=g*(1-Math.exp(-dt/(still?90:45)));go=true}c.pl.set(c.f)}return go},
+   to(s,e){const c=e.closest('.tp,.own');if(c)return clamp((c.offsetLeft-(s.el.clientWidth-c.offsetWidth)/2)/(dist||1),0,1)}};
+  /* палец вбок по ленте — та же прокрутка */let tx=null,ty=0,ax=0;tr.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;ax=0},{passive:true});tr.addEventListener('touchmove',e=>{if(tx===null)return;const q=e.touches[0],dx=q.clientX-tx,dy=q.clientY-ty;if(!ax&&Math.hypot(dx,dy)>8)ax=Math.abs(dx)>Math.abs(dy)?1:2;if(ax===1){scrollBy({top:-dx*1.05,behavior:'instant'});tx=q.clientX;ty=q.clientY}},{passive:true})}
+ /* ----- общий ход: положение сцен читаем один раз за кадр, потом рисуем ----- */
+ let vh=0,raf=0,lt=0,moved=0,wid=innerWidth,tall=mqP.matches,idle=0;
+ const S=$$('.sc').map(el=>{const s={el,id:el.id,d:D[el.id],und:el.hasAttribute('data-und')?1:0,p:-1,f:0,q:0,near:false,caps:[]};const c=$('.stg>canvas',el);if(c)s.pl=player(c,{st:el,fail:()=>el.classList.add('er')});return s});
+ const caps=s=>s.caps=$$('[data-a]',s.el).map(e=>({e,r:e.dataset.a.split(' ').map(Number)})),span=s=>s.el.offsetHeight-vh*(1+s.und),kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ const tick=t=>{raf=0;const dt=clamp(t-lt,8,60);lt=t;const still=t-moved>130;let go=false;const A=S.filter(s=>s.near);for(const s of A){const r=s.el.getBoundingClientRect(),n=r.height-vh*(1+s.und);s.q=n>0?clamp(-r.top/n,0,1):0;const v=r.top<vh&&r.bottom>0;if(s.vis!==v){s.vis=v;s.last=-1;s.pl&&s.pl.near(v)}const pin=r.top<=1;if(s.pin!==pin){s.pin=pin;s.el.toggleAttribute('data-pin',pin)}}
+  for(const s of A){const e=s.q-s.p;if(s.p<0||Math.abs(e)<3e-4)s.p=s.q;else{s.p+=e*(1-Math.exp(-dt/70));go=true}
+   if(s.pl&&s.pl.n){let v=s.d.fr(s.p,s.pl.n);if(still)v=Math.round(v);const g=v-s.f;if(Math.abs(g)<.02||s.jump){s.f=v;s.jump=false}else{s.f+=g*(1-Math.exp(-dt/(still?90:45)));go=true}/* ждём остановки: на месте остаётся один чёткий кадр */if(!still&&Math.abs(s.f-Math.round(s.f))>.02)go=true;s.pl.set(s.f)}
+   if(s.last!==s.p||s.lf!==s.f){s.last=s.p;s.lf=s.f;s.d.draw(s.p,s);for(const c of s.caps){const on=s.p>=c.r[0]&&s.p<c.r[1];if(c.on!==on){c.on=on;c.e.classList.toggle('on',on)}}}}
+  for(const s of A)if(s.vis&&s.d.step&&s.d.step(still,dt))go=true;if(go)kick()};
+ const size=()=>{const g=S[0].el.offsetParent?$('.stg',S[0].el):null;if(!isHome()||!g)return;vh=g.offsetHeight;const n=$('nav');if(n)root.style.setProperty('--navh',n.offsetHeight+'px');const b=$('.kit-bar,.demo');S[0].el.style.setProperty('--bar',(b?b.offsetHeight:0)+'px');tall=mqP.matches;
+  for(const s of S){if(s.d.size)s.d.size(s);if(s.pl){if(s.near)s.pl.on(name(s));s.pl.size()}s.last=-1}kick()};
+ const name=s=>({top:'vhod',strojka:'stroika'}[s.id]||s.id)+(tall?'-p':'-l');
+ /* набор следующей сцены начинаем качать, как только пришёл набор этой и страницу листают */
+ const ids=s=>s.pl?[name(s)]:s.id==='doma'?$$('.tp').map(e=>e.dataset.id+'-d'):[],ahead=s=>{const n=S[S.indexOf(s)+1];if(!n||!moved||!isHome())return;const L=ids(s).map(pack);if(L.every(P=>P.done))return ids(n).forEach(pack);const f=()=>{if(L.every(P=>P.done)){L.forEach(P=>P.cb.delete(f));ahead(s)}};L.forEach(P=>P.cb.add(f))};
+ const near=(s,on)=>{if(s.near===on)return;s.near=on;if(on){ahead(s);s.p=-1;s.jump=true;s.last=-1;if(s.pl)s.pl.on(name(s));s.d.on&&s.d.on(s);if(!s.caps.length)caps(s);kick()}else{s.pl&&s.pl.off();s.d.off&&s.d.off(s)}};
+ const IO=new IntersectionObserver(E=>{for(const e of E){const s=S.find(s=>s.el===e.target);near(s,e.isIntersecting)}},{rootMargin:'160% 0px'});
+ /* шапка красится под сцену, которая сейчас под ней */
+ scUnder=y=>{let r=null;for(const e of document.querySelectorAll('main>section,main>header')){if(e.offsetParent===null&&!e.offsetHeight)continue;const b=e.getBoundingClientRect();if(b.top<=y&&b.bottom>y)r=e}return r&&r.classList.contains('sc')?r:null};
+ mvInit=()=>{reveal();$('.cap.crd').dataset.t='day';if(D.doma.make){D.doma.make();D.doma.make=null}size();first();for(const s of S)IO.observe(s.el)};
+ addEventListener('scroll',()=>{const m=moved;moved=performance.now();if(!m)S.filter(s=>s.near).forEach(ahead);kick();clearTimeout(idle);idle=setTimeout(kick,150)},{passive:true});
+ /* поворот телефона меняет высоту страницы: остаёмся на том же месте той же сцены */
+ addEventListener('resize',()=>{const w=innerWidth,s=w!==wid&&S.find(s=>s.near&&s.p>0&&s.p<1);wid=w;const p=s&&s.p;size();if(s){const r=s.el.getBoundingClientRect();scrollTo({top:r.top+scrollY+p*span(s),behavior:'instant'})}});
+ document.fonts&&document.fonts.ready.then(size);addEventListener('load',size);document.addEventListener('kit:page',()=>requestAnimationFrame(size));
+ /* с клавиатуры: ссылка за краем ленты или в подписи — прокручиваем туда, где её видно */
+ $('main').addEventListener('focusin',e=>{const s=S.find(s=>s.el.contains(e.target));if(!s||!e.target.matches(':focus-visible'))return;const c=e.target.closest('[data-a]');let p=null;if(s.d.to)p=s.d.to(s,e.target);else if(c){const r=c.dataset.a.split(' ').map(Number);if(s.p<r[0]||s.p>r[1])p=Math.min(1,r[0]+.06)}else if(s.id==='top'&&s.p>.01)p=0;if(p===null||p===undefined)return;const r=s.el.getBoundingClientRect();s.el.querySelector('.stg').scrollTop=0;scrollTo({top:r.top+scrollY+p*span(s),behavior:'instant'})});
+ /* разделы между сценами появляются снизу */
+ const RV=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){e.target.classList.add('on');RV.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'}),reveal=()=>$$('#cena h2,#cena .calc>*,#chasto .hrow,#chasto details').forEach((e,i)=>{e.classList.add('rv0');e.style.setProperty('--i',i%8);RV.observe(e)});
+ /* файл 3D понадобится конструктору: качаем, когда первая сцена готова */
+ const first=()=>{const P=pack(name(S[0]));const f=()=>{if(!P.done)return;P.cb.delete(f);const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=SRC;document.head.appendChild(l)};P.cb.add(f)};
+ window.__sc=S;
 }
 
 /* ----- дом посетителя: одно состояние на главную, конструктор и заявку ----- */
@@ -1422,6 +1463,7 @@ const sheet=(btn,host,items,pick)=>{const low=matchMedia('(max-aspect-ratio:11/1
  if(low){const B=W.firstChild;let g=null;W.addEventListener('wheel',e=>e.preventDefault(),{passive:false});B.addEventListener('pointerdown',e=>{g={y:e.clientY,d:0,t:e.timeStamp,id:e.pointerId}});B.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;g.d=Math.max(0,e.clientY-g.y);if(g.d>8){if(!g.on){g.on=1;try{B.setPointerCapture(g.id)}catch(x){}}B.style.transition='none';B.style.transform=`translateY(${g.d}px)`}});
   const up=e=>{if(!g||e.pointerId!==g.id)return;const q=g;g=null;B.style.transition='';if(q.on&&(q.d>70||q.d/(e.timeStamp-q.t)>.6)){shut()}else B.style.transform='';if(q.on){const st=x=>{x.stopPropagation();x.preventDefault()};B.addEventListener('click',st,true);setTimeout(()=>B.removeEventListener('click',st,true),60)}};B.addEventListener('pointerup',up);B.addEventListener('pointercancel',up)}
  L()[0].focus({preventScroll:true});return shut};
+/* с главной по кнопке «Зайти внутрь»: проект откроется и сразу начнётся прогулка */let goIn=0;document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-in3d]');goIn=a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey?performance.now():0},true);
 const viewer=o=>{const{sc,box,wait,lab,hint}=o,kb=$('.kbar',sc),kv={plan:-1,lay:false,walk:0,mode:''};let K=null,tok=0,state='off',vis=true,lk='',mnu=null;
  /* внизу сцены три кнопки, а в режиме вместо них одна строка: что в ней, решает data-in */
  kb.innerHTML=`<div class="wmp" role="group" aria-label="План дома" hidden><div class="wpl"></div></div><div class="ktools" hidden><button type="button" data-v="walk">${ICN('<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M15 12v.01"/>')}<span>Зайти внутрь</span></button><button type="button" data-v="plan">${ICN('<path d="M4 4h16v16H4zM4 12h7M11 4v5M11 15v5M16 12h4"/>')}<span>Планировка</span></button><button type="button" data-v="more" aria-haspopup="menu" aria-expanded="false">${ICN('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>')}<span>Ещё</span></button></div>
@@ -1516,7 +1558,7 @@ const viewer=o=>{const{sc,box,wait,lab,hint}=o,kb=$('.kbar',sc),kv={plan:-1,lay:
   state='load';wait.classList.remove('go');wait.hidden=false;wait.innerHTML=o.first;const my=++tok;
   ONE.take(box,{cfg:H.to3D(o.cfg()),walk:()=>js('__WALK__','HouseWalk'),small:small3(),still:calm.matches,sunAt:SUN.at,sun:sunPos(),touch:TC,
    /* сколько места занято справа, снизу, слева и сверху */inset:()=>{const T=tall(),l=kv.lay;return[!T&&(o.pan||l&&getComputedStyle(ls).position==='absolute')?(o.pan||ls).offsetWidth+16:0,Math.max(44,(kv.mode?mb:tools).offsetHeight)+(T?18:28),l&&!pickd?lw+(T?22:44):0,l?(T?8:20):0]},alive:()=>my===tok,onFrame:a=>{if(K===a){labels(a);if(kv.walk){if(kv.walk===2)plan();return}dial();layDraw(a);o.frame&&o.frame(a)}},onLost:()=>{tok++;flat(NO3.lost,1)}})
-  .then(a=>{if(!a||my!==tok)return;K=a;state='3d';a.live(vis);wait.hidden=!o.keep;kv.plan=-1;a.time(sunPos());a.set(H.to3D(o.cfg()),{play:false});view();o.ready&&o.ready();cmpT();requestAnimationFrame(()=>{box.classList.add('in');if(o.keep)requestAnimationFrame(()=>{swap(a,wait);setTimeout(()=>{if(my===tok&&state==='3d')wait.hidden=true},800)})})})
+  .then(a=>{if(!a||my!==tok)return;K=a;state='3d';a.live(vis);wait.hidden=!o.keep;kv.plan=-1;a.time(sunPos());a.set(H.to3D(o.cfg()),{play:false});view();o.ready&&o.ready();cmpT();if(goIn&&performance.now()-goIn<3e4)setTimeout(()=>{if(K===a&&!kv.mode)open('walk')},900);goIn=0;requestAnimationFrame(()=>{box.classList.add('in');if(o.keep)requestAnimationFrame(()=>{swap(a,wait);setTimeout(()=>{if(my===tok&&state==='3d')wait.hidden=true},800)})})})
   .catch(()=>{if(my===tok)flat(NO3.net,1)})};
  const unmount=()=>{tok++;K=null;ONE.leave(box);state='off';hide();io.disconnect();sunSubs.delete(onSun)};
  const enter=()=>{io.observe(sc);sunSubs.add(onSun);onSun(sunPos(),true);if(eco&&!window.House3D&&state==='off'){wait.innerHTML=(o.keep?o.first:o.cover)+'<button class="btn ghost" type="button">Включить 3D</button><p class="kno">'+ECO+(o.keep?'':' '+o.why)+'</p>';$('button',wait).onclick=mount;return}mount()};
@@ -1730,7 +1772,8 @@ const alt=p=>`${p.n}: ${fl(p.o.floors)}${p.o.shape==='rect'?'':', '+(p.o.shape==
 /* у каждой карточки две картинки: днём и ночью. Вторая грузится, только когда страница ночная */
 /* 62vw вместо 92vw: на телефоне с плотностью 3 берётся картинка 800 px, она втрое легче и на глаз такая же */
 const card=(p,sizes,h='h3',first)=>`<article class="pc"><div class="im">${['','-n'].map(k=>`<img${k?' class="nt"':''} src="img/proj-${p.id}${k}-s.jpg" srcset="img/proj-${p.id}${k}-t.jpg 400w, img/proj-${p.id}${k}-s.jpg 800w, img/proj-${p.id}${k}.jpg 1600w" sizes="${sizes}" width="800" height="500" alt="${alt(p)}" ${first&&!k?'fetchpriority="high"':'loading="lazy"'} decoding="async">`).join('')}</div><${h}><a href="proekt/?id=${p.id}" data-kit-go="proekt" data-kit-q='{"id":"${p.id}"}'>${p.n}</a></${h}><p class="d">${p.l}</p><p class="f"><b>от ${num(p.c.sum)} р.</b><span>${p.o.area} м²</span><span>${fl(p.o.floors)}</span>${p.beds?`<span>${bedT(p.beds)}</span>`:''}</p></article>`;
-onPage('home',()=>$('#ncN').textContent=PROJ.length);onPage('home',()=>$('#trio').innerHTML=['dom280','dom360','ipoteka'].map((id,i)=>card(projById(id),i?'(max-width:860px) 62vw, 390px':'(max-width:860px) 62vw, 880px')).join(''));
+const tape=p=>`<article class="tp" data-id="${p.id}"><div class="im"><canvas aria-hidden="true"></canvas><img src="img/proj-${p.id}-s.jpg" srcset="img/proj-${p.id}-t.jpg 400w, img/proj-${p.id}-s.jpg 800w, img/proj-${p.id}.jpg 1600w" sizes="(max-width:699px) 92vw, 46vw" width="800" height="500" alt="${alt(p)}" loading="lazy" decoding="async"></div><h3><a href="proekt/?id=${p.id}" data-kit-go="proekt" data-kit-q='{"id":"${p.id}"}'>${p.n}</a></h3><p class="d">${p.l}</p><p class="f"><b>от ${num(p.c.sum)} р.</b><span>${p.o.area} м²</span><span>${fl(p.o.floors)}</span></p></article>`;
+onPage('home',()=>{$('#trk').innerHTML=['ipoteka','dom280','dom360','dom600'].map(id=>tape(projById(id))).join('')+`<div class="own"><h3>Собрать свой</h3><p>Форма, площадь, стены, крыша и дополнения. Цена меняется вместе с домом.</p><div class="cta"><a class="btn" href="#konstruktor">Собрать свой дом</a></div><a class="more" href="#proekty">Все ${PROJ.length} проектов</a></div>`;mvInit()});
 
 /* ----- список с фильтрами ----- */
 onPage('proekty',()=>{const f=$('#flt'),L=$('#plist'),rg=$('#fP'),st=$('#fS'),top=Math.ceil(Math.max(...PROJ.map(p=>p.c.sum))/1e4)*1e4,low=Math.ceil(Math.min(...PROJ.map(p=>p.c.sum))/1e4)*1e4;

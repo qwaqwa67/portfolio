@@ -66,6 +66,9 @@ async function main(){
     if(fs.existsSync(path.join(SRC,'_3d',d,'ar.js'))){const f=path.join(OUT,d,'index.html'),F=require('./_3d/'+d+'/files.cjs');let t=rd(f),code;
       for(const[k,g]of[['ar','HouseAR'],['xr','HouseXR'],['walk','HouseWalk'],['cut','HouseCut']]){const c=await require('./_3d/build.cjs')(d,g,k+'.js'),n='3d-'+d+'-'+k+'.'+md5(c)+'.js';fs.writeFileSync(path.join(OUT,'assets',n),c);t=t.replace(new RegExp('__'+k.toUpperCase()+'__','g'),'../assets/'+n);if(k==='ar')code=c}
       const dir='ar-'+md5(code+JSON.stringify(F.list()));fs.writeFileSync(f,t.replace(/__GLB__/g,'../assets/'+dir+'/'));ARF.push([F,code,dir])}
+    /* готовые кадры прокрутки: _3d/<демо>/kadry/*.bin → assets/kadry-<хэш>/, адрес вместо __KADRY__ */
+    {const K=path.join(SRC,'_3d',d,'kadry');if(fs.existsSync(K)){const L=fs.readdirSync(K).filter(x=>x.endsWith('.bin')).sort(),h='kadry-'+md5(Buffer.concat(L.map(x=>Buffer.concat([Buffer.from(x),fs.readFileSync(path.join(K,x))])))),D=path.join(OUT,'assets',h),f=path.join(OUT,d,'index.html');
+      fs.mkdirSync(D,{recursive:true});for(const x of L)fs.copyFileSync(path.join(K,x),path.join(D,x));fs.writeFileSync(f,rd(f).replace(/__KADRY__/g,'../assets/'+h+'/'))}}
     const c=await require('./_3d/build.cjs')(d),n='3d-'+d+'.'+md5(c)+'.js',f=path.join(OUT,d,'index.html');
     fs.writeFileSync(path.join(OUT,'assets',n),c);fs.writeFileSync(f,rd(f).replace(/__3D__/g,'../assets/'+n));console.log('3D',d,Math.round(c.length/1024)+' КБ, сжато',Math.round(require('zlib').gzipSync(c).length/1024)+' КБ')}
   /* шрифты Google — со своего адреса (_seo/fonts.cjs): во всех страницах .build до запекания */
