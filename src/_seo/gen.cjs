@@ -120,7 +120,9 @@ ${sprite}`;
       priceSpecification:{'@type':'PriceSpecification',minPrice:String(p),priceCurrency:'BYN'},itemOffered:{'@type':'Service',name:n,description:d}}))}};
   const faqLd=FAQ.map(([q,a],i)=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:i?a:PRICES.map(([n,,p])=>`${n} — от ${nb(p)} BYN`).join('. ')+'. '+a}}));
   /* к каждому srcset со скриншотом 1088 добавляем вариант 680 (s-<демо>.jpg): карточкам на телефоне хватает его */
-  const write=(rel,html)=>{const f=path.join(SRC,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html.replace(/srcset="([^"]*?)img\/([a-z]+)\.jpg 1088w/g,'srcset="$1img/s-$2.jpg 680w, $1img/$2.jpg 1088w'))};
+  /* «500 BYN» не рвётся на две строки; скрипты, стили и шапку страницы не трогаем */
+  const nbByn=h=>{const i=h.indexOf('<body');return h.slice(0,i)+h.slice(i).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|(\d) BYN/g,(m,d)=>d?d+'\u00a0BYN':m)};
+  const write=(rel,html)=>{html=nbByn(html);const f=path.join(SRC,rel);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html.replace(/srcset="([^"]*?)img\/([a-z]+)\.jpg 1088w/g,'srcset="$1img/s-$2.jpg 680w, $1img/$2.jpg 1088w'))};
   const made=[];
 
   /* ---------- главная ---------- */
