@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%233b2bd1%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22%23ffb84d%22%3E10%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&family=Fira+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE бодро, как любимый учитель: подбадривает, шутит про двойки, но цифры точные
    IDEA тетрадь в клетку и красная ручка, только вместо двоек десятки
@@ -286,6 +286,21 @@ footer a{color:var(--amb);text-decoration:none}
 @media(max-width:960px){.links{display:none}.hero .wrap,.qz{grid-template-columns:minmax(0,1fr)}.tars{grid-template-columns:minmax(0,1fr)}.tar.rec{transform:none}.groups{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.nseat em{display:none}.sh-ch{gap:8px}.sh-ch button{padding:12px;font-size:16px}.sh-ch small{font-size:13px}.seats{grid-template-columns:minmax(0,1fr)}.seats .big{grid-row:auto}.seats .big span{max-width:none}.ch.c3{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.grade .g{grid-template-columns:repeat(5,minmax(0,1fr))}.res3 b{font-size:22px}.seats .big b{font-size:52px}.timer b{font-size:22px}.tbar{flex-direction:column;align-items:stretch}.tog{justify-content:stretch}.tog button{flex:1}.gr{grid-template-columns:minmax(0,1fr)}.rc .kv b{font-size:18px}.rc .acts{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+/* задача из тетради */
+.kb{position:relative;background:#2a1ea3;color:#fff;overflow:hidden}
+.kb-st{position:relative;height:min(86vh,780px);min-height:620px;user-select:none;-webkit-user-select:none}
+.kb-st canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s;touch-action:pan-y;cursor:grab}.kb-st.live canvas{opacity:1}
+.kb-h{position:absolute;inset:0;pointer-events:none;overflow:hidden}.kb-h span{position:absolute;left:0;top:0;font:500 15px/1 "Fira Sans",sans-serif;color:#1b2a86;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff}
+.kb-h .kb-p{position:absolute;left:-22px;top:-22px;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--ink);pointer-events:auto;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.kb-h .kb-p b{position:absolute;inset:8px;border-radius:50%;background:var(--amb);font:700 14px/28px Ubuntu,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(23,21,58,.35);transition:transform .16s}.kb-h .kb-p.on{cursor:grabbing;z-index:2}.kb-h .kb-p.on b{transform:scale(1.22)}.kb-h .kb-p:focus-visible{outline:0}.kb-h .kb-p:focus-visible b{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ind)}
+.kb-h .kb-p i{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);font:600 14px/1 "Fira Sans",sans-serif;font-style:normal;background:var(--ink);color:#fff;padding:7px 9px;border-radius:9px;white-space:nowrap}.kb-h .kb-p i:empty{display:none}
+section .kb-p:not(button){position:absolute;left:calc(max(0px,(100% - 1200px)/2) + max(5vw,16px));top:clamp(44px,6vw,84px);width:min(380px,34vw);z-index:2}
+.kb h2{font-size:clamp(34px,3.5vw,46px);color:#fff}.kb-p>p{margin-top:14px;color:#d8d4ff;font-size:17.5px;line-height:1.5}
+.kb-t{list-style:none;margin:22px 0 0;padding:0}.kb-t li{display:flex;align-items:center;gap:12px;min-height:38px;font-size:17px;color:#d8d4ff}.kb-t li::before{content:"";flex:none;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 2px #7f74ea}.kb-t li.ok{color:#fff}.kb-t li.ok::before{background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 11.5l4 4 7-8.5'/%3E%3C/svg%3E");box-shadow:none}
+.kb-r{margin-top:20px;min-height:66px}.kb-r b{display:block;font:700 26px/1.15 Ubuntu,sans-serif;color:var(--amb)}.kb-r span{display:block;margin-top:6px;color:#d8d4ff;font-size:16px}
+.kb-b{display:flex;gap:10px;margin-top:16px}.kb-b button{border:0;min-height:48px;padding:0 20px;border-radius:14px;background:#4636d8;color:#fff;font:500 16px/1 "Fira Sans",sans-serif;cursor:pointer;transition:background .2s}.kb-b button:hover{background:#5a4bf0}.kb-b button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.kb-w{margin-top:26px}.kb-w small{display:block;margin-top:10px;color:#d8d4ff;font-size:14.5px;line-height:1.45}.kb:has(.flat){display:none}
+@media(max-width:900px){.kb{display:flex;flex-direction:column;padding-bottom:44px}section .kb-p:not(button){display:contents}.kb-p:not(button)>*{margin-left:max(5vw,16px);margin-right:max(5vw,16px)}.kb-p>h2{order:-3;padding-top:44px}.kb-p>p{order:-2}.kb-st{order:-1;height:min(64svh,540px);min-height:420px;margin-top:4px}.kb-st canvas{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}.kb-r{order:0;margin-top:10px;min-height:58px}.kb-b{order:1;margin-top:12px}.kb-b button{flex:1}.kb-t{order:2}.kb-w{order:3}.kb-w .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -319,6 +334,16 @@ footer a{color:var(--amb);text-decoration:none}
     <p class="note">Дальше предмет, оценка, цель и формат. В конце покажу программу и прогноз оценки по месяцам.</p>
   </div>
 </div></header>
+
+<section class="kb" id="zadacha"><div class="kb-st soon" id="kbS"><canvas aria-hidden="true"></canvas></div>
+<div class="kb-p">
+  <h2>Разрежьте куб</h2>
+  <p>Ведите точки K, L и&nbsp;M по&nbsp;рёбрам. Сечение построится само, а&nbsp;красная ручка проверит.</p>
+  <ul class="kb-t" id="kbT"></ul>
+  <div class="kb-r"><b id="kbN">Трапеция</b><span id="kbA"></span></div>
+  <div class="kb-b"><button type="button" id="kbC" aria-pressed="false">Разрезать</button><button type="button" id="kbH">Подсказка</button></div>
+  <div class="kb-w"><button type="button" class="btn amb" id="kbG">Записаться на пробное</button><small id="kbI"></small></div>
+</div></section>
 
 <section class="band" id="kviz"><div class="wrap">
   <div class="sh"><h2>Подбор программы</h2><p>5 вопросов, и я покажу программу, число занятий и прогноз оценки по месяцам.</p></div>
@@ -546,6 +571,14 @@ function signup(g,tar){if(!window.kit)return;const full=g&&g[5]-g[6]<=0;
  const m=kit.modal(`<div class="sg"><h3>${full?'Лист ожидания':'Бесплатное пробное занятие'}</h3><div class="sm">${g?`<b>${SB[g[1]]}, ${g[2]}</b><br>${g[3]} · ${g[4]}${full?'<br>Напишу, как только освободится место':''}`:`Тариф <b>${esc(tar)}</b>. Подберу группу по расписанию и позвоню.`}</div><form novalidate data-g="${g?g[0]:''}"><input type="text" placeholder="Имя ученика" required data-err="Как зовут ученика?" aria-label="Имя ученика"><input type="tel" placeholder="Телефон родителя" required data-err="Нужен номер, чтобы подтвердить" aria-label="Телефон родителя"><button class="btn" type="submit">${full?'Встать в очередь':'Записаться'}</button></form></div>`);
  /* «вт, чт 18:00» → «вт 18:00» */const wd1=t=>{const d=t.split(',')[0].trim();return/\d:/.test(d)?d:d+' '+((t.match(/\d+:\d\d/)||[''])[0])};
  kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;const n=e.target.querySelector('input').value.trim();if(g&&!full){g[6]++;saveG();drawGroups();drawSeats();drawT();drawTP()}m.close();kit.toast(full?'Вы в листе ожидания':'Записали на пробное',full?'Сообщу, когда освободится место':`${esc(n)}, ждём на первом занятии${g?': '+wd1(g[3]):''}`)})}
+/* задача из тетради: сечение куба */
+{const el=$('#kbS'),TS=['Правильный треугольник','Пятиугольник','Правильный шестиугольник'],free=G.filter(g=>g[1]==='math'&&g[5]>g[6]),gr=free.find(g=>g[2].includes('11'))||free[0]||G.find(g=>g[1]==='math'),d1=(n,k=1)=>n.toFixed(k).replace('.',',');let A=null,cur=null,won=0;
+$('#kbT').innerHTML=TS.map(t=>`<li>${t}</li>`).join('');const left=gr[5]-gr[6];$('#kbI').textContent=`${SB[gr[1]]}, ${gr[2]}, ${gr[3]}. ${left>0?`Осталось ${left} ${pl(left,['место','места','мест'])}`:'Есть лист ожидания'}`;$('#kbG').onclick=()=>signup(gr);
+const say=()=>{if(!cur)return;const op=A&&A.open,p=Math.min(cur.up.v,cur.lo.v)*100;$('#kbN').textContent=op?`Отрезано ${p<1?d1(p):Math.round(p)}\u00a0% куба`:cur.t;$('#kbA').textContent=`Площадь сечения ${d1(cur.area)}\u00a0см²`};
+const lock=()=>{$('#kbC').setAttribute('aria-pressed',!!(A&&A.open));$('#kbC').textContent=A&&A.open?'Собрать':'Разрезать'};
+$('#kbC').onclick=()=>{if(!A)return;A.cut(!A.open);lock();say()};$('#kbH').onclick=()=>{if(!A)return;A.hint();lock()};
+addEventListener('DOMContentLoaded',()=>kit.scene(el,{js:'__SL_KUB__',name:'kub',data:()=>({tasks:TS,pad:()=>innerWidth<=900?[14,10,0]:[30,20,Math.round(Math.max(0,(innerWidth-1200)/2)+innerWidth*.05+Math.min(380,innerWidth*.34)*.9)],on(c){cur=c;lock();say()},
+  win(i,all){won++;$('#kbT').children[i].classList.add('ok');if(all){$('#kbH').hidden=true;kit.toast('3 из 3','Это уровень второй части ЦТ. Дальше только параметры.')}}})}).then(a=>{A=a;if(a)say()}))}
 drawSeats();drawFil();drawGroups();showQ();drawTars();drawTF();drawT();
 
 /* данные для кабинета владельца (_shared/admin.js) */
