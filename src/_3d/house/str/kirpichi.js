@@ -18,7 +18,7 @@ export function start(box,{list,names,tel}){
   const E=Engine.create({enableSleeping:true,positionIterations:8,velocityIterations:6});E.gravity.y=1.15;
   const floor=Bodies.rectangle(0,0,4000,200,{isStatic:true,friction:.9}),L=Bodies.rectangle(0,0,200,6000,{isStatic:true,friction:.1}),R=Bodies.rectangle(0,0,200,6000,{isStatic:true,friction:.1});Composite.add(E.world,[floor,L,R]);
   let W=0,H=0,S=[],rh=58,open=null,laid=[],used=false,acc=0;const lift=spring(0,70,15,.05);
-  const B=list.map((q,i)=>{const e=h('button','kp-b','<span>'+names[i]+'</span>');e.type='button';e.style.setProperty('--c',tint[i%tint.length]);e.style.setProperty('--o',`${-(i*67%200)}px ${-(i*41%90)}px`);e.setAttribute('aria-label',q[0]);st.append(e);return{i,e,q,b:null,w:0,h:0,slot:-1,x:0,y:0,a:0}});
+  const B=list.map((q,i)=>{const e=h('button','kp-b','<span>'+names[i]+'</span>');e.type='button';e.style.setProperty('--c',tint[i%tint.length]);e.style.setProperty('--o',`${-(i*67%200)}px ${-(i*41%90)}px`);st.append(e);return{i,e,q,b:null,w:0,h:0,slot:-1,x:0,y:0,a:0}});
   const put=o=>{o.e.style.transform=`translate3d(${(o.x-o.w/2).toFixed(2)}px,${(o.y-o.h/2).toFixed(2)}px,0) rotate(${o.a.toFixed(4)}rad)`},size=(o,w,q)=>{o.w=w;o.h=q;o.e.style.width=w.toFixed(1)+'px';o.e.style.height=q.toFixed(1)+'px'};
   const loose=(o,x,y,a,vx=0,vy=0)=>{size(o,o.lw,o.lh);o.slot=-1;o.e.classList.remove('in');o.e.firstChild.style.width=o.tw;o.b=Bodies.rectangle(x,y,o.lw,o.lh,{friction:.55,frictionStatic:.9,restitution:.06,density:.0016,frictionAir:.012,angle:a,sleepThreshold:40});o.b.o=o;Body.setVelocity(o.b,{x:vx,y:vy});Composite.add(E.world,o.b)};
   const top=()=>H-lift.v-10,need=()=>{let n=laid.length+(open&&open.slot<0?0:0),r=0;while(n>0){n-=S.rows[r];r++}return r?r*rh+4:0};

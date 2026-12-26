@@ -1090,7 +1090,7 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}html .cs-btn:focus-visible{bo
 <section class="band pg" id="proekty"><div class="wrap">
   <h1>Готовые проекты</h1>
   <p class="sub">Любой дом можно открыть в 3D и изменить под себя. Цена считается по тем же правилам.</p>
-  <div class="ulica" id="ulica"></div><noscript><style>#ulica{display:none}</style></noscript><!--фото: img/ul-dom280.jpg img/ul-dom280-n.jpg img/ul-dom300.jpg img/ul-dom300-n.jpg img/ul-dom360.jpg img/ul-dom360-n.jpg img/ul-dom600.jpg img/ul-dom600-n.jpg img/ul-ipoteka.jpg img/ul-ipoteka-n.jpg img/ul-dacha.jpg img/ul-dacha-n.jpg img/ul-mashina.jpg img/ul-mashina-n.jpg img/ul-lestnitsa.jpg img/ul-lestnitsa-n.jpg img/ul-ploskij.jpg img/ul-ploskij-n.jpg img/ul-teshcha.jpg img/ul-teshcha-n.jpg img/ul-udalenka.jpg img/ul-udalenka-n.jpg img/ul-rodnya.jpg img/ul-rodnya-n.jpg -->
+  <div class="ulica" id="ulica"></div><noscript><style>#ulica{display:none}@media(max-width:560px){nav .ncta{display:none}}</style></noscript><!--фото: img/ul-dom280.jpg img/ul-dom280-n.jpg img/ul-dom300.jpg img/ul-dom300-n.jpg img/ul-dom360.jpg img/ul-dom360-n.jpg img/ul-dom600.jpg img/ul-dom600-n.jpg img/ul-ipoteka.jpg img/ul-ipoteka-n.jpg img/ul-dacha.jpg img/ul-dacha-n.jpg img/ul-mashina.jpg img/ul-mashina-n.jpg img/ul-lestnitsa.jpg img/ul-lestnitsa-n.jpg img/ul-ploskij.jpg img/ul-ploskij-n.jpg img/ul-teshcha.jpg img/ul-teshcha-n.jpg img/ul-udalenka.jpg img/ul-udalenka-n.jpg img/ul-rodnya.jpg img/ul-rodnya-n.jpg -->
   <button class="ib fo" type="button" id="fltO" aria-expanded="false" aria-controls="flt">Фильтры</button>
   <form class="flt" id="flt" onsubmit="return false">
     <fieldset><legend>Форма</legend><div class="opt" id="fltF"></div></fieldset>
@@ -1420,7 +1420,8 @@ if(MV){
  /* ----- сцены: draw(p) подписывает кадр, fr(p, n) — какой кадр показать ----- */
  const D={},html=(e,v)=>{if(e.textContent!==v)e.textContent=v},theme=(s,t)=>{if(s.el.dataset.t!==t){s.el.toggleAttribute('data-soft',s.p>=0&&s.vis&&!!s.seen);s.el.dataset.t=t;navPaint()}};
  {const hi=$('.hi'),o=$('#top');D.top={fr:(p,n)=>seg(p,0,.94)*(n-1),draw(p,s){const k=1-seg(p,.01,.13);hi.style.opacity=k;hi.style.transform=k<1?`translateY(${(-p*260).toFixed(1)}px)`:'';hi.style.visibility=k?'':'hidden';o.style.setProperty('--o',k);/* на месте видна чёткая картинка, на ходу кадры */s.pl.cv.style.opacity=Math.min(1,s.f);o.toggleAttribute('data-go',p>.01);o.toggleAttribute('data-in',p>.7);theme(s,p>.7?'day':'dusk')}}}
- D.sloi={fr:(p,n)=>seg(p,.02,.95)*(n-1),draw(p){let v=0;for(const l of RCP)v+=l.v*seg(p,l.at,l.at+.07);html($('#rcpS'),v>=TOT-1?'от '+num(TOT)+RUB:num(v)+RUB)}};
+ /* на бумаге всегда полный итог */const PRT=matchMedia('print');addEventListener('beforeprint',()=>D.sloi.draw(1));
+D.sloi={fr:(p,n)=>seg(p,.02,.95)*(n-1),draw(p){if(PRT.matches)p=1;let v=0;for(const l of RCP)v+=l.v*seg(p,l.at,l.at+.07);html($('#rcpS'),v>=TOT-1?'от '+num(TOT)+RUB:num(v)+RUB)}};
  {let hand=null,idx=-1,last=0;const r=$('#rR');D.rost={fr:(p,n)=>{const v=p<.7?io3(seg(p,.03,.7))*68:mix(68,24,io3(seg(p,.72,.97)));if(hand!==null&&Math.abs(p-last)>.02)hand=null;return hand===null?v:hand},
   draw(p,s){const i=clamp(Math.round(s.f),0,68);if(i!==idx){idx=i;rText(i);if(hand===null)r.value=R0+i*5}}};
   /* ползунок двигает дом сам, пока страницу снова не прокрутят */r.addEventListener('input',()=>{const s=S.find(s=>s.id==='rost');hand=(r.value-R0)/5;last=s.p;kick()})}
