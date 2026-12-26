@@ -49,35 +49,62 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .links a{text-decoration:none;font-weight:500;font-size:15px;color:#b9c8e4;transition:color .2s}
 .links a:hover{color:#fff}
 .ncall{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;background:var(--sky);color:var(--navy-d);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
-/* первый экран */
-.hero{background:radial-gradient(1000px 500px at 75% 0%,#2c4573 0%,var(--navy) 60%);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(48px,6vw,88px);overflow:hidden}
-.hero .wrap{text-align:center}
-.hero h1{font-size:clamp(34px,4.4vw,58px);max-width:14em;margin:0 auto}
-.hero h1 span{color:var(--sky)}
-.hero .lead{margin:16px auto 0;font-size:18px;color:#c3d0e8;max-width:32em}
-.room{position:relative;max-width:700px;margin:clamp(20px,3vw,36px) auto 0}
-.room{isolation:isolate}.room>svg{position:relative;display:block;width:100%;height:auto}.room::before{content:"";position:absolute;z-index:-1;inset:1.7% 1.3%;box-shadow:0 40px 60px rgba(0,0,0,.35)}
-/* свет и звёзды — слои поверх рисунка: меняется только прозрачность, рисунок не перерисовывается */
-.room .ov{position:absolute;inset:0;pointer-events:none;transition:opacity .5s}.room .ov svg{position:absolute;inset:0;width:100%;height:100%}
-.room #ceil,.room #dim{transition:fill .5s,opacity .5s}
-.room .lamp{animation:glow 3s ease-in-out infinite alternate}
-.room #stars svg{animation:tw 2.4s ease-in-out infinite alternate}
-.room #stars svg:nth-child(2){animation-delay:-1.1s}.room #stars svg:nth-child(3){animation-delay:-.6s}
-@keyframes glow{from{opacity:.75}to{opacity:1}}
-@keyframes tw{from{opacity:.25}to{opacity:1}}
-.cbar{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 26px;align-items:center;max-width:900px;margin:-34px auto 0;background:#fff;color:var(--ink);border-radius:22px;padding:16px 18px 16px 22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);text-align:left}
-.ctypes{display:flex;flex-wrap:wrap;gap:6px}
-.ctypes button{border:0;border-radius:999px;padding:9px 14px;background:var(--bg);color:var(--ink);font:600 14px Onest,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
-.ctypes button i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px #c4cfe0}
-.ctypes button[aria-pressed=true]{background:var(--navy);color:#fff}
-.carea{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--mut)}
-.carea input{flex:1;max-width:260px;accent-color:var(--navy)}
-.carea output{font-weight:700;color:var(--ink);min-width:4.5em}
-.cprice{text-align:right}
-.cprice b{display:block;font:400 30px/1.1 "Days One",sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
-.cprice small{display:block;font-size:13px;color:var(--mut);margin:2px 0 10px}
-@media(hover:hover){.ctypes button:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}}
-@media(min-width:961px){.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(32px,4vw,56px);align-items:center;text-align:left}.hero .wrap>*{grid-column:2}.hero .wrap>.room{grid-column:1;grid-row:1/4;margin:0;max-width:none}.hero h1,.hero .lead{margin-left:0}.cbar{margin:26px 0 0;grid-template-columns:minmax(0,1fr)}.cprice{text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;border-top:1px solid var(--line);padding-top:14px}.cprice small{margin:0;flex:1}.cprice .btn{width:100%}}
+/* первый экран: комната на весь экран, свет в ней считает _3d/sloi/potolki.js */
+.hero{position:relative;isolation:isolate;background:var(--navy-d);color:#fff;overflow:hidden}
+.room{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#1b1a1c}
+.room img,.room canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.room canvas{opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab;outline-offset:-5px}
+.room.live canvas{opacity:1}.room.held canvas{cursor:grabbing}.room.flat canvas{display:none}
+.room::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(13,18,30,.72) 0%,rgba(13,18,30,.42) 32%,rgba(13,18,30,0) 58%),linear-gradient(0deg,rgba(13,18,30,.6),rgba(13,18,30,0) 46%)}
+.lp{position:absolute;inset:0;z-index:1;pointer-events:none;visibility:hidden}.room.live .lp{visibility:visible}
+.lp .lb{position:absolute;left:-24px;top:-24px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.lp .lb.lu{left:-46px;top:-46px;width:92px;height:92px}.lp .lb.to{left:-40px;top:-34px;width:80px;height:68px;border-radius:20px}
+.lp .lb i{position:absolute;inset:8px;border-radius:inherit;box-shadow:0 0 0 1.5px rgba(255,255,255,.75);opacity:0;transform:scale(.8);transition:opacity .2s,transform .2s}
+.lp .lb:focus-visible{outline:0}.lp .lb:focus-visible i{opacity:1;transform:none;box-shadow:0 0 0 3px var(--sky)}
+@media(hover:hover){.lp .lb:hover i{opacity:1;transform:none}}
+.hnt{position:absolute;z-index:2;left:50%;top:clamp(16px,3vw,28px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:99px;background:rgba(13,18,30,.78);color:#fff;font-size:14px;font-weight:500;white-space:nowrap;width:max-content;pointer-events:none;opacity:0;transition:opacity .5s}
+.room.live .hnt{opacity:1;transition-delay:2.6s}.room.seen .hnt,.room.tapped .hnt{opacity:0;transition-delay:0s}
+.hero .wrap{max-width:1300px;padding:0 max(5vw,16px);min-height:clamp(620px,calc(100svh - 108px),860px);display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:32px clamp(32px,5vw,72px);align-items:end;padding-block:clamp(28px,4vw,52px);pointer-events:none}
+.hero .ht{text-shadow:0 1px 24px rgba(9,13,22,.55)}
+.hero h1{font-size:clamp(34px,4.4vw,60px);max-width:11em}
+.hero h1 span{color:var(--lamp)}
+.hero .lead{margin-top:16px;font-size:18px;color:#e6ebf5;max-width:29em}
+.cbar{pointer-events:auto;display:grid;gap:14px;background:#fff;color:var(--ink);border-radius:24px;padding:18px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.ctypes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ctypes button{border:0;padding:0 0 8px;border-radius:14px;background:var(--bg);color:var(--ink);font:600 12px/1.2 Onest,sans-serif;cursor:pointer;display:grid;gap:7px;justify-items:center;align-content:start;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.ctypes button img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.ctypes button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--navy)}
+.lgt{display:grid;gap:10px;padding:12px;border-radius:16px;background:var(--bg)}
+.scn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:#dfe7f3}
+.scn button{border:0;border-radius:9px;min-height:36px;padding:0 4px;background:transparent;color:var(--ink);font:600 13.5px Onest,sans-serif;cursor:pointer;transition:background .2s}
+.scn button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(28,43,74,.18)}
+.tmp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+.tmp input{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.tmp input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#ffb35c,#ffe9cf 45%,#eaf2ff 65%,#a9ccff)}
+.tmp input::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#ffb35c,#ffe9cf 45%,#eaf2ff 65%,#a9ccff)}
+.tmp input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 2px var(--navy),0 3px 8px rgba(28,43,74,.3)}
+.tmp input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 2px var(--navy)}
+.ckl{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}
+.cks{display:flex;gap:2px;flex:none}
+.cks button{width:32px;height:32px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.cks button i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(28,43,74,.22)}
+.cks button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--navy)}
+.carea{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.carea input{flex:1;height:26px;accent-color:var(--navy)}
+.carea output{font-weight:700;color:var(--ink);min-width:3.6em;text-align:right}
+.cprice b{display:block;font:400 32px/1.1 "Days One",sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.cprice small{display:block;font-size:13px;line-height:1.45;color:var(--mut);margin:5px 0 12px;min-height:2.9em}
+.cprice .btn{width:100%}
+.room.flat~.wrap .lgt{display:none}
+/* телефон: заголовок, комната прилипает под шапкой, а настройки листаются под ней: видно, что меняешь */
+@media(max-width:960px){.hero{overflow:visible;background:var(--navy);display:grid}.hero .wrap{display:contents}
+  .hero .ht{padding:18px max(5vw,16px) 16px;text-shadow:none}.hero h1{font-size:clamp(25px,7.2vw,44px);max-width:none}.hero .lead{font-size:15.5px;line-height:1.45;margin-top:8px}.hero .lead span{display:none}
+  .room{position:sticky;top:67px;z-index:2;height:clamp(236px,43svh,460px);order:2;margin:0}.room::after{background:linear-gradient(0deg,rgba(13,18,30,.28),rgba(13,18,30,0) 26%)}
+  .cbar{order:3;width:min(560px,100%);margin:0 auto;border-radius:0;padding:14px max(5vw,16px) 22px;box-shadow:none}.hnt{top:auto;bottom:14px;font-size:13px;padding:7px 14px 7px 10px}}
+@media(min-width:593px) and (max-width:960px){.cbar{border-radius:0 0 24px 24px;padding:18px}.hero{padding-bottom:28px}}
+@media(max-width:960px) and (max-height:480px){.room{position:relative;top:0;height:78svh}}
+@media(max-width:360px){.scn button{font-size:12.5px}.ctypes button{font-size:11px}.hnt{font-size:13px}}
+@media print{.room{display:none}}
 /* калькулятор */
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
 .card{background:#fff;border-radius:22px;box-shadow:0 1px 0 var(--line),0 20px 40px -30px rgba(28,43,74,.4);padding:clamp(18px,2.6vw,28px)}
@@ -197,8 +224,8 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 footer{background:var(--navy-d);color:#93a3c2;padding:28px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--sky);text-decoration:none}
-@media(max-width:960px){.links{display:none}.calc,.ba,.zm{grid-template-columns:minmax(0,1fr)}.cbar{grid-template-columns:minmax(0,1fr);margin-top:-14px}.cprice{text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.cprice small{margin:0}.cprice .btn{width:100%}.plan{position:static}.gar{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.ncall span{display:none}.types{grid-template-columns:repeat(3,minmax(0,1fr))}.ed .row{grid-template-columns:minmax(0,1fr)}.ed .fl>span[aria-hidden]{display:none}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.gar{grid-template-columns:minmax(0,1fr)}.room{margin-left:-12px;margin-right:-12px}.cbar{padding:14px}.ctypes button{padding:8px 11px;font-size:13px}}
+@media(max-width:960px){.links{display:none}.calc,.ba,.zm{grid-template-columns:minmax(0,1fr)}.plan{position:static}.gar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ncall span{display:none}.types{grid-template-columns:repeat(3,minmax(0,1fr))}.ed .row{grid-template-columns:minmax(0,1fr)}.ed .fl>span[aria-hidden]{display:none}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.gar{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 <!--фото: ceilings-01-1 ceilings-01-2 ceilings-02-1 ceilings-02-2 ceilings-03-1 ceilings-03-2 ceilings-04 ceilings-05 ceilings-06 ceilings-07 ceilings-08 ceilings-09-1 ceilings-09-2 ceilings-09-3 ceilings-09-4 ceilings-09-5 ceilings-09-6 ceilings-10 ceilings-11 -->
@@ -212,35 +239,26 @@ footer a{color:var(--sky);text-decoration:none}
 </div></nav>
 <main>
 
-<header class="hero" id="top"><div class="wrap">
-  <h1>Натяжной потолок <span>за один день</span> и без пыли</h1>
-  <p class="lead">Выберите полотно и посмотрите, как оно будет выглядеть. Замерщик приедет бесплатно и зафиксирует цену в договоре.</p>
-  <div class="room">
-    <svg viewBox="34 34 492 372" role="img" aria-label="Комната с натяжным потолком" id="roomSvg">
-      <defs><linearGradient id="hc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f1ff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe0fb"/></linearGradient>
-        <linearGradient id="hs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6efe2"/><stop offset=".5" stop-color="#fffaf1"/><stop offset="1" stop-color="#f3eadb"/></linearGradient>
-        <pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f1ede4"/><path d="M0 3h6M3 0v6" stroke="#e4ddd0" stroke-width=".8"/></pattern>
-        <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8edf5"/><stop offset="1" stop-color="#d4dcea"/></linearGradient>
-        <radialGradient id="hl"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffd56b" stop-opacity="0"/></radialGradient></defs>
-      <path id="ceil" d="M40 40h480l-80 90H120z" fill="url(#hc)"/>
-      <path d="M40 40l80 90v190l-80 80z" fill="#c9d3e3"/><path d="M520 40l-80 90v190l80 80z" fill="#c9d3e3"/>
-      <path d="M120 130h320v190H120z" fill="url(#hw)"/>
-      <path d="M40 400l80-80h320l80 80z" fill="#b48b62"/>
-      <g id="gloss"><path d="M60 50h440" stroke="#fff" stroke-width="6" opacity=".9" stroke-linecap="round"/><path d="M140 62l200 50" stroke="#fff" stroke-width="10" opacity=".35" stroke-linecap="round"/><path d="M150 330l60-6M330 330l70 4" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/></g>
-      <rect x="250" y="170" width="120" height="110" rx="4" fill="#9cc2f5"/><path d="M310 170v110M250 225h120" stroke="#fff" stroke-width="5"/>
-      <rect x="150" y="260" width="140" height="44" rx="12" fill="#1c2b4a"/><rect x="160" y="236" width="50" height="32" rx="10" fill="#7fb3ff"/><rect x="216" y="236" width="50" height="32" rx="10" fill="#4f8fe8"/>
-      <path d="M400 300v-60M386 240h28" stroke="#5f6b80" stroke-width="4" stroke-linecap="round"/><ellipse cx="400" cy="232" rx="20" ry="10" fill="#ffd56b"/>
-      <path id="dim" d="M40 40h480v360H40z" fill="#0b1430" opacity="0" pointer-events="none"/>
-    </svg>
-    <div class="ov" id="stars"></div>
-    <div class="ov" id="lamps"><svg class="lamp" viewBox="34 34 492 372" aria-hidden="true"><g><circle cx="170" cy="80" r="30" fill="url(#hl)"/><circle cx="280" cy="90" r="30" fill="url(#hl)"/><circle cx="390" cy="80" r="30" fill="url(#hl)"/><circle cx="215" cy="112" r="24" fill="url(#hl)"/><circle cx="345" cy="112" r="24" fill="url(#hl)"/></g></svg><svg viewBox="34 34 492 372" aria-hidden="true"><g fill="#fff8de" stroke="#e5c56d" stroke-width="2"><circle cx="170" cy="80" r="6"/><circle cx="280" cy="90" r="6"/><circle cx="390" cy="80" r="6"/><circle cx="215" cy="112" r="5"/><circle cx="345" cy="112" r="5"/></g></svg></div>
+<header class="hero" id="top">
+  <div class="room soon" id="room">
+    <picture><source media="(max-width:960px)" srcset="__SLK_POTOLKI__pm-day.jpg" width="1100" height="1100"><img id="roomPic" src="__SLK_POTOLKI__p-day.jpg" width="2000" height="910" alt="Гостиная с натяжным потолком: светильники, люстра и подсветка по контуру" fetchpriority="high" decoding="async"></picture>
+    <canvas aria-label="Комната с натяжным потолком. Стрелками можно осмотреться" role="img"></canvas>
+    <div class="lp" id="lp" role="group" aria-label="Лампы в комнате"></div>
+    <p class="hnt" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V16a5 5 0 0 1-5 5h-1.2a5 5 0 0 1-3.9-1.9L5 15.4a1.6 1.6 0 0 1 2.4-2.1L9 14.5"/></svg><span>Осмотритесь и нажимайте на лампы</span></p>
   </div>
-  <div class="cbar">
-    <div><div class="ctypes" id="ctypes" role="group" aria-label="Полотно"></div>
-      <label class="carea">Площадь<input type="range" id="carea" min="4" max="40" step="1" value="18"><output id="careaO">18 м²</output></label></div>
-    <div class="cprice"><b id="cpr">0 р.</b><small id="cprS">полотно и монтаж</small><a class="btn" href="#raschet" id="cgo">Рассчитать по комнатам</a></div>
+  <div class="wrap">
+    <div class="ht"><h1>Натяжной потолок <span>за один день</span> и без пыли</h1>
+    <p class="lead">Примерьте полотно и свет в этой комнате. <span>Замерщик приедет бесплатно и зафиксирует цену в договоре.</span></p></div>
+    <div class="cbar">
+      <div class="ctypes" id="ctypes" role="group" aria-label="Полотно"></div>
+      <div class="lgt"><div class="scn" id="scn" role="group" aria-label="Свет в комнате"><button type="button" data-s="day" aria-pressed="false">Днём</button><button type="button" data-s="all" aria-pressed="true">Вечером</button><button type="button" data-s="din" aria-pressed="false">Ужин</button><button type="button" data-s="kino" aria-pressed="false">Кино</button></div>
+        <label class="tmp"><span>Теплее</span><input type="range" id="ctk" min="2600" max="6200" step="50" value="3600" aria-label="Температура света" aria-valuetext="3600 К"><span>Холоднее</span></label>
+        <div class="ckl"><span id="cklT">Подсветка по контуру</span><span class="cks" id="cks" role="group" aria-labelledby="cklT"></span></div></div>
+      <label class="carea">Площадь<input type="range" id="carea" min="6" max="60" step="1" value="28"><output id="careaO">28 м²</output></label>
+      <div class="cprice"><b id="cpr">0 р.</b><small id="cprS"></small><a class="btn" href="#raschet" id="cgo">Рассчитать по комнатам</a></div>
+    </div>
   </div>
-</div></header>
+</header>
 
 <section class="band" id="raschet"><div class="wrap">
   <div class="sh"><h2>Расчёт цены по комнатам</h2><p>Добавьте все комнаты: от трёх включается скидка 10%. План потолка перерисовывается сразу.</p></div>
@@ -372,19 +390,26 @@ fillEd();all();
  $('#fkt').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const f=FK[+b.dataset.i];$$('#fkt button').forEach(x=>x.setAttribute('aria-pressed',x===b));fi.src='img/'+f[0]+'-s.jpg';fi.srcset='img/'+f[0]+'-t.jpg 400w, img/'+f[0]+'-s.jpg 800w, img/'+f[0]+'.jpg 1600w';fi.sizes='(max-width:860px) 100vw, 800px';fi.alt='Комната с потолком: '+f[2].toLowerCase()});
  const G=['Гостиная, глянец с подсветкой','Кухня-столовая, глянец','Спальня, парящий профиль','Детская, звёздное небо','Коридор, двухуровневый','Гостиная-столовая, овал с люстрой'];
  $('#gl6').innerHTML=G.map((c,i)=>`<figure>${im('ceilings-09-'+(i+1),'(max-width:860px) 50vw, 380px',c,1)}<figcaption>${c}</figcaption></figure>`).join('')}
-/* первый экран: примерка полотна */
-{let ht='gl';const sv=$('#roomSvg');const st=[];let k=11;const rn=()=>(k=k*16807%2147483647)/2147483647;
- for(let i=0;i<70;i++){const y=40+rn()*88,lx=40+(y-40)*80/90,x=lx+rn()*(560-2*lx);st.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.6+rn()*1.4).toFixed(1)}" fill="#fff"/>`)}
- $('#stars').innerHTML=[0,1,2].map(i=>`<svg viewBox="34 34 492 372" aria-hidden="true">${st.filter((x,j)=>(j%4===3?2:j%3===2?1:0)===i).join('')}</svg>`).join('');
- const FILL={mat:'#f4f6fa',sat:'url(#hs)',gl:'url(#hc)',tex:'url(#ht)',star:'#0f1a33'};
- $('#ctypes').innerHTML=TY.map(t=>`<button type="button" data-ht="${t[0]}" aria-pressed="${t[0]===ht}"><i style="background:${t[0]==='gl'?'linear-gradient(135deg,#cfe0fb,#fff 50%,#cfe0fb)':t[3]}"></i>${t[1]}</button>`).join('');
- const draw=()=>{const t=ty(ht),a=+$('#carea').value;$('#ceil').setAttribute('fill',FILL[ht]);$('#gloss').style.opacity=ht==='gl'?1:ht==='sat'?.35:0;$('#stars').style.opacity=ht==='star'?1:0;$('#stars').style.visibility=ht==='star'?'':'hidden';$('#dim').style.opacity=ht==='star'?.38:0;$('#lamps').style.opacity=ht==='star'?0:1;$('#lamps').style.visibility=ht==='star'?'hidden':'';
-  $('#careaO').textContent=a+' м²';$('#cpr').textContent='от '+rub(a*t[2]);$('#cprS').textContent=t[1].toLowerCase()+', '+t[2]+' р./м² с монтажом';
-  sv.setAttribute('aria-label','Комната с потолком: '+t[1].toLowerCase());$$('#ctypes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ht===ht))};
- $('#ctypes').addEventListener('click',e=>{const b=e.target.closest('[data-ht]');if(!b)return;ht=b.dataset.ht;draw()});
+/* первый экран: полотно, лампы и время суток в живой комнате 5,8 × 4,8 м (сцена — _3d/sloi/potolki.js) */
+{const U='__SLK_POTOLKI__',room=$('#room'),pic=$('#roomPic'),CK=[['','Без подсветки','linear-gradient(135deg,#fff 46%,#c2453a 46% 54%,#fff 54%)'],['w','Белая','#fff',null],['a','Янтарная','#ffb347',[2,.86,.16]],['b','Голубая','#5aa9ff',[.22,1.02,2.6]],['v','Сиреневая','#a878ff',[1.15,.62,2.9]]];
+ let ht='gl',ck='w',scn='all',api=null;
+ $('#ctypes').innerHTML=TY.map(t=>`<button type="button" data-ht="${t[0]}" aria-pressed="${t[0]===ht}"><img src="${U}t-${t[0]}.jpg" width="120" height="120" alt="" decoding="async">${{mat:'Матовый',sat:'Сатин',gl:'Глянец',tex:'Ткань',star:'Звёзды'}[t[0]]}</button>`).join('');
+ $('#cks').innerHTML=CK.map(c=>`<button type="button" data-ck="${c[0]}" aria-label="${c[1]}" aria-pressed="${c[0]===ck}"><i style="--c:${c[2]}"></i></button>`).join('');
+ const press=(q,k,v)=>$$(q+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===v));
+ const draw=()=>{const t=ty(ht),a=+$('#carea').value,W=Math.sqrt(a/1.21),p=2*(W+a/W),gl=ck?Math.round(p)*22:0,n=Math.max(2,Math.round(a/3.5));
+  $('#careaO').textContent=a+'\u00a0м²';$('#cpr').textContent=rub(a*t[2]+n*9+15+gl);$('#cprS').textContent=`Под ключ: ${t[1].toLowerCase()} потолок ${rub(a*t[2])}, ${n} ${pl(n,['светильник','светильника','светильников'])}, люстра${gl?', подсветка по контуру':''}`;press('#ctypes','ht',ht);press('#cks','ck',ck);
+  draw.r={t:ht,L:Math.round(a/W*10)/10,W:Math.round(W*10)/10,lights:n,ch:true,gl:!!gl}};
+ /* без живой сцены полотно меняется картинкой */
+ const flat=()=>{const q=innerWidth>960?'p-':'pm-';pic.previousElementSibling&&pic.previousElementSibling.remove();pic.src=U+q+ht+'.jpg'};
+ const SC={day:s=>{s.set('t',1);s.st.on.fill(false);s.st.lu=s.st.to=false;s.set('ko',false)},all:s=>{s.set('t',0);s.st.lu=s.st.to=true;s.st.ko=!!ck;s.set('spots',true)},din:s=>{s.set('t',.32);s.st.on.fill(false);s.st.lu=s.st.to=true;s.st.ko=!!ck;s.set('K',2700)},kino:s=>{s.set('t',0);s.st.on.fill(false);s.st.lu=false;s.st.to=false;s.set('ko',!!ck)}};
+ $('#ctypes').addEventListener('click',e=>{const b=e.target.closest('[data-ht]');if(!b)return;ht=b.dataset.ht;draw();api?api.fin(ht):flat()});
  $('#carea').addEventListener('input',draw);
- $('#cgo').addEventListener('click',()=>{R[cur].t=ht;const a=+$('#carea').value,L=Math.round(Math.sqrt(a*1.25)*10)/10;R[cur].L=L;R[cur].W=Math.round(a/L*10)/10;fillEd();all()});
- draw()}
+ $('#scn').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||!api)return;scn=b.dataset.s;press('#scn','s',scn);if(scn==='kino'&&!ck){ck='b';api.set('ck',CK[3][3])}SC[scn](api);if(scn==='din')$('#ctk').value=2700;draw()});
+ $('#ctk').addEventListener('input',e=>{e.target.setAttribute('aria-valuetext',e.target.value+' К');api&&api.set('K',+e.target.value)});
+ $('#cks').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;ck=b.dataset.ck;const c=CK.find(x=>x[0]===ck);if(api){api.st.ck=c[3]||null;api.set('ko',!!ck)}draw()});
+ $('#cgo').addEventListener('click',()=>{Object.assign(R[cur],draw.r);fillEd();all()});
+ draw();
+ addEventListener('DOMContentLoaded',()=>kit.scene(room,{js:'__SL_POTOLKI__',name:'potolki',data:()=>({url:U,meta:__SLM_POTOLKI__,fin:ht,K:+$('#ctk').value})}).then(a=>{api=a;if(!a)flat();else if(ht!==a.st.fin)a.fin(ht)}))}
 /* до и после: три объекта, фото ceilings-01…03 */
 const CS=[['Гостиная 24 м²','глянец, 7 светильников, 1 день','#e9f2ff'],['Кухня 11 м²','матовый, парящий профиль','#7fb3ff'],['Детская 14 м²','звёздное небо, 4 часа','#0f1a33']];
 let ck=0;$('#cases').innerHTML=CS.map((c,i)=>`<button type="button" aria-pressed="${!i}" data-k="${i}"><i style="background:${c[2]};box-shadow:inset 0 0 0 1px #d6dfec"></i><b>${c[0]}</b><small>${c[1]}</small></button>`).join('');

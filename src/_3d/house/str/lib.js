@@ -27,3 +27,5 @@ export const drag=(el,{start,move,end,tap})=>{let id=null,x0=0,y0=0,x1=0,y1=0,t0
   const up=e=>{if(e.pointerId!==id)return;id=null;on=false;const t=e.type==='pointerup'&&far<8&&e.timeStamp-t0<450;end&&end(e,t);if(t&&tap)tap(e)};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);return{get on(){return on}}};
 /* один раз, когда блок показался на экране */
 export const seenOnce=(el,f,k=.45)=>{const o=new IntersectionObserver(e=>{if(e.some(q=>q.isIntersecting)){o.disconnect();f()}},{threshold:k});o.observe(el);return()=>o.disconnect()};
+/* чужое полотно (WebGL) слушается того же регулятора качества */
+export const watch=b=>{G.B.add(b);return()=>G.B.delete(b)},grade=()=>G.q;

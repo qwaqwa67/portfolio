@@ -151,6 +151,55 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 .fm input{height:50px;border:1px solid var(--line);padding:0 14px;font:16px Raleway,sans-serif;width:100%;border-radius:2px}
 .fm input:focus{outline:0;border-color:var(--gold-d)}
 body .kit-modal>div{border-radius:2px}
+/* свет в ваш день: видоискатель, солнце над Минском и диафрагма */
+#svet{background:#171412;color:var(--cream)}
+#svet .sh{margin-bottom:clamp(22px,3vw,34px)}#svet .sh p{color:#c9b8a4;max-width:34em}
+.sv{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(24px,3.6vw,56px);align-items:start}
+.vf{position:relative;overflow:hidden;aspect-ratio:4/5;max-height:min(82vh,760px);width:100%;background:#0e0c0b;isolation:isolate}
+.vf img,.vf canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vf canvas{opacity:0;transition:opacity .6s;touch-action:pan-y;cursor:grab;outline-offset:-5px}.vf.live canvas{opacity:1}.vf.held canvas{cursor:grabbing}.vf.flat canvas{display:none}
+.vf .hud{position:absolute;inset:0;pointer-events:none;color:#fff}
+.vf .hud i{position:absolute;width:26px;height:26px;border:0 solid rgba(255,255,255,.75)}
+.vf .hud i:nth-child(1){left:16px;top:16px;border-width:1px 0 0 1px}.vf .hud i:nth-child(2){right:16px;top:16px;border-width:1px 1px 0 0}.vf .hud i:nth-child(3){left:16px;bottom:16px;border-width:0 0 1px 1px}.vf .hud i:nth-child(4){right:16px;bottom:16px;border-width:0 1px 1px 0}
+.vf .af{position:absolute;left:27%;top:29%;width:14%;aspect-ratio:1;border:1px solid rgba(255,255,255,.55);transition:border-color .25s,transform .25s}
+.vf.snap .af{border-color:#8fe08f;transform:scale(.86)}
+.vf .rd{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:18px;padding:34px 48px 20px;font:600 13px/1 Raleway,sans-serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.04em;background:linear-gradient(transparent,rgba(14,11,9,.6));white-space:nowrap}
+.vf .cur{position:absolute;inset:0;pointer-events:none;overflow:hidden}.vf .cur::before,.vf .cur::after{content:"";position:absolute;left:0;right:0;height:51%;background:#0b0908;transition:transform .09s linear}.vf .cur::before{top:0;transform:translateY(-101%)}.vf .cur::after{bottom:0;transform:translateY(101%)}.vf.snap .cur::before,.vf.snap .cur::after{transform:none}
+.vf .hnt{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 96px);padding:9px 14px;background:rgba(23,20,18,.72);color:#fff;font-size:13px;line-height:1.3;opacity:0;transition:opacity .4s;pointer-events:none;text-align:center}
+.vf.live .hnt{opacity:1;transition-delay:.9s}.vf.seen .hnt,.vf.flat .hnt{opacity:0;transition-delay:0s}
+.cmp{position:absolute;right:26px;bottom:52px;width:62px;height:62px;pointer-events:none}.vf.flat .cmp{display:none}
+.pn{display:grid;gap:clamp(20px,2.4vw,30px)}
+.pn h3{font:600 13px/1.3 Raleway,sans-serif;letter-spacing:.02em;color:#c9b8a4;margin:0 0 10px}
+.dn{display:flex;align-items:center;gap:12px}
+.dn button{flex:none;width:44px;height:44px;border:1px solid rgba(233,216,196,.3);background:transparent;border-radius:50%;color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.dn button:hover:not(:disabled){background:rgba(233,216,196,.12)}.dn button:disabled{opacity:.3;cursor:default}
+.dn p{flex:1;text-align:center;font:500 clamp(28px,2.8vw,38px)/1 Cormorant,serif;font-variant-numeric:lining-nums;color:#fff}
+.dn p small{display:block;margin-top:7px;font:500 13px/1.2 Raleway,sans-serif;color:#c9b8a4}.dn p small.free{color:#9fcfa3}.dn p small.busy{color:#e0a08c}
+.yr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:16px}
+.yr button{height:58px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;align-items:stretch;color:#a8998b;font:500 11px/1 Raleway,sans-serif}
+.yr button i{display:block;background:rgba(233,216,196,.2);height:calc(var(--h)*1px);transition:background .2s}.yr button[aria-pressed=true]{color:#fff}.yr button[aria-pressed=true] i{background:var(--gold)}
+@media(hover:hover){.yr button:hover i{background:rgba(211,155,90,.6)}}
+.tl{position:relative;height:74px;touch-action:pan-y;cursor:pointer;border-radius:2px;overflow:hidden;outline-offset:4px}
+.tl canvas{position:absolute;inset:0;width:100%;height:100%}
+.tl .kn{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(23,20,18,.35);will-change:transform}
+.tl .kn::after{content:"";position:absolute;left:50%;top:var(--y,50%);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff2d2;box-shadow:0 0 0 1px rgba(23,20,18,.25),0 0 22px 6px rgba(255,205,120,.75)}
+.tm{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:#a8998b;font-variant-numeric:lining-nums tabular-nums}
+.ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ch button,.ap button{min-height:44px;padding:0 14px;border:1px solid rgba(233,216,196,.28);background:transparent;color:var(--cream);font:500 14px/1.2 Raleway,sans-serif;font-variant-numeric:lining-nums;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.ch button[aria-pressed=true],.ap button[aria-pressed=true]{border-color:var(--gold);background:rgba(211,155,90,.16);color:#fff}
+@media(hover:hover){.ch button:hover,.ap button:hover{border-color:var(--gold)}}
+.say{font:500 clamp(21px,1.9vw,25px)/1.3 Cormorant,serif;color:#fff;font-variant-numeric:lining-nums;min-height:2.6em}
+.ap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ap button{display:grid;gap:3px;padding:10px 12px;text-align:left;font-weight:600}.ap small{font-weight:500;font-size:12px;color:#a8998b}
+.shut{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.shb{width:68px;height:68px;border-radius:50%;border:2px solid var(--cream);background:transparent;padding:5px;cursor:pointer;flex:none}.shb i{display:block;width:100%;height:100%;border-radius:50%;background:var(--cream);transition:transform .12s,background .2s}.shb:active i{transform:scale(.88)}
+.roll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-height:80px;align-items:center;font-size:14px;color:#a8998b}.roll::-webkit-scrollbar{display:none}
+.roll button{flex:none;width:64px;height:80px;border:0;padding:0;background:#0e0c0b;cursor:pointer;position:relative;animation:rl .4s cubic-bezier(.2,.7,.2,1)}.roll img{width:100%;height:100%;object-fit:cover}
+@keyframes rl{from{opacity:0;transform:translateX(-18px) scale(.9)}}
+.svg_{justify-self:start}.sv .btn{width:100%}
+.bk .sun{font-size:14px;color:#c9b8a4;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border:1px solid rgba(211,155,90,.45);font-variant-numeric:lining-nums}.bk .sun b{color:#fff;font-weight:600}.bk .sun button{flex:none;border:0;background:none;color:var(--gold);font:600 13px Raleway,sans-serif;cursor:pointer;padding:12px 0 12px 12px;margin:-12px 0}
+@media(max-width:960px){#svet{padding-top:48px}.sv{grid-template-columns:minmax(0,1fr);gap:22px}.vf{position:sticky;top:64px;z-index:3;height:min(52svh,440px);max-height:none;aspect-ratio:auto;margin:0 calc(-1*max(5vw,16px));width:auto}.vf .rd{padding:28px 40px 14px;gap:14px}.vf .hud i{width:20px;height:20px}.cmp{right:18px;bottom:42px;width:52px;height:52px}.vf .af{left:25%;width:17%;top:35%}.tl{height:64px}}
+@media(max-width:960px) and (max-height:480px){.vf{position:relative;top:0;height:86svh}}
+@media print{#svet{display:none}}
 /* отзывы */
 .quote{max-width:860px;margin:0 auto;text-align:center;display:grid;gap:18px;justify-items:center}
 .quote p{font:italic 500 clamp(24px,3vw,36px)/1.3 Cormorant,serif}
@@ -168,7 +217,7 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="demo">Демо-сайт из портфолио. Алина Вспышкина придумана, а моргнувший на общем фото дядя есть на каждой свадьбе. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">Алина <i>Вспышкина</i></a>
-  <div class="links"><a href="#raboty">Работы</a><a href="#daty">Свободные даты</a><a href="#otzyv">Отзывы</a></div>
+  <div class="links"><a href="#raboty">Работы</a><a href="#svet">Свет</a><a href="#daty">Свободные даты</a><a href="#otzyv">Отзывы</a></div>
   <a class="btn gold nb" href="#daty">Проверить дату</a>
 </div></nav>
 <main>
@@ -191,6 +240,32 @@ footer a{color:var(--gold);text-decoration:none}
   <div class="gal" id="gal"></div>
 </div></section>
 
+<section class="band" id="svet"><div class="wrap">
+  <div class="sh"><h2>Свет в ваш день</h2><p>Выберите дату и час. Солнце встанет там, где оно будет над Минском, и сразу видно, каким получится кадр.</p></div>
+  <div class="sv">
+    <div class="vf soon" id="vf">
+      <img id="vfPic" src="__SLK_FOTOGRAF__p-2.jpg" width="880" height="1100" alt="Мраморная невеста в фате на лугу, солнце садится у неё за спиной" loading="lazy" decoding="async">
+      <canvas aria-label="Кадр в видоискателе. Стрелки влево и вправо обходят модель"></canvas>
+      <div class="hud"><i></i><i></i><i></i><i></i><span class="af"></span><svg class="cmp" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="24" fill="rgba(23,20,18,.5)" stroke="rgba(255,255,255,.35)"/><circle r="3.6" fill="#fff"/><path d="M0 15l-4.4 7h8.8z" fill="#fff"/><g id="cmS"><circle cy="-24" r="6" fill="#ffd58a"/></g></svg><span class="rd" id="rd"></span></div>
+      <span class="hnt">Потяните кадр вбок, чтобы обойти модель</span>
+      <div class="cur"></div>
+    </div>
+    <div class="pn">
+      <div><h3>День съёмки</h3>
+        <div class="dn"><button type="button" id="dP" aria-label="Неделей раньше"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><p id="dT" aria-live="polite"></p><button type="button" id="dN" aria-label="Неделей позже"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <div class="yr" id="yr" role="group" aria-label="Месяц. Высота столбика показывает длину дня"></div></div>
+      <div><h3>Час</h3>
+        <div class="tl" id="tl" role="slider" tabindex="0" aria-label="Время съёмки"><canvas></canvas><span class="kn"></span></div>
+        <div class="tm" id="tm"></div>
+        <div class="ch" id="ch"></div></div>
+      <p class="say" id="say"></p>
+      <div><h3>Диафрагма</h3><div class="ap" id="ap" role="group"><button type="button" aria-pressed="true">f/1.4<small>фон тает</small></button><button type="button" aria-pressed="false">f/2.8<small>лес угадывается</small></button><button type="button" aria-pressed="false">f/8<small>видно место</small></button></div></div>
+      <div class="shut"><button type="button" class="shb" id="shb" aria-label="Снять кадр"><i></i></button><div class="roll" id="roll">Нажмите на спуск, и кадр останется здесь</div></div>
+      <button type="button" class="btn gold" id="take"></button>
+    </div>
+  </div>
+</div></section>
+
 <section class="band" id="daty" style="background:#efe6da"><div class="wrap">
   <div class="sh"><h2>Свободные даты</h2><p>В месяц беру не больше 6 свадеб, чтобы на каждую хватало сил и времени на обработку.</p></div>
   <div class="cal">
@@ -204,6 +279,7 @@ footer a{color:var(--gold);text-decoration:none}
       <div><h3>Бронь даты</h3><p class="dt" id="dt">Выберите свободный день в календаре</p></div>
       <div class="pk" id="pk"></div>
       <div class="ex" id="ex"></div>
+      <div class="sun" id="sun" hidden></div>
       <div class="tot" id="tot"></div>
       <button class="btn gold" type="button" id="go" disabled>Забронировать дату</button>
     </aside>
@@ -289,16 +365,17 @@ const PK=[['short','Регистрация и прогулка','4 часа, 250
 const EX=[['sec','Второй фотограф',260],['book','Фотокнига 30×30, 40 страниц',240],['teaser','Тизер 60 секунд из снимков',90],['fast','30 лучших фото через 3 дня',70]];
 $('#pk').innerHTML=PK.map((p,i)=>`<label><input type="radio" name="pk" value="${p[0]}"${i===1?' checked':''}><span><b>${p[1]}</b><em id="pk-${p[0]}"></em><small>${p[2]}</small></span></label>`).join('');
 $('#ex').innerHTML=EX.map(x=>`<label><span><input type="checkbox" value="${x[0]}">${x[1]}</span><em>+${x[2]} р.</em></label>`).join('');
-let total=0;
+let total=0,sunT=null;
 const drawBk=()=>{const k=sel?dayPrice(sel):1,pk=PK.find(p=>p[0]===$('[name=pk]:checked').value),ex=EX.filter(x=>$(`#ex [value=${x[0]}]`).checked);
  PK.forEach(p=>$('#pk-'+p[0]).textContent=rub(p[3]*k));
  total=Math.round(pk[3]*k)+ex.reduce((s,x)=>s+x[2],0);const dep=Math.round(total*.3/10)*10;
  if(sel){const st=status(sel),wd=sel.getDay();$('#dt').innerHTML=`<b>${sel.getDate()} ${MG[sel.getMonth()]}, ${DN[wd]}</b>${st==='hold'?'<br>На эту дату есть предварительная бронь. Если пара не подтвердит её за 3 дня, дата ваша, и я сразу напишу.':''}`}
  $('#tot').innerHTML=`<div><span>${pk[1]}${ex.length?' + '+ex.length+' '+pl(ex.length,['опция','опции','опций']):''}</span><span></span></div><div class="big"><span>Итого</span>${rub(total)}</div><div><span>Предоплата, чтобы закрепить дату</span><span>${rub(dep)}</span></div>${sel?`<p class="wknd">${k<1?'Будний день: скидка 20%':k>1.1?'Летняя пятница или суббота: +15% к пакету':'Цена выходного дня'}</p>`:''}`;
+ const sn=$('#sun'),on=sel&&sunT&&sunT.k===key(sel);sn.hidden=!on;if(on)sn.innerHTML=`<span>Прогулка в <b>${sunT.t}</b>, ${sunT.n}</span><button type="button">Убрать</button>`;
  const go=$('#go');go.disabled=!sel;go.textContent=sel&&status(sel)==='hold'?'Встать в очередь на дату':'Забронировать дату'};
-$('#pk').addEventListener('change',drawBk);$('#ex').addEventListener('change',drawBk);
+$('#sun').onclick=e=>{if(e.target.closest('button')){sunT=null;drawBk()}};$('#pk').addEventListener('change',drawBk);$('#ex').addEventListener('change',drawBk);
 $('#go').addEventListener('click',()=>{if(!sel||!window.kit)return;const hold=status(sel)==='hold',pk=PK.find(p=>p[0]===$('[name=pk]:checked').value),dep=Math.round(total*.3/10)*10;
- const m=kit.modal(`<div class="fm"><h3>${hold?'Очередь на':'Бронь'} ${sel.getDate()} ${MG[sel.getMonth()]}</h3><div class="sm"><div><span>${pk[1]}</span><span>${rub(total)}</span></div><div><span>Предоплата</span><span>${rub(dep)}</span></div></div><form novalidate><input type="text" placeholder="Ваши имена, например «Аня и Миша»" required data-err="Как вас зовут?" aria-label="Имена"><input type="tel" placeholder="Телефон" required data-err="Позвоню, чтобы познакомиться" aria-label="Телефон"><input type="text" placeholder="Где будет свадьба" aria-label="Место свадьбы"><button class="btn" type="submit">${hold?'Встать в очередь':'Забронировать'}</button></form></div>`);
+ const m=kit.modal(`<div class="fm"><h3>${hold?'Очередь на':'Бронь'} ${sel.getDate()} ${MG[sel.getMonth()]}</h3><div class="sm"><div><span>${pk[1]}</span><span>${rub(total)}</span></div><div><span>Предоплата</span><span>${rub(dep)}</span></div>${sunT&&sunT.k===key(sel)?`<div><span>Прогулка</span><span>${sunT.t}, ${sunT.n}</span></div>`:''}</div><form novalidate><input type="text" placeholder="Ваши имена, например «Аня и Миша»" required data-err="Как вас зовут?" aria-label="Имена"><input type="tel" placeholder="Телефон" required data-err="Позвоню, чтобы познакомиться" aria-label="Телефон"><input type="text" placeholder="Где будет свадьба" aria-label="Место свадьбы"><button class="btn" type="submit">${hold?'Встать в очередь':'Забронировать'}</button></form></div>`);
  kit.init();m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;const d=sel;if(!hold){mine.push(key(d));try{localStorage.setItem(LS,JSON.stringify(mine))}catch(er){}}sel=null;drawCal();drawBk();m.close();$('#dt').textContent='Выберите свободный день в календаре';
   kit.toast(hold?'Вы в очереди на дату':'Дата за вами',hold?'Напишу, как только дата освободится':`${d.getDate()} ${MG[d.getMonth()]} отмечено в календаре. Договор пришлю в Viber`);nearest()})});
 /* ближайшая свободная суббота для первого экрана */
@@ -306,6 +383,55 @@ const nearest=()=>{const d=new Date(today),out=[];for(let i=1;i<400&&out.length<
  $('#near').innerHTML=out.map(x=>`<button type="button" data-near="${key(x)}">${x.getDate()} ${MG[x.getMonth()]}<small>${rub(PK[1][3]*dayPrice(x))}, полдня</small></button>`).join('')||'<span>Ближайший год расписан</span>'};
 $('#near').addEventListener('click',e=>{const b=e.target.closest('[data-near]');if(!b)return;const [y,m,dd]=b.dataset.near.split('-').map(Number);sel=new Date(y,m-1,dd);vm=new Date(y,m-1,1);drawCal();drawBk();$('#daty').scrollIntoView({behavior:'smooth',block:'start'})});
 nearest();drawCal();drawBk();
+/* свет в ваш день: настоящее солнце над Минском (координаты, дата, час), от него свет на модели и на лугу */
+
+{const R=Math.PI/180,LAT=53.93,LON=27.56,TZ=3,U='__SLK_FOTOGRAF__',vf=$('#vf'),pic=$('#vfPic');
+ const sun=(d,h)=>{const n=(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5,g=2*Math.PI/365*(n-1+(h-TZ-12)/24),de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g),eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),H=((h*60+eq+4*LON-60*TZ)/4-180)*R,e=Math.asin(Math.sin(LAT*R)*Math.sin(de)+Math.cos(LAT*R)*Math.cos(de)*Math.cos(H)),a=Math.atan2(-Math.sin(H),Math.tan(de)*Math.cos(LAT*R)-Math.sin(LAT*R)*Math.cos(H));return{e:e/R,a:(a/R+360)%360}};
+ /* часы, когда солнце проходит высоту e: утром и вечером; зимой высоких значений может не быть */
+ const at=(d,e)=>{let a=null,b=null,p=sun(d,0).e;for(let h=.05;h<24;h+=.05){const q=sun(d,h).e;if(p<e&&q>=e&&a===null)a=h;if(p>=e&&q<e)b=h;p=q}return[a,b]};
+ const hm=h=>{const m=Math.round(h*60);return`${m/60|0}:${String(m%60).padStart(2,'0')}`},cl=(x,a,b)=>Math.max(a,Math.min(b,x)),mx=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+ const SKY=[[-9,[17,18,34]],[-5,[52,48,86]],[-2,[136,88,104]],[0,[222,124,78]],[4,[242,186,112]],[12,[214,222,226]],[30,[158,200,232]],[62,[128,184,226]]],skyc=e=>{let i=0;while(i<SKY.length-2&&SKY[i+1][0]<e)i++;const[a,b]=[SKY[i],SKY[i+1]];return`rgb(${mx(a[1],b[1],cl((e-a[0])/(b[0]-a[0]),0,1)).map(Math.round).join()})`};
+ const last=new Date(maxM.getFullYear(),maxM.getMonth()+1,0),add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+ const freeSat=(from,to)=>{for(let d=new Date(from);d<=to;d=add(d,1))if(d.getDay()===6&&status(d)==='free')return new Date(d);return null};
+ /* день по умолчанию: ближайшая свободная суббота тёплых месяцев */
+ let d=null,h=0,B=0,rel=166,f=0,api=null,T=null;for(let x=add(today,1);x<=last&&!d;x=add(x,1))if(x.getMonth()>=4&&x.getMonth()<=8&&x.getDay()===6&&status(x)==='free')d=new Date(x);d=d||freeSat(add(today,1),last)||add(today,1);
+ const NF=[1.4,2.8,8],SH=[30,60,125,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000];
+ const read=e=>{const P=[[-9,3],[-6,6],[-3,9],[0,11],[4,12.6],[10,13.8],[30,15],[60,15.3]];let i=0;while(i<P.length-2&&P[i+1][0]<e)i++;const ev=P[i][1]+(P[i+1][1]-P[i][1])*cl((e-P[i][0])/(P[i+1][0]-P[i][0]),0,1);let t=2**ev/NF[f]**2,iso=100;while(t<200&&iso<6400){iso*=2;t*=2}const q=SH.reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a);return[`f/${NF[f].toFixed(1).replace('.0','')}`,`1/${q}`,`ISO ${iso}`]};
+ const day=()=>{const r=at(d,-.83),g=at(d,6),c=at(d,-6);T={r:r[0],s:r[1],g0:g[0],g1:g[1],c0:c[0],c1:c[1]};if(T.g1===null||T.g0===null)T.g0=T.g1=(T.r+T.s)/2;T.a=T.r-.9;T.b=T.s+1};
+ const gold=()=>(T.g1+T.s*1.4)/2.4;
+ const tl=$('#tl'),kn=tl.querySelector('.kn'),cv=tl.querySelector('canvas'),yOf=e=>{const m=sun(d,(T.r+T.s)/2).e;return e>0?.66-.46*e/m:.66-e*.022};
+ const drawTl=()=>{const w=tl.clientWidth,q=tl.clientHeight,k=Math.min(devicePixelRatio||1,2);if(!w)return;cv.width=w*k;cv.height=q*k;const x=cv.getContext('2d');x.scale(k,k);const g=x.createLinearGradient(0,0,w,0);for(let i=0;i<=28;i++)g.addColorStop(i/28,skyc(sun(d,T.a+(T.b-T.a)*i/28).e));x.fillStyle=g;x.fillRect(0,0,w,q);
+  const X=t=>(t-T.a)/(T.b-T.a)*w;x.fillStyle='rgba(23,20,18,.2)';x.fillRect(0,q*.66,w,q);x.fillStyle='rgba(23,20,18,.45)';x.fillRect(0,q*.66,w,1);
+  x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=1.4;x.setLineDash([2,4]);x.lineCap='round';x.beginPath();for(let i=0;i<=60;i++){const t=T.a+(T.b-T.a)*i/60;x[i?'lineTo':'moveTo'](X(t),yOf(sun(d,t).e)*q)}x.stroke();x.setLineDash([]);
+  /* золотые часы */x.fillStyle='#ffd58a';if(T.g1>T.g0)for(const[a,b]of[[T.r,T.g0],[T.g1,T.s]])x.fillRect(X(a),q-4,X(b)-X(a),4);else x.fillRect(X(T.r),q-4,X(T.s)-X(T.r),4)};
+ const words=(e,r)=>{const ev=h>12,b=Math.abs(r-180);let a=e<-6?'Уже темно: снимаю со вспышкой и огнями.':e<-.8?`Сумерки: ровный синий свет, ещё ${Math.max(5,Math.round((ev?T.c1-h:h-T.c0)*60/5)*5)} минут можно снимать.`:e<=6?`Золотой час: свет тёплый и мягкий, ради него ${ev?'переносят ужин':'и просыпаются'}.`:e<15?'Солнце низко: длинные тени, лица объёмные.':e<34?'Обычный дневной свет, честный и ровный.':'Солнце высоко: тени под глазами, поэтому увожу под деревья.';
+  if(e>-.8)a+=' '+(b<14?'Солнце прямо за спиной, фата светится насквозь.':b<62?'Солнце сзади сбоку, по краю идёт светлый контур.':b<118?'Солнце сбоку, видна каждая складка.':'Солнце в лицо, живая невеста уже щурилась бы.');const m=d.getMonth();if(m<3||m>9)a+=' Луг в кадре летний, а солнце настоящее.';return a};
+ const POST=e=>e<-1?'p-4':e<9?'p-2':e<30?'p-1':'p-3';
+ const show=()=>{const s=sun(d,h),e=s.e,p=(h-T.a)/(T.b-T.a);kn.style.transform=`translateX(${p*tl.clientWidth}px)`;kn.style.setProperty('--y',yOf(e)*100+'%');tl.setAttribute('aria-valuemin',Math.round(T.a*60));tl.setAttribute('aria-valuemax',Math.round(T.b*60));tl.setAttribute('aria-valuenow',Math.round(h*60));tl.setAttribute('aria-valuetext',hm(h));
+  $('#rd').innerHTML=[hm(h),...read(e)].map(x=>`<b>${x}</b>`).join('');$('#cmS').setAttribute('transform',`rotate(${180-rel})`);$('#cmS').style.opacity=e>-1?1:.25;$('#say').textContent=words(e,rel);
+  const near=t=>Math.abs(h-t)<.12;$$('#ch button').forEach(b=>b.setAttribute('aria-pressed',near(+b.dataset.t)));const st=status(d);$('#take').textContent=st==='busy'?'Показать свободную субботу':`Взять ${d.getDate()} ${MG[d.getMonth()]}, ${hm(h)}`;
+  if(vf.classList.contains('flat')){const n=U+POST(e)+'.jpg';if(!pic.src.endsWith(n.split('/').pop()))pic.src=n}};
+ const relOf=()=>((180-sun(d,h).a+B)%360+360)%360;
+ const go=()=>{rel=relOf();api&&api.set({e:sun(d,h).e,rel});show()};
+ const setDay=(x,keep)=>{const old=T&&{p:h<13,g:h-gold()};d=x;day();h=keep&&old&&Math.abs(old.g)>1.2?cl(h,T.a,T.b):gold();B=sun(d,gold()).a-14;const st=status(d);
+  $('#dT').innerHTML=`${d.getDate()} ${MG[d.getMonth()]}<small class="${st==='free'?'free':st==='busy'?'busy':''}">${DN[d.getDay()]}, ${st==='free'?'свободно':st==='hold'?'предварительная бронь':'занято'}</small>`;$('#dP').disabled=add(d,-7)<=today;$('#dN').disabled=add(d,7)>last;
+  $$('#yr button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===d.getMonth()));$('#tm').innerHTML=`<span>восход ${hm(T.r)}</span><span>закат ${hm(T.s)}</span>`;
+  $('#ch').innerHTML=[['Полдень',(T.r+T.s)/2],['Золотой час',gold()],['Сумерки',(T.s+T.c1)/2+.05]].map(([n,t])=>`<button type="button" data-t="${t.toFixed(3)}">${n} ${hm(t)}</button>`).join('');drawTl();go()};
+ {const y=today.getFullYear();$('#yr').innerHTML=MN.map((n,m)=>{const[a,b]=at(new Date(y,m,15),-.83);return`<button type="button" data-m="${m}" aria-label="${n}, день ${Math.round(b-a)} ч"><i style="--h:${Math.round((b-a-5)*3.1)}"></i>${n.slice(0,3)}</button>`}).join('')}
+ $('#yr').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=+b.dataset.m;let a=new Date(today.getFullYear()+(m<today.getMonth()?1:0),m,1);const z=new Date(a.getFullYear(),m+1,0);if(a<=today)a=add(today,1);setDay(freeSat(a,z)||(()=>{let x=a;while(x.getDay()!==6&&x<z)x=add(x,1);return x})(),true)};
+ $('#dP').onclick=()=>setDay(add(d,-7),true);$('#dN').onclick=()=>setDay(add(d,7),true);$('#ch').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const a=h,z=+b.dataset.t,t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches){h=z;go();return}const run=t=>{const k=cl((t-t0)/900,0,1),q=k*k*(3-2*k);h=a+(z-a)*q;go();if(k<1&&run.id===tl.run)requestAnimationFrame(run)};run.id=tl.run=(tl.run||0)+1;requestAnimationFrame(run)};
+ {let on=null;const mv=e=>{const r=tl.getBoundingClientRect();h=T.a+cl((e.clientX-r.left)/r.width,0,1)*(T.b-T.a);go()};tl.addEventListener('pointerdown',e=>{if(e.button)return;on=e.pointerId;tl.run=(tl.run||0)+1;try{tl.setPointerCapture(on)}catch(q){}mv(e)});tl.addEventListener('pointermove',e=>{if(e.pointerId===on)mv(e)});for(const n of['pointerup','pointercancel'])tl.addEventListener(n,()=>on=null);
+  tl.addEventListener('keydown',e=>{const k={ArrowLeft:-1/6,ArrowRight:1/6,ArrowDown:-1/6,ArrowUp:1/6,PageDown:-1,PageUp:1}[e.key];if(k)h=cl(h+k,T.a,T.b);else if(e.key==='Home')h=T.r;else if(e.key==='End')h=T.s;else return;e.preventDefault();tl.run=(tl.run||0)+1;go()})}
+ const setF=i=>{f=i;$$('#ap button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));api&&api.lens(i);show()};
+ $('#ap').onclick=e=>{const b=e.target.closest('button');if(b)setF($$('#ap button').indexOf(b))};
+ /* спуск: кадр уходит в ленту, нажатие на кадр возвращает его день, час и ракурс */
+ const FR=[];$('#shb').onclick=()=>{if(!api||vf.classList.contains('snap'))return;vf.classList.add('snap');const u=api.shot(200).toDataURL('image/jpeg',.86);setTimeout(()=>{vf.classList.remove('snap');const r=$('#roll');if(!FR.length)r.textContent='';FR.push({d,h,B,f});const b=document.createElement('button');b.type='button';b.dataset.i=FR.length-1;b.setAttribute('aria-label',`Кадр ${FR.length}: ${d.getDate()} ${MG[d.getMonth()]}, ${hm(h)}. Вернуться к нему`);b.innerHTML=`<img src="${u}" alt="">`;r.prepend(b);if(r.children.length>12)r.lastChild.remove();r.scrollTo({left:0,behavior:'smooth'})},170)};
+ $('#roll').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=FR[b.dataset.i];setDay(x.d);h=x.h;B=x.B;go();setF(x.f)};
+ $('#take').onclick=()=>{if(status(d)==='busy'){const x=freeSat(add(today,1)>d?add(today,1):d,last)||freeSat(add(today,1),last);if(x)setDay(x,true);return}sel=new Date(d);vm=new Date(d.getFullYear(),d.getMonth(),1);const e=sun(d,h).e;sunT={k:key(d),t:hm(h),n:e<-.8?'сумерки':e<=6?'золотой час':'дневной свет'};drawCal();drawBk();$('#daty').scrollIntoView({behavior:'smooth',block:'start'})};
+ setDay(d);
+ new ResizeObserver(()=>{drawTl();show()}).observe(tl);
+ addEventListener('DOMContentLoaded',()=>kit.scene(vf,{js:'__SL_FOTOGRAF__',name:'fotograf',data:()=>({url:U,meta:__SLM_FOTOGRAF__,e:sun(d,h).e,rel,f,on(s){rel=s.rel;B=rel-180+sun(d,h).a;show()}})}).then(a=>{api=a;if(!a){$('.shut').hidden=true}else if(f!==a.st.f)a.lens(f);go()}));
+}
 /* данные для кабинета владельца (_shared/admin.js) */
 window.ADM={lead(x){if(!sel)return;const pk=PK.find(p=>p[0]===(document.querySelector('[name=pk]:checked')||{}).value)||PK[1],i=x.querySelectorAll('input[type=text]');return{start:+sel,hold:status(sel)==='hold',pk:pk[1],sum:total,ex:EX.filter(x=>(document.querySelector(`#ex [value=${x[0]}]`)||{}).checked).map(x=>[x[1],x[2]]),place:i[1]?i[1].value.trim():'',rows:[['Дата',sel.toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'long'})],['Пакет',pk[1]+', '+pk[2]],['Стоимость',total.toLocaleString('ru-RU')+' р.']]}},get PK(){return PK},get EX(){return EX},get mine(){return mine},get drawCal(){return drawCal},get nearest(){return nearest}};
 }

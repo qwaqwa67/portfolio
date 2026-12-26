@@ -181,4 +181,15 @@ legal();navTel();
 /* формы, которые появляются позже (корзина, модальные окна, шаги форм), тоже получают согласие и маску */
 let moT=0;new MutationObserver(()=>{clearTimeout(moT);moT=setTimeout(()=>{consent();document.querySelectorAll('input[type=tel]').forEach(mask)},30)}).observe(document.body,{childList:true,subtree:true});
 init();kit.init=init;
+/* 3D-сцены демо (_3d/sloi/<имя>.js). kit.scene(блок,{js,name,data,far}) грузит файл, когда до блока недалеко и страницу не листают, и запускает SL_<имя>.start(блок,data).
+   Не вышло (нет WebGL 2, обрыв сети, экономия трафика) — у блока класс flat, остаётся картинка и обычные кнопки */
+let scT=-1e3,tch=false;addEventListener('scroll',()=>scT=performance.now(),{passive:true});addEventListener('touchstart',()=>tch=true,{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{tch=false;scT=performance.now()},{passive:true});
+const calmed=(max=5000)=>new Promise(ok=>{const t0=performance.now(),go=()=>!tch&&performance.now()-scT>150||performance.now()-t0>max?ok():setTimeout(go,50);go()});
+window.HOLD=window.HOLD||(()=>tch||performance.now()-scT<150?calmed(1500):0);
+const libs={},lib=u=>libs[u]||(libs[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete libs[u];s.remove();no(Error(u))};document.head.append(s)}));
+kit.scene=(el,{js,name,data,far=900})=>new Promise(ok=>{if(window.__kitBake||!el)return;const flat=e=>{el.classList.remove('soon');el.classList.add('flat');ok(null);e&&console.warn(e)};
+  if((navigator.connection||{}).saveData||!('IntersectionObserver' in window))return flat();
+  const run=async()=>{try{await calmed();await lib(js);await calmed();if(!el.isConnected)return;const a=await window['SL_'+name].start(el,data());el.classList.remove('soon');ok(a)}catch(e){flat(e)}};
+  const go=()=>{const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();run()},{rootMargin:far+'px 0px'});o.observe(el)};
+  document.readyState==='complete'?go():addEventListener('load',()=>setTimeout(go,120),{once:true})});
 })();

@@ -77,6 +77,13 @@ async function main(){
       fs.mkdirSync(D,{recursive:true});for(const x of L)fs.copyFileSync(path.join(K,x),path.join(D,x));fs.writeFileSync(f,rd(f).replace(/__KADRY__/g,'../assets/'+h+'/'))}}
     const c=await require('./_3d/build.cjs')(d),n='3d-'+d+'.'+md5(c)+'.js',f=path.join(OUT,d,'index.html');
     fs.writeFileSync(path.join(OUT,'assets',n),c);fs.writeFileSync(f,rd(f).replace(/__3D__/g,'../assets/'+n));console.log('3D',d,Math.round(c.length/1024)+' КБ, сжато',Math.round(require('zlib').gzipSync(c).length/1024)+' КБ')}
+  /* сцены из слоёв: _3d/sloi/<имя>.js → assets/sl-<имя>.<хэш>.js вместо __SL_ИМЯ__; снятые слои _3d/sloi/k/<имя>/ → assets/slk-<имя>-<хэш>/ вместо __SLK_ИМЯ__, их описание meta.json — вместо __SLM_ИМЯ__ */
+  for(const d of DEMOS){const f=path.join(OUT,d,'index.html');let t=rd(f);const N=[...new Set([...t.matchAll(/__SL[KM]?_([A-Z0-9]+)__/g)].map(m=>m[1]))];if(!N.length)continue;
+    for(const U of N){const n=U.toLowerCase(),K=path.join(SRC,'_3d','sloi','k',n),re=p=>new RegExp('__'+p+'_'+U+'__','g');
+      if(re('SL').test(t)){const c=await require('./_3d/build.cjs')('sloi','SL_'+n,n+'.js'),q='sl-'+n+'.'+md5(c)+'.js';fs.writeFileSync(path.join(OUT,'assets',q),c);t=t.replace(re('SL'),'../assets/'+q);console.log('сцена',n,Math.round(require('zlib').gzipSync(c).length/1024)+' КБ сжато')}
+      if(fs.existsSync(K)){const L=fs.readdirSync(K).filter(x=>x!=='meta.json').sort(),q='slk-'+n+'-'+md5(Buffer.concat(L.map(x=>Buffer.concat([Buffer.from(x),fs.readFileSync(path.join(K,x))])))),D=path.join(OUT,'assets',q);
+        fs.mkdirSync(D,{recursive:true});for(const x of L)fs.copyFileSync(path.join(K,x),path.join(D,x));t=t.replace(re('SLK'),'../assets/'+q+'/');const M=path.join(K,'meta.json');if(fs.existsSync(M))t=t.replace(re('SLM'),rd(M))}}
+    fs.writeFileSync(f,t)}
   /* шрифты Google — со своего адреса (_seo/fonts.cjs): во всех страницах .build до запекания */
   {const F=require('./_seo/fonts.cjs'),used=new Set(),FD=path.join(OUT,'assets','f');
     const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):e.name.endsWith('.html')?[path.join(d,e.name)]:[]);
@@ -112,7 +119,7 @@ async function main(){
   const cover=async(p,h)=>{const k=await p.evaluate(()=>{const e=document.querySelector('[data-cover]');return e&&+e.dataset.cover});if(!k)return p.setViewportSize({width:p.viewportSize().width,height:900});
     await p.setViewportSize({width:p.viewportSize().width,height:h});await p.evaluate(k=>{const e=document.querySelector('[data-cover]');scrollTo({top:e.getBoundingClientRect().top+scrollY+(e.offsetHeight-innerHeight)*k,behavior:'instant'})},k);
     await p.waitForTimeout(1200);await p.waitForLoadState('networkidle');await p.waitForTimeout(500)};
-  for(const p of [ps,pmob])await p.route(/\/assets\/3d-/,r=>r.abort());
+  for(const p of [ps,pmob])await p.route(/\/assets\/(3d|sl)-/,r=>r.abort());
   for(const d of DEMOS){const u='file://'+path.join(OUT,d,'index.html');
     await ps.goto(u,{waitUntil:'networkidle'});await ps.waitForTimeout(1500);await cover(ps,850);
     const nt=await ps.evaluate(()=>document.querySelector('nav').getBoundingClientRect().top);

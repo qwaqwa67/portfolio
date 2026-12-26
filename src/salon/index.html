@@ -182,6 +182,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 @media(max-width:860px){.ba,.gg{grid-template-columns:minmax(0,1fr)}.hero .wrap,.how,.cgrid{grid-template-columns:minmax(0,1fr)}.links{display:none}.hero::before,.hero::after{right:-30vw;bottom:-10%;width:90vw}}
 @media(max-width:600px){.ppl{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ppl figcaption b{font-size:16px}.ppl .bk{padding:0 12px;font-size:13px;width:100%}.ppl .rt{font-size:12px}}
 @media(max-width:500px){.row{grid-template-columns:minmax(0,1fr)}.h-free{padding:18px 16px 14px;border-radius:22px}.hf-top h2{font-size:21px}.hf-list li{grid-template-columns:46px minmax(0,1fr)}.hf-t{grid-column:2;justify-content:flex-start;max-width:none}}
+/* примерка цвета и длины */
+#obraz{background:#efe6f7;padding-bottom:0;overflow:hidden}
+.ob{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end}
+.obs{position:relative;height:min(78vh,720px);align-self:end;background:#efe6f7}
+.obs img,.obs canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.obs canvas{opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab;outline-offset:-5px}.obs.live canvas{opacity:1}.obs.held canvas{cursor:grabbing}.obs.flat canvas,.obs.flat .cut{display:none}
+.cut{position:absolute;left:4%;right:2%;top:0;height:0;visibility:hidden;will-change:transform}.obs.live .cut{visibility:visible}
+.cut::before{content:"";position:absolute;left:0;right:96px;top:-1px;border-top:2px dashed var(--deep);opacity:.55}
+.cut button{position:absolute;right:0;top:-24px;height:48px;min-width:96px;padding:0 14px;border:0;border-radius:24px;background:var(--deep);color:#fff;font:700 15px/1 Manrope,sans-serif;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;justify-content:center;cursor:ns-resize;touch-action:none;box-shadow:0 10px 24px -10px rgba(47,24,70,.6);white-space:nowrap}
+.cut svg{width:20px;height:20px;flex:none}
+.obs .hnt{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(47,24,70,.86);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;line-height:1.3;width:max-content;max-width:90%;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
+.obs.live .hnt{opacity:1;transition-delay:1.6s}.obs.seen .hnt,.obs.flat .hnt{opacity:0;transition-delay:0s}
+.obp{padding-bottom:clamp(40px,5vw,80px);display:grid;gap:22px;align-self:center}
+.obp h2{color:var(--deeper)}.obp>p{margin:-8px 0 0;color:var(--mut);max-width:34em}
+.obp h3{font:700 15px/1.3 Manrope,sans-serif;letter-spacing:0;margin:0 0 10px;color:var(--ink)}
+.tns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 8px}
+.tns button{border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:7px;font:600 12.5px/1.2 Manrope,sans-serif;color:var(--mut);text-align:center;align-content:start}
+.tns i{width:54px;height:54px;border-radius:50%;background:radial-gradient(120% 90% at 32% 24%,var(--h),var(--c) 46%,var(--d));box-shadow:inset 0 0 0 1px rgba(47,24,70,.12);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s}
+.tns button[aria-pressed=true]{color:var(--deeper)}.tns button[aria-pressed=true] i{outline-color:var(--deep)}
+@media(hover:hover){.tns button:hover i{transform:scale(1.06)}}
+.sgs{display:flex;flex-wrap:wrap;gap:8px}.sgs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #cdb9e0;background:#fff;color:var(--deep);font:600 14.5px/1.2 Manrope,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.sgs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.ob2{display:grid;grid-template-columns:auto auto;gap:22px 28px;justify-content:start}
+.obt{background:#fff;border-radius:24px;padding:20px 22px;display:grid;gap:12px;box-shadow:0 26px 50px -34px rgba(47,24,70,.5)}
+.obt ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px}.obt li{display:flex;justify-content:space-between;gap:14px}.obt li b{white-space:nowrap;font-weight:600}.obt li span{color:var(--mut)}
+.obt .sm{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}.obt .sm strong{font:400 30px/1 Prata,serif;color:var(--deeper);white-space:nowrap}.obt .sm span{color:var(--mut);font-size:15px}
+.obt small{color:var(--mut);font-size:13.5px;line-height:1.45}
+#f .look{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#efe6f7;border-radius:14px;padding:10px 10px 10px 16px;font-size:15px;line-height:1.35}#f .look button{flex:none;border:0;background:none;color:var(--deep);font:700 14px Manrope,sans-serif;min-height:44px;padding:0 8px;cursor:pointer}
+@media(max-width:960px){#obraz{padding-top:36px}.ob{grid-template-columns:minmax(0,1fr);gap:0}.obp{display:contents}.obp .hd{order:0;margin-bottom:12px}.obs{order:1;position:sticky;top:var(--navh,64px);z-index:3;height:min(54svh,460px);margin:0 calc(-1*max(5vw,16px));border-bottom:1px solid var(--line)}.obp>div:not(.hd),.obt{order:2;margin-top:20px}.obt{margin-bottom:44px}.obs .hnt{bottom:12px}.tns i{width:48px;height:48px}.tns{gap:12px 4px}.tns button{font-size:12px}.ob2{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:960px) and (max-height:480px){.obs{position:relative;top:0;height:88svh}}
+@media print{#obraz{display:none}}
 </style>
 <!--фото: salon-01-1 salon-01-2 salon-02-1 salon-02-2 salon-03-1 salon-03-2 salon-04 salon-08 salon-10 salon-13 salon-14-1 salon-14-2 salon-14-3 salon-15-1 salon-15-2 salon-15-3 salon-16-1 salon-16-2 salon-16-3 salon-17-1 salon-17-2 salon-17-3 salon-18-1 salon-18-2 salon-18-3 salon-19-1 salon-19-2 salon-19-3 -->
 </head>
@@ -189,7 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <div class="demo">Демо-сайт из портфолио. Студия «Чёлка и Ко» придумана для портфолио, все совпадения случайны. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26"><g fill="#7d4fa8"><circle cx="13" cy="6" r="4"/><circle cx="7" cy="11" r="4"/><circle cx="19" cy="11" r="4"/><circle cx="13" cy="15" r="4"/></g><path d="M13 17v8" stroke="#4b2a6b" stroke-width="2"/></svg>Чёлка и&nbsp;Ко</a>
-  <div class="links"><a href="#uslugi">Услуги и цены</a><a href="#mastera">Мастера</a><a href="#raboty">Работы</a><a href="#podarok">Сертификаты</a><a href="#zapis">Запись</a><a href="#kontakty">Контакты</a></div>
+  <div class="links"><a href="#obraz">Примерка</a><a href="#uslugi">Услуги и цены</a><a href="#mastera">Мастера</a><a href="#raboty">Работы</a><a href="#podarok">Сертификаты</a><a href="#zapis">Запись</a><a href="#kontakty">Контакты</a></div>
   <a class="btn" href="#zapis">Записаться</a>
 </div></nav>
 <main>
@@ -211,6 +242,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <p class="hf-note">Нажмите на время: мастер, услуга и окно сразу появятся в форме записи.</p>
   </section>
 </div></header>
+
+<section class="band" id="obraz"><div class="wrap ob">
+  <div class="obs soon" id="obs">
+    <img id="obPic" src="__SLK_VOLOSY__p-nat.jpg" width="1240" height="900" alt="Девушка со спины, длинные распущенные волосы" loading="lazy" decoding="async">
+    <canvas aria-label="Примерка причёски"></canvas>
+    <div class="cut" id="cut"><button type="button" id="cutB" role="slider" aria-label="Сколько отрезать, сантиметров" aria-valuemin="0" aria-valuemax="40"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.5 20 17M8.2 16.5 20 7"/></svg><span id="cutT">0 см</span></button></div>
+    <span class="hnt">Проведите по волосам, как расчёской</span>
+  </div>
+  <div class="obp">
+    <div class="hd"><h2>Примерка цвета и длины</h2><p style="margin:10px 0 0;color:var(--mut)">Выберите краску и потяните ножницы вверх. Сразу видно, что получится, сколько стоит и сколько сидеть в кресле.</p></div>
+    <div><h3>Цвет</h3><div class="tns" id="tns" role="group" aria-label="Цвет"></div></div>
+    <div class="ob2"><div><h3>Как красим</h3><div class="sgs" id="tch" role="group" aria-label="Техника"></div></div><div><h3>Длина</h3><div class="sgs" id="lng" role="group" aria-label="Длина"></div></div><div><h3>Укладка</h3><div class="sgs" id="wav" role="group" aria-label="Укладка"></div></div></div>
+    <div class="obt"><ul id="obL"></ul><div class="sm"><strong id="obS"></strong><span id="obM"></span></div><small id="obN"></small><button type="button" class="btn" id="obGo">Записаться на этот образ</button></div>
+  </div>
+</div></section>
 
 <section class="band" id="uslugi"><div class="wrap">
   <h2>Услуги и цены</h2>
@@ -271,6 +317,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <label for="sv">Услуга<select id="sv" data-cs></select></label>
       <label for="ms">Мастер<select id="ms" data-cs></select></label>
     </div>
+    <div class="look" id="look" hidden></div>
     <label for="dt">День<select id="dt" data-cs data-ic="calendar"></select></label>
     <fieldset class="slots"><legend>Свободное время</legend><div class="sl" id="sl"></div><p class="hint" id="slh"></p></fieldset>
     <div class="bsum" id="bsum" aria-live="polite"></div>
@@ -347,6 +394,8 @@ sv.innerHTML=svc.flatMap(s=>s.p.map(r=>`<option data-ic="${/бров|ресни�
 const dt=document.getElementById('dt'),days=['вс','пн','вт','ср','чт','пт','сб'];
 const opts=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);opts.push(`<option>${i===0?'Сегодня':i===1?'Завтра':days[d.getDay()]+', '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')}</option>`)}
 dt.innerHTML=opts.join('');
+/* образ из примерки: цена и время вместо обычных у выбранной услуги */
+let look=null;const pickSv=()=>look&&look.sv===sv.value?[look.t,'от '+look.sum+' р.',look.min]:svOf(sv.value);
 const sl=document.getElementById('sl'),times=['9:00','10:30','12:00','13:30','15:00','16:30','18:00','19:30'];
 const doers=s=>ppl.filter(p=>p[7].includes(s));
 const past=(d,t)=>{if(d)return false;const n=new Date(),[h,m]=times[t].split(':').map(Number);return h*60+m<=n.getHours()*60+n.getMinutes()+30};
@@ -355,13 +404,13 @@ const drawSlots=()=>{const msel=document.getElementById('ms'),mv=msel?msel.value
   sl.innerHTML=times.map((t,i)=>{const b=!cand.length||cand.every(mi=>busy(mi,dt.selectedIndex,i));if(!b)free++;return `<label><input type="radio" name="tm" value="${t}" ${b?'disabled':''}><span>${t}</span></label>`}).join('');
   const keep=prev&&sl.querySelector(`input[value="${prev}"]:not(:disabled)`),first=keep||sl.querySelector('input:not(:disabled)');if(first)first.checked=true;
   const who=mv&&mv!=='Любой мастер'?` у мастера ${mv}`:'';document.getElementById('slh').textContent=free===0?`На этот день${who} всё занято, выберите другой.`:`Свободно ${free} ${free===1?'окно':free<5?'окна':'окон'} из ${times.length}${who}.`;drawSum()};
-const drawSum=()=>{const r=svOf(sv.value)||['','',60],tm=(sl.querySelector('input:checked')||{}).value;document.getElementById('bsum').innerHTML=[['Стоимость',r[1]],['Длительность',dur(r[2])],['Мастер',(()=>{const m=document.getElementById('ms').value;return m&&m!=='Любой мастер'?m:'любой свободный'})()],['Начало',tm?(dt.selectedIndex<2?dt.value.toLowerCase():dt.value)+', '+tm:'нет окон']].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')};
-sl.addEventListener('change',drawSum);
+const drawSum=()=>{const lk=document.getElementById('look'),on=look&&look.sv===sv.value;lk.hidden=!on;if(on)lk.innerHTML=`<span>Образ: ${look.t}</span><button type="button">Убрать</button>`;const r=pickSv()||['','',60],tm=(sl.querySelector('input:checked')||{}).value;document.getElementById('bsum').innerHTML=[['Стоимость',r[1]],['Длительность',dur(r[2])],['Мастер',(()=>{const m=document.getElementById('ms').value;return m&&m!=='Любой мастер'?m:'любой свободный'})()],['Начало',tm?(dt.selectedIndex<2?dt.value.toLowerCase():dt.value)+', '+tm:'нет окон']].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')};
+sl.addEventListener('change',drawSum);document.getElementById('look').addEventListener('click',e=>{if(e.target.closest('button')){look=null;drawSum()}});
 dt.addEventListener('change',drawSlots);drawSlots();
 if(!sl.querySelector('input:not(:disabled)')&&dt.options.length>1){dt.selectedIndex=1;dt.dispatchEvent(new Event('change'))}
 const f=document.getElementById('f'),ok=document.getElementById('ok');
-f.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(f))return;const n=document.getElementById('nm').value.trim();const tm=(sl.querySelector('input:checked')||{}).value||'';if(!tm){kit.toast('Нет свободного времени','Выберите другой день или мастера',3200);return}const r=svOf(sv.value),st=new Date();st.setDate(st.getDate()+dt.selectedIndex);const [hh,mm]=tm.split(':').map(Number);st.setHours(hh,mm,0,0);
-  kit.book({title:n+', вы записаны',rows:[['Услуга',sv.value],['Стоимость',r[1]],['Длительность',dur(r[2])],['Мастер',ms.value!=='Любой мастер'?ms.value:'любой свободный'],['Когда',(dt.selectedIndex<2?dt.value:dt.value)+', '+tm]],pay:+f.querySelector('[name=pay]:checked').value,start:st,min:r[2],what:'Чёлка и Ко: '+sv.value,note:'Администратор позвонит, если что-то изменится. Это демо: заявка никуда не отправлена.'});f.reset();drawSlots();ms.csRefresh&&ms.csRefresh()});
+f.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(f))return;const n=document.getElementById('nm').value.trim();const tm=(sl.querySelector('input:checked')||{}).value||'';if(!tm){kit.toast('Нет свободного времени','Выберите другой день или мастера',3200);return}const r=pickSv(),lk=look&&look.sv===sv.value,st=new Date();st.setDate(st.getDate()+dt.selectedIndex);const [hh,mm]=tm.split(':').map(Number);st.setHours(hh,mm,0,0);
+  kit.book({title:n+', вы записаны',rows:[['Услуга',sv.value],...(lk?[['Образ',look.t]]:[]),['Стоимость',r[1]],['Длительность',dur(r[2])],['Мастер',ms.value!=='Любой мастер'?ms.value:'любой свободный'],['Когда',(dt.selectedIndex<2?dt.value:dt.value)+', '+tm]],pay:+f.querySelector('[name=pay]:checked').value,start:st,min:r[2],what:'Чёлка и Ко: '+sv.value,note:'Администратор позвонит, если что-то изменится. Это демо: заявка никуда не отправлена.'});f.reset();drawSlots();ms.csRefresh&&ms.csRefresh()});
 /* мастера: фильтр и запись к мастеру */
 const ms=document.getElementById('ms');
 const cat={'h':'Волосы','n':'Ногти','f':'Лицо и брови'};
@@ -370,6 +419,35 @@ ms.addEventListener('change',drawSlots);
 sv.addEventListener('change',fillMs);fillMs();
 document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#flt button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('#ppl figure').forEach(fg=>fg.hidden=!!b.dataset.c&&!fg.dataset.c.includes(b.dataset.c))});
 document.getElementById('ppl').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const p=ppl.find(x=>x[0]===b.dataset.m);sv.value=p[7][0];sv.dispatchEvent(new Event('change'));ms.value=p[0];ms.dispatchEvent(new Event('change'));document.getElementById('zapis').scrollIntoView({behavior:'smooth'});kit&&kit.toast('Мастер выбран',p[0]+': выберите день и время',2600)});
+/* примерка: цвет, длина и укладка → услуга, цена, время и мастер */
+{const Q=s=>document.querySelector(s),QA=s=>[...document.querySelectorAll(s)],U='__SLK_VOLOSY__',obs=Q('#obs'),pic=Q('#obPic');
+const TN=[['nat','Свой','#8a6a52','#4f382a','#2c1d15'],['copper','Медь начищенная','#f0a066','#b4522a','#6b2512'],['cherry','Вишня в сиропе','#b8475c','#6b1627','#340812'],['choco','Шоколад 70%','#7a5242','#3f261d','#1f110c'],['black','Вороново крыло','#5b5a63','#211f26','#0c0b0f'],['honey','Мёд с лимоном','#f7dfa6','#d3a95c','#93692c'],['plat','Лунный блонд','#ffffff','#e6dfd0','#b3a88f'],['ash','Пепел','#c3bcb4','#8b847d','#54504c'],['pink','Жвачка','#ffc4dc','#e0709f','#9a3866'],['lilac','Сирень','#d9c3f2','#9a78c4','#5b3f86']],SG={"nat":[0.42,0.72,1.45],"copper":[0.13,0.52,2.2],"cherry":[0.42,3.4,2.4],"choco":[0.62,1.15,2.5],"black":[2.3,3.3,5.2],"honey":[0.085,0.17,0.52],"plat":[0.045,0.062,0.1],"ash":[0.26,0.33,0.44],"pink":[0.06,0.42,0.2],"lilac":[0.24,0.55,0.15]},TC=['В один тон','Балаяж','Омбре','Мелирование'],TW=['в один тон','балаяж','омбре','мелирование'],LIGHT=['honey','plat','ash','pink','lilac'];
+/* высота на снимке: макушка .884, кончики .053; одна единица — 65 см волос */
+const Y0=.053,CM=65,LN=[['Каре',.565],['До плеч',.475],['До лопаток',.33],['Как есть',Y0]];
+let tn='nat',tc=0,y=Y0,wv=0,api=null,touched=false;
+Q('#tns').innerHTML=TN.map(t=>`<button type="button" data-t="${t[0]}" style="--h:${t[2]};--c:${t[3]};--d:${t[4]}"><i></i>${t[1]}</button>`).join('');Q('#tch').innerHTML=TC.map((t,i)=>`<button type="button" data-i="${i}">${t}</button>`).join('');Q('#lng').innerHTML=LN.map((t,i)=>`<button type="button" data-i="${i}">${t[0]}</button>`).join('');Q('#wav').innerHTML=['Прямые','Волны'].map((t,i)=>`<button type="button" data-i="${i}">${t}</button>`).join('');
+const cm=()=>Math.max(0,Math.round((y-Y0)*CM)),press=(id,f)=>QA(id+' button').forEach(b=>b.setAttribute('aria-pressed',f(b)));
+const calcL=()=>{const L=[],c=cm(),long=y<.2,one=tn!=='nat'&&!tc&&!LIGHT.includes(tn),hard=tn!=='nat'&&!one,name=TN.find(t=>t[0]===tn)[1].toLowerCase();let n='';
+  if(tn!=='nat'){const b=svOf(one?'Окрашивание в один тон':'Сложное окрашивание'),p=parseInt(b[1].replace(/\D/g,''))+(long?20:0);L.push([`Окрашивание: ${name}${tc?', '+TW[tc]:''}`,p,b[2]]);n=!tc&&hard?'Этот тон светлее своего, поэтому сначала осветление. Оно уже в цене.':long?'На длинные волосы уходит больше краски: 20 р. уже в сумме.':''}
+  if(c>1){const b=svOf('Женская стрижка');L.push([`Стрижка, минус ${c} см`,45,b[2]])}if(wv)L.push(['Укладка волнами',35,45]);
+  const len=y>.53?'каре':y>.43?'до плеч':y>.2?'до лопаток':'длинные',t=[len,tn==='nat'?'свой цвет':(tc?TW[tc]+' ':'')+name,wv?'волны':''].filter(Boolean).join(', ');return{L,sum:L.reduce((a,x)=>a+x[1],0),min:L.reduce((a,x)=>a+x[2],0),n,t:t[0].toUpperCase()+t.slice(1),sv:hard?'Сложное окрашивание':one?'Окрашивание в один тон':c>1?'Женская стрижка':wv?'Укладка':'',ms:tn!=='nat'?'Ольга':c>1||wv?'Мария':''}};
+const line=()=>{if(!api)return;Q('#cut').style.transform=`translateY(${api.px(Math.max(y,Y0+.012))}px)`};
+const show=()=>{const k=calcL(),c=cm();press('#tns',b=>b.dataset.t===tn);press('#tch',b=>tn!=='nat'&&+b.dataset.i===tc);press('#lng',b=>Math.abs(LN[b.dataset.i][1]-y)<.03);press('#wav',b=>+b.dataset.i===wv);
+  Q('#cutT').textContent=c?`−${c} см`:'0 см';Q('#cutB').setAttribute('aria-valuenow',c);Q('#cutB').setAttribute('aria-valuetext',c?`минус ${c} сантиметров`:'не стрижём');line();
+  Q('#obL').innerHTML=k.L.length?k.L.map(x=>`<li><span>${x[0]}</span><b>от ${x[1]} р.</b></li>`).join(''):'<li><span>Пока ничего не меняем. Выберите цвет или поднимите ножницы.</span></li>';Q('#obS').textContent=k.sum?`от ${k.sum} р.`:'0 р.';Q('#obM').textContent=k.sum?`${dur(k.min)}, мастер ${k.ms}`:'';Q('#obN').textContent=k.n;Q('#obN').hidden=!k.n;Q('#obGo').disabled=!k.sum;Q('#obGo').style.opacity=k.sum?'':'.5';
+  if(obs.classList.contains('flat'))pic.src=U+'p-'+tn+'.jpg'};
+const paint=()=>{api&&api.tone(tn,tc);show()};
+Q('#tns').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;touched=true;tn=b.dataset.t;if(tn==='nat')tc=0;paint()};
+Q('#tch').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;touched=true;tc=+b.dataset.i;if(tn==='nat')tn='honey';paint()};
+Q('#wav').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;touched=true;wv=+b.dataset.i;api&&api.wave(!!wv);show()};
+/* линия едет к новой длине, лишнее падает */
+Q('#lng').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;touched=true;const a=y,z=LN[b.dataset.i][1];y=z;api&&api.cut(z,true);show()};
+{const B=Q('#cutB');let on=null,off=0;const lim=v=>Math.max(Y0,Math.min(.62,v));B.addEventListener('pointerdown',e=>{if(e.button||!api)return;touched=true;on=e.pointerId;off=e.clientY-B.getBoundingClientRect().top-24;try{B.setPointerCapture(on)}catch(q){}e.preventDefault();B.focus({preventScroll:true})});
+ B.addEventListener('pointermove',e=>{if(e.pointerId!==on)return;y=lim(api.back(e.clientY-off-obs.getBoundingClientRect().top));if(y<Y0+.02)y=Y0;show()});const up=e=>{if(e.pointerId!==on)return;on=null;api.cut(y,true)};B.addEventListener('pointerup',up);B.addEventListener('pointercancel',up);
+ B.addEventListener('keydown',e=>{const k={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:5,PageDown:-5}[e.key];if(!k&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();touched=true;y=lim(e.key==='Home'?Y0:e.key==='End'?.62:y+k/CM);api&&api.cut(y,k>0||e.key==='End');show()})}
+Q('#obGo').onclick=()=>{const k=calcL();if(!k.sum)return;look=k;sv.value=k.sv;sv.dispatchEvent(new Event('change'));ms.value=k.ms;ms.dispatchEvent(new Event('change'));document.getElementById('zapis').scrollIntoView({behavior:'smooth'});window.kit&&kit.toast('Образ в записи',`${k.t}: от ${k.sum} р., ${dur(k.min)}. Осталось выбрать время.`)};
+show();addEventListener('DOMContentLoaded',()=>{new ResizeObserver(line).observe(obs);kit.scene(obs,{js:'__SL_VOLOSY__',name:'volosy',data:()=>({url:U,meta:__SLM_VOLOSY__,tones:SG,tone:'nat',tech:0,bg:[.937,.902,.969],arch:[1,.985,1]})}).then(a=>{api=a;show();if(!a)return;if(tn!=='nat')a.tone(tn,tc);if(y>Y0)a.cut(y);if(wv)a.wave(true);
+ /* первый взгляд: волосы сами окрашиваются в медь */const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();setTimeout(()=>{if(!touched){tn='copper';paint()}},700)},{threshold:.6});o.observe(obs)})})}
 /* первый экран: свободные окна мастеров на сегодня и завтра */
 {const hf=document.getElementById('hf');let day=0;
 const draw=()=>{const rows=ppl.map((p,mi)=>({p,t:times.map((t,ti)=>busy(mi,day,ti)?null:t).filter(Boolean)})).filter(r=>r.t.length).sort((a,b)=>times.indexOf(a.t[0])-times.indexOf(b.t[0])).slice(0,4);
