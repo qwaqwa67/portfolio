@@ -24,7 +24,7 @@ const IT={
 const WALLT=9,GLASS=8;
 
 /* всё, что стоит на этаже: прямоугольник на полу и бруски внутри него */
-const build=P=>{const g=places(P);let q;while(!(q=g.next()).done);const G=q.value,SS=SIDES(P),L=[];
+const build=(P,G)=>{const SS=SIDES(P),L=[];
   for(let k=0;k<P.floors;k++){const F={k,W:[],O:outline(P,k,0),I:outline(P,k,-T),rooms:G.rooms.filter(r=>r.fl===k),holes:[]};
     const put=(x0,x1,z0,z1,b)=>F.W.push({x0,x1,z0,z1,b}),S=SS[Math.min(k,SS.length-1)];
     /* наружные стены: отрезки между проёмами, под окном — низкая стенка и стекло */
@@ -53,8 +53,15 @@ const order=(A,s,c)=>{const n=A.length,U=A.map(q=>{const a=[q.x0*c-q.z0*s,q.x1*c
   const E=Array.from({length:n},()=>[]);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const lo=Math.max(U[i][0],U[j][0]),hi=Math.min(U[i][1],U[j][1]);if(hi-lo<.012)continue;const u=(lo+hi)/2;if(span(A[i],u)<span(A[j],u))E[j].push(i);else E[i].push(j)}
   const done=new Uint8Array(n),out=[],go=i=>{if(done[i])return;done[i]=1;for(const j of E[i])go(j);out.push(A[i])};for(let i=0;i<n;i++)go(i);return out};
 
-export function start(box,{par,lists,hint}){
-  const P=make(par),FL=build(P),n=FL.length,R=new AbortController;/* доехало до экрана — стены растут */
+/* мебель большого дома расставляется долго, поэтому считаем её в отдельном потоке: этот же файл запускается ещё раз без страницы.
+   Потока нет — считаем частями. На месте макета в это время стоит чертёж */
+const SELF=typeof document!=='undefined'&&document.currentScript&&document.currentScript.src;if(typeof document==='undefined')self.onmessage=e=>{const g=places(make(e.data));let q;while(!(q=g.next()).done);postMessage(JSON.parse(JSON.stringify({rooms:q.value.rooms,items:q.value.items})))};
+const apart=par=>new Promise((ok,no)=>{const w=new Worker(SELF),t=setTimeout(()=>{w.terminate();no()},6000),end=()=>{clearTimeout(t);w.terminate()};w.onmessage=e=>{end();ok(e.data)};w.onerror=()=>{end();no()};w.postMessage(par)});
+
+const rest=()=>new Promise(r=>setTimeout(r)),spread=async g=>{let t=performance.now();for(;;){const q=g.next();if(q.done)return q.value;if(performance.now()-t>5){await rest();t=performance.now()}}};
+
+export async function start(box,{par,lists,hint}){
+  const P=make(par),G=await(SELF?apart(par):Promise.reject()).catch(()=>spread(places(P)));if(!box.isConnected)return null;const FL=build(P,G),n=FL.length,R=new AbortController;/* доехало до экрана — стены растут */
   const cv=h('canvas'),fig=h('div','pl3c');fig.append(cv);const bar=h('div','pl3b'),segs=h('div','opt pl3f');bar.append(segs);const tip=h('p','pl3h',hint);tip.setAttribute('aria-hidden','true');fig.append(tip);
   cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Макет планировки. Стрелки поворачивают, вверх и вниз меняют наклон');
   const side=h('div','pl3r'),info=h('p','pl3i');info.setAttribute('aria-live','polite');box.append(bar,fig,side);
