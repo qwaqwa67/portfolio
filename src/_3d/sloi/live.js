@@ -27,7 +27,7 @@ export const live=(el,cv,o={})=>{
   const scene=new Scene,cam=new PerspectiveCamera(o.fov||28,1,.05,60),S={R,scene,cam,w:0,h:0,k:1,n:0,dead:false,small,lost:0};
   scene.environment=studioEnv(R,o.panels||[[0,3.9,0,5,.1,4,5],[-5.9,1.4,1,.1,4,5,3.2],[5.9,1.2,2,.1,3,3,1.6],[0,1.2,5.9,6,2.2,.1,1.2]],o.amb);scene.environmentIntensity=o.env??1;
   /* лампы: одна главная с круглым пятном и купол из четырёх частей */
-  const c=new Vector3(...(o.center||[0,0,0])),K={dir:[-.5,.9,.65],pow:1.6,soft:.16,color:'#fff3e2',...o.key},D={pow:1.05,axis:[0,.8,.55],color:['#ffffff','#f4f7ff','#fff6ea','#ffffff'],...o.sky};let rad=o.r||2;
+  const c=new Vector3(...(o.center||[0,0,0])),K={dir:[-.5,.9,.65],pow:1.6,soft:.16,color:'#fff3e2',...o.key},D={pow:1.05,axis:[0,.8,.55],color:['#ffffff','#f4f7ff','#fff6ea','#ffffff'],...o.sky};let rad=o.r||2;S.K=K;S.D=D;/* силу ламп можно менять на ходу */
   const mk=col=>{const l=new DirectionalLight(col,1),sh=l.shadow;l.castShadow=true;sh.mapSize.set(small?1024:1536,small?1024:1536);sh.radius=2.4;sh.bias=-.0006;scene.add(l,l.target);return l},key=mk(K.color),dome=Array.from({length:L4},(_,i)=>mk(D.color[i%D.color.length]));
   const size=()=>{for(const l of[key,...dome]){const s=l.shadow.camera;s.left=s.bottom=-rad;s.right=s.top=rad;s.near=.1;s.far=rad*4;s.updateProjectionMatrix();l.shadow.normalBias=rad*(o.nb||.0055)}};size();
   const ax=new Vector3(...D.axis).normalize(),ax1=new Vector3(0,1,0).cross(ax).lengthSq()<1e-4?new Vector3(1,0,0):new Vector3(0,1,0).cross(ax).normalize(),ax2=new Vector3().crossVectors(ax,ax1),kd=new Vector3(...K.dir).normalize(),k1=new Vector3(0,1,0).cross(kd).normalize(),k2=new Vector3().crossVectors(kd,k1),v=new Vector3;

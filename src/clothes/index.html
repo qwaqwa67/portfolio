@@ -132,6 +132,28 @@ body .kit-modal>div{border-radius:0}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:24px}
 .pd .ph{background:var(--linen);aspect-ratio:3/4;display:grid;place-items:center}
 .pd .ph img.g{width:100%}
+.tn{position:relative;background:#ebe4d8;color:var(--ink);overflow:hidden;transition:background .7s,color .7s}
+.tn.dk{background:#171412;color:#f3ede3;--mut:#b5aa9a;--line:#3b352e}
+.tn.tn{padding-top:0!important}
+.tn-st{position:relative;height:min(calc(100vh - 104px),840px);min-height:620px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tn-st canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s;touch-action:pan-y;cursor:grab}.tn-st.live canvas{opacity:1}.tn-st canvas:active{cursor:grabbing}
+.tn-p{position:absolute;left:calc(max(0px,(100% - 1320px)/2) + max(4vw,16px));top:clamp(24px,6vh,76px);width:min(400px,34vw);z-index:2}.tn h2{font-size:clamp(26px,2.5vw,36px);white-space:nowrap}
+@media(min-width:901px){.tn-st canvas{--l:calc(max(0px,(100% - 1320px)/2) + max(4vw,16px) + min(400px,34vw));-webkit-mask-image:linear-gradient(90deg,transparent var(--l),#000 calc(var(--l) + 110px));mask-image:linear-gradient(90deg,transparent var(--l),#000 calc(var(--l) + 110px))}}
+@media(min-width:901px) and (max-height:820px){.tn-l{display:none}.tn-f{margin-top:16px}.tn-f label{min-height:44px}.tn-c{margin-top:14px}.tn-r{margin-top:14px;min-height:70px}.tn-g{margin-top:10px;padding-right:15%}}
+.tn-l{margin-top:14px;color:var(--mut);font-size:17px}
+.tn-f{display:grid;margin-top:24px;border-top:1px solid var(--line)}.tn-f label{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:50px;border-bottom:1px solid var(--line);cursor:pointer;font-size:17px;transition:padding .25s}.tn-f small{color:var(--mut);font-size:14px;white-space:nowrap}
+.tn-f input{position:absolute;opacity:0;width:1px;height:1px}.tn-f label:has(:checked){padding-left:20px;font-weight:500}.tn-f label:has(:checked)::before{content:"";position:absolute;left:0;top:50%;width:9px;height:9px;margin-top:-4.5px;background:currentColor}.tn-f label:has(:focus-visible){outline:2px solid currentColor;outline-offset:2px}
+.tn-c{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}.tn-c .sw{width:34px;height:34px}.tn.dk .sw[aria-pressed=true]::after{border-color:#f3ede3}
+.tn-r{margin-top:22px;min-height:78px}.tn-r b{display:block;font:400 24px/1.25 "Tenor Sans",sans-serif}.tn-r span{display:block;margin-top:4px;color:var(--mut)}
+.tn-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}.tn-g button{border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;display:block}.tn-g i{display:block;aspect-ratio:1;background:#fff;overflow:hidden}.tn-g img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.tn-g b{display:block;font-weight:400;font-size:14px;line-height:1.3;margin-top:8px}.tn-g span{font-size:14px;color:var(--mut)}
+.tn-t{position:absolute;z-index:2;bottom:52px;left:calc(max(0px,(100% - 1320px)/2) + max(4vw,16px) + min(400px,34vw));right:0;display:flex;justify-content:center;gap:10px;pointer-events:none}.tn-t>*{pointer-events:auto}
+.tn-s{display:flex;background:#fff;color:#22201d;box-shadow:0 1px 0 rgba(0,0,0,.06)}.tn-s label{position:relative;display:flex}.tn-s span{display:flex;align-items:center;min-height:50px;padding:0 20px;font-size:15px;cursor:pointer;transition:background .25s,color .25s}.tn-s input{position:absolute;opacity:0;width:1px;height:1px}.tn-s input:checked+span{background:#22201d;color:#fff}.tn-s input:focus-visible+span{outline:2px solid #22201d;outline-offset:3px}.tn.dk .tn-s{background:#2b2622;color:#f3ede3}.tn.dk .tn-s input:checked+span{background:#f3ede3;color:#22201d}
+.tn-z{border:0;width:50px;height:50px;display:grid;place-items:center;background:#fff;color:#22201d;cursor:pointer}.tn.dk .tn-z{background:#2b2622;color:#f3ede3}.tn-z[aria-pressed=true]{background:#22201d;color:#fff}.tn.dk .tn-z[aria-pressed=true]{background:#f3ede3;color:#22201d}
+.tn-k{position:absolute;left:0;top:0;z-index:2;padding:6px 12px;background:#22201d;color:#fff;font-size:15px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform}.tn-k.on{opacity:1}
+.tn-h{position:absolute;z-index:2;bottom:16px;left:calc(max(0px,(100% - 1320px)/2) + max(4vw,16px) + min(400px,34vw));right:0;text-align:center;font-size:15px;color:var(--mut);pointer-events:none;transition:opacity .4s}.tn-h.off{opacity:0}
+.tn:has(.flat){display:none}
+@media(max-width:900px){.tn{display:flex;flex-direction:column;padding-bottom:44px}.tn-p{display:contents}.tn-p>*{margin-left:max(4vw,16px);margin-right:max(4vw,16px)}.tn h2{order:-6;padding-top:48px}.tn-l{order:-5}.tn-st{order:-4;height:min(62svh,520px);min-height:400px;margin-top:6px}.tn-st canvas{-webkit-mask-image:linear-gradient(transparent,#000 28px calc(100% - 28px),transparent);mask-image:linear-gradient(transparent,#000 28px calc(100% - 28px),transparent)}.tn-t,.tn-h{position:static;order:-3;margin:0 max(4vw,16px)}.tn-h{order:-3;margin-top:10px;min-height:24px;text-align:left}.tn-s{flex:1}.tn-s label{flex:1}.tn-s span{flex:1;justify-content:center;padding:0 6px}.tn-r{order:-2;margin-top:12px;min-height:86px}.tn-f{margin-top:10px;grid-template-columns:1fr 1fr;border:0;gap:8px}.tn-f label{border:1px solid var(--line);min-height:64px;padding:8px 12px;display:grid;gap:0;align-content:center;font-size:16px;line-height:1.25;background:rgba(255,255,255,.35)}.tn.dk .tn-f label{background:none}.tn-f label:has(:checked){padding-left:12px;background:var(--ink);color:#fff;border-color:var(--ink)}.tn.dk .tn-f label:has(:checked){background:#f3ede3;color:#22201d}.tn-f label:has(:checked)::before{display:none}.tn-f label:has(:checked) small{color:inherit;opacity:.75}}
+@media(max-width:360px){.tn-s span{font-size:14px;padding:0 3px}}
 .lk .sh{margin-bottom:28px}.lk .sh h2{margin-bottom:8px}
 .lkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .lkg figure{margin:0;position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--linen)}
@@ -216,7 +238,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="demo">Демо-сайт из портфолио. Магазин «Рукав» придуман, но базовая белая футболка нужна всем. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">Рукав</a>
-  <div class="links"><a href="#katalog" data-cat="all">Каталог</a><a href="#katalog" data-cat="sale">Скидки</a><a href="#razmer">Размеры</a><a href="#dostavka">Доставка</a></div>
+  <div class="links"><a href="#katalog" data-cat="all">Каталог</a><a href="#katalog" data-cat="sale">Скидки</a><a href="#tkani">Ткани</a><a href="#razmer">Размеры</a><a href="#dostavka">Доставка</a></div>
   <div class="icons">
     <button class="ib" type="button" id="srchB" aria-label="Поиск по каталогу"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button class="ib" type="button" id="favB" aria-pressed="false" aria-label="Показать избранное"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b id="favN">0</b></button>
@@ -253,6 +275,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
+<section class="tn" id="tkani"><div class="tn-st soon" id="tnS"><canvas aria-hidden="true"></canvas><div class="tn-k" id="tnK"></div></div>
+  <div class="tn-p"><h2>Проверьте ткань</h2><p class="tn-l">То же, что вы сделали бы в шоуруме: потянуть, намочить, посмотреть на просвет.</p>
+    <div class="tn-f" id="tnF" role="radiogroup" aria-label="Ткань"></div>
+    <div class="tn-c" id="tnC" role="group" aria-label="Цвет ткани"></div>
+    <div class="tn-r" id="tnR" aria-live="polite"></div>
+    <div class="tn-g" id="tnG"></div></div>
+  <div class="tn-t"><div class="tn-s" id="tnT" role="radiogroup" aria-label="Проверка"><label><input type="radio" name="tnt" value="pull" checked><span>Потянуть</span></label><label><input type="radio" name="tnt" value="water"><span>Намочить</span></label><label><input type="radio" name="tnt" value="light"><span>На просвет</span></label></div><button class="tn-z" type="button" id="tnZ" aria-pressed="false" aria-label="Рассмотреть ближе"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></button></div>
+  <p class="tn-h" id="tnH"></p>
+</section>
+
 <section class="band lk" id="lookbook"><div class="wrap">
   <div class="sh"><h2>Лукбук</h2><p>Как это носят. Шоурум на Октябрьской, 19: приходите примерить.</p></div>
   <div class="lkg">
@@ -285,8 +317,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 window.SITE={type:'shop',name:'Магазин одежды «Рукав»',
-  pages:{katalog:'Каталог',lookbook:'Лукбук',razmer:'Таблица размеров',dostavka:'Доставка и примерка',tovar:{t:'Товар',hidden:true,parent:'katalog',label:q=>window.shopName?shopName(q.id):''}},
-  home:['katalog','lookbook','razmer','dostavka'],
+  pages:{katalog:'Каталог',tkani:'Ткани',lookbook:'Лукбук',razmer:'Таблица размеров',dostavka:'Доставка и примерка',tovar:{t:'Товар',hidden:true,parent:'katalog',label:q=>window.shopName?shopName(q.id):''}},
+  home:['katalog','tkani','lookbook','razmer','dostavka'],
   cab:['zakazy',{id:'izbr',t:'Избранное',draw(el){let f=[];try{f=JSON.parse(localStorage.getItem('rukav-fav'))||[]}catch(e){}el.innerHTML=f.length?`<p class="kit-note">Сохранено вещей: ${f.length}. Избранное синхронизируется между устройствами после входа.</p><ul class="kit-items" style="margin-top:12px">${f.map(id=>`<li><a href="#" data-kit-go="tovar" data-kit-q='{"id":"${id}"}'>${kit.ui.esc(shopName(id))}</a></li>`).join('')}</ul>`:kit.ui.empty('В избранном пусто','Нажмите на сердечко у вещи, чтобы сохранить её.',kit.ui.go('katalog','В каталог'))}},'adresa','bonusy','profil'],
   reorder(o){kit.toast('Вещи из заказа № '+o.no,'Откройте карточки в каталоге, чтобы выбрать размер');kit.go('katalog')},
   auth:{cardName:'Клубная карта «Рукав»',cash:5},
@@ -325,6 +357,12 @@ const P=[
  ['s1','Кеды кожаные','shoes',189,0,['white','black'],[2,3,5,6,4,2,1],93,0,'Натуральная кожа, подошва прошита. Белые и правда остаются белыми, если протирать.'],
  ['s2','Кроссовки замшевые','shoes',229,269,['sand','grey'],[0,2,3,2,1,0,1],79,0,'Замша и сетка, амортизирующая пена. Лёгкие, 290 г.'],
  ['s3','Челси','shoes',259,0,['black','brown'],[1,1,2,3,2,1,0],68,1,'Гладкая кожа, эластичные вставки, подошва с протектором для зимы.']];
+/* ткани: вещи, чем отличается, что видно в каждой проверке */
+const TN={hlopok:{n:'Плотный хлопок',g:'240 г/м²',tag:['100% хлопок','240 г/м²'],c:['white','sand','olive','rust','black'],i:['t1','t2','t3'],pull:p=>['Тянется на '+p+'\u00a0%','И сразу возвращается: ворот не вытянется.'],water:['Впитывает сразу','Летом в такой футболке не жарко, сохнет за пару часов.'],light:['Белая и не просвечивает','Плотные 240 г/м²: буквы за тканью едва угадываются.']},
+ futer:{n:'Футер с начёсом',g:'380 г/м²',tag:['80% хлопок','380 г/м²'],c:['grey','sand','navy','rust','black'],i:['h1','h2','h3'],pull:p=>['Тянется на '+p+'\u00a0%','Тяжёлый и мягкий, складки крупные, капюшон держит форму.'],water:['Намокает не сразу','Лёгкий дождь до остановки переживёт, ливень нет.'],light:['Свет почти не проходит','Начёс внутри держит тепло: это самая плотная ткань магазина.']},
+ tvil:{n:'Твил с эластаном',g:'290 г/м²',tag:['97% хлопок','290 г/м²'],c:['sand','olive','navy','milk','black'],i:['p1','p3','j1'],pull:p=>['Тянется на '+p+'\u00a0%','Ровно столько, чтобы присесть. Колени не вытягиваются.'],water:['Впитывает медленнее','Косая нить плотная, капля сначала расходится по ней.'],light:['Свет видно только по нитям','Даже молочные брюки не просвечивают.']},
+ plash:{n:'Плащёвка',g:'70 г/м²',tag:['100% нейлон','70 г/м²'],c:['rust','navy'],i:['j3'],pull:p=>['Не тянется','Зато почти ничего не весит и складывается в свой карман.'],water:['Вода скатывается','Капли собираются в складках и стекают, внутри сухо.'],light:['Тонкая, буквы читаются','Это ветровка: защищает от ветра и дождя, а не от мороза.']}};
+const TNP={};for(const k in TN)for(const i of TN[k].i)TNP[i]=k;TNP.p2='futer';
 const sizesOf=p=>p[2]==='shoes'?SH:CL;
 /* состояние */
 const LF='rukav-fav',LB='rukav-bag';let fav=new Set(),bag=[];
@@ -384,7 +422,7 @@ function renderP(id){const W=$('#tovarW'),p=P.find(x=>x[0]===id);
     <div class="lbl"><span>Размер</span><button type="button" id="pdG">Подобрать размер</button></div><div class="pszs" id="pdS" style="grid-template-columns:repeat(${Math.min(sz.length,7)},minmax(0,1fr))">${sz.map((x,i)=>`<button type="button" data-s="${x}" aria-pressed="false" ${p[6][i]?'':'disabled'}>${x}</button>`).join('')}</div>
     <div class="stock" id="pdSt">Выберите размер</div>
     <div class="row"><button class="btn" type="button" id="pdAdd">В корзину</button><button class="btn ghost fv" type="button" id="pdFav" aria-pressed="${fav.has(id)}" aria-label="В избранное">${heart}</button></div>
-    <ul><li>${esc(p[9])}</li><li>Размерная сетка: посмотрите таблицу размеров</li><li>Обмен и возврат 30 дней</li></ul><details class="acc"><summary>Состав и уход</summary><p>${esc(p[9])} Стирка при 30 °C, не отбеливать, гладить с изнанки.</p></details><details class="acc"><summary>Доставка и примерка</summary><p>Курьером по Минску завтра, Европочтой по Беларуси 1–3 дня. Примерка при курьере: оплачиваете только то, что подошло.</p></details></div></div>
+    <ul><li>${esc(p[9])}</li><li>Размерная сетка: посмотрите таблицу размеров</li>${TNP[id]?`<li>Ткань: ${TN[TNP[id]].n.toLowerCase()}, ${TN[TNP[id]].g}. <a href="#tkani" data-tk="${TNP[id]}" data-tc="${c}">Потянуть и намочить</a></li>`:''}<li>Обмен и возврат 30 дней</li></ul><details class="acc"><summary>Состав и уход</summary><p>${esc(p[9])} Стирка при 30 °C, не отбеливать, гладить с изнанки.</p></details><details class="acc"><summary>Доставка и примерка</summary><p>Курьером по Минску завтра, Европочтой по Беларуси 1–3 дня. Примерка при курьере: оплачиваете только то, что подошло.</p></details></div></div>
 <div class="rel"><h2>Похожие вещи</h2><div class="relg">${rel.map(x=>`<button type="button" class="rc" data-rel="${x[0]}"><span class="ph">${art(x,x[5][0],'160px',1)}</span><b>${esc(x[1])}</b><span>${x[3]} р.</span></button>`).join('')}</div></div>`;
   m.querySelector('.relg').onclick=e=>{const b=e.target.closest('[data-rel]');if(b)openP(b.dataset.rel)};
   const upd=()=>{m.querySelector('#pdPh').innerHTML=art(p,c,'(max-width:900px) 100vw, 560px');m.querySelector('#pdC').textContent=COL[c][0];m.querySelectorAll('#pdSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
@@ -411,6 +449,21 @@ const checkout=()=>{if(!bag.length){kit.toast('Корзина пуста','До�
     setTimeout(()=>kit.checkout({items,sum,discount:dis,pay:['card','erip','halva','cod'],ship:{methods:['courier','europost','belpost','pickup'],prices:{courier:9,europost:5,belpost:6},free:150,days:{courier:'По Минску завтра, примерка 15 минут',pickup:'Шоурум на Октябрьской, 19, сегодня'}},flow:['Принят','Собираем','Передан в доставку','Получен'],note:'Пришлём SMS, когда заказ передадим в доставку. По Минску курьер звонит за час, примерка 15 минут.',
       done(){bag=[];PRc.code=null;PRc.pct=0;save();counts()}}),280)})};
 $('#bagB').addEventListener('click',()=>window.kit&&checkout());
+/* проверка ткани: выбор слева, полотно справа */
+let tnA=null,tnK='hlopok',tnC='white',tnM='pull',tnP=0,tnD=false;const TNH={pull:['Потяните ткань мышью','Потяните ткань пальцем вбок'],water:['Проведите мышью по ткани','Проведите по ткани пальцем вбок'],light:['Лампа за тканью идёт за мышью','Ведите пальцем вбок, лампа пойдёт следом']},tnHint=()=>{const h=$('#tnH');h.textContent=TNH[tnM][matchMedia('(hover:hover)').matches?0:1];h.classList.toggle('off',tnD)};
+const tnSay=()=>{const t=TN[tnK],q=tnM==='pull'?t.pull(tnP||{hlopok:25,futer:12,tvil:3,plash:0}[tnK]):t[tnM];$('#tnR').innerHTML=`<b>${tnM==='light'&&tnK==='hlopok'&&tnC!=='white'?'Почти не просвечивает':q[0]}</b><span>${q[1]}</span>`};
+const tnDraw=()=>{const t=TN[tnK];$('#tnC').innerHTML=t.c.map(k=>`<button class="sw" type="button" data-c="${k}" style="--c:${COL[k][1]}" aria-pressed="${k===tnC}" aria-label="${COL[k][0]}"></button>`).join('');$('#tnG').innerHTML=t.i.map(i=>{const p=P.find(x=>x[0]===i),c=p[5].includes(tnC)?tnC:p[5][0];return `<button type="button" data-id="${i}" data-c="${c}"><i>${art(p,c,'130px',1)}</i><b>${esc(p[1])}</b><span>${p[3]}\u00a0р.</span></button>`}).join('');tnSay()};
+const tnSet=(k,c)=>{const f=k!==tnK;tnK=k;tnC=c&&TN[k].c.includes(c)?c:TN[k].c.includes(tnC)&&!f?tnC:TN[k].c[0];tnP=0;$('#tnF').querySelector(`[value=${k}]`).checked=true;tnDraw();tnA&&tnA.set({cloth:k,color:COL[tnC][1],tag:TN[k].tag})};
+$('#tnF').innerHTML=Object.entries(TN).map(([k,t])=>`<label><input type="radio" name="tnf" value="${k}"${k===tnK?' checked':''}><span>${t.n}</span><small>${t.g}</small></label>`).join('');
+$('#tnF').addEventListener('change',e=>tnSet(e.target.value));
+$('#tnC').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tnSet(tnK,b.dataset.c)});
+$('#tnG').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pcol.set(b.dataset.id,b.dataset.c);openP(b.dataset.id)}});
+$('#tnT').addEventListener('change',e=>{tnM=e.target.value;tnD=false;$('#tkani').classList.toggle('dk',tnM==='light');tnHint();tnSay();tnA&&(tnA.test(tnM),tnM!=='light'&&tnA.demo())});
+$('#tnZ').onclick=e=>{const b=e.currentTarget,v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);tnA&&tnA.near(v)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-tk]');if(a)tnSet(a.dataset.tk,a.dataset.tc)});
+tnDraw();tnHint();
+addEventListener('DOMContentLoaded',()=>kit.scene($('#tnS'),{js:'__SL_TKAN__',name:'tkan',data:()=>({k:'__SLK_TKAN__',cloth:tnK,color:COL[tnC][1],tag:TN[tnK].tag,mode:tnM,pad:()=>innerWidth<=900?[4,14,0]:[30,112,(innerWidth-Math.min(innerWidth,1320))/2+Math.max(innerWidth*.04,16)+Math.min(400,innerWidth*.34)],
+  on(q){const k=$('#tnK');tnD=true;$('#tnH').classList.add('off');if(q.st==='pull'){const n=Math.round(q.pct);k.style.transform=`translate(${Math.round(Math.min(q.x+22,$('#tnS').clientWidth-k.offsetWidth-10))}px,${Math.round(q.y-46)}px)`;k.textContent=n<1?'0\u00a0%':'+'+n+'\u00a0%';k.classList.add('on');if(n>tnP){tnP=n;tnSay()}}else k.classList.remove('on')}})}).then(a=>{if(!a)return;tnA=a;a.set({cloth:tnK,color:COL[tnC][1],tag:TN[tnK].tag});a.test(tnM)}));
 $('#srchB').addEventListener('click',()=>window.kit&&kit.search(P.map(p=>({id:p[0],t:esc(p[1]),s:TYPES[p[2]]+' · '+p[5].map(c=>COL[c][0].toLowerCase()).join(', '),p:p[3]+' р.',k:p[9]+' '+(p[8]?'новинка':'')+(p[4]?' скидка распродажа':'')+' '+sizesOf(p).filter((x,i)=>p[6][i]).join(' '),pic:art(p[2],COL[p[5][0]][1])})),id=>openP(id),'Худи, чёрный, размер M…'));
 /* подбор размера: одна таблица для блока на странице и для окна из карточки */
 const TB=[['XS',158,166,80,86],['S',164,172,86,94],['M',170,178,94,102],['L',176,184,102,110],['XL',182,190,110,118]];
