@@ -101,7 +101,7 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 .sc h2{font-size:clamp(30px,3.6vw,56px)}@media(max-width:860px){.sc h1 br{display:none}}
 .sc .sub{color:var(--mut)}
 .hi .lead{max-width:22.5em;text-wrap:pretty;margin-top:clamp(16px,2vw,28px)}
-.cap{order:2}.cap img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:12px;margin-bottom:clamp(18px,2.4vw,32px)}.cap p{margin-top:10px;max-width:32em}.cap .btn{margin-top:18px}
+.ttl{order:2}.ttl img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:12px;margin-bottom:clamp(18px,2.4vw,32px)}.ttl p{margin-top:10px;max-width:32em}.ttl .btn{margin-top:18px}
 /* слои: смета собирается по мере разбора дома */
 .rcp{list-style:none;margin:18px 0 0;padding:0;max-width:440px;font-variant-numeric:tabular-nums}
 .rcp li>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}
@@ -121,7 +121,7 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 /* стройка */
 .bst{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 40px}.bst h3{font-size:clamp(24px,2vw,32px)}.bst p{margin-top:8px}
 .kv{display:flex;gap:28px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}.kv dt{font-size:14px;color:var(--mut)}.kv dd{margin:2px 0 0;font:600 21px/1.2 var(--hf);font-variant-numeric:tabular-nums;white-space:nowrap}
-.seg6,.now{display:none}
+.seg6,.wkd{display:none}
 /* договор: лист, который заполняется */
 .sht{position:relative;width:min(100%,460px);margin:0;padding:clamp(20px,2.4vw,36px) clamp(18px,2.4vw,36px) clamp(18px,2vw,28px);background:#fff;color:#121417;border-radius:3px;box-shadow:0 1px 0 #cbd1d6,0 30px 70px -34px rgba(18,20,23,.55)}
 .sht>b{display:block;font:600 21px/1.2 var(--hf);padding-bottom:12px;border-bottom:2px solid #121417}
@@ -143,9 +143,9 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 /* подписи: data-a="с какого по какое место прокрутки" */
 .mv [data-a]{opacity:0;translate:0 14px;transition:opacity .3s,translate .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}.mv [data-a].vk{visibility:hidden;transition:opacity .3s,translate .45s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
 .mv [data-a].on{opacity:1;translate:none;pointer-events:auto;visibility:visible;transition-delay:0s}
-.mv .cap,.mv .low{position:absolute;z-index:2;left:var(--lft);top:50%;transform:translateY(-50%);width:min(400px,33vw)}
-.mv .cap img,.mv .sc .vh{display:none}.mv .cap.crd{padding:24px 26px 26px;border-radius:12px;background:var(--card);box-shadow:var(--shd)}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mv .cap.crd{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
+.mv .ttl,.mv .low{position:absolute;z-index:2;left:var(--lft);top:50%;transform:translateY(-50%);width:min(400px,33vw)}
+.mv .ttl img,.mv .sc .vh{display:none}.mv .ttl.crd{padding:24px 26px 26px;border-radius:12px;background:var(--card);box-shadow:var(--shd)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mv .ttl.crd{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
 .mv [data-a][data-l]{opacity:1;translate:none}
 /* подписи на одном месте: старая уходит, потом появляется новая */
 .mv :is(.bst,.sez) li{transition:opacity .13s,translate 0s .13s}.mv :is(.bst,.sez) li.on{transition:opacity .28s .13s,translate .45s .13s cubic-bezier(.2,.7,.2,1)}
@@ -172,7 +172,7 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 .mv #strojka{--pin:2.8;--fx:78%}.mv .bst{display:block}.mv .bst li{position:absolute;z-index:2;left:var(--lft);top:50%;width:min(400px,33vw);padding:24px 26px 100px;border-radius:12px;translate:0 calc(-50% + 14px)}.mv .bst li.on{translate:0 -50%}.mv .bst .kv{display:none}
 .mv .bpl{position:absolute;z-index:1;left:var(--lft);top:50%;width:min(400px,33vw);height:326px;transform:translateY(-50%);border-radius:12px;background:var(--card);box-shadow:var(--shd)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mv .bpl{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
-.mv .now{display:flex;gap:28px;position:absolute;left:26px;right:26px;bottom:42px;margin:0;font-variant-numeric:tabular-nums}.now dt{font-size:14px;color:var(--mut)}.now dd{margin:2px 0 0;font:600 22px/1.15 var(--hf);white-space:nowrap}
+.mv .wkd{display:flex;gap:28px;position:absolute;left:26px;right:26px;bottom:42px;margin:0;font-variant-numeric:tabular-nums}.wkd dt{font-size:14px;color:var(--mut)}.wkd dd{margin:2px 0 0;font:600 22px/1.15 var(--hf);white-space:nowrap}
 .mv .seg6{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;position:absolute;left:26px;right:26px;bottom:24px}.seg6 i{height:3px;border-radius:2px;background:linear-gradient(var(--acc),var(--acc)) 0 0/calc(var(--f,0)*100%) 100% no-repeat,var(--line)}
 /* договор */
 .mv #dogovor{--pin:1.25;--bg:var(--pap);--sky:var(--pap);--p:0}
@@ -186,19 +186,19 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 .mv .rv0{opacity:0;translate:0 26px;transition:opacity .6s,translate .8s cubic-bezier(.2,.7,.2,1)}.mv .rv0.on{opacity:1;translate:none}
 .mv .faq .rv0{transition-delay:calc(var(--i,0)*70ms)}
 /* низкий широкий экран: телефон боком */
-@media(max-height:560px) and (min-aspect-ratio:11/10){.sc h1{font-size:34px}.mv .sc h2{font-size:24px}.mv .hi .lead{font-size:15px;line-height:1.36;margin-top:9px;max-width:16.5em}.mv .hi .cta{margin-top:12px;flex-direction:column;align-items:flex-start;gap:8px}.mv .hi .btn{min-height:44px;min-width:180px;padding:0 16px;font-size:15.5px}.mv .dwn,.mv .cap p,.mv #sloi .sub,.mv #rost .sub{display:none}.mv :is(#sloi,#rost) .low{top:calc(50% + var(--navh)/2 - 4px)}.mv #sloi h2{font-size:21px}.mv .rcp{margin-top:6px;font-size:14px}.mv .rcp li.on>div{padding-block:3px}.mv .tot{padding-top:7px}.tot b{font-size:21px}.mv .bst li{padding:14px 16px 70px}.mv .bst h3{font-size:20px}.mv .bst p{font-size:14px;line-height:1.35;margin-top:4px}.mv .bpl{height:236px}.mv .bst li,.mv .bpl{top:calc(50% + var(--navh)/2 - 8px)}.mv .now{bottom:30px;left:16px;right:12px;gap:18px}.mv .now dt{font-size:12.5px;white-space:nowrap}.mv .now dd{font-size:17px}.mv .seg6{left:16px;right:16px;bottom:14px}.mv #doma .stg{justify-content:flex-start;padding-top:calc(var(--navh) + 8px)}.mv .tp{width:min(46vw,calc(var(--sv)*.7))}.mv .tp h3{font-size:19px}.mv .tp .d{display:none}.mv .tp .f{margin-top:1px;font-size:13.5px;gap:10px;flex-wrap:nowrap;white-space:nowrap}.mv .tp .f b{font-size:17px}.mv .own{min-height:0;padding:18px 22px}.mv .num{margin-top:12px!important}.mv .num dt{white-space:nowrap}.mv .rul{margin-top:2px}.sht{padding:12px 18px}.sht>b{font-size:16px;padding-bottom:6px}.sht dl>div{padding:4px 0}.sht dd{font-size:12.5px;line-height:1.25}.sht dt{font-size:14px}.sgn svg{height:38px;width:92px}.mv .sez h3{font-size:48px}.mv .sez p{font-size:15px;margin-top:8px}}
+@media(max-height:560px) and (min-aspect-ratio:11/10){.sc h1{font-size:34px}.mv .sc h2{font-size:24px}.mv .hi .lead{font-size:15px;line-height:1.36;margin-top:9px;max-width:16.5em}.mv .hi .cta{margin-top:12px;flex-direction:column;align-items:flex-start;gap:8px}.mv .hi .btn{min-height:44px;min-width:180px;padding:0 16px;font-size:15.5px}.mv .dwn,.mv .ttl p,.mv #sloi .sub,.mv #rost .sub{display:none}.mv :is(#sloi,#rost) .low{top:calc(50% + var(--navh)/2 - 4px)}.mv #sloi h2{font-size:21px}.mv .rcp{margin-top:6px;font-size:14px}.mv .rcp li.on>div{padding-block:3px}.mv .tot{padding-top:7px}.tot b{font-size:21px}.mv .bst li{padding:14px 16px 70px}.mv .bst h3{font-size:20px}.mv .bst p{font-size:14px;line-height:1.35;margin-top:4px}.mv .bpl{height:236px}.mv .bst li,.mv .bpl{top:calc(50% + var(--navh)/2 - 8px)}.mv .wkd{bottom:30px;left:16px;right:12px;gap:18px}.mv .wkd dt{font-size:12.5px;white-space:nowrap}.mv .wkd dd{font-size:17px}.mv .seg6{left:16px;right:16px;bottom:14px}.mv #doma .stg{justify-content:flex-start;padding-top:calc(var(--navh) + 8px)}.mv .tp{width:min(46vw,calc(var(--sv)*.7))}.mv .tp h3{font-size:19px}.mv .tp .d{display:none}.mv .tp .f{margin-top:1px;font-size:13.5px;gap:10px;flex-wrap:nowrap;white-space:nowrap}.mv .tp .f b{font-size:17px}.mv .own{min-height:0;padding:18px 22px}.mv .num{margin-top:12px!important}.mv .num dt{white-space:nowrap}.mv .rul{margin-top:2px}.sht{padding:12px 18px}.sht>b{font-size:16px;padding-bottom:6px}.sht dl>div{padding:4px 0}.sht dd{font-size:12.5px;line-height:1.25}.sht dt{font-size:14px}.sgn svg{height:38px;width:92px}.mv .sez h3{font-size:48px}.mv .sez p{font-size:15px;margin-top:8px}}
 @media(max-height:345px) and (min-aspect-ratio:11/10){.mv .hi .lead,.mv #dogovor .sub,.mv .sht dd{display:none}.mv #sloi .low{width:268px}.mv #sloi h2{font-size:17px;white-space:nowrap}.mv .rcp{font-size:13px;margin-top:2px}.mv .rcp li.on>div{padding-block:2px}.mv .tot{padding-top:5px}.tot b{font-size:18px}.mv #rost .low{width:278px}.mv #rost .num dl{gap:12px}.mv #rost .num dd{font-size:18px}.mv #rost .num dt{font-size:12.5px}.mv .sht dl>div{padding:7px 0}}
 }
 @media screen and (max-aspect-ratio:11/10){
 .mv .sc{--fx:50%;--fy:50%}
 /* телефон и планшет стоя: заголовок над домом, текст под домом */
-.mv .cap,.mv .low{left:var(--gut);right:var(--gut);top:auto;bottom:var(--low);width:auto;max-width:560px;transform:none}.mv .cap.crd{left:12px;right:12px;padding:16px 18px 18px;max-width:none}.mv .cap p{margin-top:6px}.mv .cap .btn{margin-top:14px;width:100%}/* размытие под карточкой дорого для телефона: картинка под ней меняется каждый кадр */.mv .cap.crd,.mv .bpl{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+.mv .ttl,.mv .low{left:var(--gut);right:var(--gut);top:auto;bottom:var(--low);width:auto;max-width:560px;transform:none}.mv .ttl.crd{left:12px;right:12px;padding:16px 18px 18px;max-width:none}.mv .ttl p{margin-top:6px}.mv .ttl .btn{margin-top:14px;width:100%}/* размытие под карточкой дорого для телефона: картинка под ней меняется каждый кадр */.mv .ttl.crd,.mv .bpl{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
 .mv #top{--fx:50%;--fy:60%}.mv .hi{top:calc(var(--navh) + 8px);bottom:calc(var(--low) + var(--bar,0px));right:var(--gut);display:flex;flex-direction:column;justify-content:space-between}.mv .hi h1{font-size:clamp(33px,10.2vw,64px);line-height:1.02}.mv .hi h1 br{display:none}.mv .hi .lead{margin:0;max-width:32em}.mv .hi .cta{margin-top:14px;gap:8px}.mv .hi .cta .btn{flex:1 1 auto;padding:0 10px}.mv .dwn{display:none}
 .mv #top .stg::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(12,15,17,.72) 62%);opacity:var(--o,1);pointer-events:none}
 .mv #sloi{--fx:50%}.mv :is(#sloi,#rost) .low{display:contents}.mv :is(#sloi,#rost) h2{position:absolute;z-index:2;left:var(--gut);right:var(--gut);top:calc(var(--navh) + 14px)}.mv :is(#sloi,#rost) .sub{display:none}.mv .rw{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:var(--low);max-width:560px}.mv [data-a][data-l]:not(.on){opacity:0;translate:0 14px}.mv .rcp{margin:0;max-width:none;font-size:15.5px}.mv .rcp li.on>div{padding-block:7px}.mv .tot{max-width:none;padding-top:9px}
 .mv #doma .stg{justify-content:flex-start;padding-top:calc(var(--navh) + 14px)}.mv #doma h2{padding:0 var(--gut)}.mv .trk{gap:14px;padding:0 var(--gut);margin:auto 0}.mv .tp{width:min(88vw,calc(var(--sv)*.72))}.mv .tp .im{margin:0 calc(var(--gut)*-.5)}.mv .tp h3{font-size:clamp(34px,10vw,56px);margin-top:10px}.mv .tp .d{font-size:16.5px}.mv .tp .f{margin-top:14px}.mv .tp .f b{font-size:24px;flex-basis:100%}.mv .own{width:min(84vw,440px);min-height:calc(var(--sv)*.56)}
 .mv #rost{--fx:50%}.mv #rost .num{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:var(--low);margin:0}.num dl{justify-content:space-between;gap:10px}.num dd{font-size:clamp(21px,6.2vw,40px)}.num dt{font-size:14px}
-.mv #strojka{--fx:50%}.mv .bpl{left:12px;right:12px;top:auto;bottom:var(--low);width:auto;height:226px;transform:none}.mv .bst li{left:12px;right:12px;top:auto;bottom:calc(var(--low) + 226px);width:auto;padding:15px 18px 0;translate:0 calc(100% + 12px)}.mv .bst li.on{translate:0 100%}.mv .bst p{font-size:15.5px;line-height:1.38;margin-top:5px}.mv .now{left:18px;right:18px;bottom:32px}.mv .now dd{font-size:20px}.mv .seg6{left:18px;right:18px;bottom:17px}
+.mv #strojka{--fx:50%}.mv .bpl{left:12px;right:12px;top:auto;bottom:var(--low);width:auto;height:226px;transform:none}.mv .bst li{left:12px;right:12px;top:auto;bottom:calc(var(--low) + 226px);width:auto;padding:15px 18px 0;translate:0 calc(100% + 12px)}.mv .bst li.on{translate:0 100%}.mv .bst p{font-size:15.5px;line-height:1.38;margin-top:5px}.mv .wkd{left:18px;right:18px;bottom:32px}.mv .wkd dd{font-size:20px}.mv .seg6{left:18px;right:18px;bottom:17px}
 .mv #dogovor .stg{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:calc(var(--navh) + 14px) var(--gut) calc(var(--vh) - var(--sv) + 14px)}.mv #dogovor .sub{display:none}.mv #dogovor .more{margin-top:2px}.mv .sht{align-self:center}
 .mv #god{--fx:50%}.mv #god .stg::before,.mv #god .stg::after{display:none}.mv .sez li{left:var(--gut);right:var(--gut);top:calc(var(--navh) + 18px);width:auto;max-width:560px;translate:0 14px}.mv .sez li.on{translate:none}.mv .sez h3{font-size:clamp(54px,17vw,120px)}.mv .sez p{margin-top:10px;font-size:17px;max-width:24em}
 }
@@ -208,7 +208,7 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 /* планшет стоя */
 @media screen and (max-aspect-ratio:11/10) and (min-width:700px){.mv .sht{width:min(620px,80vw);max-width:none;padding:36px 42px 30px}.mv .sht>b{font-size:30px;padding-bottom:16px}.mv .sht dl>div{padding:17px 0}.mv .sht dt{font-size:21px}.mv .sht dd{font-size:18px;line-height:1.4}.mv .sgn svg{height:78px;width:180px}}
 @media(max-width:359px){.mv .hi .cta{gap:6px}.mv .hi .cta .btn{font-size:14px;padding:0 4px}.num dd{font-size:19px}}
-@media(min-width:700px) and (max-aspect-ratio:11/10){.mv .bpl,.mv .bst li,.mv .cap.crd{max-width:560px}.mv .hi .cta .btn{flex:none;padding:0 24px}.mv .cap .btn{width:auto}}
+@media(min-width:700px) and (max-aspect-ratio:11/10){.mv .bpl,.mv .bst li,.mv .ttl.crd{max-width:560px}.mv .hi .cta .btn{flex:none;padding:0 24px}.mv .ttl .btn{width:auto}}
 /* ===== дуга солнца ===== */
 .arc{position:relative;display:block;width:236px;touch-action:none;cursor:grab;border-radius:8px;-webkit-user-select:none;user-select:none}
 .arc:active{cursor:grabbing}
@@ -575,6 +575,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .ur-f{margin-top:14px}.ur-f p{max-width:46em;margin:0}.ur-f .btn{margin-top:14px}
 .ur-t{position:fixed;inset:0;z-index:400;background:#eef1f3;touch-action:none}.ur-t canvas{position:absolute;inset:0;width:100%;height:100%}.ur-t p{position:absolute;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top));margin:0 auto;max-width:30em;padding:11px 16px;border-radius:10px;background:#fff;color:#121517;text-align:center;font-size:16px;line-height:1.35}.ur-t .btn{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#121517}
 @media(max-width:760px){.ur-p{grid-template-columns:minmax(0,1fr);gap:10px}.ur-x{min-height:58px}.ur-p canvas{height:52px}.ur-s{margin:0 calc(var(--gut)*-1);border-radius:0;aspect-ratio:5.85/7.8}.ur-b span{font-size:14px;padding:4px 8px}.ur-l{grid-template-columns:repeat(2,minmax(0,1fr))}.ur-l li{padding:12px}.ur-l i{font-size:20px}.ur-f .btn{width:100%}}
+/* ===== карта области на странице «Контакты» ===== */
+.krw{margin-top:clamp(56px,7vw,104px)}.krw h2{font-size:clamp(26px,2.9vw,42px)}.karta{margin-top:22px;min-height:560px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:center}
+.mp-s{position:relative;height:clamp(460px,72svh,720px);border-radius:16px;overflow:hidden;background:var(--soft);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.mp-s canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.mp-p{position:absolute;left:0;top:0;width:60px;height:64px;margin:-62px 0 0 -30px;padding:0;border:0;background:none;cursor:grab;touch-action:none;display:grid;place-items:end center;transition:opacity .2s}.mp-p.mv{cursor:grabbing}.mp-p svg{width:42px;height:54px;filter:drop-shadow(0 5px 6px rgba(10,14,20,.3))}.mp-p:focus-visible{outline:3px solid var(--ink);outline-offset:-2px;border-radius:12px}
+.mp-c{position:absolute;right:10px;bottom:6px;margin:0;font-size:12.5px;color:var(--mut)}.mp-c a{color:inherit}
+.mp-i h3{font:600 clamp(26px,2.5vw,36px)/1.15 var(--hf);letter-spacing:-.02em}.mp-i [role=status]{min-height:4.4em}.mp-i [role=status] p{margin:4px 0 0;color:var(--mut);font-size:18px}
+.mp-i dl{margin:0;border-top:1px solid var(--line)}.mp-i dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}.mp-i dt{color:var(--mut)}.mp-i dd{margin:0;font-weight:600;font-size:19px;text-align:right;font-variant-numeric:tabular-nums}.mp-i .btn{margin-top:20px}.mp-i .note{margin-top:12px}
+@media(max-width:860px){.karta{grid-template-columns:minmax(0,1fr);gap:16px}.mp-s{margin:0 calc(var(--gut)*-1);border-radius:0;height:min(122vw,62svh)}.mp-i [role=status]{min-height:0;margin-bottom:12px}.mp-i .btn{width:100%}}
+/* ===== приёмка с печатью в кабинете клиента ===== */
+.hc-ac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px clamp(24px,3.4vw,48px);align-items:center;padding:clamp(20px,2.6vw,34px);border-radius:16px;background:var(--soft)}.hc-ac>div>p{margin-top:8px;color:var(--mut)}.pech{min-height:360px}
+.pt-a{position:relative;overflow:hidden;padding:22px 24px 24px;border-radius:6px;background:#fdfdfb;color:#1a1d20;box-shadow:0 1px 0 rgba(0,0,0,.08),0 12px 30px rgba(10,14,20,.16);cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.pt-a .n{margin:0;color:#5b636a;font-size:15px}.pt-a h3{margin-top:2px;font-size:24px;color:inherit}.pt-a ul{margin:12px 0 0;padding:0;list-style:none}.pt-a li{position:relative;padding:3px 0 3px 26px;font-size:16px;line-height:1.35}.pt-a li::before{content:"";position:absolute;left:3px;top:9px;width:11px;height:6px;border:solid #1a1d20;border-width:0 0 2px 2px;transform:rotate(-45deg)}.pt-a dl{margin:14px 0 0;border-top:1px solid #d9dde0}.pt-a dl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid #d9dde0}.pt-a dt{color:#5b636a}.pt-a dd{margin:0;font-weight:600}
+.pt-a .p{display:grid;place-items:center;width:118px;height:118px;margin:16px 0 0 auto;border:2px dashed #b3bbc1;border-radius:50%;color:#5b636a;font-size:14px;text-align:center;transition:opacity .2s}.pt-a.ok .p{opacity:0}
+.pt-i{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply}.pt-t,.pt-h,.pt-b{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;opacity:0}.pt-t{width:120px;height:168px;transform-origin:50% 96%}.pt-t svg{display:block;width:100%;height:100%}.pt-h{width:130px;height:46px;margin:-23px 0 0 -65px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,14,20,.9),rgba(10,14,20,0))}
+.pt-b{width:96px;height:96px;margin:-48px 0 0 -48px;transition:opacity .15s}.pt-b.on{opacity:1}.pt-b svg{width:100%;height:100%;transform:rotate(-90deg)}.pt-b circle{fill:none;stroke:rgba(18,21,23,.16);stroke-width:3.500}.pt-b circle+circle{stroke:#c9431a;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k,0))}
+.pt-f{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:14px}.pt-f p{flex:1 1 220px;margin:0;color:var(--mut)}.hc-un{margin:0;padding:14px 18px;border-radius:12px;background:var(--soft)}.hc-un button{min-height:44px;margin:-10px 0;padding:0 6px;border:0;background:none;color:var(--lnk);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:860px){.hc-ac{grid-template-columns:minmax(0,1fr);padding:20px 16px}.pt-f .btn{width:100%}}
 /* ===== рисование дома в конструкторе ===== */
 .risb{position:absolute;z-index:3;left:16px;top:16px;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px 0 12px;border:0;border-radius:8px;background:var(--card);color:var(--ink);font-weight:600;font-size:15.5px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--fld)}.risb[hidden]{display:none}.risb svg{width:20px;height:20px}@media(hover:hover){.risb:hover{background:var(--soft)}}
 .kscene.dr :is(.risb,.kbar,.hnd,.khint,.chip),.kscene[data-m] .risb,[data-walk] .risb{visibility:hidden}
@@ -901,7 +917,7 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}html .cs-btn:focus-visible{bo
 #kpr{display:none}
 @media print{
  #kpr{display:block}.kw{display:none!important}
- .ulica,.kgod,.tpw,.kirp,.qh,.urw,.pl3{display:none!important}.pl3.on~.plans{display:grid!important}.pscene,.pwr,.ei,.er,.eh,.tx{display:none!important}.txf{display:block!important}.txf .tc{grid-template-columns:repeat(3,minmax(0,1fr));gap:6mm}.txf .tc article{display:block;break-inside:avoid}.txf .tsec{margin-top:7mm}.txf .pies{grid-template-columns:1fr 1fr;margin-top:6mm;padding-top:5mm}
+ .ulica,.kgod,.tpw,.kirp,.qh,.urw,.krw,.hc-ac,.hc-un,.pl3{display:none!important}.pl3.on~.plans{display:grid!important}.pscene,.pwr,.ei,.er,.eh,.tx{display:none!important}.txf{display:block!important}.txf .tc{grid-template-columns:repeat(3,minmax(0,1fr));gap:6mm}.txf .tc article{display:block;break-inside:avoid}.txf .tsec{margin-top:7mm}.txf .pies{grid-template-columns:1fr 1fr;margin-top:6mm;padding-top:5mm}
  html,html[data-t],[data-t]{--sky:#fff;--hor:#fff;--pap:#fff;--card:#fff;--ink:#121417;--mut:#50565c;--lnk:#121417;--line:#cbd1d6;--soft:#fff;--on:#fff;--inv:#fff;--fig:#fff;--figp:#fff;--plan:#fff;--ter:#e2e6e9;--dim:none;--shd:none;--shs:none;--glass:#fff;color-scheme:light}
  @page{margin:14mm 12mm}
  html,body{background:#fff!important}body{font-size:11pt;line-height:1.4}
@@ -918,7 +934,7 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}html .cs-btn:focus-visible{bo
  a{text-decoration:none!important}
  /* главная: сцены печатаются обычными разделами, стили закреплённых сцен только для экрана */
  .sc,.stg{height:auto!important;background:none!important;color:var(--ink)!important}.stg{display:block!important;max-width:none!important;padding:0 0 6mm!important}
- .sc :is(canvas,.dwn,.bpl,.rul),#sloi .po,#rost,#strojka .po,#god{display:none!important}.po img{aspect-ratio:16/9;border-radius:0;margin-top:4mm}#top h1{font-size:24pt}#top .cap{display:none}
+ .sc :is(canvas,.dwn,.bpl,.rul),#sloi .po,#rost,#strojka .po,#god{display:none!important}.po img{aspect-ratio:16/9;border-radius:0;margin-top:4mm}#top h1{font-size:24pt}#top .ttl{display:none}
  .trk,.bst{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5mm 9mm!important;margin:3mm 0 0!important;transform:none!important}.tp{break-inside:avoid}.tp .im img{display:block!important}.tp h3,.bst h3{font-size:13pt!important}.own{display:none!important}
  .rcp,.tot,.sht{max-width:none;width:auto!important;box-shadow:none!important;transform:none!important;padding-left:0;padding-right:0}.sht dl>div{opacity:1!important}.sgn{display:none}
  /* карточки домов по две в ряд */
@@ -949,7 +965,7 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}html .cs-btn:focus-visible{bo
   <canvas aria-hidden="true"></canvas>
   <div class="hi"><h1>Дом, который видно<br> до стройки</h1><div><p class="lead">Соберите его в 3D, зайдите внутрь и узнайте цену. Строим от 80 до 600 м² в Минске и области.</p><div class="cta"><a class="btn" href="#konstruktor">Собрать свой дом</a><a class="btn ghost" href="#proekty">Готовые проекты</a></div></div></div>
   <p class="dwn" aria-hidden="true">Листайте вниз, чтобы войти в дом</p>
-  <div class="cap crd vk" data-a=".86 2"><img src="img/k-gost-s.jpg" srcset="img/k-gost-s.jpg 800w, img/k-gost.jpg 1600w" sizes="(max-width:1440px) 92vw, 1312px" width="1600" height="1000" alt="Гостиная дома: обеденный стол и раздвижные окна в сад" loading="lazy" decoding="async"><h2>Гостиная в&nbsp;два света</h2><p>45 м² и окно во всю высоту стены. Любой проект можно обойти изнутри до начала стройки.</p><a class="btn" href="proekt/?id=dom280" data-kit-go="proekt" data-kit-q='{"id":"dom280"}' data-in3d>Зайти внутрь</a></div>
+  <div class="ttl crd vk" data-a=".86 2"><img src="img/k-gost-s.jpg" srcset="img/k-gost-s.jpg 800w, img/k-gost.jpg 1600w" sizes="(max-width:1440px) 92vw, 1312px" width="1600" height="1000" alt="Гостиная дома: обеденный стол и раздвижные окна в сад" loading="lazy" decoding="async"><h2>Гостиная в&nbsp;два света</h2><p>45 м² и окно во всю высоту стены. Любой проект можно обойти изнутри до начала стройки.</p><a class="btn" href="proekt/?id=dom280" data-kit-go="proekt" data-kit-q='{"id":"dom280"}' data-in3d>Зайти внутрь</a></div>
 </div></header>
 
 <section class="sc" id="sloi" data-t="night" aria-label="Из чего складывается цена"><div class="stg">
@@ -998,7 +1014,7 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}html .cs-btn:focus-visible{bo
     <li><h3>Окна и фасад</h3><p>Панорамные окна, утепление, белая штукатурка и дерево на первом этаже. Затем терраса.</p></li>
     <li><h3>Дом готов</h3><p>Подключены свет, вода и тепло. Проверяем дом вместе с вами и передаём ключи.</p></li>
   </ol>
-  <div class="bpl" aria-hidden="true"><dl class="now"><div><dt>Идёт неделя</dt><dd id="bW">1 из 44</dd></div><div><dt>Уже вложено</dt><dd id="bS">0 р.</dd></div></dl><div class="seg6" id="bF"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="bpl" aria-hidden="true"><dl class="wkd"><div><dt>Идёт неделя</dt><dd id="bW">1 из 44</dd></div><div><dt>Уже вложено</dt><dd id="bS">0 р.</dd></div></dl><div class="seg6" id="bF"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div></section>
 
 <section class="sc" id="dogovor"><div class="stg">
@@ -1133,6 +1149,7 @@ if(window.__pj)(function(){var p=document.getElementById('pj'),d=JSON.parse(docu
     <div><dt>Работаем</dt><dd><span class="kit-nw">Пн–Пт 9:00–19:00</span>, <span class="kit-nw">Сб 10:00–15:00</span><small>На участок выезжаем и в субботу</small></dd></div>
     <div><dt>Реквизиты</dt><dd>ООО «Дом с нуля»<small>УНП 193845126, г. Минск, ул. Каховская, 37, офис 3</small></dd></div>
   </dl><div class="cta"><a class="btn" href="#zayavka">Записаться на осмотр</a></div></div><div data-kit-map data-kit-one></div></div>
+  <div class="krw"><h2>Где ваш участок</h2><p class="sub">Поставьте точку на карту: покажем дорогу от офиса и ближайший день осмотра.</p><div class="karta" id="karta"></div></div><noscript><style>.krw{display:none}</style></noscript>
 </div></section>
 
 <section class="band" id="chasto"><div class="wrap">
@@ -1412,7 +1429,7 @@ if(MV){
  const IO=new IntersectionObserver(E=>{for(const e of E){const s=S.find(s=>s.el===e.target);near(s,e.isIntersecting)}},{rootMargin:'160% 0px'});
  /* шапка красится под сцену, которая сейчас под ней */
  scUnder=y=>{let r=null;for(const e of document.querySelectorAll('main>section,main>header')){if(e.offsetParent===null&&!e.offsetHeight)continue;const b=e.getBoundingClientRect();if(b.top<=y&&b.bottom>y)r=e}return r&&r.classList.contains('sc')?r:null};
- mvInit=()=>{reveal();$('.cap.crd').dataset.t='day';if(D.doma.make){D.doma.make();D.doma.make=null}size();first();for(const s of S)IO.observe(s.el)};
+ mvInit=()=>{reveal();$('.ttl.crd').dataset.t='day';if(D.doma.make){D.doma.make();D.doma.make=null}size();first();for(const s of S)IO.observe(s.el)};
  addEventListener('scroll',()=>{const m=moved;moved=performance.now();if(!m)S.filter(s=>s.near).forEach(ahead);kick();clearTimeout(idle);idle=setTimeout(kick,150)},{passive:true});
  /* поворот телефона меняет высоту страницы: остаёмся на том же месте той же сцены */
  addEventListener('resize',()=>{const w=innerWidth,s=w!==wid&&S.find(s=>s.near&&s.p>0&&s.p<1);wid=w;const p=s&&s.p;size();if(s){const r=s.el.getBoundingClientRect();scrollTo({top:r.top+scrollY+p*span(s),behavior:'instant'})}});
@@ -2013,7 +2030,7 @@ const DOG={no:'ДН-2026-041',name:'Кирилл Дубовец',phone:'+375 (29
  const modal=(t,h)=>kit.modal(`<div class="hc-m"><h3>${t}</h3>${h}</div>`,'hc-mw');
 
  /* ----- ход стройки: живой макет на выбранном этапе ----- */
- let M=null,csn=0;const off=()=>{sunSubs.delete(csn);if(M){M.leave();M=null}};
+ let M=null,csn=0,grew=0;const off=()=>{sunSubs.delete(csn);if(M){M.leave();M=null}};
  document.addEventListener('kit:page',off);document.addEventListener('kit:auth',off);
  const hod=el=>{off();if(!mine())return el.innerHTML=none('Стройки пока нет','Когда подпишем договор, здесь появятся дом на текущем этапе, даты и фото с участка. Сохранённые дома и заявка лежат в разделе «Мои дома».');
   const{g,sc,P,acc,sum}=view(),n=g.at,done=n>5,wks=H.term(DOG.o).sum,w=clamp(Math.floor((Date.now()-g.start)/6048e5)+1,1,wks),end=H.plus(sc[5].to,-3),due=P.find(x=>x.st==='due');let i=Math.min(n,5);
@@ -2021,6 +2038,8 @@ const DOG={no:'ДН-2026-041',name:'Кирилл Дубовец',phone:'+375 (29
   el.innerHTML=`<div class="hc"><div class="hc-h"><h2>Дом ${DOG.o.area} м², ${DOG.place}</h2><p>${done?'Дом сдан. Документы и схемы лежат в разделе «Документы».':`Сейчас: ${STN[n].toLowerCase()}. Неделя ${w} из ${wks}, сдача около ${day(end,1)}.`}</p></div>
 <div class="pscene hc-s" role="group" tabindex="0" aria-label="Макет дома на выбранном этапе. Стрелки вращают дом"><div class="kwait"><img width="1600" height="1000" alt=""></div><div class="p3"></div><div class="sunb"><div class="arc"></div></div><span class="cap" role="status"></span></div>
 <ol class="hc-l">${STN.map((s,k)=>`<li class="${k===n?'now':k<n?'ok':''}"><button type="button" aria-pressed="false"><i>${k+1}</i><b>${s}</b><span>${st(k)}</span><em>${k<n?'готово':k===n?'сейчас':wk(sc[k].w).replace('недели','неделя').replace(/^(\d+) .*/,(m,d)=>d+' '+ru(+d,'неделя','недели','недель'))}</em></button></li>`).join('')}</ol>
+${done?'':`<div class="hc-ac"><div><h3>Приёмка: ${STN[n].toLowerCase()}</h3><p>${sc[n].to>Date.now()?`По графику около ${day(H.plus(sc[n].to,-3))}. Это демо, поэтому попробовать можно уже сейчас.`:'Прораб закончил этап и ждёт вас на участке.'} После печати начнётся следующий этап, и дом на макете до него достроится.</p></div><div class="pech"></div></div>`}
+${n&&(g.acc.find(x=>x.i===n-1)||{}).c?`<p class="hc-un" role="status">Этап «${STN[n-1]}» принят. <button type="button">Отменить приёмку</button></p>`:''}
 <div class="hc-n"><div><h3>Что дальше</h3><ul>${(done?[['Гарантия','Сроки по каждой части дома записаны в договоре.']]:[[n<5?`Приёмка этапа «${STN[n]}»`:'Сдача дома','Около '+day(H.plus(sc[n].to,-3))+'. '+STG[n][3]],due?[`Оплата ${rub(due.sum)}`,`${STN[due.i]}, ${due.k?'40 % после приёмки':'60 % до начала'}. До ${day(due.due)}. <a ${go('kabinet',{tab:'plat'})}>Перейти к оплате</a>`]:0,n<4&&DOG.o.ready!=='box'?['Цвет фасада',`Сейчас выбран: ${H.COL[DOG.o.facade][DOG.o.fc-1][0].toLowerCase()}. Поменять можно до ${day(H.plus(sc[4].from,-7))}, потом закажем штукатурку.`]:0].filter(Boolean)).map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></div>
 <div class="hc-w"><h3>Глеб Ровда</h3><p>Прораб на вашем участке. Отвечает с 8 до 20, в воскресенье до 15.</p><a class="tel" href="tel:+375296003738">+375 (29) 600-37-38</a><a class="btn" ${go('kabinet',{tab:'msg'})}>Написать прорабу</a></div></div></div>`;
   const mv=m=>SUN.place(sun.s,SUN.time(sun.s,sun.u)+m),arc=mkArc($('.arc',el),{d:SUN.D,name:'Время суток',move:(u,f)=>u===null?sunGo({}):sunGo({u},f),keys:k=>({ArrowLeft:mv(-15),ArrowDown:mv(-15),ArrowRight:mv(15),ArrowUp:mv(15),PageDown:mv(-60),PageUp:mv(60),Home:0,End:SUN.D})[k]});
@@ -2028,8 +2047,11 @@ const DOG={no:'ДН-2026-041',name:'Кирилл Дубовец',phone:'+375 (29
   const s=$('.hc-s',el),im=$('img',s),W=$('.kwait',s),B=$$('.hc-l button',el);
   const pic=()=>{const d='dog-'+(i+1);im.src=`img/${d}${innerWidth<801?'-s':''}.jpg`;W.style.setProperty('--pic',`url(img/${d}-t.jpg)`)},show=k=>{i=k;B.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));$('.cap',s).textContent=(done||k<n?'Как было: ':k===n?'Сегодня: ':'Как будет: ')+STN[k].toLowerCase();if(M&&M.K)M.K.stage(STP[k]);else pic()};show(i);
   B.forEach((b,k)=>b.onclick=()=>{show(k);const r=s.getBoundingClientRect();if(r.top<navBottom()||r.bottom>innerHeight)scrollTo({top:scrollY+r.top-navBottom()-10,behavior:calm.matches?'auto':'smooth'})});
-  const m=M=mini({sc:s,box:$('.p3',s),wait:W,cfg:()=>DOG.o,p:()=>STP[i],why:()=>'На картинке ваш дом на этом же этапе.',fits:()=>!dark(),on:()=>{if(!m.K)pic()},inset:()=>[0,($('.sunb',s).offsetHeight||60)+6,0,innerWidth<700?46:0]}),run3=()=>{if(M===m&&s.isConnected)m.enter()};
-  document.readyState==='complete'||eco?setTimeout(run3,60):addEventListener('load',()=>soon(run3),{once:true})};
+  const m=M=mini({sc:s,box:$('.p3',s),wait:W,cfg:()=>DOG.o,p:()=>grew||STP[i],why:()=>'На картинке ваш дом на этом же этапе.',fits:()=>!dark(),on:()=>{if(!m.K)pic();else if(grew){grew=0;setTimeout(()=>M===m&&m.K&&m.K.stage(STP[i]),700)}},inset:()=>[0,($('.sunb',s).offsetHeight||60)+6,0,innerWidth<700?46:0]}),run3=()=>{if(M===m&&s.isConnected)m.enter()};
+  document.readyState==='complete'||eco?setTimeout(run3,60):addEventListener('load',()=>soon(run3),{once:true});
+  /* клиент сам принимает этап: то же самое, что «Принять этап» у владельца. Дом дорастает на макете у него на глазах */
+  if(!done)act($('.pech',el),'__STR_PECHAT__','HS_pechat',()=>({no:DOG.no,stage:STN[n],sum:rub(DOG.S[n]),date:day(Date.now(),1),check:STG[n][2],done:()=>{if(!el.isConnected)return;DOG.set({at:n+1,acc:[...DOG.get().acc.filter(x=>x.i!==n),{i:n,t:Date.now(),c:1}]});const r=s.getBoundingClientRect(),K=M&&M.K;grew=K?STP[n]:0;hod(el);const q=$('.hc-s',el).getBoundingClientRect();scrollTo({top:scrollY+q.top-navBottom()-10,behavior:calm.matches?'auto':'smooth'})}}));
+  const un=$('.hc-un button',el);if(un)un.onclick=()=>{const q=DOG.get();DOG.set({at:Math.max(0,q.at-1),acc:q.acc.filter(x=>x.i!==q.at-1),paid:q.paid.filter(x=>x!==(q.at-1)+'b'&&x!==q.at+'a')});hod(el)}};
  const navBottom=()=>Math.max(0,$('nav').getBoundingClientRect().bottom);
 
  /* ----- платежи ----- */
@@ -2171,6 +2193,7 @@ onPage('tehnologii',()=>{act($('#teplo'),'__STR_TEPLO__','HS_teplo',()=>({wall:c
  document.addEventListener('kit:page',on);on()});
 
 /* ===== люди: портреты нарисованы ровным контуром и тремя оттенками серого ===== */
+onPage('kontakty',()=>{act($('#karta'),'__STR_KARTA__','HS_karta',()=>({pick:v=>{const i=$('#zf [name=place]');if(i)i.value=v.slice(0,60)}}))});
 onPage('o-kompanii',()=>{act($('#urov'),'__STR_UROVEN__','HS_uroven',()=>({}));const I='#121417',A='#cfd4d8',B='#8d969d',D='#454d54',W='#f0f2f3';
 const o=(d,f)=>`<path d="${d}" fill="${f}"/>`,l=(d,w=3)=>`<path d="${d}" fill="none" stroke-width="${w}"/>`;
 const HEAD='M102 122c0-40 20-60 48-60s48 20 48 60v18c0 36-26 60-48 60s-48-24-48-60Z',EAR='M102 126c-12-6-16 4-13 15 2 9 8 14 15 12ZM198 126c12-6 16 4 13 15-2 9-8 14-15 12Z',NECK='M126 184h48v36l-24 24-24-24Z';
