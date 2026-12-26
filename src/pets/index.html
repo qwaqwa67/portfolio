@@ -180,6 +180,19 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 max
 .card .buy b{font:700 20px Comfortaa,sans-serif}
 .card .add{border:0;background:var(--org);color:#fff;border-radius:14px;height:40px;padding:0 14px;font:800 14px Mulish,sans-serif;cursor:pointer}
 .card .add:hover{background:#ff8a45}
+/* миска и весы */
+.ks{position:relative;background:#ffc94f;overflow:hidden;color:var(--cocoa)}
+.ks-st{position:relative;height:min(88vh,800px);min-height:640px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ks-st canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s;touch-action:pan-y;cursor:pointer}.ks-st.live canvas{opacity:1}
+.ks-p{position:absolute;left:calc(max(0px,(100% - 1200px)/2) + max(5vw,16px));top:clamp(48px,7vw,92px);width:min(400px,36vw);z-index:2}
+.ks h2{font-size:clamp(34px,3.7vw,50px);line-height:1.1}.ks-l{margin-top:12px;font-size:18px;line-height:1.5}
+.ks-w{margin-top:22px;display:grid;gap:14px}.ks-w .seg{background:rgba(255,255,255,.55);display:flex;border-radius:16px;padding:4px;gap:4px}.ks-w .seg label{flex:1}.ks-w .seg span{text-align:center;box-shadow:none;font-size:15px}.ks-w output{color:var(--cocoa)}.ks-w input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--org) var(--p,10%),rgba(255,255,255,.7) var(--p,10%))}.ks-w input::-moz-range-track{background:linear-gradient(90deg,var(--org) var(--p,10%),rgba(255,255,255,.7) var(--p,10%))}
+.ks-w .lbl{display:flex;justify-content:space-between;font-weight:800}.ks-w input[type=range]{width:100%}
+.ks-r{margin-top:30px}.ks-r b{display:block;font:700 56px/1 Comfortaa,sans-serif;letter-spacing:-.01em}.ks-r p{margin-top:8px;font-size:17px;line-height:1.45}
+.ks-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ks-b .btn{min-height:56px}.ks-b .btn.ghost{background:#fff}
+#ksP{touch-action:none;-webkit-tap-highlight-color:transparent}#ksP.on{transform:scale(.97);background:var(--org-d)}
+.ks:has(.flat){display:none}
+@media(max-width:900px){.ks{display:flex;flex-direction:column;padding-bottom:44px}.ks-p{display:contents}.ks-p>*{margin-left:max(5vw,16px);margin-right:max(5vw,16px)}.ks h2{order:-5;padding-top:48px}.ks-l{order:-4}.ks-w{order:-3;margin-top:18px}.ks-st{order:-2;height:min(58svh,480px);min-height:380px}.ks-st canvas{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}.ks-b{order:-1;margin-top:6px}.ks-r{order:0;margin-top:22px}.ks-r:empty{display:none}.ks-r b{font-size:46px}.ks-b .btn{flex:1 1 40%}}
 /* заказы */
 .orders{display:grid;gap:12px}
 .ord{background:#fff;border-radius:24px;box-shadow:0 0 0 2px var(--line);padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
@@ -259,6 +272,16 @@ footer a{color:var(--yel);text-decoration:none}
   </div>
 </div></section>
 
+<section class="ks" id="miska"><div class="ks-st soon" id="ksS"><canvas aria-hidden="true"></canvas></div>
+<div class="ks-p">
+  <h2>Насыпьте на&nbsp;глаз</h2>
+  <p class="ks-l" id="ksL"></p>
+  <div class="ks-w"><div class="seg" role="group" aria-label="Кто ест"><label><input type="radio" name="kspet" value="cat" checked><span>Кошка</span></label><label><input type="radio" name="kspet" value="dog"><span>Собака</span></label></div>
+    <div class="wt"><div class="lbl"><span>Вес питомца</span><output id="ksO"></output></div><input type="range" id="ksW" min="1" max="45" step=".5" value="4.5" aria-label="Вес питомца в килограммах"></div></div>
+  <div class="ks-b" id="ksB"><button type="button" class="btn" id="ksP">Держите, чтобы насыпать</button><button type="button" class="btn" id="ksN" hidden>Отмерить норму</button><button type="button" class="btn" id="ksA" hidden>В корзину</button><button type="button" class="btn ghost" id="ksG" hidden>Ещё раз</button></div>
+  <div class="ks-r" id="ksR" aria-live="polite"></div>
+</div></section>
+
 <section class="band" id="podpiska" style="background:#fff1de"><div class="wrap">
   <div class="sh"><h2>Подписка на корм</h2><p>Интервал считаю по расходу корма. Любую доставку можно перенести или пропустить в один клик.</p></div>
   <div class="sub">
@@ -289,7 +312,7 @@ footer a{color:var(--yel);text-decoration:none}
 <script>
 window.SITE={type:'shop',name:'Зоомагазин «Миска полна»',
   pages:{podbor:'Подбор корма',podpiska:'Подписка на корм',katalog:'Каталог'},
-  home:['podbor','podpiska','katalog'],
+  home:['podbor','miska','podpiska','katalog'],
   cab:['zakazy',{id:'podpiski',t:'Подписки',draw(el){const L=kit.db('subs'),ui=kit.ui;el.innerHTML=L.length?L.map((x,i)=>`<article class="kit-card" data-i="${i}"><header><b>${ui.esc(x.t)}</b>${ui.badge(x.pause?'На паузе':'Активна',x.pause?'mute':'ok')}</header>${ui.kv([['Доставка','каждые '+x.wk+' '+(x.wk===1?'неделю':'недели')],['Следующая',x.pause?'—':ui.dt(x.next,{weekday:'short',day:'numeric',month:'long'})],['Цена со скидкой 10%',ui.money(x.p)]])}<footer><button type="button" class="kit-lnk" data-a="skip">Перенести на неделю</button><button type="button" class="kit-lnk" data-a="pause">${x.pause?'Возобновить':'Поставить на паузу'}</button></footer></article>`).join(''):ui.empty('Подписок пока нет','Корм приезжает сам с нужной частотой, каждая доставка на 10% дешевле.',ui.go('podpiska','Оформить подписку'));
       el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const L=kit.db('subs'),x=L[+b.closest('[data-i]').dataset.i];if(b.dataset.a==='skip'){x.next+=7*864e5;kit.toast('Доставка перенесена','Следующая: '+kit.ui.dt(x.next))}else{x.pause=!x.pause;kit.toast(x.pause?'Подписка на паузе':'Подписка возобновлена')}kit.db('subs',L);this.draw(el)}}},
     {id:'pitomcy',t:'Питомцы',draw(el){const L=kit.db('pets'),ui=kit.ui;el.innerHTML=(L.length?L.map(x=>`<article class="kit-card"><header><b>${ui.esc(x.n)}</b>${ui.badge(x.k,'info')}</header>${ui.kv([['Возраст',x.a],['Вес',x.w],['Корм',x.f]])}</article>`).join(''):ui.empty('Питомцы не добавлены','Пройдите подбор корма, и мы запомним питомца для следующих заказов.',ui.go('podbor','Подобрать корм')))}},'adresa','bonusy','profil'],
@@ -362,6 +385,35 @@ drawW();showQ();
 $('#who').addEventListener('click',e=>{const b=e.target.closest('[data-pet]');if(!b)return;
   qf.querySelector(`[name=pet][value=${b.dataset.pet}]`).checked=true;qf.querySelector(`[name=age][value=${b.dataset.age}]`).checked=true;
   wt.value=b.dataset.w;drawW();q=3;showQ();$('#podbor').scrollIntoView({behavior:'smooth',block:'start'})});
+/* миска и весы: насыпать на глаз и сравнить с нормой */
+{const el=$('#ksS'),wI=$('#ksW'),B={P:$('#ksP'),N:$('#ksN'),A:$('#ksA'),G:$('#ksG')};let M={pet:'cat',age:'adult',w:4.5,act:1,sens:false},api=null,last=null;
+const kg=x=>String(+x).replace('.',',')+' кг',mm=g=>Math.cbrt(g/.62*3/12.566)*10;
+/* гранула и миска по размеру питомца */
+const pet=()=>{const p=pick(M),g=grams(M,p),cat=M.pet==='cat',s=cat?0:M.w<8?1:M.w<25?2:3,mt=[.26,.36,.85,2.3][s],br=[64,70,98,126][s],bi=p[7].length>1?1:0,n=Math.max(12,Math.round(g/mt));return{p,bi,pet:M.pet,norm:g,n,gr:mm(g/n),br,r:[.86,.88,.98,1.06][s],brand:cat?'Мурлыка':'Гав-Гав',who:{baby:cat?'для котят':'для щенков',adult:cat?'для взрослых кошек':'для взрослых собак',senior:cat?'для кошек старше 7 лет':'для собак старше 7 лет'}[M.age],size:pack(p[7][bi][0]),color:p[5],tone:cat?'#9a5f2c':'#8a4f25'}};
+const say=()=>{$('#ksL').textContent=`Сколько корма в день нужно ${M.pet==='cat'?(M.age==='baby'?'котёнку':'кошке'):(M.age==='baby'?'щенку':'собаке')} ${kg(M.w)}? Весы покажут, когда отпустите кнопку.`;$('#ksO').textContent=kg(M.w);wI.style.setProperty('--p',(wI.value-wI.min)/(wI.max-wI.min)*100+'%')};
+const btn=(...on)=>{const f=document.activeElement;for(const k in B)B[k].hidden=!on.includes(k);if(f&&f.hidden&&on[0])B[on[0]].focus({preventScroll:true})};
+const range=()=>{wI.min=M.pet==='cat'?1:2;wI.max=M.pet==='cat'?9:45;wI.value=M.w};
+const text=(b,t)=>{$('#ksR').innerHTML=(b?`<b>${b}</b>`:'')+(t?`<p>${t}</p>`:'')};
+const idle=()=>{text('','');btn('P');B.P.textContent='Держите, чтобы насыпать'};
+const res=x=>{const c=pet(),[w,pr]=c.p[7][c.bi],d=x.g-x.norm,k=Math.round(Math.abs(d)/x.norm*100),yr=Math.abs(d)*365/1000,days=Math.floor(w*1000/x.norm);
+  if(x.st==='ok'){text(x.g+' г',`Это норма на день. Пакета ${pack(w)} хватит на ${days} ${pl(days,['день','дня','дней'])}.`);B.A.textContent='В корзину, '+rub(pr);btn('A','G');return}
+  if(k<=8){text(x.g+' г',`Норма ${x.norm} г. Рука у вас точная, можно без весов.`);B.A.textContent='В корзину, '+rub(pr);btn('A','G');return}
+  text(x.g+' г',d>0?`Это на ${k} % больше нормы. За год набежит ${Math.round(yr)||1} кг лишнего корма на ${rub(Math.round(yr/w*pr))}`:`Это на ${k} % меньше нормы. ${M.pet==='cat'?'Кошка':'Собака'} напомнит об этом в 5 утра.`);btn('N','G')};
+const on=x=>{if(x.st==='idle')idle();else if(x.st==='pour'){text('','')}else if(x.st==='count'){text('','');btn()}else res(x)};
+const fresh=lab=>{say();idle();api&&api.pet(pet(),lab)};
+/* держать: кнопка, сама сцена, пробел или Enter */
+const down=e=>{if(!api||e.button||api.state!=='idle'||!api.pour())return;B.P.classList.add('on');B.P.textContent='Отпустите, когда хватит'},up=()=>{if(!B.P.classList.contains('on'))return;B.P.classList.remove('on');api.stop()};
+B.P.addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('blur',up);B.P.addEventListener('contextmenu',e=>e.preventDefault());
+B.P.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();down(e)}});B.P.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();up()}});
+{const c=el.querySelector('canvas');let t=0,x=0,y=0;c.addEventListener('pointerdown',e=>{if(e.button)return;x=e.clientX;y=e.clientY;clearTimeout(t);t=setTimeout(()=>down(e),e.pointerType==='touch'?170:0)});c.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>9)clearTimeout(t)});for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>clearTimeout(t));c.addEventListener('contextmenu',e=>e.preventDefault())}
+B.N.onclick=()=>{btn();text('','');api.norm()};B.G.onclick=()=>{btn();api.reset()};
+B.A.onclick=()=>{const c=pet();add(c.p[0],c.bi)};
+let tm=0;wI.addEventListener('input',()=>{M.w=+wI.value;say();clearTimeout(tm);tm=setTimeout(()=>fresh(false),220)});
+$$('[name=kspet]').forEach(i=>i.addEventListener('change',()=>{M={pet:i.value,age:'adult',act:1,sens:false,w:i.value==='cat'?4.5:12};range();fresh(true)}));
+/* ответы из подбора приходят сюда */
+const from=()=>{if(q!==4)return;const a=ans(),k=JSON.stringify(a);if(k===last)return;last=k;M={...a};$(`[name=kspet][value=${a.pet}]`).checked=true;range();fresh(true)};qf.addEventListener('change',()=>setTimeout(from));$('#qx').addEventListener('click',()=>setTimeout(from));
+range();say();idle();
+addEventListener('DOMContentLoaded',()=>kit.scene(el,{js:'__SL_KORM__',name:'korm',data:()=>({bg:'#ffc94f',pet:pet(),good:g=>Math.abs(g-pet().norm)/pet().norm<=.08,on,pad:()=>innerWidth<=900?[4,34,0]:[40,46,Math.round(Math.max(0,(innerWidth-1200)/2)+innerWidth*.05+Math.min(400,innerWidth*.36)*.92)]})}).then(a=>{api=a}))}
 /* подписка */
 const spS=$('#sp'),pkS=$('#spk');const foods=P.filter(p=>p[3]==='food');
 spS.innerHTML=foods.map(p=>`<option value="${p[0]}" data-ic="letter:${p[2]==='cat'?'К':'С'}">${esc(p[1])}</option>`).join('');
