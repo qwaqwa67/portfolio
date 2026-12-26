@@ -249,6 +249,21 @@ footer a{color:#fff;text-decoration:none}
 @media(max-width:900px){.links{display:none}.cg{grid-template-columns:minmax(0,1fr)}.pr{grid-template-columns:minmax(0,1fr)}.ptabs{position:static;display:flex;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px)}.ptabs button{white-space:nowrap;flex:none}.map{min-height:0;aspect-ratio:16/11}}
 @media(max-width:600px){.docs,.row,.checks{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.near{flex-wrap:wrap}.near button{margin-left:26px}nav .tel{display:none}.yn{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+/* лечение изнутри */
+.zb{position:relative;background:linear-gradient(180deg,#e3f2f1,#f4fbfa);overflow:hidden}
+.zb-st{position:relative;height:min(84vh,760px);min-height:600px}
+.zb-st canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s;touch-action:pan-y;cursor:grab}.zb-st.live canvas{opacity:1}
+@media(min-width:901px){.zb-st.in canvas{-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--pl) - 60px),#000 calc(var(--pl) + 70px));mask-image:linear-gradient(90deg,transparent calc(var(--pl) - 60px),#000 calc(var(--pl) + 70px))}}.zb-st{--pl:calc(max(0px,(100% - 1200px)/2) + max(5vw,16px) + min(400px,38vw))}
+.zb-p{position:absolute;left:calc(max(0px,(100% - 1200px)/2) + max(5vw,16px));top:clamp(36px,5vw,64px);width:min(400px,38vw);z-index:2}
+.zb-p>p{margin-top:12px;color:#456169;font-size:17px}
+.zb-s{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.zb-s button{border:0;min-height:46px;padding:0 16px;border-radius:14px;background:#fff;color:var(--ink);font:500 15.5px/1.2 Rubik,sans-serif;cursor:pointer;box-shadow:0 1px 0 rgba(14,94,111,.12),0 10px 22px -16px rgba(8,65,77,.6);transition:background .2s,color .2s}.zb-s button[aria-pressed=true]{background:var(--sea);color:#fff}.zb-s button:disabled{opacity:.45;cursor:default}
+.zb-o{list-style:none;margin:22px 0 0;padding:0}.zb-o button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 12px;width:100%;border:0;background:none;text-align:left;padding:7px 0;min-height:44px;align-items:center;font:500 17px/1.3 Rubik,sans-serif;color:#5b757c;cursor:pointer;transition:color .25s}.zb-o button::before{content:"";width:14px;height:14px;border-radius:50%;margin-left:4px;box-shadow:inset 0 0 0 2px #a9c9ca;transition:background .25s,box-shadow .25s}.zb-o .ok button::before{background:var(--mint);box-shadow:none}.zb-o [aria-current] button{color:var(--ink)}.zb-o [aria-current] button::before{background:var(--coral);box-shadow:0 0 0 4px rgba(255,125,92,.25)}
+.zb-o p{margin:0 0 6px 34px;color:#456169;font-size:15.5px;line-height:1.45}
+.zb-c{margin-top:18px}.zb-c b{display:block;font:600 34px/1.1 Geologica,sans-serif;letter-spacing:-.02em}.zb-c small{display:block;color:#456169;font-size:14.5px;margin:6px 0 16px}.zb-c .btn{white-space:normal;text-align:center}
+.zb-b{position:absolute;right:calc(max(0px,(100% - 1200px)/2) + max(5vw,16px));top:clamp(20px,3vw,40px);z-index:3;border:0;min-height:46px;padding:0 18px;border-radius:14px;background:#fff;color:var(--sea);font:500 15.5px/1 Rubik,sans-serif;cursor:pointer;box-shadow:0 10px 22px -16px rgba(8,65,77,.6)}
+.zb-tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;background:var(--ink);color:#fff;font:500 14px/1 Rubik,sans-serif;padding:9px 12px;border-radius:10px;white-space:nowrap}
+.zb-a{max-width:1200px;margin:0 auto;padding:4px 0 14px;text-align:right;font-size:12.5px;color:#5b757c}@media(max-width:1330px){.zb-a{margin:0 max(5vw,16px)}}.zb-a a{color:inherit}
+@media(max-width:900px){.zb{display:flex;flex-direction:column;padding-bottom:40px}.zb-p{position:static;width:auto;display:contents}.zb-p>*{margin-left:max(5vw,16px);margin-right:max(5vw,16px)}.zb-p>h2{order:-3;padding-top:44px}.zb-p>p{order:-2}.zb-st{height:min(62svh,520px);min-height:400px;margin-top:4px;order:-1}.zb-s{margin-top:0}.zb-s button{flex:1 1 calc(50% - 8px);padding:0 10px}.zb-b{top:8px;right:max(5vw,16px)}.zb-a{text-align:left;margin-top:22px}.zb-o{margin-top:16px}}
 </style>
 <!--фото: dental-01 dental-02 dental-03 dental-04 dental-05 dental-06-1 dental-06-2 dental-07-1 dental-07-2 dental-08-1 dental-08-2 -->
 </head>
@@ -273,6 +288,17 @@ footer a{color:#fff;text-decoration:none}
   <ul class="hcat" id="hcat"></ul>
   <div class="near" id="near"><span class="pulse"></span><div><b id="nearT">Ближайшее окно</b><span id="nearD">ищу свободное время…</span></div><button type="button" id="nearB">Занять</button></div>
 </div></header>
+
+<section class="zb" id="zub"><div class="zb-st soon" id="zbS"><canvas aria-hidden="true"></canvas><div class="zb-tip" id="zbT" hidden></div><button type="button" class="zb-b" id="zbB" hidden>Вся челюсть</button></div>
+<div class="zb-p">
+  <h2 id="zbH">Лечение изнутри</h2>
+  <p id="zbL">Нажмите на зуб и выберите, что беспокоит. Покажем каждый шаг и цену.</p>
+  <div class="zb-s" id="zbC" role="group" aria-label="Что беспокоит"></div>
+  <ol class="zb-o" id="zbO" hidden></ol>
+  <div class="zb-c" id="zbR" hidden></div>
+</div>
+<p class="zb-a">Форма зубов: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a>, © DBCLS, CC BY 4.0</p>
+</section>
 
 <section class="band" id="ceny"><div class="wrap">
   <div class="sh"><h2>Цены на лечение</h2><p>Консультация и план лечения бесплатно при записи на первичный приём. Цены в белорусских рублях.</p></div>
@@ -396,7 +422,7 @@ whenKit(()=>{show(0);window.kit&&kit.preBA&&kit.preBA(R.map(r=>r[0]))});
 <script>
 window.SITE={type:'booking',name:'Стоматология «Тридцать два»',
   pages:{ceny:'Цены',klinika:'Клиника',vrachi:'Врачи',zapis:'Запись на приём',anketa:'Анкета до приёма',kontakty:'Контакты'},
-  home:['klinika','vrachi','kontakty'],
+  home:['zub','klinika','vrachi','kontakty'],
   cab:['zapisi',{id:'medkarta',t:'Медкарта',draw(el){const L=kit.db('med');el.innerHTML=L.length?`<h3 class="kit-h3">Лечение и рекомендации</h3>${L.map(r=>`<article class="kit-card"><header><b>${kit.ui.esc(r.t)}</b>${kit.ui.badge(kit.ui.dt(r.d,{day:'numeric',month:'long',year:'numeric'}),'mute')}</header>${kit.ui.kv([['Врач',r.doc],['Зубы',r.z],['Стоимость',r.p]])}<p class="kit-note">${kit.ui.esc(r.n)}</p></article>`).join('')}<h3 class="kit-h3">Документы</h3><ul class="kit-ul"><li>Справка для налогового вычета, 2026 (PDF)</li><li>Договор на оказание услуг № ТД-4127</li><li>Снимок ОПТГ от 12 марта</li></ul>`:kit.ui.empty('Медкарта пока пустая','После первого приёма здесь появятся план лечения, рекомендации врача и снимки.',kit.ui.go('zapis','Записаться'))}},'profil'],
   auth:{birthHint:'Нужна для медкарты',cardName:'Карта пациента'},
   foot:{about:'Терапия, гигиена, хирургия, ортопедия и ортодонтия. Лечение под микроскопом, свой рентген-кабинет.',addr:'Минск, ул. Притыцкого, 32',hours:'Пн–Пт 8:00–21:00, Сб 9:00–18:00, Вс 10:00–16:00',mail:'info@32dent.by',tel:'+375170003232',links:[['#anketa','Анкета до приёма']],reg:'Лицензия Минздрава № 02040/0000 (демо)'},
@@ -493,6 +519,27 @@ fillDocs();drawDays();drawSlots();
 /* ближайшее окно на первом экране */
 const nAll=nearest(D.map((d,i)=>i));
 if(nAll){$('#nearT').textContent='Свободно '+when(nAll.dy,nAll.ti);$('#nearD').textContent=D[nAll.di][1]+' · '+D[nAll.di][0];$('#nearB').addEventListener('click',()=>pick(nAll.di,nAll.dy,nAll.ti))}else $('#near').hidden=true;
+/* лечение изнутри: зуб → что беспокоит → шаги, цена, врач */
+{const el=$('#zbS'),pr=(n,i=0)=>P.flatMap(p=>p[2]).filter(r=>r[0]===n)[i][2],NM=['Центральный резец','Боковой резец','Клык','Первый премоляр','Второй премоляр','Первый моляр','Второй моляр','Зуб мудрости'],nm=no=>NM[no%10-1],up=no=>no<30,chan=no=>{const n=no%10;return n<4?1:n===4?(up(no)?2:1):n===5?1:3};
+const SC={karies:{t:'Реагирует на холодное',d:46,sp:'Терапевт',c:()=>[['Пломба',pr('Лечение кариеса, пломба')]],s:()=>[['Кариес под эмалью','Снаружи точка, внутри уже полость. На этом сроке болит редко.'],['Убираем поражённое','Под анестезией. Здоровые ткани не трогаем.'],['Заполняем слоями','Каждый слой твердеет под синим светом.'],['Полируем','Пломба повторяет форму зуба и не мешает прикусу.']]},
+ pulpit:{t:'Ноет само по себе',d:36,sp:'Терапевт',c:no=>[[chan(no)+' '+pl(chan(no),['канал','канала','каналов']),pr('Лечение пульпита, 1 канал')*chan(no)],['Реставрация',pr('Реставрация зуба')]],s:no=>[['Воспалился нерв','Кариес дошёл до пульпы, поэтому зуб болит даже без еды.'],['Чистим каналы',`У этого зуба их обычно ${chan(no)}. Проходим под микроскопом.`],['Пломбируем каналы','До самого кончика корня, чтобы воспаление не вернулось.'],['Восстанавливаем зуб','Закрываем сверху прочной реставрацией.']]},
+ korona:{t:'Откололся край',d:21,sp:'Ортопед',c:()=>[['Коронка из циркония',pr('Коронка цирконий')]],s:()=>[['Скол','Пломба здесь не удержится: слишком большая нагрузка.'],['Обтачиваем','Снимаем тонкий слой по кругу, чтобы коронка села без ступеньки.'],['Сажаем коронку','Цвет подбираем по соседним зубам.']]},
+ implant:{t:'Зуба нет',d:45,sp:'Хирург',c:()=>[['Имплант, Корея',pr('Имплант')],['Коронка из циркония',pr('Коронка цирконий')]],s:()=>[['Пустое место','Соседние зубы со временем наклоняются в его сторону.'],['Ставим имплант','Титановый корень вкручиваем под местной анестезией.'],['Ставим опору','Когда имплант приживётся, крепим абатмент.'],['Надеваем коронку','Цирконий, цвет подбираем по соседним зубам.']]}};
+let A=null,no=0,sc='',cur=-1,run=0;const C=$('#zbC'),O=$('#zbO'),RR=$('#zbR');C.innerHTML=Object.keys(SC).map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${SC[k].t}</button>`).join('');
+const mark=i=>{if(i===cur)return;cur=i;O.querySelectorAll('li').forEach((l,j)=>{l.classList.toggle('ok',j<i);j===i?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current');l.querySelector('p').hidden=j!==i})};
+const draw=()=>{$('#zbH').textContent=no?`${nm(no)}, ${no}`:'Лечение изнутри';$('#zbL').hidden=!!sc;$('#zbL').textContent=no?'Что с ним? Выберите, и покажем лечение.':'Нажмите на зуб и выберите, что беспокоит. Покажем каждый шаг и цену.';$('#zbB').hidden=!no||!A;el.classList.toggle('in',!!no);C.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===sc);b.disabled=no%10===8&&b.dataset.k==='implant'});
+  O.hidden=RR.hidden=!sc;if(!sc)return;const S=SC[sc],c=S.c(no),sum=c.reduce((a,b)=>a+b[1],0);O.innerHTML=S.s(no).map(([t,d],i)=>`<li><button type="button" data-i="${i}">${t}</button><p hidden>${d}</p></li>`).join('');cur=-1;mark(0);
+  const di=D.map((d,i)=>i).filter(i=>D[i][1]===S.sp),n=nearest(di);RR.innerHTML=`<b>от ${sp(sum)} р.</b><small>${c.map(r=>r[0]+' '+sp(r[1])).join(' + ')}</small><button type="button" class="btn coral">${S.sp}, ${n?when(n.dy,n.ti):'по записи'}</button>`;RR.querySelector('.btn').onclick=()=>{const n=nearest(di);pick(n?n.di:di[0],n?n.dy:0,n?n.ti:null);window.kit&&kit.toast('Врач и время выбраны',S.sp+(n?', '+when(n.dy,n.ti):'')+'. Осталось имя и телефон.')}};
+const last=()=>SC[sc].s(no).length,calmM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const play=()=>{const id=++run;if(!A)return;A.scene(sc,0);if(calmM)return;setTimeout(()=>{if(id===run)A.to(last())},2600)};
+const tooth=n=>{no=n;if(n%10===8&&sc==='implant')sc='';draw();A&&A.tooth(n);sc?play():(run++,A&&A.scene('none',0))};
+C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const nw=!no;sc=b.dataset.k;if(nw)no=SC[sc].d;draw();if(A){if(nw)A.tooth(no);play()}else el.scrollIntoView});
+O.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;run++;const i=+b.dataset.i;mark(i);if(A){if(calmM)A.to(i?i+.96:0,true);else{A.to(i,true);if(i)A.to(i+1)}}});
+$('#zbB').addEventListener('click',()=>{run++;no=0;sc='';draw();A.tooth(0)});
+draw();addEventListener('DOMContentLoaded',()=>kit.scene(el,{js:'__SL_ZUBY__',name:'zuby',data:()=>({url:'__SLK_ZUBY__',pick:tooth,
+  speed:f=>f<1?1.6:f<2?(sc==='pulpit'?.2:.3):f<3?(sc==='implant'?.55:.28):.42,on:f=>sc&&mark(Math.min(last()-1,Math.ceil(f-.001)-(f>0?1:0)<0?0:Math.max(0,Math.ceil(f-.001)-1))),
+  pad:t=>innerWidth<=900?(t?[30,16,0]:[6,18,0]):[t?40:30,t?40:34,Math.round(Math.max(0,(innerWidth-1200)/2)+innerWidth*.05+Math.min(400,innerWidth*.38)*(t?1:.86))],
+  hover(n,e){const t=$('#zbT');t.hidden=!n;if(n){const r=el.getBoundingClientRect();t.textContent=nm(n)+', '+n;t.style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top}px) translate(-50%,-160%)`}}})}).then(a=>{if(!a)return;A=a;if(no){a.tooth(no);sc?play():a.scene('none',0)}draw()}))}
 /* первый экран: поиск по прайсу, результаты сразу с ценой и записью к нужному врачу */
 {const hq=$('#hq'),hr=$('#hr');
 const ALL=P.flatMap((p,pi)=>p[2].map(r=>({n:r[0],d:r[1],c:r[2],pi})));

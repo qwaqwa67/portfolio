@@ -21,7 +21,7 @@ export const studioEnv=(R,panels,amb=.35)=>{const s=new Scene,g=new BoxGeometry(
   for(const[x,y,z,a,b,c,v]of panels){const m=new Mesh(g,new MeshBasicMaterial({color:new Color(v,v,v*.97)}));m.position.set(x,y,z);m.scale.set(a,b,c);s.add(m)}const P=new PMREMGenerator(R),t=P.fromScene(s,.03).texture;P.dispose();s.traverse(m=>m.material&&m.material.dispose());g.dispose();return t};
 
 export const live=(el,cv,o={})=>{
-  const small=matchMedia('(pointer:coarse)').matches,N=o.frames||44,L4=o.dome||4,max=o.max||(small?1.3e6:1.9e6);
+  const small=matchMedia('(pointer:coarse)').matches,q0=window.__q||{}/* проверки: быстрее */,N=q0.n||o.frames||44,L4=o.dome||4,max=q0.px||o.max||(small?1.3e6:1.9e6);
   let R;try{R=new WebGLRenderer({canvas:cv,alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'low-power'})}catch(e){throw Error('webgl2')}
   R.outputColorSpace=LinearSRGBColorSpace;R.toneMapping=NoToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=PCFShadowMap;R.setClearColor(0,0);R.autoClear=true;R.info.autoReset=false;
   const scene=new Scene,cam=new PerspectiveCamera(o.fov||28,1,.05,60),S={R,scene,cam,w:0,h:0,k:1,n:0,dead:false,small,lost:0};
@@ -29,7 +29,7 @@ export const live=(el,cv,o={})=>{
   /* лампы: одна главная с круглым пятном и купол из четырёх частей */
   const c=new Vector3(...(o.center||[0,0,0])),K={dir:[-.5,.9,.65],pow:1.6,soft:.16,color:'#fff3e2',...o.key},D={pow:1.05,axis:[0,.8,.55],color:['#ffffff','#f4f7ff','#fff6ea','#ffffff'],...o.sky};let rad=o.r||2;
   const mk=col=>{const l=new DirectionalLight(col,1),sh=l.shadow;l.castShadow=true;sh.mapSize.set(small?1024:1536,small?1024:1536);sh.radius=2.4;sh.bias=-.0006;scene.add(l,l.target);return l},key=mk(K.color),dome=Array.from({length:L4},(_,i)=>mk(D.color[i%D.color.length]));
-  const size=()=>{for(const l of[key,...dome]){const s=l.shadow.camera;s.left=s.bottom=-rad;s.right=s.top=rad;s.near=.1;s.far=rad*4;s.updateProjectionMatrix();l.shadow.normalBias=rad*.0055}};size();
+  const size=()=>{for(const l of[key,...dome]){const s=l.shadow.camera;s.left=s.bottom=-rad;s.right=s.top=rad;s.near=.1;s.far=rad*4;s.updateProjectionMatrix();l.shadow.normalBias=rad*(o.nb||.0055)}};size();
   const ax=new Vector3(...D.axis).normalize(),ax1=new Vector3(0,1,0).cross(ax).lengthSq()<1e-4?new Vector3(1,0,0):new Vector3(0,1,0).cross(ax).normalize(),ax2=new Vector3().crossVectors(ax,ax1),kd=new Vector3(...K.dir).normalize(),k1=new Vector3(0,1,0).cross(kd).normalize(),k2=new Vector3().crossVectors(kd,k1),v=new Vector3;
   const put=(l,d)=>{l.target.position.copy(c);l.position.copy(c).addScaledVector(d,rad*2);l.updateMatrixWorld();l.target.updateMatrixWorld()};
   const lamps=n=>{const a=n?halton(n,2)*6.283:0,r=n?Math.sqrt(halton(n,3))*K.soft:0;put(key,v.copy(kd).addScaledVector(k1,Math.cos(a)*r).addScaledVector(k2,Math.sin(a)*r).normalize());key.intensity=K.pow;key.shadow.radius=n?1.2:o.blur||3.2;
