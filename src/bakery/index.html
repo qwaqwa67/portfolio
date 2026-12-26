@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%230d1016%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2217%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-family=%22Georgia%22%3EИ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;700&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, тёпло и аппетитно
    IDEA витрина пекарни с полосатой маркизой и меловым меню
@@ -165,8 +165,15 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 .okb .no{font:700 clamp(40px,7vw,56px)/1 Unbounded,sans-serif;background:var(--y);border:3px solid var(--ch);border-radius:16px;padding:10px 18px}
 .okb p{color:var(--mut);max-width:26em}
 .co .sumr{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:12px 0;border-top:2px dashed var(--line)}
-.cake{background:var(--paper)}
-.cake .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.cake{background:#f6e2bd}
+.cake .wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:clamp(24px,3vw,48px);row-gap:clamp(36px,5vw,64px);align-items:start}
+.cake .tk-w{display:block;margin-top:clamp(36px,5vw,64px)}.tk-g{display:flex!important;justify-content:space-between;gap:12px}.tk-g output{white-space:nowrap}
+.tk-side{position:sticky;top:76px;margin-right:min(0px,calc((1200px - 100vw)/2 + 8px))}
+.tk-st{position:relative;height:min(calc(100vh - 170px),680px);min-height:480px}
+.tk-st canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s;touch-action:pan-y;cursor:pointer}.tk-st.live canvas{opacity:1}@media(min-width:901px){.tk-st canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 90px),linear-gradient(#000 calc(100% - 60px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 90px) intersect,linear-gradient(#000 calc(100% - 60px),transparent)}}
+.tk-st.flat{display:none}.cvis,.cfp{display:none}.tk-st.flat~.cvis{display:block}.tk-st.flat~.cfp{display:flex}.tk-st.flat~.tk-b{display:none}
+.tk-b{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;min-height:56px}.tk-b p{margin:0;font-size:15px;line-height:1.4;max-width:21em}.tk-b p b{display:block;font-size:17px}
+.tk-t{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;background:#fff;border:2px solid var(--ch);border-radius:16px}.tk-t b{font-family:Unbounded,sans-serif;font-size:28px;white-space:nowrap}.tk-t small{display:block;font-size:14px;color:var(--mut)}
 .cb{display:grid;gap:18px;margin-top:24px}
 .cb fieldset{border:0;padding:0;margin:0}
 .cb legend,.cb .lb{font-weight:700;margin-bottom:8px;display:block}
@@ -202,7 +209,7 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 footer{background:var(--ch);color:#e9d3bf;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px max(5vw,16px)}
 @media(max-width:480px){.cb .row2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.cake .wrap{grid-template-columns:minmax(0,1fr)}.menu,.about .wrap,.visit .wrap,.hero .top{grid-template-columns:minmax(0,1fr)}.cart{position:static}.links{display:none}}
+@media(max-width:900px){.cake .wrap{display:flex;flex-direction:column;align-items:stretch}.tk-f{display:contents}.tk-h{order:-2}.tk-side{order:-1;top:62px;z-index:3;margin:6px calc(50% - 50vw) 0;padding-bottom:10px;background:linear-gradient(#f6e2bd calc(100% - 14px),rgba(246,226,189,0))}.tk-st{height:min(42svh,350px);min-height:250px}.tk-st canvas{cursor:auto}.tk-b{gap:10px;padding:0 16px;min-height:78px}.tk-b p{flex:1 1 0;font-size:13px}.tk-b p b{font-size:14px}.cb{margin-top:14px}.cake .tk-w{margin-top:0}.cb input,.cb .cs{scroll-margin-top:60svh}.cgal{margin-top:40px}.menu,.about .wrap,.visit .wrap,.hero .top{grid-template-columns:minmax(0,1fr)}.cart{position:static}.links{display:none}}
 @media(prefers-reduced-motion:no-preference){.steam{animation:rise 3.2s ease-in-out infinite}@keyframes rise{0%{opacity:0;transform:translateY(10px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}}
 </style>
 <!--фото: bakery-01 bakery-02 bakery-03 bakery-04 bakery-05 bakery-06 bakery-07 bakery-08 bakery-09 bakery-10 bakery-11 bakery-12 bakery-13 bakery-14 bakery-15 bakery-16 bakery-18 bakery-19 bakery-20 bakery-21 bakery-22 bakery-17-1 bakery-17-2 bakery-17-3 bakery-17-4 -->
@@ -253,26 +260,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </div></section>
 
 <section class="band cake" id="tort"><div class="wrap">
-  <div>
-    <h2>Торт на заказ</h2>
-    <p style="font-size:18px;color:var(--mut);margin-top:14px">Соберите торт: вес, начинку и декор. Цена считается сразу, кондитер перезвонит и уточнит детали. Готовим за 2 дня.</p>
+  <div class="tk-f">
+    <div class="tk-h"><h2>Торт на заказ</h2>
+    <p style="font-size:18px;color:var(--mut);margin-top:14px">Соберите свой и отрежьте кусок: начинка видна сразу, цена считается сама. Готовим за 2 дня.</p></div>
     <form class="cb" id="cb" novalidate>
-      <div><span class="lb">Вес</span><div class="rng"><input type="range" id="kg" min="1.5" max="4" step=".5" value="2" aria-label="Вес торта, кг"><output id="kgo" for="kg">2 кг</output></div></div>
+      <div><div class="lb tk-g"><span>На сколько гостей</span><output id="kgo" for="kg">13 гостей, 2&nbsp;кг</output></div><div class="rng"><input type="range" id="kg" min="1.5" max="4" step=".5" value="2" aria-label="Вес торта, кг"></div></div>
       <fieldset><legend>Начинка</legend><div class="opts" id="fill"></div></fieldset>
       <fieldset><legend>Декор</legend><div class="opts" id="dec"></div></fieldset>
+      <label class="f" for="ctx">Надпись на торте<input id="ctx" type="text" maxlength="22" placeholder="Например: С днём рождения!"></label>
       <div class="row2">
         <label class="f" for="cdt">Дата<select id="cdt" data-cs data-ic="calendar"></select></label>
         <label class="f" for="cph">Телефон<input id="cph" type="tel" required placeholder="+375 (00) 000-00-00"></label>
       </div>
-      <label class="f" for="ctx">Надпись на торте<input id="ctx" type="text" maxlength="22" placeholder="Например: С днём рождения!"></label>
+      <div class="tk-t"><span><span id="ctn"></span><small id="cts"></small></span><b id="ctot">0&nbsp;р.</b></div>
       <button class="btn" type="submit">Заказать торт</button>
     </form>
   </div>
-  <div>
+  <div class="tk-side">
+    <div class="tk-st soon" id="tkS"><canvas aria-hidden="true"></canvas></div>
     <div class="cvis"><svg viewBox="0 40 400 250" id="cv" role="img" aria-label="Предпросмотр торта"></svg></div>
-    <div class="ctot"><span>Стоимость торта</span><b id="ctot">0 р.</b></div>
-    <figure class="cfp"><img id="cfi" src="img/bakery-12-t.jpg" alt="Торт в разрезе" decoding="async"><figcaption><b id="cfn"></b>начинка в разрезе</figcaption></figure>
+    <div class="tk-b"><button class="btn" type="button" id="tkC">Отрезать кусок</button><p id="tkP" aria-live="polite"></p></div>
+    <figure class="cfp"><img id="cfi" src="img/bakery-12-t.jpg" alt="Торт в разрезе" loading="lazy" decoding="async"><figcaption><b id="cfn"></b>начинка в разрезе</figcaption></figure>
   </div>
+</div><div class="wrap tk-w">
   <div class="cgal"><figure><img src="img/bakery-17-1-s.jpg" srcset="img/bakery-17-1-t.jpg 400w, img/bakery-17-1-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Торт с ягодами и цветами" loading="lazy" decoding="async"></figure><figure><img src="img/bakery-17-2-s.jpg" srcset="img/bakery-17-2-t.jpg 400w, img/bakery-17-2-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Шоколадный торт с ягодами" loading="lazy" decoding="async"></figure><figure><img src="img/bakery-17-3-s.jpg" srcset="img/bakery-17-3-t.jpg 400w, img/bakery-17-3-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Торт с макарунами" loading="lazy" decoding="async"></figure><figure><img src="img/bakery-17-4-s.jpg" srcset="img/bakery-17-4-t.jpg 400w, img/bakery-17-4-s.jpg 800w" sizes="(max-width:900px) 50vw, 280px" alt="Торт с кремовыми шапками" loading="lazy" decoding="async"></figure></div>
 </div></section>
 
@@ -305,7 +315,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <script>
 window.SITE={type:'company',name:'«Пышка и Чашка»',
   pages:{menu:'Меню и предзаказ',tort:'Торты на заказ','o-nas':'О пекарне','kak-dojti':'Адрес и часы'},
-  home:['menu','o-nas','kak-dojti'],
+  home:['menu','tort','o-nas','kak-dojti'],
   cab:['zakazy',{id:'karta',t:'Карта гостя',draw(el){window.pyshkaCard?pyshkaCard(el):el.innerHTML=''}},'profil'],
   auth:{idLabel:'Номер карты гостя',demoId:'7700 0418',idShort:'карта',idOptional:true,idHint:'Есть пластиковая карта? Укажите номер, перенесём штампы',upSub:'Карта гостя: штампы за кофе и 5% бонусами',cash:5,perks:['Шестой кофе в подарок по электронной карте','Предзаказ к нужному времени без очереди','Торт ко дню рождения со скидкой 10%'],cardName:'Карта гостя'},
   demoUser:{name:'Марина Лисовская'},
@@ -376,12 +386,18 @@ document.getElementById('fill').innerHTML=fills.map((f,i)=>`<label><input type="
 document.getElementById('dec').innerHTML=decs.map((d,i)=>`<label><input type="checkbox" name="cd" value="${i}" ${i===0?'checked':''}><span>${d[0]} +${d[1]} р.</span></label>`).join('');
 const cdt=document.getElementById('cdt'),wdn=['вс','пн','вт','ср','чт','пт','сб'];
 cdt.innerHTML=Array.from({length:10},(_,i)=>{const d=new Date();d.setDate(d.getDate()+2+i);return `<option>${wdn[d.getDay()]}, ${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}</option>`}).join('');
-const cbf=document.getElementById('cb'),ctx=document.getElementById('ctx');
+const cbf=document.getElementById('cb'),ctx=document.getElementById('ctx'),pls=(n,f)=>n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<12||n%100>14)?f[1]:f[2];
+/* торт в 3D: форма отдаёт вес, начинку, декор и надпись, сцена сама достраивает и режет */
+const INS=['Шоколадный бисквит, сливочный крем, вишня без косточек','Восемь медовых коржей и сметанный крем','Морковь, грецкий орех, корица и сливочный сыр','Четыре красных коржа и крем из сливочного сыра','Фисташковый бисквит, малина и заварной крем'];
+let TK=null,TC=null,tkCut=false;const tkS=document.getElementById('tkS'),tkC=document.getElementById('tkC'),tkP=document.getElementById('tkP');
+const tkSay=()=>{tkC.textContent=tkCut?'Вернуть кусок':'Отрезать кусок';tkP.innerHTML=tkCut?`<b>${fills[TC.fill][0]}</b>${INS[TC.fill]}. Кусок ${String((Math.round(TC.one*10)/10).toFixed(2)).replace('.',',')}\u00a0р.`:''},tkDo=v=>{tkCut=v;TK&&TK.cut(v);tkSay()};
+const tk3=c=>{const a=TC;TC=c;if(TK)TK.set(c);if(a&&a.fill!==c.fill&&!tkCut)tkDo(true);tkSay()};
+tkC.onclick=()=>tkDo(!tkCut);
 const drawCake=()=>{const kg=+document.getElementById('kg').value,fi=+cbf.querySelector('[name=cf]:checked').value,ds=[...cbf.querySelectorAll('[name=cd]:checked')].map(x=>+x.value);
   if(ctx.value.trim()&&!ds.includes(1)){cbf.querySelector('[name=cd][value="1"]').checked=true;ds.push(1)}
   document.getElementById('cfi').src='img/bakery-'+(12+fi)+'-t.jpg';document.getElementById('cfn').textContent=fills[fi][0];document.getElementById('cfi').alt='Торт «'+fills[fi][0]+'» в разрезе';
-  document.getElementById('kgo').textContent=String(kg).replace('.',',')+' кг';
-  const tot=Math.round(kg*fills[fi][1]+ds.reduce((a,i)=>a+decs[i][1],0));document.getElementById('ctot').textContent=tot+' р.';
+  const W=String(kg).replace('.',',')+'\u00a0кг',gs=Math.round(kg/.15);document.getElementById('kgo').textContent=gs+' '+pls(gs,['гость','гостя','гостей'])+', '+W;cbf.dataset.w=W;
+  const tot=Math.round(kg*fills[fi][1]+ds.reduce((a,i)=>a+decs[i][1],0));document.getElementById('ctot').textContent=tot+'\u00a0р.';document.getElementById('ctn').textContent=fills[fi][0]+', '+W;document.getElementById('cts').textContent=gs+' '+pls(gs,['кусок','куска','кусков'])+' по 150 г';tk3({kg,fill:fi,dec:ds,text:ctx.value.trim(),one:tot/gs});
   const tiers=kg>=3.5?3:kg>=2.5?2:1,c=fills[fi][2];let y=262,w=250,svg='<ellipse cx="200" cy="270" rx="170" ry="16" fill="#2b170d" opacity=".2"/><rect x="40" y="258" width="320" height="12" rx="6" fill="#fff" stroke="#2b170d" stroke-width="3"/>';
   for(let t=0;t<tiers;t++){const h=62-t*6;y-=h;svg+=`<rect x="${200-w/2}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fffaf0" stroke="#2b170d" stroke-width="3"/><path d="M${200-w/2} ${y+12}q${w/8} 18 ${w/4} 0t${w/4} 0t${w/4} 0t${w/4} 0v-4q0-8-8-8H${200-w/2+8}q-8 0-8 8z" fill="${c}" stroke="#2b170d" stroke-width="3"/><rect x="${200-w/2}" y="${y+h-12}" width="${w}" height="6" fill="${c}" opacity=".35"/>`;w-=70}
   const topY=y,topW=w+70;
@@ -391,7 +407,8 @@ const drawCake=()=>{const kg=+document.getElementById('kg').value,fi=+cbf.queryS
   const txt=ctx.value.trim();if(ds.includes(1))svg+=`<text x="200" y="${262-31}" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="${txt.length>14?11:14}" font-weight="700" fill="#2b170d">${(txt||'С праздником!').replace(/[<>&]/g,'')}</text>`;
   document.getElementById('cv').innerHTML=svg};
 cbf.addEventListener('input',drawCake);cbf.addEventListener('change',drawCake);drawCake();
-cbf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(cbf))return;const kg=document.getElementById('kgo').textContent,fi=fills[+cbf.querySelector('[name=cf]:checked').value][0],tot=parseInt(document.getElementById('ctot').textContent),pre=Math.ceil(tot/2),txt=ctx.value.trim();
+addEventListener('DOMContentLoaded',()=>kit.scene(tkS,{js:'__SL_TORT__',name:'tort',data:()=>({floor:'#f6e2bd',cfg:TC,tap:()=>tkDo(!tkCut),pad:()=>innerWidth<=900?[8,4,0]:[10,20,0]})}).then(a=>{if(!a)return;TK=a;a.set(TC);tkCut&&a.cut(true)}));
+cbf.addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(cbf))return;const kg=cbf.dataset.w,fi=fills[+cbf.querySelector('[name=cf]:checked').value][0],tot=parseInt(document.getElementById('ctot').textContent),pre=Math.ceil(tot/2),txt=ctx.value.trim();
  const t=`Торт «${fi}», ${kg}${txt?', надпись':''}`;
  const md=kit.modal(`<div class="co"><h3>Заказ торта</h3><p style="margin:0;color:var(--mut)">${t}. Самовывоз ${cdt.value}, ул. Сурганова, 43.</p><div class="sumr"><span>Стоимость</span><span>${tot} р.</span></div><p class="lg" style="margin-top:-6px">Чтобы закрепить дату, нужна предоплата 50%. Остаток оплачивается при получении. Кондитер позвонит в течение часа и уточнит детали.</p><button class="btn" type="button" data-pre>Внести предоплату ${pre} р.</button><button class="btn alt" type="button" data-call style="background:#fff">Без предоплаты, жду звонка</button></div>`);
  const fin=paid=>{const o=kit.order({no:String(1000+Math.floor(Math.random()*8999)),sum:tot,items:[{t,q:1,p:tot}],ship:'Самовывоз '+cdt.value,pay:paid?'Предоплата 50% картой':'После звонка кондитера',st:paid?'paid':'new',step:paid?1:0,flow:['Заявка','Подтверждён','Готовим','Готов к выдаче']});
