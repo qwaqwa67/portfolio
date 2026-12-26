@@ -66,6 +66,8 @@ async function main(){
     if(fs.existsSync(path.join(SRC,'_3d',d,'ar.js'))){const f=path.join(OUT,d,'index.html'),F=require('./_3d/'+d+'/files.cjs');let t=rd(f),code;
       for(const[k,g]of[['ar','HouseAR'],['xr','HouseXR'],['walk','HouseWalk'],['cut','HouseCut']]){const c=await require('./_3d/build.cjs')(d,g,k+'.js'),n='3d-'+d+'-'+k+'.'+md5(c)+'.js';fs.writeFileSync(path.join(OUT,'assets',n),c);t=t.replace(new RegExp('__'+k.toUpperCase()+'__','g'),'../assets/'+n);if(k==='ar')code=c}
       const dir='ar-'+md5(code+JSON.stringify(F.list()));fs.writeFileSync(f,t.replace(/__GLB__/g,'../assets/'+dir+'/'));ARF.push([F,code,dir])}
+    /* своё действие каждой страницы: _3d/<демо>/str/<имя>.js → assets/str-<имя>.<хэш>.js, адрес вместо __STR_ИМЯ__ */
+    {const K=path.join(SRC,'_3d',d,'str'),f=path.join(OUT,d,'index.html');if(fs.existsSync(K)){let t=rd(f);for(const x of fs.readdirSync(K).filter(x=>x.endsWith('.js')&&x!=='lib.js')){const k=x.slice(0,-3),c=await require('./_3d/build.cjs')(d,'HS_'+k,'str/'+x),n='str-'+k+'.'+md5(c)+'.js';fs.writeFileSync(path.join(OUT,'assets',n),c);t=t.replace(new RegExp('__STR_'+k.toUpperCase()+'__','g'),'../assets/'+n)}fs.writeFileSync(f,t)}}
     /* готовые кадры прокрутки: _3d/<демо>/kadry/*.bin → assets/kadry-<хэш>/, адрес вместо __KADRY__ */
     {const K=path.join(SRC,'_3d',d,'kadry');if(fs.existsSync(K)){const L=fs.readdirSync(K).filter(x=>x.endsWith('.bin')).sort(),h='kadry-'+md5(Buffer.concat(L.map(x=>Buffer.concat([Buffer.from(x),fs.readFileSync(path.join(K,x))])))),D=path.join(OUT,'assets',h),f=path.join(OUT,d,'index.html');
       fs.mkdirSync(D,{recursive:true});for(const x of L)fs.copyFileSync(path.join(K,x),path.join(D,x));fs.writeFileSync(f,rd(f).replace(/__KADRY__/g,'../assets/'+h+'/'))}}
