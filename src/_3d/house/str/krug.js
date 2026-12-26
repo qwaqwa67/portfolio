@@ -1,0 +1,56 @@
+/* Страница «Этапы»: год по кругу. Красную точку начала ведут по кругу, этапы раскладываются по месяцам, в середине дом в месяц переезда.
+   Картинки снимает mesyacy.cjs. Лента этапов — спираль: стройка дольше года ложится вторым витком и не закрывает первый */
+import{clamp,mix,io,calm,h,loop,spring,board,colors,blend,alpha,drag,seenOnce}from'./lib.js';
+const DAY=864e5,PI2=Math.PI*2,MN=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],MF=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],MP=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+const at=(t,d)=>{const q=new Date(t);q.setDate(q.getDate()+d);return q.getTime()},turn=t=>{const d=new Date(t),y=d.getFullYear();return(t-new Date(y,0,1))/(new Date(y+1,0,1)-new Date(y,0,1))};
+/* мороз: с середины ноября до середины марта */const cold=t=>{const d=new Date(t),m=d.getMonth()+d.getDate()/31;return m>10.5||m<2.5};
+export function start(box,{weeks,names,first,ready,change}){
+  const wr=h('div','kr-d'),cv=h('canvas'),pic=h('div','kr-p'),knob=h('button','kr-k'),info=h('div','kr-i'),slow=calm();cv.setAttribute('aria-hidden','true');knob.type='button';knob.setAttribute('role','slider');knob.setAttribute('aria-label','Когда начать стройку. Стрелки двигают на неделю');
+  const im=[h('div','kr-m'),h('div','kr-m')],fx=h('canvas','kr-f'),cap=h('p','kr-c');pic.append(...im,fx,cap);wr.append(cv,pic,knob);box.append(wr,info);
+  info.innerHTML='<dl><div><dt>Начинаем</dt><dd class="a"></dd></div><div><dt class="e"></dt><dd class="b"></dd></div></dl><p class="n" aria-live="polite"></p><ol></ol>';const best=h('button','pb','Найти удобный месяц');best.type='button';info.append(best);
+  const $=s=>info.querySelector(s),fmt=(t,y)=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long',...(y?{year:'numeric'}:{})}).replace(' г.',''),sh=t=>{const d=new Date(t);return d.getDate()+'\u00a0'+MN[d.getMonth()]};
+  let W=weeks,RD=ready,off=0,shown=-1,layer=0,sel=-1;const pos=spring(0,70,15,.01),grow=spring(slow?1:0,14,8),press=spring(1,260,20),hot=[];W.forEach((_,i)=>hot.push(spring(0,200,24)));
+  const day=()=>at(first,Math.round(off/7)*7),days=()=>W.reduce((a,b)=>a+b)*7,norm=d=>((d%364)+364)%364;
+  const C=colors(box,['ink','mut','plan','soft','line','pap','acc','card','fig'],()=>go());
+  const parts=s=>{const o=[];let t=s;W.forEach((w,i)=>{const e=at(t,w*7);if(w)o.push({i,a:t,b:e,c:cold(t+(e-t)*.5)||cold(t)&&cold(e)});t=e});return o};
+  /* удобный месяц: фундамент, стены и крыша не попадают на мороз, из равных раньше */
+  const find=()=>{let b=0,v=1e9;for(let d=0;d<364;d+=7){let q=d*.004;for(const p of parts(at(first,d)))if(p.i>0&&p.i<4)for(let t=p.a;t<p.b;t+=7*DAY)if(cold(t))q+=p.i===1?1.6:1;if(q<v-.01){v=q;b=d}}return b};
+  const say=()=>{const s=day(),P=parts(s),e=at(s,days()-3),m=new Date(e).getMonth(),bad=P.filter(p=>p.c&&p.i>0&&p.i<4);
+    $('.a').textContent=fmt(s,1);$('.e').textContent=RD?'Переезд':'Закончим';$('.b').textContent=MF[m]+' '+new Date(e).getFullYear();cap.innerHTML=`<span>${RD?'Переезд':'Готово'}</span><b>${MF[m][0].toUpperCase()+MF[m].slice(1)}</b>`;
+    $('.n').textContent=!bad.length?'Фундамент, стены и крыша обходятся без морозов.':bad[0].i===1?'Фундамент попадает на морозы. Зимой строим тоже: бетон укрываем и прогреваем.':(bad.length>1?'Стены и крыша попадают':bad[0].i===2?'Стены попадают':'Крыша попадает')+' на морозы. Зимой строим тоже, фундамент к этому времени готов.';
+    $('ol').innerHTML=P.map(p=>`<li><button type="button" data-i="${p.i}" aria-pressed="${p.i===sel}"><b>${names[p.i]}</b><span>${sh(p.a)} – ${sh(p.b-3*DAY)}</span>${p.c&&p.i>0&&p.i<4?'<i>мороз</i>':''}</button></li>`).join('');
+    knob.setAttribute('aria-valuemin','0');knob.setAttribute('aria-valuemax','51');knob.setAttribute('aria-valuenow',String(Math.round(off/7)));knob.setAttribute('aria-valuetext',`Начать ${fmt(s)}, ${RD?'переезд':'закончим'} в ${MP[m]} ${new Date(e).getFullYear()}`);photo(m);best.disabled=Math.round(off/7)*7===find()};
+  let lastDay=-1;const upd=()=>{const d=Math.round(off/7)*7%364;if(d===lastDay)return;lastDay=d;say();change&&change(day())};
+  /* картинка месяца проявляется поверх прежней */
+  const P=[],img=m=>P[m]||(P[m]=new Promise(ok=>{const i=new Image;i.alt='';i.decoding='async';i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>ok(null);i.src=`img/mes-${m+1}${wr.clientWidth*devicePixelRatio>820?'':'-s'}.jpg`})),photo=m=>{if(m===shown)return;shown=m;img(m).then(i=>{if(!i||shown!==m)return;const a=im[layer],b=im[layer^=1];b.replaceChildren(i.cloneNode());b.classList.add('on');b.style.zIndex=1;a.style.zIndex=0;clearTimeout(b.t);a.t=setTimeout(()=>a.classList.remove('on'),620);wx()});setTimeout(()=>{if(shown===m){img((m+1)%12);img((m+11)%12)}},400)};
+  /* погода в круге: зимой снег, осенью листья */
+  let kind='',N=[];const FB=board(fx,()=>{}),wx=()=>{const k=slow?'':shown===11||shown<2?'s':shown===9||shown===10?'l':'';if(k===kind)return;kind=k;N=[...Array(k==='s'?54:k?14:0)].map(()=>({x:Math.random(),y:-Math.random()*1.1,z:.4+Math.random()*.6,p:Math.random()*7,c:['#d9a441','#b8792c','#c9912f'][Math.random()*3|0]}));go()};
+  const weather=(d,t)=>{const{x,w,h:hh,k}=FB;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,w,hh);if(!N.length)return false;for(const n of N){const s=kind==='s';n.y+=d*n.z*(s?.16:.13);if(n.y>1.03){n.y=-.04;n.x=Math.random()}const X=(n.x+Math.sin(t/1400*n.z+n.p)*(s?.02:.06))*w,Y=n.y*hh;x.save();x.translate(X,Y);if(s){x.globalAlpha=.55+.4*n.z;x.fillStyle='#fff';x.beginPath();x.arc(0,0,w*.0062*n.z+.5,0,7);x.fill()}else{x.rotate(Math.sin(t/900*n.z+n.p)*1.4);x.scale(1,.35+.65*Math.abs(Math.cos(t/700+n.p)));x.fillStyle=n.c;x.beginPath();x.ellipse(0,0,w*.013*n.z,w*.007*n.z,0,0,7);x.fill()}x.restore()}return true};
+  /* ---- круг ---- */
+  let R=0,bw=0,gap=0,cx=0;const rad=q=>R-q*gap,ang=t=>t*PI2-Math.PI/2;const B=board(cv,()=>{});
+  const size=()=>{B.fit();const s=B.w;cx=s/2;bw=clamp(s*.062,20,34);gap=bw+5;R=s/2-(s<420?31:40)-bw/2;const r=R-gap*Math.max(1,days()/364)-bw/2-9;pic.style.cssText=`width:${r*2}px;height:${r*2}px;left:${cx-r}px;top:${cx-r}px`;FB.fit()};
+  const band=(x,a,q0,q1,w,c)=>{/* дуга спирали от доли q0 до q1 оборота */const n=Math.max(2,Math.ceil((q1-q0)*140));x.beginPath();for(let i=0;i<=n;i++){const q=mix(q0,q1,i/n),g=a+q*PI2,r=rad(q);x[i?'lineTo':'moveTo'](cx+Math.cos(g)*r,cx+Math.sin(g)*r)}x.lineWidth=w;x.strokeStyle=c;x.stroke()};
+  const paint=()=>{const{x,k,w}=B;if(!w)return;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,w,w);const a=ang(turn(at(first,0))+pos.v/364),tot=days()/364,Q=grow.v*tot;
+    /* дорожка года, недели и месяцы */x.lineCap='butt';x.beginPath();x.arc(cx,cx,R,0,PI2);x.lineWidth=bw;x.strokeStyle=C.fig;x.stroke();
+    x.textAlign='center';x.textBaseline='middle';const fs=w<420?14:16;for(let m=0;m<12;m++){const a0=ang(m/12),mid=ang((m+.5)/12),c=m===11||m<2;if(c){x.beginPath();x.arc(cx,cx,R,ang(m/12),ang((m+1)/12));x.lineWidth=bw;x.strokeStyle=alpha(C.ink,.07);x.stroke()}
+      x.beginPath();x.moveTo(cx+Math.cos(a0)*(R+bw/2),cx+Math.sin(a0)*(R+bw/2));x.lineTo(cx+Math.cos(a0)*(R+bw/2+7),cx+Math.sin(a0)*(R+bw/2+7));x.lineWidth=1;x.strokeStyle=C.mut;x.stroke();x.fillStyle=m===shown?C.ink:C.mut;x.font=(m===shown?'600 ':'400 ')+fs+'px '+getF();x.fillText(MN[m],cx+Math.cos(mid)*(R+bw/2+(w<420?14:18)),cx+Math.sin(mid)*(R+bw/2+(w<420?14:18)))}
+    /* этапы: от светлого к тёмному */let q=0;const n=W.filter(Boolean).length;let j=0;W.forEach((wk,i)=>{if(!wk)return;const q1=q+wk*7/364,e=Math.min(q1,Q);if(e>q){const v=hot[i].v,c=blend(C.pap,C.ink,.34+.56*j/(n-1));if(v>.01)band(x,a,q,Math.max(q+.001,e-.0045),bw+8*v,C.acc);band(x,a,q,Math.max(q+.001,e-.0045),bw-(v>.01?4*v:0),c)}q=q1;j++});
+    /* конец: переезд */if(Q>.02){const g=a+Q*PI2,r=rad(Q),X=cx+Math.cos(g)*r,Y=cx+Math.sin(g)*r,u=bw*.62;x.beginPath();x.arc(X,Y,u,0,PI2);x.fillStyle=C.card;x.fill();x.lineWidth=2;x.strokeStyle=C.ink;x.stroke();/* домик */x.beginPath();x.moveTo(X-u*.5,Y-u*.02);x.lineTo(X,Y-u*.5);x.lineTo(X+u*.5,Y-u*.02);x.moveTo(X-u*.34,Y-u*.1);x.lineTo(X-u*.34,Y+u*.42);x.lineTo(X+u*.34,Y+u*.42);x.lineTo(X+u*.34,Y-u*.1);x.lineWidth=Math.max(1.6,u*.14);x.lineJoin=x.lineCap='round';x.stroke()}
+    const K=press.v;knob.style.transform=`translate(${cx+Math.cos(a)*R}px,${cx+Math.sin(a)*R}px) translate(-50%,-50%) scale(${K})`};
+  let ff='';const getF=()=>ff||(ff=getComputedStyle(box).fontFamily);
+  let auto=null,fl=0;const step=(d,t)=>{let m=false;if(auto){auto.t+=d/auto.T;const k=io(clamp(auto.t));pos.jump(mix(auto.a,auto.b,k));off=norm(pos.v);if(auto.t>=1){off=norm(auto.b);auto=null}m=true}
+    else if(fl){pos.jump(pos.v+fl*d);fl*=Math.exp(-d*2.6);off=norm(pos.v);if(Math.abs(fl)<14){fl=0;settle()}m=true}else m=pos.step(d);
+    upd();m=grow.step(d)||m;m=press.step(d)||m;for(const s of hot)m=s.step(d)||m;paint();if(weather(d,t))m=true;return m};
+  const go=loop(wr,step);
+  const settle=()=>{const b=Math.round(pos.v/7)*7;pos.to=b;off=norm(b);if(slow)pos.jump(b);go()},to=d=>{fl=0;let q=norm(d)-norm(pos.v);if(q>182)q-=364;if(q<-182)q+=364;const b=pos.v+q;if(slow){pos.jump(b);off=norm(b);go();return}auto={a:pos.v,b,t:0,T:clamp(Math.abs(q)/150,.5,1.7)};go()};
+  /* палец ведёт точку или весь круг */
+  const an=e=>{const r=cv.getBoundingClientRect();return Math.atan2(e.clientY-r.top-cx,e.clientX-r.left-cx)},near=e=>{const r=cv.getBoundingClientRect();return Math.hypot(e.clientX-r.left-cx,e.clientY-r.top-cx)};
+  const turnBy=()=>{let p=0,v=0,l=0;return{start(e){auto=null;fl=0;p=an(e);v=0;l=e.timeStamp},move(e){const q=an(e);let d=q-p;if(d>Math.PI)d-=PI2;if(d<-Math.PI)d+=PI2;p=q;const D=d/PI2*364;pos.jump(pos.v+D);off=norm(pos.v);v=mix(v,D/Math.max(.004,(e.timeStamp-l)/1000),.4);l=e.timeStamp;go()},end(e){if(!slow&&e.timeStamp-l<80&&Math.abs(v)>60){fl=clamp(v,-700,700);go()}else settle()}}};
+  const K=turnBy();drag(knob,{start(e){K.start(e);press.to=1.18;go()},move:(x,y,e)=>K.move(e),end(e){press.to=1;K.end(e)}});
+  const D=turnBy();drag(cv,{start(e){if(near(e)<R-gap*1.6||near(e)>cx)return false;D.start(e)},move:(x,y,e,far)=>{if(far>6)D.move(e)},end(e,tap){if(!tap)D.end(e)},tap(e){/* нажали на месяц: начинаем с его первого понедельника */const m=Math.floor(((an(e)+Math.PI/2)/PI2+1)%1*12);for(let d=0;d<364;d+=7)if(new Date(at(first,d)).getMonth()===m){to(d);return}settle()}});
+  knob.addEventListener('keydown',e=>{const d={ArrowRight:7,ArrowUp:7,ArrowLeft:-7,ArrowDown:-7,PageUp:28,PageDown:-28}[e.key];if(e.key==='Home'){e.preventDefault();to(0);return}if(!d)return;e.preventDefault();auto=null;fl=0;const b=Math.round(pos.v/7)*7+d;pos.to=b;off=norm(b);if(slow)pos.jump(b);go()});
+  best.onclick=()=>to(find());
+  const pick=i=>{sel=sel===i?-1:i;hot.forEach((s,k)=>s.to=k===sel?1:0);info.querySelectorAll('ol button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===sel)));go()};$('ol').addEventListener('click',e=>{const b=e.target.closest('button');b&&pick(+b.dataset.i)});
+  size();new ResizeObserver(()=>{size();go()}).observe(wr);box.classList.add('on');say();lastDay=0;
+  seenOnce(wr,()=>{grow.to=1;go()},.4);paint();
+  return{set(w,rd){W=w;RD=rd;lastDay=-1;sel=-1;size();hot.forEach(s=>s.to=0);upd();if(!slow&&grow.v===1){grow.jump(.55);grow.to=1}go()}}}

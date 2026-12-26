@@ -9,6 +9,7 @@
   "devDependencies": {
     "esbuild": "0.28.2",
     "html-minifier-terser": "^7.2.0",
+    "matter-js": "^0.20.0",
     "three": "0.188.0"
   }
 }

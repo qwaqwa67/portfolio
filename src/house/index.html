@@ -546,6 +546,54 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .pjs>h2{font-size:clamp(26px,2.9vw,39px)}
 .plans{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:20px;align-items:start}
 .plans figure{margin:0}
+/* ===== тепло сквозь стену на странице «Технологии» ===== */
+.tpw{margin-top:clamp(56px,7vw,104px)}.tpw h2{font-size:clamp(26px,2.9vw,42px)}.teplo{margin-top:22px;min-height:640px}
+.tp-o{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tp-c{position:relative;height:clamp(340px,52svh,540px);border-radius:16px;overflow:hidden;background:#2d3694}.tp-c canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}
+.tp-p{position:absolute;left:0;top:0;padding:8px 13px;border-radius:8px;background:rgba(12,15,20,.86);color:#fff;font-size:15px;line-height:1.35;white-space:nowrap;pointer-events:none}.tp-p b{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;margin-right:3px}
+.tp-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 22px;margin-top:12px}.tp-r label{display:flex;align-items:baseline;gap:10px;min-width:150px}.tp-r label span{color:var(--mut)}.tp-r label b{font:600 24px/1 var(--hf);font-variant-numeric:tabular-nums}.tp-r .er{margin:0;grid-column:auto;order:0}
+.tp-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 48px;margin-top:16px}.tp-t .say{font-size:19px;line-height:1.4;max-width:34em;min-height:2.8em}.tp-t dl{display:flex;gap:36px;margin:0}.tp-t dt{color:var(--mut);font-size:15px}.tp-t dd{margin:0;font:600 26px/1.2 var(--hf);font-variant-numeric:tabular-nums}.tp-t .note{grid-column:1/-1;margin:0}
+@media(max-width:860px){.tp-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tp-o .pb{padding:0 6px}.tp-c{margin:0 calc(var(--gut)*-1);border-radius:0;height:min(96vw,56svh)}.tp-r{grid-template-columns:auto minmax(0,1fr);gap:6px 14px}.tp-r label{min-width:132px}.tp-w{grid-column:1/-1}.tp-t{grid-template-columns:minmax(0,1fr)}.tp-t .say{font-size:17.5px;min-height:4.2em}.tp-t dl{display:grid;grid-template-columns:auto 1fr;gap:28px}}
+/* ===== кирпичи с вопросами ===== */
+.kirp{margin-top:18px}.kirp.on{min-height:0}.qh{margin-top:clamp(48px,6vw,88px);font-size:clamp(26px,2.9vw,42px)}
+.kp-s{position:relative;height:clamp(500px,66svh,600px);overflow:hidden;border-radius:16px;background:var(--plan);box-shadow:inset 0 0 0 1px var(--line);-webkit-user-select:none;user-select:none}
+.kp-w{position:absolute;left:0;right:0;top:-10px;bottom:-1000px;background:#c3beb4;will-change:transform}.kp-w i{display:none}
+.kp-d{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(#b79468,#93734c);box-shadow:0 1px 0 rgba(0,0,0,.25);will-change:transform}
+.kp-b{position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;padding:0 8px;border:0;border-radius:3px;background-color:var(--c);background-image:linear-gradient(rgba(255,226,205,.16),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,rgba(30,8,2,.3)),var(--clay);background-position:0 0,var(--o);color:#fff;font-weight:600;font-size:15.5px;line-height:1.15;text-align:center;cursor:pointer;touch-action:pan-y;box-shadow:inset 0 0 0 1px rgba(40,12,4,.32);-webkit-touch-callout:none;will-change:transform}
+.kp-b span{white-space:nowrap;text-shadow:0 1px 1px rgba(50,14,5,.45)}.kp-b.in span,.sm .kp-b span{white-space:normal;text-wrap:balance}.sm .kp-b{font-size:15px;padding:0 4px}.kp-b.mv{z-index:3;cursor:grabbing}.kp-b:focus-visible{outline:3px solid var(--ink);outline-offset:2px;z-index:4}@media(hover:hover){.kp-b:hover{box-shadow:inset 0 0 0 1px rgba(40,12,4,.32),inset 0 0 0 100px rgba(255,235,220,.12)}}
+.kp-a{position:absolute;left:12px;right:12px;top:12px;z-index:6;border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 14px 40px rgba(10,14,20,.28);transform-origin:0 0;-webkit-user-select:text;user-select:text}.kp-a>div{padding:20px 20px 18px}.kp-a h2{font-size:21px;line-height:1.2}.kp-a p{margin-top:8px;font-size:17px;line-height:1.45}.kp-a a{color:var(--lnk);font-weight:600}.kp-a .btn{margin-top:14px}
+.kp-f{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;min-height:50px;margin-top:12px}.kp-f p{margin:0;color:var(--mut)}.kp-f p b{color:var(--ink)}
+@media(min-width:900px){.kp-s{height:clamp(480px,62svh,580px)}.kp-b{font-size:21px}.kp-a{left:24px;top:24px;right:auto;width:min(620px,60%)}.kp-a>div{padding:28px 30px 26px}.kp-a h2{font-size:27px}.kp-a p{font-size:18.5px}}
+/* ===== уровень на странице «О компании» ===== */
+.urw{margin-top:clamp(56px,7vw,104px)}.urw h2{font-size:clamp(26px,2.9vw,42px)}.urov{margin-top:22px;min-height:560px}
+.ur-p{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:center;gap:12px 28px;margin-bottom:14px}.ur-p canvas{width:100%;height:58px}.ur-x b{display:block;font:600 clamp(19px,1.9vw,26px)/1.2 var(--hf);letter-spacing:-.015em}.ur-x span{display:block;margin-top:3px;color:var(--mut)}
+.ur-s{position:relative;aspect-ratio:14/8.2;border-radius:16px;overflow:hidden;background:#dfe4e8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}[data-t=night] .ur-s,[data-t=dusk] .ur-s{background:#20262a}
+.ur-s img,.ur-s canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.ur-s img{opacity:0;transition:opacity .5s;pointer-events:none}.ur-s img.see{opacity:1}.ur-s canvas{pointer-events:none;z-index:2}
+.ur-b{position:absolute;transform:translate(-50%,-50%);padding:0;border:2px dashed #c9431a;border-radius:4px;background:rgba(255,255,255,.28);cursor:pointer}.ur-b::after{content:"";position:absolute;inset:-14px}.ur-b span{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);padding:5px 10px;border-radius:7px;background:#121517;color:#fff;font-weight:600;font-size:15px;line-height:1.25;white-space:nowrap}.ur-b.v span{left:auto;right:calc(100% + 9px);bottom:auto;top:50%;transform:translateY(-50%)}.ur-b.ok{border-color:transparent;background:none}.ur-b.ok span{background:#fff;color:#121517}.ur-b.ok span::before{content:"";display:inline-block;width:11px;height:6px;margin:0 8px 3px 1px;border:solid currentColor;border-width:0 0 2.500px 2.500px;transform:rotate(-45deg)}.ur-b:focus-visible{outline:3px solid #121517;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.ur-g{position:absolute;left:0;top:0;height:56px;z-index:3;cursor:grab;touch-action:none}.ur-g.mv{cursor:grabbing}
+.ur-l{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ur-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:14px 16px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.ur-l b{font-weight:600}.ur-l span{grid-column:1;color:var(--mut);font-size:15px}.ur-l i{grid-column:2;grid-row:1/3;align-self:center;font:600 24px/1 var(--hf);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ur-f{margin-top:14px}.ur-f p{max-width:46em;margin:0}.ur-f .btn{margin-top:14px}
+.ur-t{position:fixed;inset:0;z-index:400;background:#eef1f3;touch-action:none}.ur-t canvas{position:absolute;inset:0;width:100%;height:100%}.ur-t p{position:absolute;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top));margin:0 auto;max-width:30em;padding:11px 16px;border-radius:10px;background:#fff;color:#121517;text-align:center;font-size:16px;line-height:1.35}.ur-t .btn{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#121517}
+@media(max-width:760px){.ur-p{grid-template-columns:minmax(0,1fr);gap:10px}.ur-x{min-height:58px}.ur-p canvas{height:52px}.ur-s{margin:0 calc(var(--gut)*-1);border-radius:0;aspect-ratio:5.85/7.8}.ur-b span{font-size:14px;padding:4px 8px}.ur-l{grid-template-columns:repeat(2,minmax(0,1fr))}.ur-l li{padding:12px}.ur-l i{font-size:20px}.ur-f .btn{width:100%}}
+/* ===== рисование дома в конструкторе ===== */
+.risb{position:absolute;z-index:3;left:16px;top:16px;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px 0 12px;border:0;border-radius:8px;background:var(--card);color:var(--ink);font-weight:600;font-size:15.5px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--fld)}.risb[hidden]{display:none}.risb svg{width:20px;height:20px}@media(hover:hover){.risb:hover{background:var(--soft)}}
+.kscene.dr :is(.risb,.kbar,.hnd,.khint,.chip),.kscene[data-m] .risb,[data-walk] .risb{visibility:hidden}
+.kscene.dr{isolation:isolate}.kscene.bu .hnd{opacity:0;pointer-events:none}.hnd{transition:opacity .3s}
+.ris{position:absolute;inset:0;z-index:9;background:var(--pap);opacity:0;transition:opacity .25s;transform-origin:50% 62%;overflow:hidden}.ris.on{opacity:1}.ris.no{opacity:0}.ris.go{opacity:0;transform:perspective(900px) rotateX(58deg) scale(.86);transition:opacity .5s .2s,transform .7s cubic-bezier(.4,0,.2,1)}
+.ris canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.ris-h{position:absolute;left:16px;top:14px;max-width:calc(100% - 150px);pointer-events:none;line-height:1.35}.ris-h b{display:block;font:600 clamp(18px,1.7vw,24px)/1.2 var(--hf);letter-spacing:-.015em}.ris-h span{display:block;margin-top:3px;color:var(--mut);font-size:15px}.ris-x{position:absolute;right:10px;top:12px;padding:0 16px}
+@media(min-aspect-ratio:11/10){.ris-h{left:24px;top:20px;max-width:min(560px,calc(100% - 560px))}.ris-x{left:24px;right:auto;top:auto;bottom:20px;margin:0}}
+@media(max-aspect-ratio:11/10){.risb{left:auto;right:10px;top:10px;min-height:44px;font-size:15px}#ks .khint{top:62px}}
+/* ===== круг года на странице «Этапы» ===== */
+.krug{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);align-items:center;margin-top:26px;min-height:560px}
+.kr-d{position:relative;aspect-ratio:1;width:100%}.kr-d>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.kr-d>canvas:active{cursor:grabbing}
+.kr-p{position:absolute;border-radius:50%;overflow:hidden;background:var(--fig);pointer-events:none}.kr-m,.kr-f{position:absolute;inset:0;width:100%;height:100%}.kr-m{opacity:0;transition:opacity .6s}.kr-m.on{opacity:1}.kr-m img{width:100%;height:100%;object-fit:cover;display:block;max-width:none}.kr-f{z-index:2}
+.kr-c{position:absolute;z-index:3;inset:auto 0 0;padding:22% 12% 15%;text-align:center;color:#fff;font-size:15px;line-height:1.3;background:linear-gradient(transparent,rgba(9,12,14,.42) 38%,rgba(9,12,14,.72))}.kr-c span{display:block}.kr-c b{display:block;font:600 clamp(20px,2.3vw,30px)/1.15 var(--hf);letter-spacing:-.02em}
+.kr-k{position:absolute;left:0;top:0;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:none;touch-action:none;cursor:grab;will-change:transform}.kr-k::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--acc);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}.kr-k::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:10px;translate:-50% -50%;background:linear-gradient(#fff,#fff) 0 0/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 100%/100% 2px no-repeat}.kr-k:active{cursor:grabbing}
+.kr-i dl{display:grid;grid-template-columns:auto auto;justify-content:start;gap:8px 44px;margin:0}.kr-i dt{color:var(--mut);font-size:15px}.kr-i dd{margin:0;font:600 clamp(21px,2vw,27px)/1.2 var(--hf);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kr-i .n{margin:14px 0 12px;min-height:3em;max-width:34em}.kr-i ol{list-style:none;margin:0 0 18px;padding:0}.kr-i li button{width:100%;min-height:46px;display:grid;grid-template-columns:minmax(0,1fr) auto 62px;align-items:center;gap:10px;padding:6px 10px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer}.kr-i li:last-child button{border-bottom:1px solid var(--line)}.kr-i li b{font-weight:500}.kr-i li span{color:var(--mut);font-variant-numeric:tabular-nums;grid-column:2}.kr-i li i{font-style:normal;font-size:14px;color:var(--ink);background:var(--soft);border-radius:6px;padding:3px 8px;justify-self:end}
+.kr-i li button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--acc);background:var(--soft)}.kr-i li button[aria-pressed=true] i{background:var(--card)}@media(hover:hover){.kr-i li button:hover{background:var(--soft)}}.kr-i .pb:disabled{opacity:.55;cursor:default}
+@media(max-width:860px){.krug{grid-template-columns:minmax(0,1fr);min-height:calc(100vw + 460px);gap:14px}.kr-d{width:calc(100% + var(--gut)*2 - 12px);margin-left:calc(6px - var(--gut));max-width:560px;justify-self:center}.kr-i li button{padding:6px 0 6px 10px;grid-template-columns:minmax(0,1fr) auto 58px;gap:8px}.kr-i .pb{width:100%}.kr-c{font-size:14px}}
 /* ===== улица на странице «Проекты» ===== */
 .ulica{margin:22px calc(var(--gut)*-1) 0;min-height:calc(clamp(360px,54svh,560px) + 170px)}@media(min-width:1440px){.ulica{margin-inline:calc((100vw - 1312px)/-2)}}
 .ul-f{position:relative;height:clamp(360px,54svh,560px);background:var(--fig);overflow:hidden;transition:background .8s}.ul-f.none{display:none}
@@ -853,7 +901,7 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}html .cs-btn:focus-visible{bo
 #kpr{display:none}
 @media print{
  #kpr{display:block}.kw{display:none!important}
- .ulica,.pl3{display:none!important}.pl3.on~.plans{display:grid!important}.pscene,.pwr,.ei,.er,.eh,.tx{display:none!important}.txf{display:block!important}.txf .tc{grid-template-columns:repeat(3,minmax(0,1fr));gap:6mm}.txf .tc article{display:block;break-inside:avoid}.txf .tsec{margin-top:7mm}.txf .pies{grid-template-columns:1fr 1fr;margin-top:6mm;padding-top:5mm}
+ .ulica,.kgod,.tpw,.kirp,.qh,.urw,.pl3{display:none!important}.pl3.on~.plans{display:grid!important}.pscene,.pwr,.ei,.er,.eh,.tx{display:none!important}.txf{display:block!important}.txf .tc{grid-template-columns:repeat(3,minmax(0,1fr));gap:6mm}.txf .tc article{display:block;break-inside:avoid}.txf .tsec{margin-top:7mm}.txf .pies{grid-template-columns:1fr 1fr;margin-top:6mm;padding-top:5mm}
  html,html[data-t],[data-t]{--sky:#fff;--hor:#fff;--pap:#fff;--card:#fff;--ink:#121417;--mut:#50565c;--lnk:#121417;--line:#cbd1d6;--soft:#fff;--on:#fff;--inv:#fff;--fig:#fff;--figp:#fff;--plan:#fff;--ter:#e2e6e9;--dim:none;--shd:none;--shs:none;--glass:#fff;color-scheme:light}
  @page{margin:14mm 12mm}
  html,body{background:#fff!important}body{font-size:11pt;line-height:1.4}
@@ -966,6 +1014,7 @@ html .kit-x{box-shadow:inset 0 0 0 1px var(--line)}html .cs-btn:focus-visible{bo
     <button class="hnd" id="hS" type="button" role="slider" aria-label="Размер дома" aria-valuemin="160" aria-valuemax="500" aria-valuenow="280" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button>
     <button class="hnd" id="hF" type="button" role="slider" aria-orientation="vertical" aria-label="Этажи" aria-valuemin="1" aria-valuemax="2" aria-valuenow="2" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg></button>
     <div class="chip" id="kchip" aria-hidden="true" hidden></div>
+    <button class="risb" id="kris" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM13.500 7.500l3 3"/></svg><span>Нарисовать дом</span></button>
     <p class="khint" id="khint" role="status" hidden></p>
     <div class="kbar"></div>
   </div>
@@ -1024,7 +1073,10 @@ if(window.__pj)(function(){var p=document.getElementById('pj'),d=JSON.parse(docu
    <div class="et" id="eT" role="group" aria-label="Этапы: нажмите, чтобы увидеть дом в конце этапа"></div>
    <p class="ea" id="eA"></p>
   </div>
-  <noscript><style>#eH,.er,.ei{display:none}</style></noscript>
+  <noscript><style>#eH,.er,.ei,.kgod{display:none}</style></noscript>
+  <div class="kgod"><h2 class="eh2">Когда начать стройку</h2>
+  <p class="sub">Ведите красную точку по кругу. Видно, на какие месяцы попадает каждый этап и каким будет дом, когда всё готово.</p>
+  <div class="krug" id="krug"></div></div><!--фото: img/mes-1.jpg img/mes-1-s.jpg img/mes-2.jpg img/mes-2-s.jpg img/mes-3.jpg img/mes-3-s.jpg img/mes-4.jpg img/mes-4-s.jpg img/mes-5.jpg img/mes-5-s.jpg img/mes-6.jpg img/mes-6-s.jpg img/mes-7.jpg img/mes-7-s.jpg img/mes-8.jpg img/mes-8-s.jpg img/mes-9.jpg img/mes-9-s.jpg img/mes-10.jpg img/mes-10-s.jpg img/mes-11.jpg img/mes-11-s.jpg img/mes-12.jpg img/mes-12-s.jpg -->
   <h2 class="eh2">Что делаем и что проверяете вы</h2>
   <p class="sub">Следующий этап начинаем, когда вы приняли предыдущий. На картинках «Дом 280».</p>
   <ol class="ets" id="ets"></ol>
@@ -1048,6 +1100,7 @@ if(window.__pj)(function(){var p=document.getElementById('pj'),d=JSON.parse(docu
   <div class="tsec"><h2>Стены</h2><p class="sub">Все три нарисованы в одном масштабе, улица слева. Разница в цене посчитана для дома 120 м².</p><div class="tc tw3" id="tW"></div></div>
   <div class="tsec"><h2>Фундаменты</h2><p class="sub">В Минской области грунт промерзает примерно до 1,2 м, на рисунках это пунктир. Что подойдёт вам, решаем после проверки грунта. В расчёте на сайте стоит плита.</p><div class="tc" id="tF"></div></div>
   <div class="tsec"><h2>Крыши</h2><p class="sub">Один и тот же дом под тремя крышами. Цена посчитана для дома 120 м² в два этажа.</p><div class="tc" id="tK"></div><div class="pies" id="tP"></div></div></div>
+  <div class="tpw"><h2>Где останавливается мороз</h2><p class="sub">Меняйте температуру на улице и ведите пальцем или мышью по стене: видно, сколько градусов внутри каждого слоя.</p><div class="teplo" id="teplo"></div></div><noscript><style>.tpw{display:none}</style></noscript>
   <div class="myb"><div><h2>Соберите свой дом</h2><p class="sub">Форма, площадь, стены, крыша и дополнения. Цена меняется вместе с домом.</p></div><a class="btn" href="#konstruktor">Собрать свой дом</a></div>
 </div></section>
 
@@ -1055,6 +1108,8 @@ if(window.__pj)(function(){var p=document.getElementById('pj'),d=JSON.parse(docu
   <h1>О компании</h1>
   <p class="sub">«Дом с нуля» строит дома от 80 до 600 м² в Минске и области. Бригад несколько, а за каждый дом отвечают три человека: прораб, архитектор и сметчик.</p>
   <div class="team" id="team"></div>
+  <div class="urw"><h2>Проверьте дом уровнем</h2><p class="sub">Так прораб принимает каждый этап. Приложите уровень к четырём местам и посмотрите на пузырёк.</p><div class="urov" id="urov"></div></div><noscript><style>.urw{display:none}</style></noscript>
+  <!--фото: rovno rovno-n rovno-m rovno-m-n -->
   <div class="two"><div><h2>Что строим</h2><ul class="yes"><li>Дома из газобетона, керамических блоков и на каркасе.</li><li>До трёх этажей, с террасой, гаражом, баней или бассейном.</li><li>Ваш готовый проект, если архитектор его проверил.</li><li>Коробку, тёплый контур или дом с инженерией.</li></ul></div>
   <div><h2>Что не строим</h2><ul class="no"><li>Дома из бревна и бруса.</li><li>Продолжение чужой стройки без обследования.</li><li>Удешевление дома за счёт слабых материалов.</li><li>Работы без договора и сметы.</li></ul></div></div>
   <div class="cta"><a class="btn" href="#kontakty">Приехать в офис</a><a class="btn ghost" href="#etapy">Посмотреть этапы</a></div>
@@ -1062,6 +1117,8 @@ if(window.__pj)(function(){var p=document.getElementById('pj'),d=JSON.parse(docu
 
 <section class="band pg" id="voprosy"><div class="wrap">
   <h1>Вопросы до стройки</h1>
+  <div class="kirp" id="kirp"></div><noscript><style>.kirp{display:none!important}</style></noscript>
+  <h2 class="qh" id="qh" hidden>Все вопросы списком</h2>
   <div id="qall"></div>
   <p class="note">Не нашли свой? Позвоните: <a href="tel:+375296003737" class="kit-nw">+375 (29) 600-37-37</a>, <span class="kit-nw">Пн–Пт 9:00–19:00</span>, <span class="kit-nw">Сб 10:00–15:00</span>.</p>
 </div></section>
@@ -1236,7 +1293,7 @@ const js=(u,k)=>new Promise((ok,no)=>{if(window[k])return ok(window[k]);const s=
 const load=()=>js(SRC,'House3D');
 /* ----- своё действие каждой страницы: файлы _3d/house/str/. Грузится, когда до блока почти долистали; не загрузилось — остаётся обычное содержимое страницы ----- */
 const near=(el,f,m='600px')=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:m});o.observe(el)};
-const thumb=matchMedia('(pointer:coarse)').matches,act=(el,u,k,o)=>new Promise(ok=>{if(bake||!el)return;near(el.getClientRects().length?el:el.parentElement,()=>js(u,k).then(M=>{if(el.isConnected){el.hidden=false;ok(M.start(el,o()))}}).catch(e=>{el.hidden=true;console.warn(e)}))});
+const byHand=matchMedia('(pointer:coarse)').matches,act=(el,u,k,o)=>new Promise(ok=>{if(bake||!el)return;near(el.getClientRects().length?el:el.parentElement,()=>js(u,k).then(M=>{if(el.isConnected){el.hidden=false;ok(M.start(el,o()));document.dispatchEvent(new Event('kit:btn'))}}).catch(e=>{el.hidden=true;console.warn(e)}))});
 /* ----- один макет на весь сайт: полотно и дом переходят со страницы на страницу, а не собираются заново. Минуту никому не нужны — память видеокарты освобождается ----- */
 const ONE=(()=>{let A=null,G=null,cur=null,back=null,n=0,t=0;
  const ret=()=>{if(back){const f=back;back=null;const g=f();if(g)G=g}},free=()=>{ret();clearTimeout(t);cur=null;n++;if(A){A.dispose();A=null}if(G){const x=G.r.getContext().getExtension('WEBGL_lose_context');G.r.dispose();x&&x.loseContext();G=null}window.__studio=null},rest=()=>{clearTimeout(t);t=setTimeout(free,6e4)};
@@ -1397,6 +1454,7 @@ const absl=(p,q)=>location.origin==='null'||location.protocol==='file:'?'https:/
 /* проект, который повернули на участке: остальное в нём не меняется */const own={};
 const saves={},subs=[],pub=(play=true)=>subs.forEach(f=>f(play)),remember=()=>{if(!bake)LS.set('house-dom',cfg)};
 /* change: новое состояние; step — запомнить прежнее для «Отменить» */
+const dec1=v=>v.toFixed(1).replace('.',',');
 const change=(patch,{step=true,play=true}={})=>{const n=H.fix({...cfg,...patch});if(same(n,cfg))return pub(false);if(step){hist.push(cfg);if(hist.length>30)hist.shift()}cfg=n;remember();pub(play)};
 /* all: и то, что по умолчанию не пишем, — для сравнения домов, где строки должны совпадать */
 const list=(o,all)=>{const bx=o.ready==='box',s=o.shape==='shift';return[['Площадь',o.area+' м²'],['Этажи',H.fl(o.floors)],...(all||o.shape!=='rect'?[['Форма',H.SHAPE[o.shape].n]]:[]),['Стены',R.walls[o.walls][0]],['Крыша',R.roof[o.roof][0]+', '+H.ROOF[o.rc-1][0].toLowerCase()],['Фасад',bx?'Без отделки':R.facade[o.facade][0]+', '+H.COL[o.facade][o.fc-1][0].toLowerCase()+({wood:s?', первый этаж деревом':', вставки из дерева',dark:s?', первый этаж графитовый':', вставки графитовые'}[o.acc]||'')],...(all||o.win==='pano'&&!bx?[['Окна',bx?'Нет':H.WIN[o.win]]]:[]),['Дополнения',o.extra.length?o.extra.map(e=>R.extra[e][0]).join(', '):'Нет'],['Готовность',R.ready[o.ready]],['Фасад смотрит','На '+H.DIR[o.face??5]]]};
@@ -1436,7 +1494,7 @@ const sunWords=(o,face)=>{if(!window.House3D)return'';const n=SUN.S[sun.s][2],c=
 /* ----- «Мой дом» и одна главная кнопка на экране ----- */
 {const nav=$('nav'),my=()=>{const on=!bake&&!same(cfg,H.fix(H.SHOW)),p='от '+num(H.calc(cfg).sum)+' р.';nav.toggleAttribute('data-my',on);for(const a of $$('a[data-my]')){a.hidden=!on;$('b',a).textContent='Мой дом, '+cfg.area+' м²';$('span',a).textContent=p}
   for(const b of $$('.myb')){const x=on?'Мой дом':'Соберите свой дом',y=on?cap(words(cfg))+'. '+cap(p):'Форма, площадь, стены, крыша и дополнения. Цена меняется вместе с домом.',z=on?'Вернуться к моему дому':'Собрать свой дом';if($('h2',b).textContent!==x)$('h2',b).textContent=x;if($('p',b).textContent!==y)$('p',b).textContent=y;if($('.btn',b).textContent!==z)$('.btn',b).textContent=z}};subs.push(my);/* описание дома объявлено ниже, поэтому первый раз после всего скрипта */queueMicrotask(my);
- /* другая главная кнопка видна, значит кнопка в шапке обычная */const seen=new Set,IO=new IntersectionObserver(E=>{for(const e of E){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)}nav.toggleAttribute('data-main',!seen.size)}),watch=()=>{IO.disconnect();seen.clear();for(const b of $$('.btn:not(.ghost):not(.ncta)',$('main')))IO.observe(b)};if(!bake){document.addEventListener('kit:page',()=>setTimeout(watch,60));addEventListener('load',watch)}}
+ /* другая главная кнопка видна, значит кнопка в шапке обычная */const seen=new Set,IO=new IntersectionObserver(E=>{for(const e of E){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)}nav.toggleAttribute('data-main',!seen.size)}),watch=()=>{IO.disconnect();seen.clear();for(const b of $$('.btn:not(.ghost):not(.ncta)',$('main')))IO.observe(b)};if(!bake){document.addEventListener('kit:page',()=>setTimeout(watch,60));addEventListener('load',watch);document.addEventListener('kit:btn',watch)}}
 /* ----- дом через камеру телефона -----
    Пока Илья не проверил на настоящем iPhone, кнопка видна только тем, кто открыл ссылку с ?ar=1 (браузер это помнит). После проверки: PUB=true */
 const CAM=(()=>{const PUB=false,AR='__AR__',XR='__XR__',GLB='__GLB__',ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,andr=/Android/.test(ua);
@@ -1648,6 +1706,12 @@ const WALLS={gas:'Газобетон 300 мм. Ровные блоки, стен
  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab([...tabs.children].indexOf(b))});
 
  const V=viewer({sc:$('#ks'),box:$('#k3d'),wait:$('#kwait'),lab:$('#klab'),hint:$('#khint'),pan:$('.kpan'),cfg:()=>cfg,lay:$('#klay'),turn:n=>change({face:n},{play:false}),first:'<p>Собираем макет вашего дома…</p>',get cover(){return`<img src="img/proj-${LIKE(cfg)}-s.jpg" alt="Похожий дом из готовых проектов">`},why:'На картинке похожий дом. Цена посчитана для вашего.',ready:()=>{rooms();HN.ready()},touch:{tap:q=>HN.tap(q),hover:q=>HN.hover(q),turn:()=>HN.calm()},frame:a=>HN.frame(a),off:()=>HN.off(),cam:()=>({link:()=>absl('konstruktor',{...H.toQ(cfg),ar:1})})}),{say,view,redraw,kv:kview}=V;
+ /* нарисовать дом пальцем: лист поверх сцены, файл грузится по нажатию */
+ {const b=$('#kris');let busy=0;b.hidden=bake;b.onclick=async()=>{if(busy)return;busy=1;HN.off();V.shut&&V.shut(false);say('');try{const M=await js('__STR_RIS__','HS_ris'),sc=$('#ks');let was=null;sc.classList.add('dr');
+   M.start(sc,{touch:byHand,free:()=>{const p=V.tall()?0:sc.getBoundingClientRect().right-$('.kpan').getBoundingClientRect().left;return V.tall()?[30,78,12,10]:[56,112,p+26,28]},plan:r=>H.to3D(r.o),
+    fix:(shape,F)=>{const w={...cfg,shape,area:Math.max(20,Math.round(F*cfg.floors/5)*5)},o=H.fix(w),x=H.told(w,o),d=H.dims(o);return{o,area:o.area,floors:o.floors,head:`<b>${H.SHAPE[o.shape].n==='Прямоугольный'?'Прямоугольный дом':'Дом '+H.SHAPE[o.shape].n.toLowerCase().replace(/ г$/,' Г').replace(/ п$/,' П')}, ${o.area} м²</b><span>${H.fl(o.floors,1)}, ${dec1(d.L)} × ${dec1(d.W)} м${x?'. '+x:''}</span>`,text:`${o.area} м², ${H.fl(o.floors,1)}`,x}},
+    done:r=>{was=cfg;change(r.o,{play:false});const K=V.K;if(K){K.stage(0,true);setTimeout(()=>{if(V.K===K)K.stage(1)},420)}},
+    shut:ok=>{busy=0;sc.classList.remove('dr');if(ok){sc.classList.add('bu');setTimeout(()=>sc.classList.remove('bu'),4200)}b.focus({preventScroll:true});if(ok)setTimeout(()=>{if(cfg===was)return;say('Дом по вашему рисунку. Площадь, стены и крышу можно менять дальше.',7000);$('#khint').append(back())},3600)}})}catch(e){busy=0;$('#ks').classList.remove('dr');console.warn(e);say('Не получилось открыть лист. Проверьте интернет и нажмите ещё раз.',5000)}}}
  /* что изменилось само: строка стоит под выбором до следующего шага. На телефоне панель низкая, поэтому то же видно и на сцене */
  const nt=document.createElement('p');nt.className='why';nt.setAttribute('role','status');const undo=()=>{if(!hist.length)return;cfg=hist.pop();say('');remember();pub()},back=()=>{const b=document.createElement('button');b.type='button';b.className='bk';b.textContent='Отменить';b.onclick=e=>{e.stopPropagation();undo()};return b};const note=(i,x)=>{if(!x){nt.remove();return}nt.textContent=x;nt.append(back());nt.c=cfg;const B=i.closest('.kst,.opt')||i;B.after(nt);if(!B.offsetParent)return;if(V.tall()){say(x,9000);$('#khint').append(back())}else{const r=nt.getBoundingClientRect(),q=f.getBoundingClientRect();if(r.bottom>q.bottom-6)f.scrollTop+=r.bottom-q.bottom+10}};
  const draw=play=>{const r=H.calc(cfg),bx=cfg.ready==='box';if(nt.isConnected&&nt.c!==cfg)nt.remove();if(fk!==cfg.facade){fk=cfg.facade;swatch('fc',H.COL[fk])}gate(f);{const w=$('#wF');w.textContent=floorNote(cfg);w.hidden=!w.textContent;$('#wL').textContent=H.landT(cfg)}setF(f,cfg);$('#kAo').textContent=cfg.area+' м²';$('#kT').innerHTML=rows(cfg);$('#kM').textContent=num(r.m2)+' р. за м²';
@@ -1890,7 +1954,7 @@ ${p.rm.length?`<div class="pjs"><h2>Планировка</h2><div class="pl3" id
   if(!p){now='';root.innerHTML=q.id?blank.replace('Проект дома','Такого проекта нет').replace('Выберите дом','Ссылка устарела или в ней опечатка. Посмотрите дома'):blank;return}
   if(now!==p.id){const pre=$('.kwait img',root);now=p.id;page(p);if(bake)return;const im0=$('.kwait img',root);if(pre&&im0&&pre.getAttribute('src')===im0.getAttribute('src'))im0.replaceWith(pre);const s=$('#ps'),c=x=>$(x,s),im=c('.kwait').innerHTML;
    V=viewer({sc:s,box:c('.p3'),wait:c('.kwait'),lab:c('.klab'),hint:c('.khint'),keep:1,cfg:()=>own[p.id]||p.o,lay:$('#play'),turn:n=>{own[p.id]={...p.o,face:n};const a=$('.pact .btn',root),q=H.toQ(own[p.id]);a.setAttribute('data-kit-q',JSON.stringify(q));if(V.K)V.K.set(H.to3D(own[p.id]),{play:false});saves.mine&&saves.mine()},first:im,cover:im,why:'На картинке этот же дом.',cam:()=>camOf(p)});CAM.from(q,()=>now===p.id&&CAM.show({o:p.o,...camOf(p)}));
-   act($('#pl3'),'__STR_PLAN__','HS_plan',()=>({par:H.to3D({...H.fix({ready:'eng',...(own[p.id]||p.o)}),guest:p.guest}),lists:[...Array(p.o.floors).keys()].map(k=>nums(p,k)),hint:thumb?'Ведите пальцем вбок. Нажмите на комнату':'Тяните мышью. Нажмите на комнату'}));
+   act($('#pl3'),'__STR_PLAN__','HS_plan',()=>({par:H.to3D({...H.fix({ready:'eng',...(own[p.id]||p.o)}),guest:p.guest}),lists:[...Array(p.o.floors).keys()].map(k=>nums(p,k)),hint:byHand?'Ведите пальцем вбок. Нажмите на комнату':'Тяните мышью. Нажмите на комнату'}));
    const go=()=>now===p.id&&V&&V.enter();document.readyState==='complete'||eco?setTimeout(go,60):addEventListener('load',()=>soon(go),{once:true})}})}
 /* ----- печать: на лист идёт описание дома и смета, без макета ----- */
 {const fillPr=()=>{const k=root.dataset.kitPage==='konstruktor',b=$('#kpr');b.innerHTML=k?`<h1>Смета на дом ${cfg.area} м²</h1><table class="est"><tbody>${list(cfg).map(([n,v])=>`<tr><td>${n}</td><td>${v}</td></tr>`).join('')}</tbody></table><h2>Стоимость по частям</h2>${est(cfg)}<p class="note">Цены для демонстрации. Точную смету и срок пишем в договор после осмотра участка и по проекту.</p><p>«Дом с нуля», +375 (29) 600-37-37</p>`:''};
@@ -1909,7 +1973,7 @@ onPage('etapy',()=>{const kit_h=o=>'konstruktor/'+(who==='own'?'':'?'+new URLSea
  /* неделя → этап, шкала макета и сколько вложено: готовые этапы целиком, текущий по доле недель */
  const now=()=>{const o=house(),a=at(o),w=clamp(+r.value,1,a.tot);let i=0;while(i<5&&(w>a.E[i]||!a.t.w[i]))i++;const from=a.E[i]-a.t.w[i],f=(w-from)/a.t.w[i],end=w===a.E[i],done=w===a.tot;let s=0;for(let k=0;k<i;k++)s+=a.S[k];s+=a.S[i]*f;
   return{o,a,w,i,f,end,done,p:done?1:PW[i][0]+(PW[i][1]-PW[i][0])*f,s:done?a.sum:end?s:Math.round(s/100)*100}};
- const start=H.plus(monday(Date.now()),28),dt=(t,y)=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long',...(y?{year:'numeric'}:{})}).replace(' г.','');
+ const first=H.plus(monday(Date.now()),28);let start=first,KR=null;const dt=(t,y)=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long',...(y?{year:'numeric'}:{})}).replace(' г.','');
  const own=()=>same(cfg,SH)?[`<i>Дом </i>${cfg.area}\u00a0м²`]:[`Мой дом<i>, ${cfg.area}\u00a0м²</i>`];
  /* картинка вместо 3D: у дома 120 своя серия, у остальных «Дом 280» на том же этапе */
  const flat=()=>{if(!V||V.state==='3d'||V.state==='load')return;V.note();const n=now(),d=who==='120'?'dog-'+(n.i+1):n.w===12&&same(n.o,SH)?'nedelya':EPIC[n.i],im=$('img',W);if(!(im.currentSrc||im.src).includes('/'+d+(d==='nedelya'?'':'.'))&&!im.src.includes('/'+d+'-s.')){const so=$('source',W);so&&so.remove();W.classList.remove('wide');im.removeAttribute('srcset');im.src=`img/${d}${innerWidth<861?'-s':''}.jpg`;im.alt='Стройка дома, этап: '+STG[n.i][0].toLowerCase();W.style.setProperty('--pic',`url(img/${d}-t.jpg)`)}},
@@ -1926,13 +1990,14 @@ onPage('etapy',()=>{const kit_h=o=>'konstruktor/'+(who==='own'?'':'?'+new URLSea
   $('#eA').innerHTML=`<b>Всего от ${wk(a.tot)}, от ${num(a.sum)} р.</b> ${cap(words(o))}. <a class="more" href="${kit_h(o)}" data-kit-go="konstruktor"${who==='own'?'':` data-kit-q='${JSON.stringify(H.toQ(o))}'`}>Изменить дом</a>`;
   $('#ets').innerHTML=STG.map(([n,im,L,c],i)=>`<li><img src="img/${im}-s.jpg" srcset="img/${im}-t.jpg 400w, img/${im}-s.jpg 800w, img/${im}.jpg 1600w" sizes="(max-width:860px) 62vw, 490px" width="800" height="500" alt="" loading="lazy" decoding="async"><div><h3>${n}</h3><p class="m">${a.t.w[i]?`От ${wk(a.t.w[i])}, от ${num(S[i])} р.`:`Не входит в комплектацию «${R.ready[o.ready]}».`}</p><div class="g"><div><h4>Что делаем</h4><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Что проверяете вы</h4><p>${c}</p></div></div></div></li>`).join('');
   $('#pay').innerHTML=`<thead><tr><th>Этап</th><th>До начала</th><th>После приёмки</th></tr></thead><tbody>${STG.map(([n],i)=>{if(!S[i])return'';const[x,y]=H.pay(S[i]);A+=x;B+=y;return`<tr><td>${n}</td><td>${num(x)} р.</td><td>${num(y)} р.</td></tr>`}).join('')}</tbody><tfoot><tr><td>Всего от ${num(a.sum)} р.</td><td>${num(A)} р.</td><td>${num(B)} р.</td></tr></tfoot>`;
-  /* другой дом — та же доля пути, а не та же неделя */if(+r.max!==a.tot){const k=+r.value/+r.max;r.max=a.tot;r.value=clamp(Math.round(k*a.tot),1,a.tot)}say()};
+  /* другой дом — та же доля пути, а не та же неделя */if(+r.max!==a.tot){const k=+r.value/+r.max;r.max=a.tot;r.value=clamp(Math.round(k*a.tot),1,a.tot)}say();KR&&KR.set(a.t.w,o.ready==='eng')};
  const again=()=>{draw();if(V&&V.K){V.K.set(H.to3D(house()),{play:false});V.K.stage(now().p,true)}flat()};
  r.addEventListener('input',()=>{if(+r.value<1)r.value=1;move(true)});
  $('#eT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;r.value=at(house()).E[$$('#eT button').indexOf(b)];move();
   /* сцена ушла за край экрана: возвращаем её, иначе не видно, что изменилось */const q=$('#eS').getBoundingClientRect(),t=$('nav').getBoundingClientRect().bottom;if(q.top<t-q.height*.35)scrollTo({top:scrollY+q.top-t-8,behavior:calm.matches?'auto':'smooth'})});
  $('#eH').addEventListener('change',e=>{who=e.target.value;again();const i=$(`#eH input[value="${who}"]`);i&&i.focus({preventScroll:true})});
  subs.push(()=>{if(root.dataset.kitPage==='etapy'||bake)again();else draw()});draw();if(bake)return;
+ act($('#krug'),'__STR_KRUG__','HS_krug',()=>({weeks:at(house()).t.w,names:STN,first,ready:house().ready==='eng',change:t=>{start=t;say()}})).then(k=>KR=k);
  const on=e=>{const y=(e?e.detail.page:root.dataset.kitPage)==='etapy';if(y&&!V){V=mini({sc:$('#eS'),box:$('#eS .p3'),wait:W,cfg:house,p:()=>now().p,why,on:()=>flat(),fits:()=>W.querySelector('img').src.includes('nedelya')&&same(house(),SH),
     inset:()=>{const i=$('#eI'),side=getComputedStyle(i).position==='absolute';return[0,14,side?i.offsetWidth+16:0,0]}});const go=()=>V&&V.enter();
    document.readyState==='complete'||eco?setTimeout(go,60):addEventListener('load',()=>soon(go),{once:true})}else if(!y&&V){V.leave();V=null}};
@@ -2039,7 +2104,7 @@ const CUT=(()=>{let M=null;return()=>{if(M)return M;const C={ink:'currentColor',
 /* стена выбранного дома: слои снаружи внутрь. В коробке только кладка или каркас */
 const wallCard=c=>{const{C,W0,wall}=CUT(),L=W0.find(w=>w[0]===c.walls)[2].map(x=>x.slice(0,3)),f=c.walls==='frame',air=['Воздушный зазор, 30 мм',30,'air'],out={plaster:f?[['Фасадная штукатурка по сетке',10,C.pl],['Плита под штукатурку',12,C.wd]]:[['Фасадная штукатурка по сетке',10,C.pl]],wood:[['Фасадная доска',20,C.wd],air],brick:[['Облицовочный кирпич, 120 мм',120,C.cer],air]}[c.facade],A=c.ready==='box'?[f?['Стойки каркаса, 150 мм',150,C.wd]:L[2]]:[...out,...L.slice(f?2:1)];
  return`${c.ready==='box'?'В коробке стена без утеплителя и отделки.':'Стена вместе с фасадом, слои от улицы внутрь.'}${c.floors>1?' Между этажами плиты перекрытия.':''}</p><div class="lrw">${wall(A)}<ol>${A.map(x=>`<li>${x[0]}</li>`).join('')}</ol></div><p><a class="more" href="tehnologii/" data-kit-go="tehnologii">Сравнить стены на странице «Технологии»</a>`};
-onPage('tehnologii',()=>{const{C,F,tag,W0,wall}=CUT(),all=x=>x.join(' ');
+onPage('tehnologii',()=>{act($('#teplo'),'__STR_TEPLO__','HS_teplo',()=>({wall:cfg.walls}));const{C,F,tag,W0,wall}=CUT(),all=x=>x.join(' ');
  const B={...H.DEF,extra:[]},pr=w=>H.calc({...B,walls:w}).lines.find(l=>l[0]==='Стены')[1],tm=w=>H.term({...B,walls:w}).w[2];
  const wp=k=>{const d=pr(k)-pr('gas');return d?`${d>0?'Дороже':'Дешевле'} газобетона на ${num(Math.abs(d))} р.`:`Стены стоят от ${num(pr(k))} р.`};
  $('#tW').innerHTML=W0.map(([k,n,L,a,b])=>`<article><figure>${wall(L)}</figure><div><h3>${n}</h3><p class="pr">${wp(k)}</p></div><ol>${L.map((l,i)=>`<li><i>${i+1}</i>${l[0]}</li>`).join('')}</ol><dl><div><dt>За что берут</dt><dd>${all(a)}</dd></div><div><dt>О чём предупредим</dt><dd>${all(b)}</dd></div><div><dt>Стены дома 120 м²</dt><dd>от ${wk(tm(k))}</dd></div></dl></article>`).join('');
@@ -2106,7 +2171,7 @@ onPage('tehnologii',()=>{const{C,F,tag,W0,wall}=CUT(),all=x=>x.join(' ');
  document.addEventListener('kit:page',on);on()});
 
 /* ===== люди: портреты нарисованы ровным контуром и тремя оттенками серого ===== */
-onPage('o-kompanii',()=>{const I='#121417',A='#cfd4d8',B='#8d969d',D='#454d54',W='#f0f2f3';
+onPage('o-kompanii',()=>{act($('#urov'),'__STR_UROVEN__','HS_uroven',()=>({}));const I='#121417',A='#cfd4d8',B='#8d969d',D='#454d54',W='#f0f2f3';
 const o=(d,f)=>`<path d="${d}" fill="${f}"/>`,l=(d,w=3)=>`<path d="${d}" fill="none" stroke-width="${w}"/>`;
 const HEAD='M102 122c0-40 20-60 48-60s48 20 48 60v18c0 36-26 60-48 60s-48-24-48-60Z',EAR='M102 126c-12-6-16 4-13 15 2 9 8 14 15 12ZM198 126c12-6 16 4 13 15-2 9-8 14-15 12Z',NECK='M126 184h48v36l-24 24-24-24Z';
 const face=(br='M118 121q12-6 23-1M159 120q11-5 23 1',m='M137 178q13 4 26 0')=>l(br,4)+`<g fill="${I}" stroke="none"><circle cx="130" cy="136" r="3.6"/><circle cx="170" cy="136" r="3.6"/></g>`+l('M151 138l-5 20h8',2.5)+l(m);
@@ -2142,7 +2207,9 @@ const P=[
    ['Газобетон, керамика или каркас?','Каркас быстрее и легче, керамика прочнее и тяжелее, газобетон посередине по цене. <a href="tehnologii/" data-kit-go="tehnologii">Посмотрите все три в разрезе</a>.'],
    ['Есть ли гарантия?','Да. Срок пишем в договоре отдельно для фундамента и стен, крыши, окон и инженерии.']]]];
  const d=([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`;
- onPage('voprosy',()=>{const q=$('#qall');/* ответы уже есть в готовой странице; рисуем заново, только если в кабинете владельца сменили цены */if(q.firstElementChild&&!LS.get('house-price',0))return;q.innerHTML=Q.map(([t,L])=>`<div class="qg"><h2>${t}</h2><div class="faq">${L.map(d).join('')}</div></div>`).join('')});onPage('home',()=>$('#qhome').innerHTML=Q.flatMap(x=>x[1]).filter(x=>x[2]).map(d).join(''))}
+ /* короткие надписи для кирпичей, порядок как в Q */
+ const BR=['Почему цена «от»?','Вырастет ли цена?','Что не входит в расчёт?','Сначала коробку?','Сколько строится?','Можно ли зимой?','Зачем ждать бетон?','Участка ещё нет','Какие нужны документы?','Зачем проверять грунт?','Можно изменить проект?','Из чего строить?','Есть ли гарантия?'];
+ onPage('voprosy',()=>{act($('#kirp'),'__STR_KIRPICHI__','HS_kirpichi',()=>({list:Q.flatMap(x=>x[1]),names:BR,tel:'<a href="tel:+375296003737" class="kit-nw">+375 (29) 600-37-37</a>'})).then(k=>{if(k)$('#qh').hidden=false});const q=$('#qall');/* ответы уже есть в готовой странице; рисуем заново, только если в кабинете владельца сменили цены */if(q.firstElementChild&&!LS.get('house-price',0))return;q.innerHTML=Q.map(([t,L])=>`<div class="qg"><h2>${t}</h2><div class="faq">${L.map(d).join('')}</div></div>`).join('')});onPage('home',()=>$('#qhome').innerHTML=Q.flatMap(x=>x[1]).filter(x=>x[2]).map(d).join(''))}
 
 }
 </script>
