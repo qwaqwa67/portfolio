@@ -60,9 +60,11 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 @media(max-width:699px){.btn{min-height:48px}}
 :focus-visible{outline:3px solid var(--lnk);outline-offset:3px}
 .kit-err{color:var(--er)}
+/* телефон: размытие под панелями и широкие тени считаются на каждом кадре, поэтому панели сплошные, а тени короче */
+@media(hover:none){:root,[data-t]{--shd:0 12px 26px -16px rgba(var(--shc),.42);--glass:rgba(var(--gls),.96)}}
 /* шапка: над сценой прозрачная, небо начинается прямо под ней */
 nav{position:sticky;top:0;z-index:30;background:var(--pap);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav:not([data-clear]){background:color-mix(in srgb,var(--pap) 90%,transparent)}nav:not([data-clear])::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
+@media(hover:hover){@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav:not([data-clear]){background:color-mix(in srgb,var(--pap) 90%,transparent)}nav:not([data-clear])::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}}
 nav[data-clear]{background:none;box-shadow:none}
 /* дымка цвета неба: пункты меню читаются и на фоне стены */
 nav[data-clear]::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 80%,transparent),color-mix(in srgb,var(--sky) 62%,transparent) 48%,transparent)}
@@ -152,7 +154,7 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 .mv [data-a].on{opacity:1;translate:none;pointer-events:auto;visibility:visible;transition-delay:0s}
 .mv .ttl,.mv .low{position:absolute;z-index:2;left:var(--lft);top:50%;transform:translateY(-50%);width:min(400px,33vw)}
 .mv .ttl img,.mv .sc .vh{display:none}.mv .ttl.crd{padding:24px 26px 26px;border-radius:12px;background:var(--card);box-shadow:var(--shd)}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mv .ttl.crd{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
+@media(hover:hover){@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mv .ttl.crd{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}}
 .mv [data-a][data-l]{opacity:1;translate:none}
 /* подписи на одном месте: старая уходит, потом появляется новая */
 .mv :is(.bst,.sez) li{transition:opacity .13s,translate 0s .13s}.mv :is(.bst,.sez) li.on{transition:opacity .28s .13s,translate .45s .13s cubic-bezier(.2,.7,.2,1)}
@@ -178,7 +180,7 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 /* стройка */
 .mv #strojka{--pin:2.8;--fx:78%}.mv .bst{display:block}.mv .bst li{position:absolute;z-index:2;left:var(--lft);top:50%;width:min(400px,33vw);padding:24px 26px 100px;border-radius:12px;translate:0 calc(-50% + 14px)}.mv .bst li.on{translate:0 -50%}.mv .bst .kv{display:none}
 .mv .bpl{position:absolute;z-index:1;left:var(--lft);top:50%;width:min(400px,33vw);height:326px;transform:translateY(-50%);border-radius:12px;background:var(--card);box-shadow:var(--shd)}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mv .bpl{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
+@media(hover:hover){@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mv .bpl{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}}
 .mv .wkd{display:flex;gap:28px;position:absolute;left:26px;right:26px;bottom:42px;margin:0;font-variant-numeric:tabular-nums}.wkd dt{font-size:14px;color:var(--mut)}.wkd dd{margin:2px 0 0;font:600 22px/1.15 var(--hf);white-space:nowrap}
 .mv .seg6{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;position:absolute;left:26px;right:26px;bottom:24px}.seg6 i{height:3px;border-radius:2px;background:linear-gradient(var(--acc),var(--acc)) 0 0/calc(var(--f,0)*100%) 100% no-repeat,var(--line)}
 /* договор */
@@ -230,7 +232,7 @@ nav[data-main] .ncta{background:var(--btn);color:var(--btn-t);box-shadow:none}@m
 .arc.moon .k{fill:var(--mut)}
 .arc text{font:600 21px/1 var(--hf);fill:var(--ink);text-anchor:middle;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .sunb{display:flex;align-items:center;gap:14px;padding:10px 14px 8px;border-radius:12px;background:var(--card)}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sunb{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
+@media(hover:hover){@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sunb{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}}
 .seas{display:grid;gap:4px}
 .seas button{display:flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
 .seas svg{width:20px;height:20px;flex:none}
@@ -269,7 +271,7 @@ input[type=range]{accent-color:var(--ink)}
 .res tr:first-child td{border-top:0}
 .res td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
 .res small{display:block;margin-top:14px;font-size:15px;color:var(--mut);line-height:1.45}
-:is(.kdet,.cdet) summary{list-style:none;gap:10px}.kdet summary::-webkit-details-marker{display:none}.kdet summary::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.kdet[open] summary::after{transform:translateY(4px) rotate(225deg)}.res .btn{width:100%;margin-top:22px}.res .cdet{margin-top:10px}.res .cdet table{margin:0}
+:is(.kdet,.cdet) summary{list-style:none;gap:10px}.kdet summary::-webkit-details-marker{display:none}.kdet summary::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.kdet[open]:not([data-cl]) summary::after{transform:translateY(4px) rotate(225deg)}.res .btn{width:100%;margin-top:22px}.res .cdet{margin-top:10px}.res .cdet table{margin:0}
 /* ===== конструктор: сцена во всю ширину, панель поверх неё ===== */
 .kon,.kon.kit-first{padding:0!important}
 .kw{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 416px;height:calc(100svh - var(--ktop,120px));min-height:540px}
@@ -288,7 +290,7 @@ html[data-kit-page=konstruktor] .kit-bc{padding-top:0;padding-bottom:2px}
 /* внизу сцены одна строка: три кнопки или панель открытого режима. Кнопка выхода всегда в её правом краю */
 .kbar{position:absolute;z-index:4;left:16px;right:432px;bottom:16px;display:flex;justify-content:center;pointer-events:none}
 .ktools,.mbar,.kmn{display:flex;align-items:center;gap:4px;max-width:100%;padding:4px;border-radius:12px;background:var(--card);box-shadow:var(--shd);pointer-events:auto}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ktools,.mbar,.kmn{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
+@media(hover:hover){@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ktools,.mbar,.kmn{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}}
 .ktools button,.kmn button,.ksb [role=menu] button,.kfl button,.wfl button,.kzm button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:44px;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer}
 .ktools svg,.mbx svg,.kzm svg,.kmn svg,.ksb svg{width:20px;height:20px;flex:none}
 @media(hover:hover){:is(.ktools,.kmn,.kfl,.wfl,.kzm,.ksb) button:not([aria-pressed=true]):hover{background:var(--soft)}}
@@ -354,7 +356,7 @@ html[data-kit-page=konstruktor] .kit-bc{padding-top:0;padding-bottom:2px}
 /* деталь, на которую нажали: настройка на полторы секунды обведена */
 @keyframes hl{0%,72%{outline-color:var(--ink)}100%{outline-color:transparent}}.hl{border-radius:8px;outline:2px solid var(--ink);outline-offset:6px;animation:hl 1.7s linear forwards}
 .kpan{position:relative;z-index:2;grid-area:1/2;margin:16px 16px 16px 0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--card);border-radius:12px;box-shadow:var(--shd);min-height:0;overflow:hidden}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.kpan{background:rgba(var(--gls),.88);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}
+@media(hover:hover){@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.kpan{background:rgba(var(--gls),.88);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}}}
 .khead{display:flex;align-items:center;gap:8px;padding:16px 16px 10px 22px}
 .khead h1{font-size:22px;margin-right:auto}
 .ib{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
@@ -847,7 +849,7 @@ html.melt::view-transition-old(root),html.melt::view-transition-new(root){animat
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::before,.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:18px;height:2px;margin-top:-1px;background:var(--ink);transition:transform .25s}
 .faq summary::after{transform:rotate(90deg)}
-.faq details[open] summary::after{transform:none}
+.faq details[open]:not([data-cl]) summary::after{transform:none}
 @media(hover:hover){.faq summary:hover{color:var(--lnk)}}
 .faq details p{padding:0 44px 20px 0;max-width:46em}
 .faq details a{color:var(--lnk);font-weight:600}
@@ -1337,17 +1339,22 @@ const clamp=(x,a,b)=>x<a?a:x>b?b:x,calm=matchMedia('(prefers-reduced-motion:redu
 /* ----- 3D: файл грузится один раз, нужен и главной, и конструктору ----- */
 const SRC='__3D__',small3=()=>innerWidth<1000||(navigator.deviceMemory||8)<=4,net=navigator.connection,eco=net&&(net.saveData||/2g/.test(net.effectiveType||''));
 let glOk;const gl=()=>glOk??=(()=>{try{const c=document.createElement('canvas').getContext('webgl2');if(!c)return false;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();return true}catch(e){return false}})();
-const js=(u,k)=>new Promise((ok,no)=>{if(window[k])return ok(window[k]);const s=document.createElement('script');s.src=u;s.onload=()=>window[k]?ok(window[k]):no(new Error('load'));s.onerror=()=>{s.remove();no(new Error('load'))};document.head.appendChild(s)});
+/* тяжёлую подготовку (3D, фишки) не начинаем посреди прокрутки: ждём, пока палец отпустят и страница остановится. now() — ждать уже некогда */
+let scT=-1e3,tchOn=false;if(!bake){addEventListener('scroll',()=>scT=performance.now(),{passive:true});addEventListener('touchstart',()=>tchOn=true,{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{tchOn=false;scT=performance.now()},{passive:true})}
+const quiet=(f,now=()=>false)=>{const t0=performance.now(),go=()=>!tchOn&&performance.now()-scT>150||performance.now()-t0>5000||now()?f():setTimeout(go,50);go()};
+/* файл 3D между кусками работы спрашивает, не листают ли страницу, и ждёт */window.HOLD=()=>performance.now()-scT<150?new Promise(ok=>quiet(ok)):0;
+/* сначала скачиваем, потом в спокойную минуту запускаем: разбор файла тоже занимает основной поток */
+const js=(u,k,now)=>new Promise((ok,no)=>{if(window[k])return ok(window[k]);const run=()=>quiet(go,now),l=document.createElement('link');l.rel='preload';l.as='script';l.href=u;l.onload=l.onerror=()=>{l.remove();run()};document.head.appendChild(l);const go=()=>{if(window[k])return ok(window[k]);const s=document.createElement('script');s.src=u;s.onload=()=>window[k]?ok(window[k]):no(new Error('load'));s.onerror=()=>{s.remove();no(new Error('load'))};document.head.appendChild(s)}});
 const load=()=>js(SRC,'House3D');
 /* ----- своё действие каждой страницы: файлы _3d/house/str/. Грузится, когда до блока почти долистали; не загрузилось — остаётся обычное содержимое страницы ----- */
 const near=(el,f,m='600px')=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:m});o.observe(el)};
-const byHand=matchMedia('(pointer:coarse)').matches,act=(el,u,k,o)=>new Promise(ok=>{if(bake||!el)return;near(el.getClientRects().length?el:el.parentElement,()=>js(u,k).then(M=>{if(el.isConnected){el.hidden=false;ok(M.start(el,o()));document.dispatchEvent(new Event('kit:btn'))}}).catch(e=>{el.hidden=true;console.warn(e)}))});
+const byHand=matchMedia('(pointer:coarse)').matches,act=(el,u,k,o)=>new Promise(ok=>{if(bake||!el)return;const a=el.getClientRects().length?el:el.parentElement;const soonSeen=()=>{const r=a.getBoundingClientRect();return r.top<innerHeight+240&&r.bottom>-240};near(a,()=>js(u,k,soonSeen).then(M=>quiet(()=>{if(el.isConnected)try{el.hidden=false;ok(M.start(el,o()));document.dispatchEvent(new Event('kit:btn'))}catch(e){el.hidden=true;console.warn(e)}},soonSeen)).catch(e=>{el.hidden=true;console.warn(e)}),'1500px')});
 /* ----- один макет на весь сайт: полотно и дом переходят со страницы на страницу, а не собираются заново. Минуту никому не нужны — память видеокарты освобождается ----- */
 const ONE=(()=>{let A=null,G=null,cur=null,back=null,n=0,t=0;
  const ret=()=>{if(back){const f=back;back=null;const g=f();if(g)G=g}},free=()=>{ret();clearTimeout(t);cur=null;n++;if(A){A.dispose();A=null}if(G){const x=G.r.getContext().getExtension('WEBGL_lose_context');G.r.dispose();x&&x.loseContext();G=null}window.__studio=null},rest=()=>{clearTimeout(t);t=setTimeout(free,6e4)};
  return{free,
   /* box — куда поставить полотно, o — то же, что у House3D.studio. Отдаёт макет или null, если за это время ушли */
-  async take(box,o){ret();const my=++n,ok=()=>my===n&&(!o.alive||o.alive());cur=box;clearTimeout(t);await load();if(!ok())return null;
+  async take(box,o){ret();const my=++n,ok=()=>my===n&&(!o.alive||o.alive());cur=box;clearTimeout(t);await load();await HOLD();if(!ok())return null;
    const q={...o,alive:ok,onLost:()=>{A=null;window.__studio=null;o.onLost&&o.onLost()}};let a=A&&await A.adopt(box,q);
    if(!a&&ok()){if(A){A.dispose();A=null}const g=G;G=null;a=await House3D.studio(box,{...q,gpu:g});if(a&&!ok()){if(A)a.dispose();else{A=a;a.park();if(!cur)rest()}return null}}
    if(!a)return null;return window.__studio=A=a},
@@ -1366,9 +1373,10 @@ const root=document.documentElement,navEl=$('nav'),themeC=$('meta[name=theme-col
 const setT=(el,v)=>{if((el.dataset.t||'day')!==v)el.dataset.t=v};
 /* размеры читаем только на главной: на остальных страницах это заставляло браузер раскладывать страницу раньше времени */
 const isHome=()=>(root.dataset.kitPage||'home')==='home';let tcR=0;
-const navPaint=()=>{const n=$('nav')||navEl;if(!n)return;const s=isHome()?scUnder(n.getBoundingClientRect().bottom+2):null,/* последний раздел и подвал главной тёмные, шапка над ними тоже */z=!s&&isHome()&&root.classList.contains('mv')&&$('#zayavka'),k=s?s.dataset.t||root.dataset.t||'day':z&&z.getBoundingClientRect().top<=n.getBoundingClientRect().bottom+2?'night':root.dataset.t||'day',soft=!!s&&n.hasAttribute('data-over'),sky=s?getComputedStyle(s).getPropertyValue('--sky').trim():'';n.toggleAttribute('data-soft',soft);n.toggleAttribute('data-over',!!s);/* над сценами шапка прозрачная, под ней дымка цвета сцены */n.toggleAttribute('data-clear',!!s);n.toggleAttribute('data-top',!s&&scrollY<6&&!/^(home|admin)$/.test(root.dataset.kitPage||'home'));setT(n,k);if(n._sky!==sky){n._sky=sky;sky?n.style.setProperty('--sky',sky):n.style.removeProperty('--sky')}
+/* во время прокрутки перекрашиваем, только если под шапкой сменилась сцена или её время суток: чтение цветов заставляет браузер заново считать стили */
+let npK='';const navPaint=e=>{const n=$('nav')||navEl;if(!n)return;const hm=isHome(),nb=hm?n.getBoundingClientRect().bottom+2:0,s=hm?scUnder(nb):null,/* последний раздел и подвал главной тёмные, шапка над ними тоже */z=!s&&hm&&root.classList.contains('mv')&&$('#zayavka'),k=s?s.dataset.t||root.dataset.t||'day':z&&z.getBoundingClientRect().top<=nb?'night':root.dataset.t||'day',ov=n.hasAttribute('data-over'),K=[s&&s.id,k,root.dataset.t,ov,scrollY<6,root.dataset.kitPage].join();if(e&&e.type==='scroll'&&K===npK)return;npK=K;const soft=!!s&&ov,sky=s?getComputedStyle(s).getPropertyValue('--sky').trim():'';n.toggleAttribute('data-soft',soft);n.toggleAttribute('data-over',!!s);/* над сценами шапка прозрачная, под ней дымка цвета сцены */n.toggleAttribute('data-clear',!!s);n.toggleAttribute('data-top',!s&&scrollY<6&&!/^(home|admin)$/.test(root.dataset.kitPage||'home'));setT(n,k);if(n._sky!==sky){n._sky=sky;sky?n.style.setProperty('--sky',sky):n.style.removeProperty('--sky')}
  cancelAnimationFrame(tcR);tcR=requestAnimationFrame(()=>{const c=sky||getComputedStyle(n).getPropertyValue('--pap').trim();if(themeC.content!==c)themeC.content=c})};
-if(!bake){addEventListener('scroll',navPaint,{passive:true});addEventListener('resize',navPaint);document.addEventListener('kit:page',()=>requestAnimationFrame(navPaint));requestAnimationFrame(navPaint)}
+if(!bake){addEventListener('scroll',navPaint,{passive:true});{let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;navPaint()}})}document.addEventListener('kit:page',()=>requestAnimationFrame(navPaint));requestAnimationFrame(navPaint)}
 /* ----- дуга с солнцем: одна и та же на главной и в конструкторе. d — где закат, move(u,тянут ли) ----- */
 const mkArc=(el,{d,move,keys,name})=>{el.innerHTML='<svg viewBox="0 0 240 94" aria-hidden="true"><path class="h" d="M0 70H240"/><path class="p" d="M12 70A92 58 0 0 1 196 70"/><path class="p n" d="M196 70A34 16 0 0 0 230 86"/><text x="104" y="60"></text><circle class="g" r="17"/><circle class="k" r="10"/></svg>';
  const s=el.firstChild,C=el.querySelectorAll('circle'),T=$('text',s);el.setAttribute('role','slider');el.tabIndex=0;el.setAttribute('aria-label',name);el.setAttribute('aria-valuemin',0);el.setAttribute('aria-valuemax',100);let on=false;
@@ -1398,13 +1406,15 @@ if(MV){
  const pack=id=>{let P=PK[id];if(P)return P;P=PK[id]={n:0,w:0,h:0,F:[],cb:new Set,er:false,done:false};const say=()=>P.cb.forEach(f=>f());
   const get=async()=>{const r=await fetch(KD+id+'.bin');if(!r.ok)throw new Error(r.status);let b=new Uint8Array(+r.headers.get('content-length')||1<<17),l=0,h=0,k=0,at=0;
    const add=c=>{if(l+c.length>b.length){const q=new Uint8Array(Math.max(b.length*2,l+c.length));q.set(b.subarray(0,l));b=q}b.set(c,l);l+=c.length;const d=new DataView(b.buffer);if(!h){if(l<12)return;h=12+8*d.getUint32(0,true)}if(l<h)return;if(!at){P.w=d.getUint32(4,true);P.h=d.getUint32(8,true);at=h;P.n=(h-12)/8}
-    let ok=0;while(k<P.n){const s=d.getUint32(16+k*8,true);if(at+s>l)break;P.F[d.getUint32(12+k*8,true)]=new Blob([b.subarray(at,at+s)],{type:'image/jpeg'});at+=s;k++;ok=1}ok&&say()};
+    let ok=0;while(k<P.n){const s=d.getUint32(16+k*8,true);if(at+s>l)break;P.F[d.getUint32(12+k*8,true)]=[at,s];at+=s;k++;ok=1}P.b=b;ok&&say()};
    if(r.body&&r.body.getReader){const q=r.body.getReader();for(;;){const{done,value}=await q.read();if(done)break;add(value)}}else add(new Uint8Array(await r.arrayBuffer()));if(!P.n||k<P.n)throw new Error('short')};
   ready.then(get).catch(()=>new Promise(ok=>setTimeout(ok,2500)).then(get)).then(()=>{P.done=true;say()},()=>{P.er=true;say()});return P};
- const dec=b=>window.createImageBitmap?createImageBitmap(b):new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(b);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=no;i.src=u});
+ /* раскрыть кадр. Safari делает createImageBitmap в основном потоке, а картинку с decode() — в стороне, поэтому ему картинки; остальным наоборот */
+ const SF=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium/.test(navigator.userAgent),dec=b=>{if(window.createImageBitmap&&!SF)return createImageBitmap(b);const i=new Image,u=URL.createObjectURL(b),end=()=>URL.revokeObjectURL(u);i.src=u;return(i.decode?i.decode():new Promise((ok,no)=>{i.onload=ok;i.onerror=no})).then(()=>{end();return i},e=>{end();throw e})},
+  drop1=b=>b.close?b.close():b.removeAttribute('src');
  /* один холст: рядом с нужным местом держим несколько раскрытых кадров, остальные отпускаем */
  const player=(cv,{st,first,fail,wide=6})=>{const x=cv.getContext('2d',{alpha:false}),B=new Map,Q=new Set;let P=null,id='',f=0,dir=1,live=false,key='',W=0,H0=0,fx=.5,fy=.5,shown=false,R=0;
-  const free=()=>{for(const b of B.values())b.close&&b.close();B.clear()},drop=()=>{const c=Math.round(f);for(const[k,b]of B)if(Math.abs(k-c)>R+2){b.close&&b.close();B.delete(k)}};
+  const free=()=>{for(const b of B.values())drop1(b);B.clear()},drop=()=>{const c=Math.round(f);for(const[k,b]of B)if(Math.abs(k-c)>R+2){drop1(b);B.delete(k)}};
   const size=()=>{const w=cv.offsetWidth,h=cv.offsetHeight;if(!P||!P.n||!w||!h)return;const s=Math.max(w/P.w,h/P.h),a=Math.round(w/s),b=Math.round(h/s);if(st){const c=getComputedStyle(st);const g=k=>{const v=parseFloat(c.getPropertyValue(k));return v>=0?v/100:.5};fx=g('--fx');fy=g('--fy')}if(a!==W||b!==H0){W=cv.width=a;H0=cv.height=b}key=''};
   const put=(b,a)=>{x.globalAlpha=a;x.drawImage(b,-Math.round((P.w-W)*fx),-Math.round((P.h-H0)*fy))};
   const draw=()=>{if(!live||!P||!P.n||!W)return;const i=Math.floor(f),a=f-i,A=B.get(i),C=B.get(i+1);let k='';
@@ -1412,7 +1422,7 @@ if(MV){
    else{let n=-1,d=1e9;for(const j of B.keys()){const q=Math.abs(j-f);if(q<d){d=q;n=j}}if(n<0)return;k=n+':0';if(k!==key)put(B.get(n),1)}key=k;if(!shown){shown=true;first&&first()}};
   const fill=()=>{if(!live||!P||!P.n)return;drop();const c=Math.round(f);while(Q.size<3){let j=-1;for(let d=0;d<=R&&j<0;d++)for(const i of d?[c+d*dir,c-d*dir]:[c])if(i>=0&&i<P.n&&P.F[i]&&!B.has(i)&&!Q.has(i)){j=i;break}
     /* пока набор не докачан, берём ближайший из пришедших */if(j<0&&!B.size&&!Q.size){let m=1e9;P.F.forEach((q,i)=>{if(q&&Math.abs(i-c)<m){m=Math.abs(i-c);j=i}})}if(j<0)break;
-    const my=P;Q.add(j);dec(P.F[j]).then(b=>{Q.delete(j);if(!live||P!==my){b.close&&b.close();return}B.set(j,b);draw();fill()},()=>{Q.delete(j)})}};
+    const my=P;Q.add(j);{const[at,sz]=P.F[j];dec(new Blob([P.b.subarray(at,at+sz)],{type:'image/jpeg'})).then(b=>{Q.delete(j);if(!live||P!==my){drop1(b);return}B.set(j,b);draw();fill()},()=>{Q.delete(j)})}}};
   const news=()=>{if(P.er&&!P.F.length)return fail&&fail();if(!W)size();fill()};
   return{cv,get n(){return P?P.n:0},get shown(){return shown},/* нужный кадр уже раскрыт (для проверок и съёмки) */get ok(){const i=Math.floor(f);return!live||!!(P&&P.n)&&B.has(i)&&(f-i<.03||B.has(i+1))},
    /* на экране держим запас кадров в обе стороны, за экраном только один */near(v){const r=v?wide:0;if(r!==R){R=r;fill()}},
@@ -1452,7 +1462,7 @@ D.sloi={fr:(p,n)=>seg(p,.02,.95)*(n-1),draw(p){if(PRT.matches)p=1;let v=0;for(co
    if(s.pl&&s.pl.n){let v=s.d.fr(s.p,s.pl.n);if(still)v=Math.round(v);const g=v-s.f;if(Math.abs(g)<.02||s.jump){s.f=v;s.jump=false}else{s.f+=g*(1-Math.exp(-dt/(still?90:45)));go=true}/* ждём остановки: на месте остаётся один чёткий кадр */if(!still&&Math.abs(s.f-Math.round(s.f))>.02)go=true;s.pl.set(s.f)}
    if(s.last!==s.p||s.lf!==s.f){s.last=s.p;s.lf=s.f;s.d.draw(s.p,s);s.seen=true;for(const c of s.caps){const on=s.p>=c.r[0]&&s.p<c.r[1];if(c.on!==on){c.on=on;c.e.classList.toggle('on',on)}}}}
   for(const s of A)if(s.vis&&s.d.step&&s.d.step(still,dt))go=true;if(go)kick()};
- const size=()=>{const g=S[0].el.offsetParent?$('.stg',S[0].el):null;if(!isHome()||!g)return;vh=g.offsetHeight;const n=$('nav');if(n)root.style.setProperty('--navh',n.offsetHeight+'px');const b=$('.kit-bar,.demo');S[0].el.style.setProperty('--bar',(b?b.offsetHeight:0)+'px');tall=mqP.matches;
+ const size=()=>{const g=S[0].el.offsetParent?$('.stg',S[0].el):null;if(!isHome()||!g)return;vh=g.offsetHeight;const n=$('nav'),b=$('.kit-bar,.demo'),nh=(n?n.offsetHeight:72)+'px',bh=(b?b.offsetHeight:0)+'px';if(size.k!==nh+bh){size.k=nh+bh;root.style.setProperty('--navh',nh);S[0].el.style.setProperty('--bar',bh)}tall=mqP.matches;
   for(const s of S){if(s.d.size)s.d.size(s);if(s.pl){if(s.near)s.pl.on(name(s));s.pl.size()}s.last=-1}kick()};
  const name=s=>({top:'vhod',strojka:'stroika'}[s.id]||s.id)+(tall?'-p':'-l');
  /* набор следующей сцены начинаем качать, как только пришёл набор этой и страницу листают */
@@ -1464,7 +1474,7 @@ D.sloi={fr:(p,n)=>seg(p,.02,.95)*(n-1),draw(p){if(PRT.matches)p=1;let v=0;for(co
  mvInit=()=>{reveal();$('.ttl.crd').dataset.t='day';if(D.doma.make){D.doma.make();D.doma.make=null}size();first();for(const s of S)IO.observe(s.el)};
  addEventListener('scroll',()=>{const m=moved;moved=performance.now();if(!m)S.filter(s=>s.near).forEach(ahead);kick();clearTimeout(idle);idle=setTimeout(kick,150)},{passive:true});
  /* поворот телефона меняет высоту страницы: остаёмся на том же месте той же сцены */
- addEventListener('resize',()=>{const w=innerWidth,s=w!==wid&&S.find(s=>s.near&&s.p>0&&s.p<1);wid=w;const p=s&&s.p;size();if(s){const r=s.el.getBoundingClientRect();scrollTo({top:r.top+scrollY+p*span(s),behavior:'instant'})}});
+ addEventListener('resize',()=>{/* на iPhone при прокрутке прячется адресная строка: ширина та же, сцены не меняются */const st0=$('.stg',S[0].el);if(innerWidth===wid&&(!isHome()||st0&&st0.offsetHeight===vh))return;const w=innerWidth,s=w!==wid&&S.find(s=>s.near&&s.p>0&&s.p<1);wid=w;const p=s&&s.p;size();if(s){const r=s.el.getBoundingClientRect();scrollTo({top:r.top+scrollY+p*span(s),behavior:'instant'})}});
  document.fonts&&document.fonts.ready.then(size);addEventListener('load',size);document.addEventListener('kit:page',()=>requestAnimationFrame(size));
  /* с клавиатуры: ссылка за краем ленты или в подписи — прокручиваем туда, где её видно */
  $('main').addEventListener('focusin',e=>{const s=S.find(s=>s.el.contains(e.target));if(!s||!e.target.matches(':focus-visible'))return;const c=e.target.closest('[data-a]');let p=null;if(s.d.to)p=s.d.to(s,e.target);else if(c){const r=c.dataset.a.split(' ').map(Number);if(s.p<r[0]||s.p>r[1])p=Math.min(1,r[0]+.06)}else if(s.id==='top'&&s.p>.01)p=0;if(p===null||p===undefined)return;const r=s.el.getBoundingClientRect();s.el.querySelector('.stg').scrollTop=0;scrollTo({top:r.top+scrollY+p*span(s),behavior:'instant'})});
@@ -1538,7 +1548,7 @@ const tweak=(patch,o)=>{const w={...cfg,...patch};change(patch,o);return H.told(
  subs.push(draw);f.addEventListener('input',e=>{const i=e.target;tl=H.told({...cfg,...wish(i)},H.fix({...cfg,...wish(i)}));change(wish(i),{step:false})});draw(false)}
 
 /* при первой загрузке 3D ждёт первого движения посетителя или 3,5 с */
-const soon=f=>{const ev=['scroll','pointerdown','pointermove','touchstart','keydown'],go=()=>{clearTimeout(t);ev.forEach(e=>removeEventListener(e,go));f()},t=setTimeout(go,3500);ev.forEach(e=>addEventListener(e,go,{passive:true}))};
+const soon=f=>{const ev=['scroll','pointerdown','pointermove','touchstart','keydown'],go=()=>{clearTimeout(t);ev.forEach(e=>removeEventListener(e,go));quiet(f)},t=setTimeout(go,3500);ev.forEach(e=>addEventListener(e,go,{passive:true}))};
 /* ----- живой макет: один и тот же код в конструкторе и на странице проекта, сцена на странице всегда одна -----
    o: узлы sc box wait tools lab flo hint, cfg() — дом, first — что видно до макета, cover — картинка вместо 3D, why — подпись к ней */
 /* солнце по комнатам обычными словами: утро и вечер выбранного сезона, по окнам каждой комнаты. Сколько света, считает lit.js */
@@ -1844,7 +1854,7 @@ const WALLS={gas:'Газобетон 300 мм. Ровные блоки, стен
  const unmount=()=>{if(V.K)snap();V.unmount()};
  /* высота: экран минус то, что над конструктором (плашка, шапка, крошки), поэтому цена видна сразу */
  const fit=()=>{if(!here())return;const t=Math.round($('.kw').getBoundingClientRect().top+scrollY);$('.kw').style.setProperty('--ktop',t+'px')};
- addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);window.ResizeObserver&&new ResizeObserver(()=>{if(scrollY<200)fit()}).observe($('nav'));
+ {let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W||scrollY<200){W=innerWidth;fit()}})}document.fonts&&document.fonts.ready.then(fit);window.ResizeObserver&&new ResizeObserver(()=>{if(scrollY<200)fit()}).observe($('nav'));
  document.addEventListener('kit:page',e=>{if(bake)return;if(e.detail.page!=='konstruktor')return unmount();CAM.from(e.detail.q,()=>here()&&CAM.show({o:cfg,link:()=>absl('konstruktor',{...H.toQ(cfg),ar:1})}));const q=H.fromQ(e.detail.q);if(q&&!same(q,cfg)){const cfg0=cfg;cfg=q;/* прежний дом вернёт «Отменить» */hist=same(cfg0,H.fix(H.SHOW))?[]:[cfg0];remember();pub(false)}fit();requestAnimationFrame(fit);url();compare();const go=()=>{fit();if(here())V.enter()};document.readyState==='complete'?go():addEventListener('load',()=>setTimeout(go,60),{once:true})});
 
  /* картинка текущего дома: для заявки и сравнения */
@@ -2212,7 +2222,7 @@ onPage('tehnologii',()=>{act($('#teplo'),'__STR_TEPLO__','HS_teplo',()=>({wall:c
  const line=(t,b)=>{$$('.kno,.btn',W).forEach(x=>x.remove());if(b){W.insertAdjacentHTML('beforeend',`<button class="btn ghost" type="button">${b}</button>`);$('.btn',W).onclick=mount}if(t)W.insertAdjacentHTML('beforeend',`<p class="kno">${t}</p>`)};
  const bare=()=>{sc.classList.remove('on');box.classList.remove('in');W.hidden=false;ap=0;drop()},flat=(t,again)=>{K=null;st='flat';tx.classList.add('flat');bare();line(`${t} Все слои есть на рисунке и в списке.`,again&&'Попробовать ещё раз')};
  const back=()=>getComputedStyle(sc).backgroundColor,theme=()=>K&&requestAnimationFrame(()=>K&&K.theme(back(),dark()));
- const mount=async()=>{if(st==='load'||st==='3d')return;if(!gl())return flat(NO3.gl);st='load';line('');const my=++tok;let C;try{await load();C=await js('__CUT__','HouseCut')}catch(e){if(my===tok)flat(NO3.net,1);return}if(my!==tok)return;
+ const mount=async()=>{if(st==='load'||st==='3d')return;if(!gl())return flat(NO3.gl);st='load';line('');const my=++tok;let C;try{await load();C=await js('__CUT__','HouseCut');await HOLD()}catch(e){if(my===tok)flat(NO3.net,1);return}if(my!==tok)return;
   try{const g=ONE.lend(()=>{const k=K;K=null;tok++;st='off';bare();return k?k.dispose():null});
    K=await C.cut(box,{gpu:g,small:small3(),still:calm.matches,back:back(),dark:dark(),onFrame:tags,alive:()=>my===tok,onLost:()=>{tok++;flat(NO3.lost,1)},onPick:i=>choose(i===sel?-1:i)});if(!K)return;K.live(vis);
    if(!await build()||my!==tok)return;st='3d';tx.classList.remove('flat');box.classList.add('in');sc.classList.add('on');setTimeout(()=>{if(my===tok&&st==='3d')W.hidden=true},450);

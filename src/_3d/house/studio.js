@@ -22,7 +22,7 @@ const PLAY={roof:[.42,.557],facade:[.708,.83],terrace:[.785,.822],garage:[.785,.
 const first=(G,h)=>{const W={hall:1,land:1,stair:1.15,live:1.7,lounge:1.5},far=a=>{let s=0;for(let d=.4;d<9;d+=.3){const x=h.x+Math.sin(a)*d,z=h.z-Math.cos(a)*d;if(!G.see(h.fl,[h.x,h.z],[x,z]))break;const i=G.roomAt(h.fl,x,z),r=G.all[i&&i.i!==undefined?i.i:i];/* вид в санузел или кладовую не считается */s+=.3*(r?W[r.k]??.25:.6)}return s};let b=[-1,0];for(let i=-6;i<=6;i++){const a=i*.26;let s=0;for(let k=-2;k<=2;k++)s+=far(a+k*.2)*(k?1:1.4);s-=Math.abs(i)*.5;if(s>b[0])b=[s,a]}return b[1]};
 export async function studio(box,{cfg,small=false,shot=false,still=false,p=1,sunAt=null,sun:S0={n:265,m:780},inset=()=>[0,0],touch:TC=null,walk:WK=()=>window.HouseWalk,gpu=null,onFrame,onLost,alive=()=>true}={}){
   /* макет на сайте один: со страницы на страницу переезжает это же полотно, см. adopt и park внизу */
-  let t0=performance.now();const rest=async()=>{if(shot||performance.now()-t0<8)return;await new Promise(f=>{const c=new MessageChannel;c.port1.onmessage=()=>{c.port1.close();requestAnimationFrame(()=>setTimeout(f,0))};c.port2.postMessage(0)});t0=performance.now()};
+  let t0=performance.now();const rest=async()=>{if(shot||performance.now()-t0<8)return;await new Promise(f=>{const c=new MessageChannel;c.port1.onmessage=()=>{c.port1.close();requestAnimationFrame(()=>setTimeout(f,0))};c.port2.postMessage(0)});await window.HOLD?.();t0=performance.now()};
   const{canvas,r}=gpu||renderer();let own=0;
   const scene=new Scene,camera=new PerspectiveCamera(26,1,1,420),O=lookInit(),WD=await world(scene,{small,shot,rest}),sun=WD.sun;
   const tex={},cutP=new Plane(new Vector3(0,-1,0),1e3),SN={};

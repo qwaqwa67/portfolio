@@ -80,7 +80,7 @@ small.mut{display:block;font-size:12.5px;line-height:1.35;margin-top:2px}
 .adm-site{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:calc(var(--r) * .7);color:inherit;text-decoration:none;font-size:14px;opacity:.8}
 .adm-sh{position:fixed;inset:0;z-index:35;background:rgba(8,10,14,.45)}
 .adm-m{min-width:0;display:flex;flex-direction:column}
-.adm-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:14px clamp(16px,3vw,32px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.adm-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:14px clamp(16px,3vw,32px);background:var(--bg);border-bottom:1px solid var(--ln)}
 .adm-top h1{font-size:clamp(20px,2.2vw,26px);line-height:1.15;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adm-bg{display:none;width:42px;height:42px;flex:none;border:1px solid var(--ln);border-radius:calc(var(--r) * .7);background:var(--sf);place-items:center;cursor:pointer}
 .adm-q{position:relative;width:min(340px,34vw)}
@@ -471,7 +471,7 @@ p.acat-n{margin:-6px 0 0}
 /* ---------- уведомление на «телефоне» ---------- */
 .apush{position:fixed;top:16px;right:16px;z-index:300;width:min(340px,calc(100vw - 32px));transform:translateY(-130%);transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .apush.on{transform:none}
-.apush-i{display:flex;gap:12px;padding:12px 14px;border-radius:18px;background:rgba(250,250,252,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.22);color:#111;font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.apush-i{display:flex;gap:12px;padding:12px 14px;border-radius:18px;background:#fafafc;box-shadow:0 12px 30px rgba(0,0,0,.22);color:#111;font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .apush-a{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:#229ed9;color:#fff}
 .apush small{display:block;font-size:12px;color:#6b7280}
 .apush b{display:block;font-size:14px}

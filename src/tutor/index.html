@@ -52,7 +52,7 @@ p{margin:0}
 .btn:disabled{opacity:.45;cursor:default;transform:none}
 :focus-visible{outline:3px solid var(--amb);outline-offset:3px}
 /* навигация */
-nav{position:sticky;top:0;z-index:30;background:rgba(246,245,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
+nav{position:sticky;top:0;z-index:30;background:#f6f5ff;border-bottom:1.5px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max(5vw,16px);max-width:1280px}
 .logo{display:flex;align-items:center;gap:10px;font:700 19px/1 Ubuntu,sans-serif;text-decoration:none;white-space:nowrap;flex:none}
 .kit-flogo{font-family:Ubuntu,sans-serif;font-weight:700}
@@ -61,7 +61,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .links a:hover{color:var(--ind)}
 .nseat{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:12px;background:#fff1ef;color:var(--red);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .nseat em{font-style:normal}
-.nseat i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+.nseat i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s 8}
 @keyframes blink{50%{opacity:.25}}
 /* первый экран: тетрадь в клетку */
 .hero{padding:clamp(40px,6vw,80px) max(5vw,16px);background-image:linear-gradient(#e4e1fb 1px,transparent 1px),linear-gradient(90deg,#e4e1fb 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
@@ -216,7 +216,7 @@ footer a{color:var(--amb);text-decoration:none}
 .tc summary{cursor:pointer;font-weight:600;color:var(--ind);list-style:none;display:flex;align-items:center;gap:8px;min-height:32px}
 .tc summary::-webkit-details-marker{display:none}
 .tc summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
-.tc details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.tc details[open]:not([data-cl]) summary::after{transform:rotate(-135deg) translateY(-2px)}
 .tc .rv{display:grid;gap:8px;margin-top:8px}
 .tc .rv p{background:var(--chalk);border-radius:14px;padding:10px 12px}
 .tc .rv small{display:block;margin-top:4px;color:var(--mut)}

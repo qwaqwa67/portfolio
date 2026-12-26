@@ -3,6 +3,8 @@
 const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IO='IntersectionObserver' in window;
+/* изменилась ширина окна. На iPhone «resize» приходит и при прокрутке (прячется адресная строка), там пересчитывать нечего */
+let WW=innerWidth;const RS=[];addEventListener('resize',()=>{if(innerWidth===WW)return;WW=innerWidth;RS.forEach(f=>f())});const onW=f=>RS.push(f);
 /* тяжёлое (расчёт раскладки, Intl) запускается, только когда блок подходит к экрану: первая отрисовка не ждёт */
 const near=(el,fn,m='700px 0px')=>{if(!IO)return fn();const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();fn()}},{rootMargin:m});o.observe(el)};
 
@@ -13,7 +15,7 @@ if(gb&&gm){const gx=gm.querySelector('.gn-x'),R=D.documentElement;
     if(f)(o?gx:gb).focus({preventScroll:true})};
   gb.addEventListener('click',()=>set(true,true));gx.addEventListener('click',()=>set(false,true));
   D.addEventListener('keydown',e=>{if(e.key==='Escape')set(false,true)});
-  addEventListener('resize',()=>{if(innerWidth>833)set(false)});
+  onW(()=>{if(innerWidth>833)set(false)});
   $$('.gn-ml a').forEach((a,i)=>{a.style.setProperty('--i',i);a.addEventListener('click',()=>set(false))})}
 
 /* появление блоков */
@@ -40,7 +42,7 @@ $$('[data-gal]').forEach(nav=>{const g=D.getElementById(nav.dataset.gal);if(!g)r
   const upd=()=>{prev.disabled=g.scrollLeft<4;next.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};
   prev.addEventListener('click',()=>g.scrollBy({left:-step(),behavior:calm?'auto':'smooth'}));
   next.addEventListener('click',()=>g.scrollBy({left:step(),behavior:calm?'auto':'smooth'}));
-  g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
+  g.addEventListener('scroll',upd,{passive:true});onW(upd);upd()});
 
 /* заявки на экране блокировки */
 const box=$('#zayavki');
@@ -108,12 +110,19 @@ $$('.seg').forEach(sg=>{const th=D.createElement('span');th.className='thumb';th
   /* первая расстановка — в кадре отрисовки, а не во время загрузки скрипта (без лишнего пересчёта раскладки) */
   requestAnimationFrame(()=>{place();sg.classList.add('th');requestAnimationFrame(()=>sg.classList.remove('noanim'))});
   new MutationObserver(place).observe(sg,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
-  addEventListener('resize',()=>{sg.classList.add('noanim');place();requestAnimationFrame(()=>sg.classList.remove('noanim'))});
+  onW(()=>{sg.classList.add('noanim');place();requestAnimationFrame(()=>sg.classList.remove('noanim'))});
   if(D.fonts&&D.fonts.ready)D.fonts.ready.then(place)});
 
 /* картинки проявляются после загрузки */
 $$('.shot img,.oc img').forEach(im=>{const ok=()=>im.classList.add('ld');im.addEventListener('load',ok);im.addEventListener('error',ok);if(im.complete&&im.naturalWidth)ok()});
 setTimeout(()=>$$('.shot img,.oc img').forEach(im=>{if(im.complete)im.classList.add('ld')}),4000);
+
+/* вопросы: высота едет плавно, а не прыгает; пока закрывается, стоит data-cl (крестик поворачивается сразу) */
+D.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('summary'),d=s&&s.parentElement;
+  if(!d||d.localName!=='details'||e.defaultPrevented||!d.animate||calm)return;e.preventDefault();
+  const h0=d.offsetHeight,to=d._to===undefined?!d.open:!d._to;if(d._an)d._an.cancel();d._to=to;d.style.overflow='hidden';d.open=to;const h1=d.offsetHeight;d.open=true;d.toggleAttribute('data-cl',!to);
+  const a=d._an=d.animate({height:[h0+'px',h1+'px']},{duration:Math.min(460,240+Math.abs(h1-h0)*.6),easing:'cubic-bezier(.25,.8,.25,1)'});
+  a.onfinish=()=>{d.open=to;d.removeAttribute('data-cl');d.style.overflow='';delete d._to;delete d._an}});
 
 /* чтобы :active срабатывал на iPhone */
 D.addEventListener('touchstart',()=>{},{passive:true});

@@ -36,7 +36,7 @@ p{margin:0}
 .btn:disabled{opacity:.4;cursor:default;background:var(--ink);color:#fff}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* навигация */
-nav{position:sticky;top:0;z-index:30;background:rgba(250,248,245,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:30;background:#faf8f5;border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:28px;min-height:66px;padding:0 max(4vw,16px);max-width:1400px}
 .logo{font:400 26px/1 "Tenor Sans",sans-serif;letter-spacing:.24em;text-decoration:none;text-transform:uppercase}
 .kit-flogo{font-family:"Tenor Sans",sans-serif;letter-spacing:.24em;text-transform:uppercase}
@@ -75,7 +75,7 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:66px;padding:0 max
 .side summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
 .side summary::-webkit-details-marker{display:none}
 .side summary::after{content:"+";font-size:18px;color:var(--mut)}
-.side details[open] summary::after{content:"−"}
+.side details[open]:not([data-cl]) summary::after{content:"−"}
 .fbox{display:grid;gap:6px;padding-top:12px}
 .ck{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}
 .ck input{width:16px;height:16px;accent-color:var(--ink);margin:0}
@@ -200,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .pdp .pp{font-size:24px}
 .acc{border-top:1px solid var(--line);padding:12px 0}
 .acc summary{cursor:pointer;font-size:14px;text-transform:uppercase;letter-spacing:.1em;list-style:none;display:flex;justify-content:space-between}
-.acc summary::after{content:"+";font-size:18px;line-height:1}.acc[open] summary::after{content:"−"}
+.acc summary::after{content:"+";font-size:18px;line-height:1}.acc[open]:not([data-cl]) summary::after{content:"−"}
 .acc p{margin:10px 0 0;font-size:15px;color:var(--mut)}
 .rel{margin-top:clamp(40px,6vw,72px)}
 .rel h2{font:400 clamp(24px,3vw,32px) "Tenor Sans",serif;margin:0 0 20px}

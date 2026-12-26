@@ -22,6 +22,10 @@ const boostCss=css=>{css=css.replace(/\/\*[\s\S]*?\*\//g,'');let o='',cur='';con
   if(st.length)throw new Error('admin.css: несбалансированные скобки');return (o+cur).replace(/\s*\n\s*/g,' ')};
 /* эффекты наведения — только там, где есть мышь: на iPhone кнопка после касания «залипает» в чужом цвете.
    Каждое правило с :hover вне @media(hover:hover) оборачивается в него; остальные селекторы того же правила (:focus-visible и т. п.) остаются как были. */
+/* телефон: тень с размытием 40 px и больше становится вдвое компактнее (@media(hover:none)). Широкую тень видеокарта считает на каждом кадре прокрутки, а на маленьком экране разницы не видно */
+const softSh=(sel,body)=>{const m=/(?:^|;)\s*box-shadow:([^;]+)/.exec(body);if(!m||sel[0]==='@'||/!important/.test(m[1]))return '';let hit=0;
+  const v=splitSel(m[1]).map(l=>l.trim().replace(/^((?:inset )?)(-?[\d.]+(?:px)?) (-?[\d.]+(?:px)?) ([\d.]+)px(?: (-?[\d.]+)px)?/,(a,i,x,y,b,s)=>{if(+b<40)return a;hit=1;const h=(q,k)=>Math.round(parseFloat(q)*k)+'px';return i+h(x,.5)+' '+h(y,.5)+' '+h(b,.5)+(s===undefined?'':' '+h(s,.55))}));
+  return hit?'@media(hover:none){'+sel+'{box-shadow:'+v.join(',')+'}}\n':''};
 const hoverCss=(css,inH=false)=>{let o='',p='',i=0;const n=css.length;
   const skip=j=>{const c=css[j];if(c==='"'||c==="'"){let k=j+1;while(k<n&&css[k]!==c)k+=css[k]==='\\'?2:1;return k+1}if(c==='/'&&css[j+1]==='*'){const k=css.indexOf('*/',j+2);return k<0?n:k+2}if(css.startsWith('url(',j)&&!/["']/.test(css[j+4])){const k=css.indexOf(')',j);return k<0?n:k+1}return j};
   while(i<n){const k=skip(i);if(k>i){if(css[i]!=='/')p+=css.slice(i,k);i=k;continue}const c=css[i];
@@ -32,7 +36,7 @@ const hoverCss=(css,inH=false)=>{let o='',p='',i=0;const n=css.length;
     const sel=p.trim(),body=css.slice(i+1,j-1);p='';i=j;
     if(/^@(media|supports|layer|container)\b/.test(sel)){o+=sel+'{'+hoverCss(body,inH||/hover\s*:\s*hover/.test(sel))+'}';continue}
     const H=inH||sel[0]==='@'?[]:splitSel(sel).filter(x=>x.includes(':hover'));
-    if(!H.length){o+=sel+'{'+body+'}\n';continue}
+    if(!H.length){o+=sel+'{'+body+'}\n'+(inH?'':softSh(sel,body));continue}
     const R=splitSel(sel).filter(x=>!x.includes(':hover'));if(R.length)o+=R.join(',')+'{'+body+'}';o+='@media(hover:hover){'+H.join(',')+'{'+body+'}}\n'}
   return o+p};
 async function main(){

@@ -85,15 +85,15 @@ const show=(p,q={})=>{if(!has(p))p='home';cur={p,q};D.documentElement.dataset.ki
 const align=()=>{const c=main&&$('main>.kit-bc>.wrap');if(!c)return;const ref=secs().filter(n=>!n.hasAttribute('data-kit-off')).map(n=>$('.wrap',n)).find(Boolean);if(!ref)return;
   c.style.cssText='';const a=ref.getBoundingClientRect(),b=c.getBoundingClientRect(),cs=getComputedStyle(ref);
   const l=a.left+parseFloat(cs.paddingLeft)-b.left,r=b.right-(a.right-parseFloat(cs.paddingRight));if(Math.abs(l)>1||Math.abs(r)>1)c.style.cssText=`padding-left:${Math.max(0,parseFloat(getComputedStyle(c).paddingLeft)+l)}px!important;padding-right:${Math.max(0,parseFloat(getComputedStyle(c).paddingRight)+r)}px!important`};
-addEventListener('resize',()=>requestAnimationFrame(align));
+{let W=innerWidth;addEventListener('resize',e=>{if(e.isTrusted&&innerWidth===W)return;W=innerWidth;requestAnimationFrame(align)})}
 const SIV=Element.prototype.scrollIntoView;
 const scrollEl=(el,smooth)=>SIV.call(el,{behavior:smooth&&!RM.matches?'smooth':'auto',block:'start'});
 const pageFor=el=>{const s=main&&main.contains(el)?el.closest('main>*'):null;if(!s)return null;const ps=pagesOf(s);return ps.includes(cur.p)?cur.p:(ps.find(x=>x!=='home')||ps[0])};
 const focusMain=()=>{const h=$$('main>*:not([data-kit-off]) h1, main>*:not([data-kit-off]) h2').find(x=>x.offsetParent);if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}};
-/* плавная смена страницы (view transition), только если демо просит: SITE.vt={old(страница,ссылка),new(страница)} — что превращается во что.
+/* плавная смена страницы (view transition): старая мягко растворяется в новой. SITE.vt={old(страница,ссылка),new(страница)} — если что-то ещё и превращается во что-то.
    Новое нажатие обрывает прежний переход и сразу начинает свой */
 let dst=null,vts=0;
-const flip=(p,q,a,run)=>{const v=S.vt;if(!v||!D.startViewTransition||RM.matches||D.hidden||window.__kitBake)return run();
+const flip=(p,q,a,run)=>{const v=S.vt||{};if(!D.startViewTransition||RM.matches||D.hidden||window.__kitBake)return run();
   dst={p,q};const n=++vts,R=D.documentElement,A=v.old&&v.old(p,a);if(A)A.style.viewTransitionName='scena';R.classList.add('kit-vt');let B=null;
   const t=D.startViewTransition(()=>{if(A)A.style.viewTransitionName='';dst=null;run();B=A&&v.new(p);if(B)B.style.viewTransitionName='scena'});
   const end=()=>{if(B)B.style.viewTransitionName='';if(n===vts)R.classList.remove('kit-vt')};t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)};
@@ -540,13 +540,19 @@ kit.callback=(t='Перезвоним за 15 минут')=>{const m=kit.modal(`
   f.addEventListener('submit',e=>{e.preventDefault();if(!kit.check(f))return;m.close();kit.toast('Заявка принята','Перезвоним '+f.elements.when.value.toLowerCase()+'. Это демо: звонка не будет.')})};
 
 /* шапка на ПК: если пункты не помещаются в строку, сначала прячем подпись кабинета, потом телефон, потом сжимаем меню */
-const nfit=()=>{const nav=$('nav'),w=nav&&$('.wrap',nav);if(!w)return;nav.classList.remove('kit-c1','kit-c2','kit-c3','kit-m1');
+let nk='',ff=0;/* подгонка нужна, только если изменились ширина, меню или шрифт: на iPhone «resize» приходит и тогда, когда при прокрутке прячется адресная строка */
+const nkey=(nav,w)=>innerWidth+'|'+ff+'|'+nav.className.replace('kit-open','').trim()+'|'+w.outerHTML,
+nfit=()=>{const nav=$('nav'),w=nav&&$('.wrap',nav);if(!w||nk===nkey(nav,w))return;nfit0(nav,w);nk=nkey(nav,w)},
+nfit0=(nav,w)=>{nav.classList.remove('kit-c1','kit-c2','kit-c3','kit-m1');
   if(innerWidth<=900){kit.fit&&kit.fit();const lg=$('.logo',w);if(w.scrollWidth>w.clientWidth+1||(lg&&lg.style.fontSize)){nav.classList.add('kit-m1');kit.fit&&kit.fit()}
     /* кнопка в шапке скрыта на телефоне — к правому краю прижимаются вход и меню */const ac=$('.kit-acc',w);if(ac)ac.style.marginLeft=[...w.children].some(e=>e.matches('.btn')&&e.offsetWidth)?'':'auto';const bg=$('.kit-burger',w);if(bg)bg.style.marginLeft=ac&&ac.offsetWidth&&ac.style.marginLeft?'0':'';return}
   {const ac=$('.kit-acc',w),bg=$('.kit-burger',w);if(ac)ac.style.marginLeft='';if(bg)bg.style.marginLeft=''}
   const bad=()=>{const k=[...w.children].filter(n=>n.offsetParent&&getComputedStyle(n).position!=='absolute').map(n=>n.getBoundingClientRect()).filter(r=>r.height);if(!k.length)return false;return Math.max(...k.map(r=>r.top))>=Math.min(...k.map(r=>r.bottom))-2||w.scrollWidth>w.clientWidth+1};
   for(const c of ['kit-c1','kit-c2','kit-c3']){if(!bad())break;nav.classList.add(c)}};
-kit.refit=nfit;/* позвать, если в шапке появилось что-то новое */addEventListener('resize',nfit);D.fonts&&D.fonts.ready.then(nfit);setTimeout(nfit,0);
+kit.refit=nfit;/* позвать, если в шапке появилось что-то новое */addEventListener('resize',nfit);D.fonts&&D.fonts.ready.then(()=>{ff=1;nfit()});setTimeout(nfit,0);
+/* бесконечные анимации (мигание, пар, уши) за экраном стоят: не занимают телефон во время прокрутки */
+{const far=()=>{if(!D.getAnimations||!('IntersectionObserver' in window)||window.__kitBake)return;const B=new Set;for(const a of D.getAnimations()){const t=a.effect&&a.effect.target;if(t&&t.closest&&a.effect.getTiming().iterations===Infinity)B.add(t.closest('svg')||t.parentElement||t)}
+  const io=new IntersectionObserver(E=>E.forEach(e=>e.target.classList.toggle('kit-far',!e.isIntersecting)));B.forEach(e=>io.observe(e))};D.readyState==='complete'?setTimeout(far,400):addEventListener('load',()=>setTimeout(far,400))}
 /* ===== 9. Кабинет владельца: страница admin и заявки с сайта ===== */
 /* Заявки, записи, заказы и регистрации из этого браузера складываются в kit-adm-in-<демо>; кабинет (assets/admin.js)
    забирает их при открытии и по событию storage, если открыт в соседней вкладке. Данные формы берутся в момент успешной

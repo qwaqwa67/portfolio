@@ -42,7 +42,7 @@ p{margin:0}
 .btn:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:2px solid var(--br);outline-offset:3px}
 /* навигация */
-nav{position:sticky;top:0;z-index:30;background:rgba(20,26,46,.97);color:#fff}
+nav{position:sticky;top:0;z-index:30;background:#141a2e;color:#fff}
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max(5vw,16px);max-width:1300px}
 .logo{display:flex;align-items:baseline;gap:2px;font:600 22px/1 Spectral,serif;text-decoration:none}
 .kit-flogo{font-family:Spectral,serif;font-weight:600}
@@ -170,7 +170,7 @@ textarea:focus,.pane input:focus{outline:0;border-color:var(--nv)}
 .faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font:600 19px/1.35 Spectral,serif;position:relative}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:6px;top:14px;font:400 26px/1 "IBM Plex Sans",sans-serif;color:var(--br-d);transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open]:not([data-cl]) summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 18px;color:var(--mut);max-width:46em}
 .us{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .us h1{font-size:clamp(30px,4vw,46px);line-height:1.1}

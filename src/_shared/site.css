@@ -423,3 +423,11 @@ html:not([data-kit-page=admin]) main>#admin{display:none}
 @media(max-width:1100px){.kit-bar-adm i{display:none}}
 @media(max-width:520px){.kit-bar-adm span{display:none}.kit-bar-adm{width:32px;padding:0;justify-content:center}}
 @media(max-width:350px){.kit-bar-me{display:none}.kit-bar-in{gap:8px}}
+
+/* плавная смена страниц: внутри демо и при переходе из портфолио. Шапка стоит на месте, меняется только содержимое */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+.kit-far,.kit-far *,.kit-far::before,.kit-far::after{animation-play-state:paused!important}
+/* шапка — свой слой: в Safari закреплённый блок без слоя заставляет перерисовывать весь экран на каждом кадре прокрутки */
+body>nav{will-change:transform}

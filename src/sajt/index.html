@@ -46,7 +46,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.013em;text-wrap:balance}
 .links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 30px;margin-top:22px}
 
 /* общая шапка */
-.gn{position:relative;z-index:50;height:48px;background:rgba(250,250,252,.82);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
+.gn{position:relative;z-index:50;height:48px;background:#fbfbfd}
 .gn.stick{position:sticky;top:0}
 .gn .in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .gn-logo{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;font-size:15px;letter-spacing:-.009em}
@@ -285,7 +285,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.013em;text-wrap:balance}
 .show-c{margin-top:28px;text-align:center;font-size:17px;color:var(--ink2);min-height:26px}
 .show-c p{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
 .show-n{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px}
-.show-p{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(210,210,215,.5);color:var(--ink);display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.show-p{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(210,210,215,.5);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .show-p svg{width:16px;height:16px}.show-p .pl{display:none}.show-p.paused .pa{display:none}.show-p.paused .pl{display:inline}
 @media(hover:hover){.show-p:hover{background:rgba(210,210,215,.75)}}
 /* переключатель-сегменты: светлый (витрина) и тёмный (заявки) */
@@ -349,12 +349,12 @@ h1,h2,h3{font-weight:600;letter-spacing:-.013em;text-wrap:balance}
 .lk-t{display:block;margin-top:-2px;font-size:clamp(72px,24vw,88px);font-weight:600;letter-spacing:-.016em;line-height:1;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums}
 .lk .stack{position:relative;margin:28px 8px 0;display:flex;flex-direction:column;gap:8px;text-align:left}
 .lk-b{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:space-between;padding:0 30px}
-.lk-b span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.lk-b span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28)}
 .lk-b svg{width:20px;height:20px}
 .lk-h{position:absolute;bottom:9px;left:50%;width:36%;height:5px;border-radius:3px;background:#fff;transform:translateX(-50%)}
-/* уведомление как на iPhone */
+/* уведомление как на iPhone. Без backdrop-filter: обои — гладкий градиент, размытие под карточкой не видно, а в Safari оно считалось на каждом кадре */
 .nt{display:grid;grid-template-columns:38px minmax(0,1fr) auto;column-gap:10px;align-items:start;padding:11px 13px 12px 11px;border-radius:22px;
-  background:rgba(245,245,245,.7);-webkit-backdrop-filter:saturate(1.8) blur(28px);backdrop-filter:saturate(1.8) blur(28px);color:#000;
+  background:rgba(244,242,250,.76);color:#000;
   font-size:15px;line-height:1.27;letter-spacing:-.007em;text-align:left;animation:ntIn .6s var(--out) both}
 .nt>i{grid-row:1/3;align-self:center;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;color:#fff}
 .nt>i svg{width:23px;height:23px}
@@ -470,7 +470,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.013em;text-wrap:balance}
 .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;cursor:pointer;font-size:clamp(19px,2vw,24px);font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:20px;height:20px;background:linear-gradient(currentColor,currentColor) center/14px 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 14px no-repeat;transition:transform .45s var(--out);color:var(--ink2)}
-.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open]:not([data-cl]) summary::after{transform:rotate(45deg)}
 .faq .a{padding:0 40px 26px 0;font-size:17px;line-height:1.5;color:var(--ink2)}
 .faq .a .mp{margin:0 0 16px;max-width:420px}
 .faq details[open] .a{animation:fqIn .5s var(--out)}
@@ -519,6 +519,21 @@ a.card .more{margin-top:auto;padding-top:14px;font-size:15px}
   .dgr.n5 .card:first-child h3{font-size:32px}.dgr.n5 .card:first-child p:not(.pnote){font-size:17px}
   .dgr.n5 .card:first-child .act,.dgr.n5 a.card:first-child .more{margin-top:0}}
 @media(max-width:640px){.dgr.n5{grid-template-columns:minmax(0,1fr)}}
+
+/* телефон и планшет: то же самое на вид, но дешевле для видеокарты (размытие и широкие тени считаются на каждом кадре прокрутки) */
+/* верхняя строка — свой слой: без него Safari перерисовывает весь экран на каждом кадре прокрутки */
+.ln,.gn.stick{will-change:transform}
+@media(hover:none){
+  .ln{background:#fbfbfd;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .card{box-shadow:0 2px 14px rgba(0,0,0,.07)}
+  .card .shot img{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 18px -12px rgba(0,0,0,.35)}
+  .show-i .shot,.nshot .shot{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 28px -20px rgba(0,0,0,.3)}
+  .lock{box-shadow:inset 0 0 0 1.5px #2c2c30,inset 0 0 0 4px #0b0b0d,inset 0 0 0 5px #1c1c1f}
+}
+/* переход между страницами: старая мягко растворяется в новой, верхняя панель стоит на месте */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Сайты для бизнеса по сферам","url":"https://ilyaweb.by/sajt/","about":"Разработка сайтов для малого бизнеса в Беларуси","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://ilyaweb.by/sajt/salon-krasoty/","name":"Сайт для салона красоты с онлайн-записью"},{"@type":"ListItem","position":2,"url":"https://ilyaweb.by/sajt/stomatologii/","name":"Сайт для стоматологии с записью к врачу"},{"@type":"ListItem","position":3,"url":"https://ilyaweb.by/sajt/fitnes-studii/","name":"Сайт для фитнес-студии с расписанием и записью"},{"@type":"ListItem","position":4,"url":"https://ilyaweb.by/sajt/avtoservisa/","name":"Сайт для автосервиса с калькулятором и записью в бокс"},{"@type":"ListItem","position":5,"url":"https://ilyaweb.by/sajt/cvetochnogo-magazina/","name":"Сайт для цветочного магазина с доставкой ко времени"},{"@type":"ListItem","position":6,"url":"https://ilyaweb.by/sajt/magazina-odezhdy/","name":"Интернет-магазин одежды с фильтрами и таблицей размеров"},{"@type":"ListItem","position":7,"url":"https://ilyaweb.by/sajt/zoomagazina/","name":"Сайт для зоомагазина с подбором корма и подпиской"},{"@type":"ListItem","position":8,"url":"https://ilyaweb.by/sajt/magazina-plitki/","name":"Сайт для магазина плитки с калькулятором упаковок"},{"@type":"ListItem","position":9,"url":"https://ilyaweb.by/sajt/natyazhnyh-potolkov/","name":"Сайт для натяжных потолков с калькулятором цены"},{"@type":"ListItem","position":10,"url":"https://ilyaweb.by/sajt/repetitora/","name":"Сайт для репетитора и учебных курсов"},{"@type":"ListItem","position":11,"url":"https://ilyaweb.by/sajt/fotografa/","name":"Сайт для свадебного фотографа с календарём свободных дат"},{"@type":"ListItem","position":12,"url":"https://ilyaweb.by/sajt/stroitelstva-domov/","name":"Сайт для строительной компании с 3D-домом"},{"@type":"ListItem","position":13,"url":"https://ilyaweb.by/sajt/remonta-kvartir/","name":"Сайт для компании по ремонту квартир"},{"@type":"ListItem","position":14,"url":"https://ilyaweb.by/sajt/pekarni/","name":"Сайт для пекарни и кофейни с предзаказом"},{"@type":"ListItem","position":15,"url":"https://ilyaweb.by/sajt/yurista/","name":"Сайт для юриста и юридической компании"},{"@type":"ListItem","position":16,"url":"https://ilyaweb.by/sajt/mebeli-na-zakaz/","name":"Сайт для мебели на заказ с расчётом по чертежу"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ilyaweb.by/"},{"@type":"ListItem","position":2,"name":"Сайты по сферам","item":"https://ilyaweb.by/sajt/"}]}]}</script>
 </head>
@@ -594,6 +609,8 @@ a.card .more{margin-top:auto;padding-top:14px;font-size:15px}
 const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IO='IntersectionObserver' in window;
+/* изменилась ширина окна. На iPhone «resize» приходит и при прокрутке (прячется адресная строка), там пересчитывать нечего */
+let WW=innerWidth;const RS=[];addEventListener('resize',()=>{if(innerWidth===WW)return;WW=innerWidth;RS.forEach(f=>f())});const onW=f=>RS.push(f);
 /* тяжёлое (расчёт раскладки, Intl) запускается, только когда блок подходит к экрану: первая отрисовка не ждёт */
 const near=(el,fn,m='700px 0px')=>{if(!IO)return fn();const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();fn()}},{rootMargin:m});o.observe(el)};
 
@@ -604,7 +621,7 @@ if(gb&&gm){const gx=gm.querySelector('.gn-x'),R=D.documentElement;
     if(f)(o?gx:gb).focus({preventScroll:true})};
   gb.addEventListener('click',()=>set(true,true));gx.addEventListener('click',()=>set(false,true));
   D.addEventListener('keydown',e=>{if(e.key==='Escape')set(false,true)});
-  addEventListener('resize',()=>{if(innerWidth>833)set(false)});
+  onW(()=>{if(innerWidth>833)set(false)});
   $$('.gn-ml a').forEach((a,i)=>{a.style.setProperty('--i',i);a.addEventListener('click',()=>set(false))})}
 
 /* появление блоков */
@@ -631,7 +648,7 @@ $$('[data-gal]').forEach(nav=>{const g=D.getElementById(nav.dataset.gal);if(!g)r
   const upd=()=>{prev.disabled=g.scrollLeft<4;next.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};
   prev.addEventListener('click',()=>g.scrollBy({left:-step(),behavior:calm?'auto':'smooth'}));
   next.addEventListener('click',()=>g.scrollBy({left:step(),behavior:calm?'auto':'smooth'}));
-  g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
+  g.addEventListener('scroll',upd,{passive:true});onW(upd);upd()});
 
 /* заявки на экране блокировки */
 const box=$('#zayavki');
@@ -699,12 +716,19 @@ $$('.seg').forEach(sg=>{const th=D.createElement('span');th.className='thumb';th
   /* первая расстановка — в кадре отрисовки, а не во время загрузки скрипта (без лишнего пересчёта раскладки) */
   requestAnimationFrame(()=>{place();sg.classList.add('th');requestAnimationFrame(()=>sg.classList.remove('noanim'))});
   new MutationObserver(place).observe(sg,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
-  addEventListener('resize',()=>{sg.classList.add('noanim');place();requestAnimationFrame(()=>sg.classList.remove('noanim'))});
+  onW(()=>{sg.classList.add('noanim');place();requestAnimationFrame(()=>sg.classList.remove('noanim'))});
   if(D.fonts&&D.fonts.ready)D.fonts.ready.then(place)});
 
 /* картинки проявляются после загрузки */
 $$('.shot img,.oc img').forEach(im=>{const ok=()=>im.classList.add('ld');im.addEventListener('load',ok);im.addEventListener('error',ok);if(im.complete&&im.naturalWidth)ok()});
 setTimeout(()=>$$('.shot img,.oc img').forEach(im=>{if(im.complete)im.classList.add('ld')}),4000);
+
+/* вопросы: высота едет плавно, а не прыгает; пока закрывается, стоит data-cl (крестик поворачивается сразу) */
+D.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('summary'),d=s&&s.parentElement;
+  if(!d||d.localName!=='details'||e.defaultPrevented||!d.animate||calm)return;e.preventDefault();
+  const h0=d.offsetHeight,to=d._to===undefined?!d.open:!d._to;if(d._an)d._an.cancel();d._to=to;d.style.overflow='hidden';d.open=to;const h1=d.offsetHeight;d.open=true;d.toggleAttribute('data-cl',!to);
+  const a=d._an=d.animate({height:[h0+'px',h1+'px']},{duration:Math.min(460,240+Math.abs(h1-h0)*.6),easing:'cubic-bezier(.25,.8,.25,1)'});
+  a.onfinish=()=>{d.open=to;d.removeAttribute('data-cl');d.style.overflow='';delete d._to;delete d._an}});
 
 /* чтобы :active срабатывал на iPhone */
 D.addEventListener('touchstart',()=>{},{passive:true});
