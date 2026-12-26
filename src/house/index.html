@@ -758,6 +758,7 @@ html .kit-toast{background:#16191c;color:#f3f5f6;font-family:var(--tf);border-ra
 html.kit-vt nav{view-transition-name:shapka}
 ::view-transition{pointer-events:none}
 ::view-transition-group(*){animation-duration:.24s}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+html.melt::view-transition-old(root),html.melt::view-transition-new(root){animation-duration:.6s;animation-timing-function:ease-in-out}
 ::view-transition-group(shapka),::view-transition-new(shapka){animation:none}::view-transition-old(shapka){display:none}::view-transition-group(shapka){z-index:2}
 ::view-transition-group(scena){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}::view-transition-image-pair(scena){overflow:clip;border-radius:12px}
 ::view-transition-old(scena),::view-transition-new(scena){width:100%;height:100%;object-fit:cover;animation-duration:.42s}
@@ -1484,13 +1485,14 @@ const sunGo=(patch,fast)=>{Object.assign(sun,patch);const p=sunPos();setNow=SUN.
 /* кабинет владельца всегда в дневном наборе: это рабочий инструмент */
 const rootT=()=>setT(root,root.dataset.kitPage==='admin'?'day':setNow);if(!bake)document.addEventListener('kit:page',rootT);
 /* внутренние страницы: картинка первого экрана главной спрятана, сразу её не грузим */if(bake)document.addEventListener('kit:page',e=>{const h=$('.hi picture img');if(h)e.detail.page==='home'?h.removeAttribute('loading'):h.setAttribute('loading','lazy')});
-const noon=()=>sunGo({u:SUN.place(sun.s,sun.s==='winter'?765:900)}),eve=()=>sunGo({u:.94});
+const noon=()=>sunGo({u:SUN.place(sun.s,sun.s==='winter'?765:900)}),eve=()=>sunGo({u:.94}),
+ /* день и вечер по кнопке: вся страница перетекает целиком, а не блоками */melt=f=>{const R=document.documentElement;if(!document.startViewTransition||calm.matches||document.hidden)return f();R.classList.add('melt');const n=melt.n=(melt.n||0)+1,t=document.startViewTransition(f),end=()=>{if(n===melt.n)R.classList.remove('melt')};t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)};
 if(!bake)sunGo({},true);sunUp=true;
 /* на страницах без макета день и вечер переключает кнопка в строке с путём, с теми же словами, что на сцене */
 {const SV={d:'<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>',n:'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/>'};
  const lt=()=>setNow==='day'||setNow==='dawn',paint=()=>{const b=$('.dayb');if(!b)return;const k=lt()?'n':'d',x=lt()?'Показать вечер':'Показать день';if(b.dataset.k===k)return;b.dataset.k=k;b.setAttribute('aria-label',x);b.title=x;b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${SV[k]}</svg><span>${x}</span>`};
  document.addEventListener('kit:page',e=>{const c=$('main>.kit-bc>.wrap');if(!c||/^(home|konstruktor|proekt|admin)$/.test(e.detail.page))return;const b=document.createElement('button');b.type='button';b.className='dayb';c.append(b);paint()});
- document.addEventListener('click',e=>{if(e.target.closest('.dayb'))lt()?eve():noon()});sunSubs.add(paint)}
+ document.addEventListener('click',e=>{if(e.target.closest('.dayb'))melt(lt()?eve:noon)});sunSubs.add(paint)}
 const toast=(a,b)=>window.kit&&kit.toast&&kit.toast(a,b),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 /* похожий дом из готовых проектов: его картинка стоит там, где 3D нет */const LIKE=o=>({shift:'dom280',ell:'dom360',uu:'dom600'}[o.shape]||['lestnitsa','teshcha','dom300'][o.floors-1]);
 /* этот же дом, если он совпал с готовым проектом (при первом вызове список проектов ещё не прочитан) */
@@ -1942,7 +1944,7 @@ onPage('proekty',()=>{const f=$('#flt'),L=$('#plist'),rg=$('#fP'),st=$('#fS'),to
  $('#fltO').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'))};
  const reset=()=>{f.reset();rg.value=top;draw();$('#fN').scrollIntoView({block:'nearest'});(f.offsetWidth?f.querySelector('input'):$('#fltO')).focus({preventScroll:true})};
  f.addEventListener('input',draw);st.addEventListener('change',draw);$('#fR').onclick=$('#fR2').onclick=reset;draw();
- act($('#ulica'),'__STR_ULICA__','HS_ulica',()=>({homes:PROJ,size:UL,list:now,sizeWord:fl,dark,toggle:()=>dark()?noon():eve(),open:(id,a)=>kit.go('proekt',{id},{a})})).then(v=>UV=v)});
+ act($('#ulica'),'__STR_ULICA__','HS_ulica',()=>({homes:PROJ,size:UL,list:now,sizeWord:fl,dark,toggle:()=>melt(dark()?noon:eve),open:(id,a)=>kit.go('proekt',{id},{a})})).then(v=>UV=v)});
 
 /* ----- чертёж этажа: те же размеры, что в 3D ----- */
 /* большие дома: своё очертание у каждого этажа, лестница в два марша, второй свет. Номер комнаты совпадает со списком рядом, название пишем, если оно помещается */
