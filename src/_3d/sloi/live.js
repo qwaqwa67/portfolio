@@ -8,6 +8,8 @@ import{watch,grade,loop,clamp,mix,calm}from'../house/str/lib.js';
 export*from'../house/str/lib.js';
 export{Vector2,Vector3,Color,Matrix4,Quaternion,Mesh};
 const FS='varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}';
+/* дать странице вздохнуть между тяжёлыми кусками сборки */
+export const rest=async()=>{await new Promise(r=>setTimeout(r));await(window.HOLD?.()||0)};
 const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
 /* без рассеянного света от окружения: его дают лампы с тенями, окружение остаётся только в отражениях */
 const noAmb=s=>{s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_maps>','#ifdef USE_ENVMAP\nfloat occ=mix(clamp(dot(reflectedLight.directDiffuse,vec3(.333))/max(dot(BRDF_Lambert(material.diffuseColor),vec3(.333))*2.2,1e-3),.22,1.),1.,metalnessFactor);radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*occ;\n#endif')};
@@ -35,6 +37,8 @@ export const live=(el,cv,o={})=>{
   /* пол: видна только тень, краска страницы остаётся своей */
   S.floor=(w=20,{y=0,k=.62,color='#2a1c10',rot=true}={})=>{const m=new MeshLambertMaterial({color:'#fff',transparent:true,depthWrite:false});const u={l0:{value:1},sk:{value:k},sc:{value:new Color(color)}};S.fl=u;m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.fragmentShader='uniform float l0,sk;uniform vec3 sc;\n'+s.fragmentShader.replace('#include <lights_fragment_maps>','').replace('#include <opaque_fragment>','float sL=dot(outgoingLight,vec3(.333))/l0;float sa=clamp(1.-sL,0.,1.)*sk;gl_FragColor=vec4(sc*sa,sa);').replace('#include <premultiplied_alpha_fragment>','')};
     m.premultipliedAlpha=true;const f=new Mesh(new PlaneGeometry(w,w),m);if(rot)f.rotation.x=-Math.PI/2;f.position.y=y;f.receiveShadow=true;f.renderOrder=-1;scene.add(f);S.ground=f;return f};
+  /* круг света на тёмном полу: к краям сходит в цвет страницы */
+  S.pool=(color,{y=0,w=16,r=[2.1,3.75],rough=.46,nrm=null,rep=7,k=.5,sx=1,sy=1.06}={})=>{if(nrm)nrm.repeat.set(rep,rep);const m=pbr({color:S.tint(color,S.lit(0,1,0)),roughness:rough,...(nrm?{normalMap:nrm}:{}),transparent:true,patch:s=>{s.uniforms.uR={value:new Vector2(r[1],r[0])};s.uniforms.uS={value:new Vector2(sx,sy)};s.vertexShader='varying vec2 vR;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvR=position.xy;');s.fragmentShader='uniform vec2 uR,uS;varying vec2 vR;\n'+s.fragmentShader.replace('#include <opaque_fragment>','diffuseColor.a*=smoothstep(uR.x,uR.y,length(vR*uS));\n#include <opaque_fragment>')}});if(nrm)m.normalScale.set(k,k);const f=new Mesh(new PlaneGeometry(w,w),m);f.rotation.x=-Math.PI/2;f.position.y=y;f.receiveShadow=true;f.renderOrder=-1;scene.add(f);return f};
   const lum=()=>{if(!S.fl)return;/* сколько света приходит на открытый пол */let s=0;for(const l of[key,...dome]){v.copy(l.position).sub(l.target.position).normalize();const q=S.ground.rotation.x?v.y:v.z;s+=Math.max(0,q)*l.intensity*(l.color.r+l.color.g+l.color.b)/3}S.fl.l0.value=s/3.1416};
   /* накопление кадров и вывод */
   const quad=new Mesh(new PlaneGeometry(2,2)),qs=new Scene,qc=new OrthographicCamera;quad.frustumCulled=false;qs.add(quad);let cur,acc;
@@ -52,7 +56,7 @@ void main(){vec4 c=texture2D(t,q);float a=clamp(c.a,0.,1.);if(a<.0015){gl_FragCo
   S.fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||S.dead)return;const k=Math.min(devicePixelRatio||1,2,Math.sqrt(max/(w*h)))*grade();if(w===S.w&&h===S.h&&k===S.k&&cur)return;const re=w!==S.w||h!==S.h;S.w=w;S.h=h;S.k=k;const a=Math.round(w*k),b=Math.round(h*k);R.setPixelRatio(1);R.setSize(a,b,false);
     if(!cur){cur=new WebGLRenderTarget(a,b,{type:HalfFloatType,samples:4});acc=new WebGLRenderTarget(a,b,{type:HalfFloatType,depthBuffer:false})}else{cur.setSize(a,b);acc.setSize(a,b)}cam.aspect=w/h;cam.updateProjectionMatrix();S.n=0;re&&S.size&&S.size();S.go&&S.go()};
   /* tick(d) двигает сцену и говорит, есть ли движение */
-  S.run=tick=>{const still=calm();S.go=loop(el,d=>{if(S.dead)return false;const m=tick(d);if(m&&!still){S.render(true);return true}if(m)S.n=0;S.render(false);if(still)while(S.n<Math.min(N,20))S.render(false);return S.n<N});const kick=S.go;S.kick=()=>{S.n=0;kick()};S.go=S.kick;return S.kick};
+  S.run=tick=>{const still=calm();S.tk=tick;S.go=loop(el,d=>{if(S.dead||window.__frz/* снимок в проверках */)return false;const m=tick(d);if(m&&!still){S.render(true);return true}if(m)S.n=0;S.render(false);if(still)while(S.n<Math.min(N,20))S.render(false);return S.n<N});const kick=S.go;S.kick=()=>{S.n=0;kick()};S.go=S.kick;return S.kick};
   S.view=(r,x,y,z)=>{rad=r;c.set(x,y,z);size()};
   /* снимок: дождаться чистых теней */
   S.settle=(n=N)=>{S.n=0;while(S.n<n)S.render(false)};
