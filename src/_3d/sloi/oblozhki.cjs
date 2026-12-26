@@ -3,6 +3,7 @@
 const path=require('path'),fs=require('fs'),{chromium}=require('playwright'),esb=require('../../node_modules/esbuild');
 const NAME=process.argv[2],ONLY=process.argv[3],K=path.join(__dirname,'k',NAME);
 const JOBS={potolki:()=>{const J=[];for(const[p,w,h]of[['p',2000,910],['pm',1100,1100]]){J.push([p+'-day',w,h,{fin:'gl',day:1},"a.set('spots',false);a.st.lu=a.st.to=false;a.set('ko',false)",.84]);for(const f of['mat','sat','gl','tex','star'])J.push([p+'-'+f,w,h,{fin:f,day:0},'',.8])}for(const f of['mat','sat','gl','tex','star'])J.push(['t-'+f,240,240,{fin:f,day:0},f==='star'?'a.look(20,52)':'a.look(8,38)',.86,1]);return J},
+  stena:()=>[['p',1600,860,{light:1},'',.8],['ps',800,960,{light:1},'',.78]],
   volosy:()=>{const T=require('./volosy.tona.json');return Object.keys(T).map(t=>['p-'+t,1240,900,{tones:T,tone:t,tech:0,bg:[.937,.902,.969],arch:[1,.985,1]},'',.82])},
   /* день, золотой час, полдень, сумерки */fotograf:()=>[['p-1',{e:22,rel:120}],['p-2',{e:3.2,rel:172}],['p-3',{e:55,rel:60}],['p-4',{e:-3.5,rel:200}]].map(([n,o])=>[n,880,1100,o,'',.8])};
 (async()=>{const js=esb.buildSync({entryPoints:[path.join(__dirname,NAME+'.js')],bundle:true,format:'iife',globalName:'SL',write:false,target:'es2020'}).outputFiles[0].text,meta=fs.readFileSync(path.join(K,'meta.json'),'utf8');

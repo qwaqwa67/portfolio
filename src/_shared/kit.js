@@ -189,7 +189,7 @@ window.HOLD=window.HOLD||(()=>tch||performance.now()-scT<150?calmed(1500):0);
 const libs={},lib=u=>libs[u]||(libs[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete libs[u];s.remove();no(Error(u))};document.head.append(s)}));
 kit.scene=(el,{js,name,data,far=900})=>new Promise(ok=>{if(window.__kitBake||!el)return;const flat=e=>{el.classList.remove('soon');el.classList.add('flat');ok(null);e&&console.warn(e)};
   if((navigator.connection||{}).saveData||!('IntersectionObserver' in window))return flat();
-  const run=async()=>{try{await calmed();await lib(js);await calmed();if(!el.isConnected)return;const a=await window['SL_'+name].start(el,data());el.classList.remove('soon');ok(a)}catch(e){flat(e)}};
+  const run=async()=>{try{await calmed();await lib(js);await calmed();if(!el.isConnected)return;const a=await window['SL_'+name].start(el,data());el.classList.remove('soon');el.api=a;ok(a)}catch(e){flat(e)}};
   const go=()=>{const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();run()},{rootMargin:far+'px 0px'});o.observe(el)};
   document.readyState==='complete'?go():addEventListener('load',()=>setTimeout(go,120),{once:true})});
 })();
