@@ -51,6 +51,28 @@ p{margin:0}
 .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
 .btn.line:hover{box-shadow:inset 0 0 0 2px var(--lime);color:var(--lime)}
 :focus-visible{outline:3px solid var(--lime-d);outline-offset:2px}
+/* упражнения: атлет из точек */
+.tw{position:relative;background:#0e0e11;color:#fff;overflow:hidden;--c:#c6f432}
+.tw.tw{padding-top:0!important}
+.tw-s{position:relative;height:min(calc(100vh - 100px),860px);min-height:690px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tw-s canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s;touch-action:pan-y;cursor:grab}.tw-s.live canvas{opacity:1}
+@media(min-width:901px){.tw-s::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(max(5vw,(100% - 1240px)/2,16px) + min(410px,34vw) + 70px);background:linear-gradient(90deg,#0e0e11 calc(100% - 100px),transparent);pointer-events:none}}
+.tw-s>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:rgba(255,255,255,.5);stroke-width:1;fill:none}
+.tw-g{position:absolute;left:0;top:0;pointer-events:none;font:600 15px/1.15 Montserrat,sans-serif;transition:opacity .25s;opacity:0}.tw-g.on{opacity:1}.tw-g b{display:block;font:600 26px/1 Oswald,sans-serif;color:var(--c)}
+.tw-h{position:absolute;left:0;top:0;pointer-events:none;background:#fff;color:var(--gr);font:600 14px/1 Montserrat,sans-serif;padding:8px 11px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}.tw-h.on{opacity:1}
+.tw-p{position:absolute;z-index:2;top:clamp(24px,5vh,56px);left:max(5vw,calc((100% - 1240px)/2),16px);width:min(410px,34vw)}
+.tw h2{font-size:clamp(36px,3.6vw,54px)}.tw-l{margin-top:10px;color:#b9b9c3}
+.tw-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.tw-c label{position:relative;cursor:pointer}.tw-c input{position:absolute;opacity:0;width:1px;height:1px}
+.tw-c span{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;background:#212127;font-size:14px;font-weight:600;line-height:1;transition:background .2s,color .2s}.tw-c span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k)}
+.tw-c input:checked+span{background:var(--k);color:var(--gr)}.tw-c input:checked+span::before{background:var(--gr)}.tw-c input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}.tw-c span:hover{background:#33333b}.tw-c input:checked+span:hover{background:var(--k)}
+.tw-n{margin-top:24px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.tw-n h3{font-size:32px}.tw-n span{color:#b9b9c3;font-size:14px}
+.tw-t{display:flex;margin-top:14px;background:#212127;border-radius:12px;padding:4px}.tw-t label{flex:1;position:relative;cursor:pointer}.tw-t input{position:absolute;opacity:0;width:1px;height:1px}.tw-t span{display:grid;place-items:center;min-height:40px;border-radius:9px;font-size:14px;font-weight:600;transition:background .2s,color .2s}.tw-t input:checked+span{background:#fff;color:var(--gr)}.tw-t label+label input:checked+span{background:var(--org);color:var(--gr)}.tw-t input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.tw-x{margin-top:12px;min-height:72px;line-height:1.55}
+.tw-m{display:grid;gap:9px;margin-top:4px}.tw-m div{display:grid;grid-template-columns:124px 1fr 40px;gap:10px;align-items:center;font-size:14px}.tw-m i{height:4px;border-radius:2px;background:#2b2b32;overflow:hidden}.tw-m i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:2px;transition:width .6s}.tw-m b{font:600 15px Oswald,sans-serif;text-align:right}
+.tw-b{margin-top:20px;padding-top:16px;border-top:1px solid #2b2b32;display:flex;align-items:center;justify-content:space-between;gap:14px}.tw-b b{display:block;font-size:15px;line-height:1.35}.tw-b small{color:#b9b9c3;font-size:14px}.tw-b .btn{flex:none;min-height:46px;padding:0 18px;font-size:14px}
+.tw-s.flat{display:none}.tw:has(.flat) .tw-p{position:static;width:auto;max-width:640px;margin:0 auto;padding:56px 16px}
+@media(min-width:901px) and (max-height:900px){.tw-p{top:20px}.tw h2{font-size:40px}.tw-l{margin-top:6px;font-size:14px}.tw-c{margin-top:12px;gap:5px}.tw-c span{min-height:32px;padding:0 11px;font-size:13px}.tw-n{margin-top:16px}.tw-n h3{font-size:26px}.tw-t{margin-top:10px}.tw-t span{min-height:36px}.tw-x{margin-top:10px;min-height:66px;font-size:14px}.tw-m{gap:6px}.tw-b{margin-top:14px;padding-top:12px}}
+@media(max-width:900px){.tw{display:flex;flex-direction:column;padding:0 max(5vw,16px) 48px!important}.tw-p{display:contents}.tw h2{order:-9;margin-top:44px;font-size:40px}.tw-l{order:-8}.tw-s{order:-7;height:min(58svh,500px);min-height:380px;margin:8px calc(-1*max(5vw,16px)) 0}.tw-c{order:-6;margin:0 calc(-1*max(5vw,16px));padding:2px max(5vw,16px) 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tw-c::-webkit-scrollbar{display:none}.tw-c label{flex:none}.tw-c span{min-height:44px;padding:0 15px;white-space:nowrap}.tw-n{margin-top:18px}.tw-t span{min-height:44px}.tw-g,.tw-s>svg{display:none}}
 /* навигация */
 nav{position:sticky;top:0;z-index:30;background:var(--gr);color:#fff}
 nav .wrap{display:flex;align-items:center;gap:26px;min-height:66px;padding:0 max(5vw,16px);max-width:1340px}
@@ -225,7 +247,7 @@ footer a{color:var(--lime);text-decoration:none}
 <div class="demo">Демо-сайт из портфолио. Студия «Планка» придумана, а вот пресс после неё был бы настоящий. <a href="../index.html">Вернуться в портфолио</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>Планка</a>
-  <div class="links"><a href="#raspisanie">Расписание</a><a href="#studiya">Зал</a><a href="#abonementy">Абонементы</a><a href="#trenery">Тренеры</a><a href="#kontakty">Контакты</a></div>
+  <div class="links"><a href="#raspisanie">Расписание</a><a href="#uprazhneniya">Упражнения</a><a href="#studiya">Зал</a><a href="#abonementy">Абонементы</a><a href="#trenery">Тренеры</a><a href="#kontakty">Контакты</a></div>
   <a class="my" href="#moi"><span>Мои записи</span><b id="myN">0</b></a>
   <a class="btn" href="#raspisanie">Записаться</a>
 </div></nav>
@@ -254,6 +276,16 @@ footer a{color:var(--lime);text-decoration:none}
     <ul class="ml" id="ml"></ul>
   </div>
 </div></section>
+
+<section class="tw" id="uprazhneniya"><div class="tw-s soon" id="twS"><canvas aria-hidden="true"></canvas><svg aria-hidden="true"><path id="twV"/></svg><div class="tw-g"></div><div class="tw-g"></div><div class="tw-g"></div><div class="tw-h" id="twH"></div></div>
+  <div class="tw-p"><h2>Что работает</h2><p class="tw-l">Выберите упражнение или нажмите на мышцу, которую хотите подтянуть.</p>
+    <div class="tw-c" id="twC" role="radiogroup" aria-label="Упражнение"></div>
+    <div class="tw-n"><h3 id="twN"></h3><span id="twD"></span></div>
+    <div class="tw-t" id="twT" role="radiogroup" aria-label="Техника"><label><input type="radio" name="twt" value="0" checked><span>Правильно</span></label><label><input type="radio" name="twt" value="1"><span>Частая ошибка</span></label></div>
+    <p class="tw-x" id="twX" aria-live="polite"></p>
+    <div class="tw-m" id="twM"></div>
+    <div class="tw-b" id="twB"></div></div>
+</section>
 
 <section class="band" id="studiya" style="background:var(--gr);color:#fff"><div class="wrap">
   <div class="sh"><h2>Направления и зал</h2><p style="color:#c9c9d1">Пять направлений в группах до 12 человек и два зала: силовой и для групповых программ.</p></div>
@@ -303,8 +335,8 @@ footer a{color:var(--lime);text-decoration:none}
 
 <script>
 window.SITE={type:'booking',name:'Фитнес-студия «Планка»',
-  pages:{raspisanie:{t:'Расписание',sec:['raspisanie','moi']},studiya:'Направления и зал',abonementy:'Абонементы',trenery:'Тренеры',kontakty:'Контакты'},
-  home:['studiya','abonementy','trenery','kontakty'],bookPage:'raspisanie',again:'Открыть расписание',
+  pages:{raspisanie:{t:'Расписание',sec:['raspisanie','moi']},uprazhneniya:'Упражнения',studiya:'Направления и зал',abonementy:'Абонементы',trenery:'Тренеры',kontakty:'Контакты'},
+  home:['uprazhneniya','studiya','abonementy','trenery','kontakty'],bookPage:'raspisanie',again:'Открыть расписание',
   cab:[{id:'zanyatiya',t:'Мои занятия',draw(el){const L=window.planka?planka.mine():[];const ui=kit.ui;
       el.innerHTML=L.length?L.map(r=>`<article class="kit-card" data-k="${ui.esc(r.k)}"><header><b>${ui.esc(r.n)}</b>${ui.badge(r.past?'Прошло':r.s==='in'?'Вы записаны':'Лист ожидания',r.past?'mute':r.s==='in'?'info':'warn')}</header><p class="kit-when">${ui.dt(r.d,{weekday:'long',day:'numeric',month:'long'})}, ${r.t}</p>${ui.kv([['Тренер',r.c]])}${r.past?'':'<footer><button type="button" class="kit-lnk" data-x>Отменить</button></footer>'}</article>`).join(''):ui.empty('Вы пока никуда не записаны','Выберите занятие в расписании: места обновляются сразу.',ui.go('raspisanie','Открыть расписание'));
       el.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;planka.cancel(b.closest('[data-k]').dataset.k);kit.toast('Запись отменена','Место вернулось в расписание');this.draw(el)}}},
@@ -397,7 +429,36 @@ const drawNext=()=>{const rows=[];for(let di=0;di<2&&rows.length<5;di++)G.filter
   $('#board').innerHTML=rows.length?rows.map(({di,g},k)=>{const kk=key(di,g),t=taken(di,g),left=g.cap-t,m=my[kk];
     return `<div class="bd-row${m?' mine':''}" style="--k:${k}"><div class="bd-t">${g.t}${di?'<small>завтра</small>':''}</div><div class="bd-n"><b><i style="--c:${DIR[g.d][1]}"></i>${esc(g.n)}</b><span>${CO[g.c][0]} · ${g.m} мин</span></div><div class="bd-s"><span class="seg">${Array.from({length:12},(x,i)=>`<i class="${i>=g.cap?'x':i<t?'on':''}"></i>`).join('')}</span><small class="${left?'':'full'}">${left?`свободно ${left} из ${g.cap}`:'мест нет'}</small></div>${m?`<span class="ok">${m.s==='in'?'Вы записаны':'Вы в листе ожидания'}</span>`:`<button class="btn${left?'':' line'}" type="button" data-bk="${kk}" data-s="${left?'in':'wait'}">${left?'Записаться':'В лист ожидания'}</button>`}</div>`}).join(''):'<div class="bd-empty">На сегодня и завтра занятий не осталось. Посмотрите расписание на неделю.</div>'};
 $('#board').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b||!window.kit)return;if(known())commit(b.dataset.bk,b.dataset.s);else ask(b.dataset.bk,b.dataset.s)});
-const refresh=()=>{drawWeek();draw();drawMine();drawNext()};
+/* упражнения: [ключ, название, направление, сколько, занятия, как правильно, частая ошибка] */
+const TW=[['prised','Присед со штангой','str','4 подхода по 8',['Сильное тело','Штанга для начинающих'],'Колени смотрят туда же, куда носки, спина прямая, вес на всей стопе.','Колени падают внутрь, спина круглая. Нагрузка уходит из ног в суставы.'],
+ ['rumyn','Румынская тяга','str','3 подхода по 10',['Сильное тело','Штанга для начинающих'],'Таз уходит назад, гриф скользит вдоль бедра, спина прямая от начала до конца.','Спина округляется, гриф далеко от ног. Работает поясница, а не задняя поверхность бедра.'],
+ ['tyaga','Тяга в наклоне','str','4 подхода по 10',['Сильное тело'],'Корпус неподвижен, локти идут назад вдоль тела, лопатки сводятся.','Корпус раскачивается, плечи тянутся к ушам. Штангу поднимает рывок, а не спина.'],
+ ['zhim','Жим стоя','str','4 подхода по 6',['Сильное тело','Кроссфит-суббота'],'Гриф идёт вверх по прямой, пресс и ягодицы напряжены.','Прогиб в пояснице: корпус отклоняется назад, и жмёт уже грудь, а не плечи.'],
+ ['otzhim','Отжимания','str','3 подхода по 12',['Утренний функционал','Кроссфит-суббота'],'Тело как доска, локти под 45 градусов к корпусу, грудь почти касается пола.','Таз провис, голова задрана. Пресс выключился, вся нагрузка в пояснице.'],
+ ['planka','Планка с подъёмом ноги','pil','3 подхода по 40 секунд',['Пилатес на мате','Пилатес с роллом'],'Локти под плечами, таз на одной линии с плечами, нога поднимается без рывка.','Таз опущен, живот расслаблен. Стоять так можно долго, толку ноль.'],
+ ['most','Ягодичный мост','pil','3 подхода по 15',['Пилатес на мате','Пилатес с роллом'],'Колени, таз и плечи на одной линии, вверху пауза на секунду.','Рёбра задраны, прогиб в пояснице. Ягодицы отдыхают.'],
+ ['voin','Воин II','yog','5 дыханий на сторону',['Хатха-йога','Йога в обед','Йога выходного дня'],'Колено над пяткой, бедро почти параллельно полу, руки тянутся в разные стороны.','Колено заваливается внутрь, корпус падает на ногу.'],
+ ['sobaka','Собака мордой вниз','yog','5 дыханий',['Хатха-йога','Йога выходного дня'],'Таз вверх и назад, спина вытянута, пятки тянутся к полу.','Спина круглая, весь вес на запястьях. Лучше согнуть колени, но вытянуть спину.'],
+ ['shpagat','Продольный шпагат','str2','2 минуты на сторону',['Растяжка и шпагаты','Мягкая растяжка'],'Таз смотрит вперёд, корпус над тазом, опускаемся только до лёгкого натяжения.','Таз развернулся вбок, корпус упал вперёд. До пола ближе, но бедро не тянется.'],
+ ['latina','Базовый шаг латины','dan','30 минут без остановки',['Латина соло','Хай-хилс'],'Бёдра рисуют восьмёрку, плечи спокойны, вес полностью на опорной ноге.','Качаются плечи, а бёдра стоят. Со стороны похоже на маршировку.']];
+const TWM={kvad:'Квадрицепс',biceps_bedra:'Бицепс бедра',privod:'Приводящие',yagod:'Ягодицы',ikry:'Икры',press:'Пресс',kosye:'Косые мышцы',grud:'Грудь',shir:'Широчайшие',poyas:'Поясница',verh:'Верх спины',delta:'Плечи',bic:'Бицепс',tri:'Трицепс'};
+const TWA={prised:{kvad:1,yagod:.9,privod:.55,poyas:.5},rumyn:{biceps_bedra:1,yagod:.95,poyas:.7,verh:.4},tyaga:{shir:1,verh:.85,bic:.75,poyas:.45},zhim:{delta:1,tri:.8,verh:.55,press:.4},otzhim:{grud:1,tri:.8,delta:.6,press:.5},planka:{press:1,kosye:.75,yagod:.5,delta:.45},most:{yagod:1,biceps_bedra:.8,poyas:.5,press:.35},voin:{kvad:1,yagod:.75,delta:.65,privod:.6},sobaka:{biceps_bedra:.9,ikry:.9,shir:.75,delta:.7},shpagat:{biceps_bedra:1,privod:.75,kvad:.7,yagod:.4},latina:{kosye:1,yagod:.75,ikry:.7,press:.6}};
+let twK='prised',twE=false,twP=null;const twX=()=>TW.find(x=>x[0]===twK);
+const twNext=x=>{let w=null;for(let di=0;di<7;di++)for(const g of G){if(g.w!==wd(D[di])||past(di,g)||!x[4].includes(g.n))continue;const q={di,g,left:g.cap-taken(di,g)};if(my[key(di,g)]||q.left>0)return q;w=w||q}return w};
+const drawTwB=()=>{const q=twNext(twX());if(!q){$('#twB').innerHTML='';return}const k=key(q.di,q.g),m=my[k];$('#twB').innerHTML=`<div><b>${esc(q.g.n)}, ${when(q.di)} в\u00a0${q.g.t}</b><small>${CO[q.g.c][0]} · ${q.left?`свободно\u00a0${q.left}\u00a0из\u00a0${q.g.cap}`:'мест нет'}</small></div>${m?`<b style="color:var(--c)">${m.s==='in'?'Вы записаны':'В листе ожидания'}</b>`:`<button class="btn" type="button" data-bk="${k}" data-s="${q.left?'in':'wait'}">${q.left?'Записаться':'Лист ожидания'}</button>`}`};
+const drawTw=()=>{const x=twX();$('#uprazhneniya').style.setProperty('--c',DIR[x[2]][1]);$('#twN').textContent=x[1];$('#twD').textContent=x[3];$('#twX').textContent=x[twE?6:5];$('#twM').innerHTML=Object.entries(TWA[twK]).map(([m,v])=>`<div style="--w:${v*100}%"><span>${TWM[m]}</span><i></i><b>${Math.round(v*100)}</b></div>`).join('');drawTwB()};
+const twSet=(k,far)=>{twK=k;twE=false;$('#twT [value="0"]').checked=true;const i=$(`#twC [value=${k}]`);i.checked=true;if(far){const c=$('#twC'),l=i.parentNode;c.scrollTo({left:l.offsetLeft-c.clientWidth/2+l.offsetWidth/2,behavior:'smooth'})}drawTw();twP&&twP.set(k,DIR[twX()[2]][1])};
+$('#twC').innerHTML=TW.map(x=>`<label style="--k:${DIR[x[2]][1]}"><input type="radio" name="twc" value="${x[0]}"${x[0]===twK?' checked':''}><span>${x[1]}</span></label>`).join('');
+$('#twC').addEventListener('change',e=>twSet(e.target.value));
+$('#twT').addEventListener('change',e=>{twE=e.target.value==='1';$('#twX').textContent=twX()[twE?6:5];twP&&twP.wrong(twE)});
+$('#twB').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b||!window.kit)return;if(known())commit(b.dataset.bk,b.dataset.s);else ask(b.dataset.bk,b.dataset.s)});
+/* нажали на мышцу: упражнение, где она работает сильнее всего; ещё раз — следующее */
+const twPick=m=>{const L=TW.map(x=>[x[0],TWA[x[0]][m]||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);if(!L.length)return;const i=L.findIndex(x=>x[0]===twK),n=L[(i+1)%L.length][0];if(n!==twK)twSet(n,1)};
+const twTag=q=>{const S=$('#twS');if('hover' in q){const h=$('#twH');h.classList.toggle('on',!!q.hover);if(q.hover){h.textContent=TWM[q.hover];h.style.transform=`translate(${Math.round(q.x+16)}px,${Math.round(q.y-40)}px)`}return}
+  if(innerWidth<=900)return;const T=S.querySelectorAll('.tw-g'),W=S.clientWidth,x0=Math.min(W-164,W-(W-1240)/2-140),L=q.tags.map(t=>({k:t[0],v:t[1],x:t[2],y:t[3]})).sort((a,b)=>a.y-b.y);let y=0,d='';L.forEach((t,i)=>{const v=y=Math.max(t.y-20,y,60),e=T[i];y+=74;e.style.transform=`translate(${Math.round(x0)}px,${Math.round(v)}px)`;if(e.dataset.k!==t.k){e.dataset.k=t.k;e.innerHTML=`<b>${Math.round(t.v*100)}</b>${TWM[t.k]}`}e.classList.toggle('on',q.fly<.2);if(q.fly<.2)d+=`M${Math.round(x0-10)} ${Math.round(v+14)}H${Math.round(x0-34)}L${t.x.toFixed(1)} ${t.y.toFixed(1)}`});$('#twV').setAttribute('d',d)};
+drawTw();
+addEventListener('DOMContentLoaded',()=>kit.scene($('#twS'),{js:'__SL_ATLET__',name:'atlet',data:()=>({url:'__SLK_ATLET__',meta:__SLM_ATLET__,ex:twK,color:DIR[twX()[2]][1],pad:()=>innerWidth<=900?[10,16,0]:[30,40,Math.max(innerWidth*.05,(innerWidth-1240)/2)+Math.min(410,innerWidth*.34),Math.max(170,(innerWidth-1240)/2+140)],pick:twPick,on:twTag})}).then(a=>{if(!a)return;twP=a;if(a.ex!==twK)a.set(twK,DIR[twX()[2]][1]);if(twE)a.wrong(true)}));
+const refresh=()=>{drawWeek();draw();drawMine();drawNext();drawTwB()};
 /* для личного кабинета: список своих занятий и отмена */
 window.planka={mine:()=>Object.keys(my).map(k=>{const {di,g}=find(k);return di>=0&&g?{k,s:my[k].s,n:g.n,t:g.t+'–'+end(g),c:CO[g.c][0],d:+D[di],past:past(di,g)}:null}).filter(Boolean).sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t)),cancel:k=>{delete my[k];save();refresh()}};
 /* тренеры */
