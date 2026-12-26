@@ -4,13 +4,17 @@ export const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const F=new Intl.NumberFormat('ru-RU');export const num=n=>F.format(Math.round(n));
 export const dec=(v,k=1)=>v.toFixed(k).replace('.',',');
 export const h=(t,c,x='')=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.innerHTML=x;return e};
+/* слабый телефон: если в движении кадры долго идут реже 40 в секунду, холсты на время движения рисуются мельче, а в покое снова чётко.
+   Не помогло (например, режим экономии заряда сам держит 30 кадров) — возвращаем качество и больше не трогаем */
+const G={q:1,m:1,e:0,c:0,p:0,t:0,off:false,run:0,tm:0,t0:performance.now(),B:new Set,L:new Set};
+const qual=q=>{if(q!==G.q){G.q=q;for(const b of G.B)b.fit()}},pace=(t,d)=>{if(G.off||t===G.t||t-G.t0<1500)return;G.t=t;G.e=G.c?mix(G.e,d,.15):d;if(++G.c<14)return;if(G.p){if(G.e>G.p*.85){G.m=1;G.off=true;qual(1);return}G.p=0}if(G.e>25&&G.m>.5){G.p=G.e;G.c=0;G.m=G.m>.8?.7:.5;qual(G.m)}};
 /* кадры идут, только пока блок на экране и step говорит, что ещё есть движение */
-export const loop=(el,step)=>{let r=0,l=0,seen=true;const tick=t=>{r=0;const d=clamp((t-l)/1000,.001,.05);l=t;if(step(d,t)&&seen&&!r)r=requestAnimationFrame(tick)},go=()=>{if(!r&&seen){l=performance.now()-16;r=requestAnimationFrame(tick)}};
-  const o=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)go()});o.observe(el);go.stop=()=>{o.disconnect();cancelAnimationFrame(r);seen=false};return go};
+export const loop=(el,step)=>{let r=0,l=0,seen=true,on=false;const rest=()=>{if(!on)return;on=false;if(!--G.run){G.c=0;clearTimeout(G.tm);G.tm=setTimeout(()=>{if(G.q<1){qual(1);for(const f of G.L)f()}},260)}},tick=t=>{r=0;const q=t-l,d=clamp(q/1000,.001,.05);l=t;if(on)pace(t,q);else{on=true;G.run++;clearTimeout(G.tm);qual(G.m)}if(step(d,t)&&seen){if(!r)r=requestAnimationFrame(tick)}else rest()},go=()=>{if(!r&&seen){if(!on)l=performance.now()-16;r=requestAnimationFrame(tick)}},still=()=>{if(seen&&!r&&step(.001,performance.now()))go()};G.L.add(still);
+  const o=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)go()});o.observe(el);go.stop=()=>{o.disconnect();G.L.delete(still);cancelAnimationFrame(r);seen=false};return go};
 /* пружина: v идёт к to; возвращает true, пока движется */
 export const spring=(v,k=150,c=22,e=.0005)=>({v,to:v,s:0,step(d){for(let n=Math.ceil(d/.008),q=d/n;n--;){this.s+=((this.to-this.v)*k-this.s*c)*q;this.v+=this.s*q}if(Math.abs(this.to-this.v)<e&&Math.abs(this.s)<e*20){this.v=this.to;this.s=0;return false}return true},jump(x){this.v=this.to=x;this.s=0}});
 /* холст по размеру блока, не плотнее 2,5 точек */
-export const board=(cv,draw)=>{const x=cv.getContext('2d'),B={x,w:0,h:0,k:1};const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2.5);if(!w||!h||w===B.w&&h===B.h&&k===B.k)return;B.w=w;B.h=h;B.k=k;cv.width=Math.round(w*k);cv.height=Math.round(h*k);draw()};B.fit=fit;const o=new ResizeObserver(fit);o.observe(cv);B.stop=()=>o.disconnect();fit();return B};
+export const board=(cv,draw)=>{const x=cv.getContext('2d'),B={x,w:0,h:0,k:1};const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2.5)*G.q;if(!w||!h||w===B.w&&h===B.h&&k===B.k)return;B.w=w;B.h=h;B.k=k;cv.width=Math.round(w*k);cv.height=Math.round(h*k);draw()};B.fit=fit;const o=new ResizeObserver(fit);o.observe(cv);B.stop=()=>{o.disconnect();G.B.delete(B)};G.B.add(B);fit();return B};
 /* цвета страницы: меняются, когда переключают день и вечер */
 export const colors=(el,names,on)=>{const C={},get=()=>{const s=getComputedStyle(el);for(const n of names)C[n]=s.getPropertyValue('--'+n).trim()};get();const o=new MutationObserver(()=>{get();on()});o.observe(document.documentElement,{attributes:true,attributeFilter:['data-t']});C.stop=()=>o.disconnect();return C};
 const rgb=c=>{const m=c.match(/^#(..)(..)(..)$/i);if(m)return m.slice(1).map(q=>parseInt(q,16));const s=c.match(/^#(.)(.)(.)$/);if(s)return s.slice(1).map(q=>parseInt(q+q,16));return(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number)};
