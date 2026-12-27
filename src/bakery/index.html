@@ -168,7 +168,7 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 .cake{background:#f6e2bd}
 .cake .wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:clamp(24px,3vw,48px);row-gap:clamp(36px,5vw,64px);align-items:start}
 .cake .tk-w{display:block;margin-top:clamp(36px,5vw,64px)}.tk-g{display:flex!important;justify-content:space-between;gap:12px}.tk-g output{white-space:nowrap}
-.tk-side{position:sticky;top:76px;margin-right:min(0px,calc((1200px - 100vw)/2 + 8px))}
+.cake{overflow:clip}.tk-side{position:sticky;top:76px;margin-right:min(0px,calc((1200px - 100vw)/2 + 8px))}
 .tk-st{position:relative;height:min(calc(100vh - 170px),680px);min-height:480px}
 .tk-st canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s;touch-action:pan-y;cursor:pointer}.tk-st.live canvas{opacity:1}@media(min-width:901px){.tk-st canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 90px),linear-gradient(#000 calc(100% - 60px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 90px) intersect,linear-gradient(#000 calc(100% - 60px),transparent)}}
 .tk-st.flat{display:none}.cvis,.cfp{display:none}.tk-st.flat~.cvis{display:block}.tk-st.flat~.cfp{display:flex}.tk-st.flat~.tk-b{display:none}
@@ -209,7 +209,8 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);fl
 footer{background:var(--ch);color:#e9d3bf;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px max(5vw,16px)}
 @media(max-width:480px){.cb .row2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.cake .wrap{display:flex;flex-direction:column;align-items:stretch}.tk-f{display:contents}.tk-h{order:-2}.tk-side{order:-1;top:62px;z-index:3;margin:6px calc(50% - 50vw) 0;padding-bottom:10px;background:linear-gradient(#f6e2bd calc(100% - 14px),rgba(246,226,189,0))}.tk-st{height:min(42svh,350px);min-height:250px}.tk-st canvas{cursor:auto}.tk-b{gap:10px;padding:0 16px;min-height:78px}.tk-b p{flex:1 1 0;font-size:13px}.tk-b p b{font-size:14px}.cb{margin-top:14px}.cake .tk-w{margin-top:0}.cb input,.cb .cs{scroll-margin-top:60svh}.cgal{margin-top:40px}.menu,.about .wrap,.visit .wrap,.hero .top{grid-template-columns:minmax(0,1fr)}.cart{position:static}.links{display:none}}
+@media(max-width:900px){.cake .wrap{display:flex;flex-direction:column;align-items:stretch}.tk-f{display:contents}.tk-h{order:-2}.tk-side{order:-1;top:62px;z-index:3;margin:6px calc(50% - 50vw) 0;padding-bottom:10px;background:linear-gradient(#f6e2bd calc(100% - 14px),rgba(246,226,189,0))}.tk-st{height:min(42svh,350px);min-height:250px}.tk-st canvas{cursor:auto}.tk-b{gap:12px;padding:0 max(5vw,16px);min-height:78px;flex-wrap:nowrap;justify-content:flex-start}.tk-b .btn{flex:none}.tk-b p{flex:1 1 0;font-size:13px}.tk-b p b{font-size:14px}.cb{margin-top:14px}.cake .tk-w{margin-top:0}.cb input,.cb .cs{scroll-margin-top:60svh}.cgal{margin-top:40px}.menu,.about .wrap,.visit .wrap,.hero .top{grid-template-columns:minmax(0,1fr)}.cart{position:static}.links{display:none}}
+@media(min-width:600px) and (max-width:900px){.tk-b{justify-content:center}.tk-b p{flex:0 1 auto}.tk-b p:empty{display:none}}@media(max-width:900px) and (max-height:480px){.tk-side{position:relative;top:0}.tk-st{height:80svh}}
 @media(prefers-reduced-motion:no-preference){.steam{animation:rise 3.2s ease-in-out infinite}@keyframes rise{0%{opacity:0;transform:translateY(10px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}}
 </style>
 <!--фото: bakery-01 bakery-02 bakery-03 bakery-04 bakery-05 bakery-06 bakery-07 bakery-08 bakery-09 bakery-10 bakery-11 bakery-12 bakery-13 bakery-14 bakery-15 bakery-16 bakery-18 bakery-19 bakery-20 bakery-21 bakery-22 bakery-17-1 bakery-17-2 bakery-17-3 bakery-17-4 -->
@@ -277,7 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </form>
   </div>
   <div class="tk-side">
-    <div class="tk-st soon" id="tkS"><canvas aria-hidden="true"></canvas></div>
+    <div class="tk-st soon" id="tkS"><canvas aria-hidden="true"></canvas></div><noscript><style>.tk-st,.tk-b{display:none!important}.cvis{display:block!important}</style></noscript>
     <div class="cvis"><svg viewBox="0 40 400 250" id="cv" role="img" aria-label="Предпросмотр торта"></svg></div>
     <div class="tk-b"><button class="btn" type="button" id="tkC">Отрезать кусок</button><p id="tkP" aria-live="polite"></p></div>
     <figure class="cfp"><img id="cfi" src="img/bakery-12-t.jpg" alt="Торт в разрезе" loading="lazy" decoding="async"><figcaption><b id="cfn"></b>начинка в разрезе</figcaption></figure>

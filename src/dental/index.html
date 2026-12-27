@@ -246,13 +246,14 @@ footer{background:var(--sea-2);color:#a9d9da;padding:28px max(5vw,16px);font-siz
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:#fff;text-decoration:none}
 @media(max-width:1000px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}.book,.anketa{grid-template-columns:minmax(0,1fr)}.sum{position:relative;top:0}}
+@media(max-width:1100px){.links{display:none}}
 @media(max-width:900px){.links{display:none}.cg{grid-template-columns:minmax(0,1fr)}.pr{grid-template-columns:minmax(0,1fr)}.ptabs{position:static;display:flex;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px)}.ptabs button{white-space:nowrap;flex:none}.map{min-height:0;aspect-ratio:16/11}}
 @media(max-width:600px){.docs,.row,.checks{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.near{flex-wrap:wrap}.near button{margin-left:26px}nav .tel{display:none}.yn{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 /* лечение изнутри */
 .zb{position:relative;background:linear-gradient(180deg,#e3f2f1,#f4fbfa);overflow:hidden}
 .zb-st{position:relative;height:min(84vh,760px);min-height:600px}
-.zb-st canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s;touch-action:pan-y;cursor:grab}.zb-st.live canvas{opacity:1}
+.zb-st canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s;touch-action:pan-y;cursor:grab}.zb-st.live canvas{opacity:1}/* без 3D: готовая картинка */.zb-i{display:none;position:absolute;right:max(3vw,calc((100% - 1200px)/2));top:0;height:100%;width:auto;max-width:62%;object-fit:contain;-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent);mask-image:radial-gradient(closest-side,#000 80%,transparent)}.zb-st.flat .zb-i{display:block}@media(max-width:900px){.zb-i{right:0;left:0;bottom:0;margin:auto;width:100%;height:auto;max-width:520px}}
 @media(min-width:901px){.zb-st.in canvas{-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--pl) - 60px),#000 calc(var(--pl) + 70px));mask-image:linear-gradient(90deg,transparent calc(var(--pl) - 60px),#000 calc(var(--pl) + 70px))}}.zb-st{--pl:calc(max(0px,(100% - 1200px)/2) + max(5vw,16px) + min(400px,38vw))}
 .zb-p{position:absolute;left:calc(max(0px,(100% - 1200px)/2) + max(5vw,16px));top:clamp(36px,5vw,64px);width:min(400px,38vw);z-index:2}
 .zb-p>p{margin-top:12px;color:#456169;font-size:17px}
@@ -289,7 +290,7 @@ footer a{color:#fff;text-decoration:none}
   <div class="near" id="near"><span class="pulse"></span><div><b id="nearT">Ближайшее окно</b><span id="nearD">ищу свободное время…</span></div><button type="button" id="nearB">Занять</button></div>
 </div></header>
 
-<section class="zb" id="zub"><div class="zb-st soon" id="zbS"><canvas aria-hidden="true"></canvas><div class="zb-tip" id="zbT" hidden></div><button type="button" class="zb-b" id="zbB" hidden>Вся челюсть</button></div>
+<section class="zb" id="zub"><div class="zb-st soon" id="zbS"><canvas aria-hidden="true"></canvas><img class="zb-i" src="img/zub-3d-s.jpg" srcset="img/zub-3d-t.jpg 400w, img/zub-3d-s.jpg 800w, img/zub-3d.jpg 1600w" sizes="(max-width:900px) 100vw, 700px" alt="Модель челюсти: видны все зубы" loading="lazy" decoding="async"><noscript><style>.zb-i{display:block!important}</style></noscript><div class="zb-tip" id="zbT" hidden></div><button type="button" class="zb-b" id="zbB" hidden>Вся челюсть</button></div>
 <div class="zb-p">
   <h2 id="zbH">Лечение изнутри</h2>
   <p id="zbL">Нажмите на зуб и выберите, что беспокоит. Покажем каждый шаг и цену.</p>
