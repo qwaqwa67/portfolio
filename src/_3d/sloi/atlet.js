@@ -73,7 +73,7 @@ export async function start(el,o){
   const G=new BufferGeometry;G.setAttribute('position',new BufferAttribute(new Float32Array(pos),3));G.setAttribute('nor',new BufferAttribute(new Int8Array(nor.map(v=>Math.round(clamp(v,-1,1)*127))),3,true));G.setAttribute('bi',new BufferAttribute(new Uint8Array(bn),4));G.setAttribute('bw',new BufferAttribute(new Uint8Array(wt.map(v=>Math.round(v*255))),4,true));G.setAttribute('mu',new BufferAttribute(new Float32Array(mu),2));G.setAttribute('ex',new BufferAttribute(new Float32Array(ex),2));await rest();
   const PV=VS+`attribute vec3 nor;attribute vec2 mu,ex;uniform float ac[16],pu,px,fly,bar,hv,hk,tm,glow;uniform vec3 col,eye;uniform vec4 hot[4],ptr;varying vec4 vC;
 vec3 h3(float n){return fract(sin(vec3(n*127.1,n*311.7,n*74.7))*43758.5453)*2.-1.;}
-void main(){vec3 P,N;skin(position,nor,P,N);int m=int(mu.x+.5);float a=pow(ac[m],1.35)*smoothstep(.28,.72,mu.y),hh=hv>=0.&&abs(hv-mu.x)<.5?smoothstep(.3,.7,mu.y):0.;float isB=ex.y;
+void main(){vec3 P,N;skin(position,nor,P,N);int m=int(mu.x+.5);float a=pow(ac[m],1.35)*smoothstep(.16,.86,mu.y),hh=hv>=0.&&abs(hv-mu.x)<.5?smoothstep(.3,.7,mu.y):0.;float isB=ex.y;
 P+=N*a*pu*.011;
 /* перелёт в другое упражнение: точки расходятся и собираются */
 if(fly>.001){vec3 r=h3(ex.x*91.7+.3);P+=(N*(.06+.16*ex.x)+r*.10+vec3(sin(P.y*7.+tm*3.),.25,cos(P.y*6.-tm*2.6))*.07)*fly*(1.-isB*.5);}
@@ -84,10 +84,10 @@ float act=a*(.62+.38*pu);c=mix(c,col*(.30+.50*lt+.62*rim)*(.72+.5*pu),clamp(act*
 c=mix(c,vec3(1.,.30,.12)*(.55+.7*rim+.5*lt)*(1.05+.35*sin(tm*5.)),j*(1.-isB));if(isB>.5)c=vec3(.93,.95,1.)*(.10+.75*rim+.55*lt*lt)*bar;
 P.y*=mir;vec4 v=modelViewMatrix*vec4(P,1.);gl_Position=projectionMatrix*v;float s=px*(1.+.55*act+.35*hh+.5*j)/-v.z;
 float al=1.;if(mir<0.){float d=-P.y;al=.30*smoothstep(.62,.0,d);s*=1.25;}
-if(glow>.5){float g=max(act,j);if(g<.30||mir<0.||fract(ex.x*7.13)>.34)gl_Position=vec4(9.,9.,9.,1.);s*=6.5;al=.034*g;c=mix(col,vec3(1.,.28,.10),step(act,j));}
+if(glow>.5){float g=max(act,j);if(g<.12||mir<0.||fract(ex.x*7.13)>.34)gl_Position=vec4(9.,9.,9.,1.);s*=10.5;al=.0125*g*g;c=mix(col,vec3(1.,.28,.10),step(act,j));}
 if(isB>.5&&bar<.01)gl_Position=vec4(9.,9.,9.,1.);
 gl_PointSize=s;float f=min(1.,s);vC=vec4(c*al*f*(1.-.35*fly),1.);}`;
-  const PF=`varying vec4 vC;uniform float glow;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;float a=glow>.5?(1.-r)*(1.-r):smoothstep(1.,.35,r);gl_FragColor=vec4(pow(vC.rgb*a,vec3(.4545)),0.);}`;
+  const PF=`varying vec4 vC;uniform float glow;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;float a=glow>.5?(1.-r)*(1.-r)*(1.-r):smoothstep(1.,.35,r);gl_FragColor=vec4(pow(vC.rgb*a,vec3(.4545)),0.);}`;
   const pm=(m,g)=>new ShaderMaterial({uniforms:{...U,mir:{value:m},glow:{value:g}},vertexShader:PV,fragmentShader:PF,blending:AdditiveBlending,premultipliedAlpha:true,transparent:true,depthWrite:false});
   const mk=(mat,ord)=>{const p=new Points(G,mat);p.frustumCulled=false;p.renderOrder=ord;sc.add(p);return p},pB=mk(pm(1,0),5),pR=mk(pm(-1,0),2),pG=mk(pm(1,1),6);
   /* невидимое тело: закрывает точки с обратной стороны */
@@ -131,9 +131,9 @@ vec2 e=abs(p-mt.xy)-mt.zw;float s=max(e.x,e.y),f=fwidth(s)*1.2;c+=mk*(col*.75*(1
   const phase=(e,t)=>{const[a,b,c,d]=e.t,n=a+b+c+d;t%=n;return t<a?io(t/a):t<a+b?1:t<a+b+c?1-io((t-a-b)/c):0};
   const want=(k,s,E,out)=>{const q=POSE[k];for(let i=0;i<LEN;i++){const a=mix(q[0][i],q[2][i],E),b=mix(q[1][i],q[3][i],E);out[i]=mix(a,b,s)}return out};
   let W=0,H=0,DP=1,fitD=5,ok=false;const eye=V(),at=V();
-  const dist=()=>{const e=EX[cur],[t,b,l,q=0]=o.pad(),h=Math.max(120,H-t-b),w=Math.max(120,W-l-q),a=Math.abs(Math.cos((e.az)*R)),tn=Math.tan(cam.fov*R/2),k=H/h;/* сколько места занимает поза по ширине с этой стороны */return Math.max(e.h*1.06/2*k/tn,e.w*(e.bar&&W<700?1.2:1.06)/2*(H/w)/tn)};
+  const dist=()=>{const e=EX[cur],[t,b,l,q=0]=o.pad(),h=Math.max(120,H-t-b),w=Math.max(120,W-l-q),a=Math.abs(Math.cos((e.az)*R)),tn=Math.tan(cam.fov*R/2),k=H/h;/* сколько места занимает поза по ширине с этой стороны */return Math.max(e.h*1.06/2*k/tn,e.w*(e.bar&&W<700?1.13:1.06)/2*(H/w)/tn)};
   const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const k=Math.min(devicePixelRatio||1,2)*(small?1:1)*grade();if(w===W&&h===H&&k===DP)return;W=w;H=h;DP=k;rd.setPixelRatio(k);rd.setSize(w,h,false);cam.aspect=w/h;ds.jump(dist());if(ok){look();draw()}go()};
-  const look=()=>{const[t,b,l,q=0]=o.pad(),a=(az.v+drg.v)*R,e=elv.v*R,d=ds.v;at.set(ox.v,cy.v,oz.v);eye.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(d).add(at);cam.position.copy(eye);cam.lookAt(at);cam.setViewOffset(W,H,(q-l)/2,(b-t)/2,W,H);cam.updateMatrixWorld();U.eye.value.copy(eye);U.px.value=H*DP*(small?.0135:.0108)*1.0;tu.px.value=H*DP*.026};
+  const look=()=>{const[t,b,l,q=0]=o.pad(),a=(az.v+drg.v)*R,e=elv.v*R,d=ds.v;at.set(ox.v,cy.v,oz.v);eye.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(d).add(at);cam.position.copy(eye);cam.lookAt(at);cam.setViewOffset(W,H,(q-l)/2+(W<700?W*.075*bar.v*Math.sin(a):0),(b-t)/2,W,H);cam.updateMatrixWorld();U.eye.value.copy(eye);U.px.value=H*DP*(small?.0135:.0108)*1.0;tu.px.value=H*DP*.026};
   const pr=V(),scr=(x,y,z)=>{pr.set(x,y,z).project(cam);return[(pr.x*.5+.5)*W,(.5-pr.y*.5)*H,pr.z]};
   const track=()=>{const e=EX[cur],E=err?1:0,q=new Float32Array(LEN);for(let i=0;i<TN;i++){pose(want(cur,i/(TN-1),E,q));const s=barP;ta[i*3]=s.x+(e.bar?.80:0);ta[i*3+1]=s.y;ta[i*3+2]=s.z}tg.attributes.position.needsUpdate=true;tu.c.value.set(err?'#ff6b35':o.color)};
   const hots=()=>{const h=(EX[cur].hot.E||[]);for(let i=0;i<4;i++){const n=h[i];if(n){const b=bi(n),p=RP[b],q=/sp|chest|pelvis/.test(n)?V(0,.03,-.07).applyQuaternion(RQ[b]).add(p):p;U.hot.value[i].set(q.x,q.y,q.z,/sp|chest|pelvis/.test(n)?.155:/neck/.test(n)?.1:.105)}else U.hot.value[i].set(0,-9,0,.1)}};

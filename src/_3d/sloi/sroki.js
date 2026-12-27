@@ -7,7 +7,7 @@ const R=2.55,GAP=.62,A0=-Math.PI/2+.36,COLS=8,ROWS=5;
 export async function start(el,o){
   const cv=el.querySelector('canvas'),still=calm(),S=live(el,cv,{fov:22,r:3.5,center:[0,.2,0],ex:1.05,env:.75,key:{dir:[-.75,.8,-.35],pow:2.6,soft:.13,color:'#ffe2b8'},sky:{pow:.5,axis:[0,1,.25],color:['#f4f3ff','#e9ecff','#ffffff','#fff8ec']},panels:[[-3,3.9,-1,3,.1,2.4,6],[5.9,1.6,1,.1,2.4,3,1.1],[-5.9,1,2,.1,2,2,.7]],amb:.12});
   S.pool('#263154',{nrm:await tex(o.url+'kozha.jpg',{srgb:false})});
-  const ivory=pbr({color:'#fff',roughness:.34}),wax=pbr({color:S.tint('#a63a30',S.lit(-.3,.5,.8)),roughness:.3}),brass=pbr({color:'#d9b06a',roughness:.24,metalness:1});
+  const ivory=pbr({color:'#fff',roughness:.34}),wax=pbr({color:S.tint('#a63a30',S.lit(-.3,.5,.8)),roughness:.3}),brass=pbr({color:'#d9b06a',roughness:.24,metalness:1}),gold=pbr({color:'#f6bb52',roughness:.3,metalness:.4});
   const line=new Mesh(new TorusGeometry(R,.012,6,160,Math.PI*2-GAP/R),brass);line.rotation.x=-Math.PI/2;line.rotation.z=A0+GAP/R/2;line.position.y=.004;line.receiveShadow=true;S.scene.add(line);
   let n=0,p=0,t=0,h=0,w=0,st=null,face=null,red=null,plate=null,seal=null,W=0,to=0,vel=0,f0=0,ang=[],th=0,tab=[];
   /* наклон костяшки, которая опирается на соседку с наклоном f */
@@ -24,7 +24,7 @@ export async function start(el,o){
     face=new InstancedMesh(pg,pbr({map:tx,transparent:true,roughness:.5,depthWrite:false,patch:s=>{s.vertexShader='attribute float aI;\n'+s.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>\nvMapUv=(uv+vec2(mod(aI,${COLS}.),${ROWS-1}.-floor(aI/${COLS}.)))/vec2(${COLS}.,${ROWS}.);`)}}),n);face.receiveShadow=true;face.frustumCulled=false;
     const rg=new RoundedBoxGeometry(t*1.7,h*1.22,wd*1.22,4,t*.3);rg.translate(0,h*.61,0);red=new Mesh(rg,wax);red.castShadow=red.receiveShadow=true;red.matrixAutoUpdate=false;
     const sc=document.createElement('canvas');sc.width=sc.height=256;const y=sc.getContext('2d');y.fillStyle='#ecd2a0';y.textAlign='center';y.textBaseline='middle';y.font='600 190px Spectral,Georgia,serif';y.fillText('§',128,132);const stx=new CanvasTexture(sc);stx.colorSpace=SRGBColorSpace;stx.anisotropy=8;const sg=new PlaneGeometry(wd,wd);sg.rotateY(Math.PI/2);sg.translate(t*.85+.002,h*.66,0);seal=new Mesh(sg,pbr({map:stx,transparent:true,roughness:.35,metalness:.4,depthWrite:false}));seal.matrixAutoUpdate=false;
-    const bg=new RoundedBoxGeometry(.03,h*1.3,wd*1.24,2,.012);bg.translate(0,h*.65,0);plate=new Mesh(bg,brass);plate.castShadow=true;plate.matrixAutoUpdate=false;
+    const bg=new RoundedBoxGeometry(.035,h*1.2,wd*1.24,2,.014);bg.translate(0,h*.6,0);plate=new Mesh(bg,gold);plate.castShadow=true;plate.matrixAutoUpdate=false;
     S.scene.add(st,face,red,seal,plate);f0=lean(0)};
   const pose=()=>{const e=clamp(W,0,n+1),i0=Math.floor(e),u=e-i0,all=e>=n+.999;ang.length=n+1;ang.fill(0);if(i0<=n){const top=i0===n?Math.PI/2:f0;ang[i0]=top*Math.pow(u,i0===n?2.2:1.7)}if(all)ang[n]=Math.PI/2;
     for(let i=Math.min(i0,n)-1;i>=0;i--){ang[i]=lean(ang[i+1])}
@@ -33,7 +33,7 @@ export async function start(el,o){
   const C={sway:0,to:0};
   const place=()=>{const A=S.w/S.h,small=S.w<560,el0=small?.72:.66,f=S.cam.fov*Math.PI/360,half=Math.max((R+.85)/A,(R*Math.sin(el0)+h*.85)*1.1),d=half/Math.tan(f)+1.1,a=C.sway;S.cam.position.set(Math.sin(a)*Math.cos(el0)*d,Math.sin(el0)*d+.3,Math.cos(a)*Math.cos(el0)*d);S.cam.lookAt(0,.3,0);S.cam.updateMatrixWorld()};
   const nw=el.querySelector('.now'),fn=el.querySelector('.fin'),lab=(e,x,y,z,k,dy=0)=>{const q=S.px(x,y,z);e.style.transform=`translate(${q[0].toFixed(1)}px,${(q[1]+dy).toFixed(1)}px) translate(-50%,${(k*100).toFixed(1)}%)`;return q};
-  const labels=()=>{const[a,b]=spot(n),f=lab(fn,a*1.05,-.14,b*1.12,0),k=clamp(Math.floor(W),0,n),[x,z]=spot(k-.5),v=clamp((z/R-.25)/.4),g=v*v*(3-2*v),q=S.px(x*(1+.16*g),mix(h*1.42,-.14,g),z*(1+.16*g)),/* «Сегодня» не ложится на дату и не выходит за сцену: ниже начинается заголовок */H=28,ty=q[1]+(g-1)*H,cl=Math.abs(q[0]-f[0])<108&&Math.abs(ty-f[1])<H+4,ny=Math.min(cl?f[1]+H+5:ty,S.h+12-H);lab(nw,x*(1+.16*g),mix(h*1.42,-.14,g),z*(1+.16*g),g-1,ny-ty);el.classList.toggle('late',W>=n+.99)};
+  const labels=()=>{const[a,b]=spot(n),f=lab(fn,a*1.05,-.14,b*1.12,0),k=clamp(Math.floor(W),0,n),[x,z]=spot(k-.5),v=x>0?clamp((z/R-.74)/.16):clamp((z/R-.25)/.4),g=v*v*(3-2*v),q=S.px(x*(1.05+.11*g),mix(h*1.38,-.14,g),z*(1.05+.11*g)),/* «Сегодня» не ложится на дату и не выходит за сцену: ниже начинается заголовок */H=28,ty=q[1]+(g-1)*H,cl=Math.abs(q[0]-f[0])<108&&Math.abs(ty-f[1])<H+4,ny=Math.min(cl?f[1]+H+5:ty,S.h+12-H);lab(nw,x*(1.05+.11*g),mix(h*1.38,-.14,g),z*(1.05+.11*g),g-1,ny-ty);el.classList.toggle('late',W>=n+.99)};
   const tick=d=>{let mv=false;const e=to-W;if(Math.abs(e)>.002){const v=still?1e6:clamp(4+Math.abs(e)*2.2,6,o.speed||19);W+=clamp(e,-v*d,v*d);mv=true}else W=to;const s=C.to-C.sway;if(Math.abs(s)>.0006){C.sway+=s*Math.min(1,5*d);mv=true}pose();place();labels();mv&&o.step&&o.step(W);return mv};
   make(o.state);const go=S.run(tick);
   /* палец по кольцу: ближайшая костяшка — столько времени прошло */
