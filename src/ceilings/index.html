@@ -55,7 +55,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .room img,.room canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .room canvas{opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab;outline-offset:-5px}
 .room.live canvas{opacity:1}.room.held canvas{cursor:grabbing}.room.flat canvas{display:none}
-.room::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(13,18,30,.72) 0%,rgba(13,18,30,.42) 32%,rgba(13,18,30,0) 58%),linear-gradient(0deg,rgba(13,18,30,.6),rgba(13,18,30,0) 46%)}
+.room::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(13,18,30,.68) 0%,rgba(13,18,30,.36) 30%,rgba(13,18,30,0) 54%),linear-gradient(0deg,rgba(13,18,30,.5),rgba(13,18,30,0) 42%)}
 .lp{position:absolute;inset:0;z-index:1;pointer-events:none;visibility:hidden}.room.live .lp{visibility:visible}
 .lp .lb{position:absolute;left:-24px;top:-24px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 .lp .lb.lu{left:-46px;top:-46px;width:92px;height:92px}.lp .lb.to{left:-40px;top:-34px;width:80px;height:68px;border-radius:20px}
