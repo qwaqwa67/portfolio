@@ -492,9 +492,10 @@ const calc=fast=>{const t=byId(tsel.value),L=val('#dL'),W=val('#dW'),H=val('#dH'
  paintPlan();if(fast!==true)drawPrev();drawStock()};
 /* строка под комнатой: целые, подрезка, узкие полосы */
 const cm=v=>fx(v,1)+' см',scSt=()=>({t:C.t,mode,L:C.L,W:C.W,H:C.H,lay:C.lay,tr:turned(C.t,C.lay),j:C.jw,grout:C.gc[1],door:$('#door').checked,wet:C.t[8].includes('bath')});
+let pvT=0;
 const paintPlan=()=>{const p=C.plan,b=badOf(p,C.t),B=$('#pvA');$('#pcP').textContent=`${C.packs} уп.`;$('#pcN').textContent=rub(C.total);
  $('#pvS').innerHTML=p.need?`Целых <b>${p.full}</b>, с подрезкой <b>${p.cut}</b>${b.length?`. <span class="bd">Узкая полоса ${b[0][0]}: ${cm(b[0][1])}</span>`:''}`:'Большая площадь: считаю по квадратным метрам и запасу';
- const q=best(C.t,C.L,C.W,C.H,C.lay),lt=laid(C.t,C.lay),pe=[lt[4]/100,lt[5]/100*(C.lay==='offset'?2:1)],same=['x','y'].every((k,i)=>{const d=Math.abs(q[k]-sh[k])%pe[i];return Math.min(d,pe[i]-d)<.006});B.disabled=C.lay!=='diag'&&same;B.textContent=B.disabled?(b.length?'Лучший вариант':'Раскладка ровная'):'Выровнять';const R=$('#trn');R.hidden=C.t[4]===C.t[5]};
+ const q=best(C.t,C.L,C.W,C.H,C.lay),lt=laid(C.t,C.lay),pe=[lt[4]/100,lt[5]/100*(C.lay==='offset'?2:1)],same=['x','y'].every((k,i)=>{const d=Math.abs(q[k]-sh[k])%pe[i];return Math.min(d,pe[i]-d)<.006});okV=C.lay!=='diag'&&same,fin=()=>{B.disabled=okV;B.textContent=okV?(b.length?'Лучший вариант':'Раскладка ровная'):'Выровнять'};/* пока ведут пальцем мимо ровного положения, кнопка не мигает */clearTimeout(pvT);if(okV&&!B.disabled&&$('.prev canvas.gr'))pvT=setTimeout(fin,220);else fin();const R=$('#trn');R.hidden=C.t[4]===C.t[5]};
 /* превью раскладки: комната в сантиметрах, плитка через SVG-pattern */
 const drawPrev=()=>{if(PL){PL.set({...scSt(),sh});return}const {t,L,W,H,lay}=C,rw=L*100,rh=(mode==='floor'?W:H)*100,j=Math.max(rw,rh)/320,lt=laid(t,lay),tw=lt[4],th=lt[5],r=rng(11);
  let cell='',pw=tw,ph=th;
