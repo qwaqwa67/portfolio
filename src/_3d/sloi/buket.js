@@ -75,7 +75,7 @@ const GEO=small=>({
   euc:()=>{const L=[];for(let i=0;i<18;i++){const p=i>>1;L.push([p*1.5708+(i%2)*Math.PI+rnd(i)*.4,.10+.90*p/8.4,rnd(i+41),0])}L.push([0,0,0,1,5,8]);return grid(4,5,L)}});
 export async function start(el,o){
   const cv=el.querySelector('canvas'),still=calm(),S=live(el,cv,{fov:24,r:3,center:[0,1.9,0],env:.5,ex:1.06,sat:1.08,frames:44,nb:.004,max:1.7e6,key:{dir:[-.62,.86,.52],pow:2.15,soft:.16,color:'#fff0dc'},sky:{pow:.86,axis:[.1,.75,.62],color:['#ffffff','#f1f5ff','#fff4e8','#ffffff']}});
-  S.floor(26,{y:0,k:.5,color:'#4a3a24'});
+  S.floor(13/* край не должен заходить за камеру: тень теряет точность и скачет */,{y:0,k:.5,color:'#4a3a24'});
   /* ===== цветы ===== */
   const G=GEO(S.small),M={},c=new Color,U0={},lin=h=>new Color(h);
   const bend=(s,id,m)=>{s.vertexShader=LIB+SH[id]+'\n'+s.vertexShader.replace('#include <beginnormal_vertex>',`vec2 q0=position.xy;vec3 p0=pt(q0,aP);${m?'vec2 qa=q0.y>.94?vec2(q0.x,q0.y-.04):vec2(q0.x,q0.y+.04);vec3 dv=(pt(qa,aP)-p0)*(q0.y>.94?-1.:1.),du=q0.x>.5?p0-pt(q0-vec2(.08,0.),aP):pt(q0+vec2(.08,0.),aP)-p0;vec3 nn=cross(dv,du);float nl=length(nn);':''}vec3 objectNormal=${m?'nl>1e-9?nn/nl:vec3(0.,1.,0.)':'vec3(0.,1.,0.)'};vP=aP;vO=aO;vQ=q0;`).replace('#include <begin_vertex>','vec3 transformed=p0;')};
