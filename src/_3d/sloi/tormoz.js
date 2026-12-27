@@ -22,8 +22,10 @@ export async function start(el,o){
   const hub=part('hub',[-1.75,0]);add(join(turned([[-.75,0],[-.75,.3],[-.35,.3],[-.35,.52],[-.05,.52],[-.05,.72],[.09,.72],[.09,.34],[.34,.34],[.34,.26],[.2,.22],[.2,0]],.014,80)),cast,hub,.5);
   const st=[],nut=[];for(let i=0;i<5;i++){const a=i/5*T+.3,y=Math.cos(a)*.54,z=Math.sin(a)*.54;st.push(at(rod(.05,.72,.058,20),0,y,z));for(let k=0;k<9;k++)st.push(at(turned([[.36+k*.038,.05],[.375+k*.038,.066],[.39+k*.038,.05]],.002,16),0,y,z))}add(join(st),steel,hub,.5);
   add(join(...Array.from({length:4},(_,i)=>{const a=i/4*T+.78;return at(join(hex(-.52,-.4,.1),rod(-.42,-.34,.13,24)),0,Math.cos(a)*.42,Math.sin(a)*.42)})),steel,hub,.3);
+  await rest();
   /* --- пыльник --- */
   const sh=part('shield',[-2.35,0]);{const s=sector(.56,1.5,AC+.72,AC+T-.72,.1);for(const[a,r]of[[AC+1.5,.72],[AC+3.1,.72],[AC+4.7,.72]])hole(s,...pol(r,a),.05);add(join(slab(s,-.34,.03,.006,1,40),turned([[-.33,.98],[-.27,1.02],[-.27,1.08],[-.33,1.12]],.01,120)),dark,sh,.5)}
+  await rest();
   /* --- диск: две щеки, рёбра между ними, чашка --- */
   part('disc',[.1,0]);let cheeks=[];const cheekG=(x0,d)=>{const s=ring(.84,1.44);for(let i=0;i<14;i++)for(let j=0;j<4;j++){const a=i/14*T+j*.125,r=.94+j*.135;hole(s,Math.cos(a)*r,Math.sin(a)*r,.034)}const g=slab(s,x0,d,.008,1,64);return g};
   const mkDisc=w=>{for(const m of cheeks){D.remove(m);m.geometry.dispose()}const d=.075-w*.013;cheeks=[add(cheekG(-.125+w*.013,d),face,D,.4),add(cheekG(.05,d),face,D,.4)]};
