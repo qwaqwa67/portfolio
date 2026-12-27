@@ -58,7 +58,7 @@ export async function start(el,o){
   const lb=NM.map(t=>{const s=document.createElement('span');s.textContent=t;hud.append(s);return s}),hd=['K','L','M'].map(t=>{const b=document.createElement('button');b.type='button';b.className='kb-p';b.setAttribute('role','slider');b.setAttribute('aria-label','Точка '+t);b.setAttribute('aria-valuemin',0);b.setAttribute('aria-valuemax',6);b.innerHTML=`<b>${t}</b><i></i>`;hud.append(b);return b});
   /* ===== состояние ===== */
   const EE=ED.findIndex.bind(ED),e_=(a,b)=>EE(q=>q[0]===a&&q[1]===b),uOf=(e,t)=>VX[ED[e][0]].clone().lerp(VX[ED[e][1]],t);
-  const P=[[e_(0,2),2/3],[e_(1,3),1/3],[e_(5,7),.5]].map(([e,t])=>({e,t,u:uOf(e,t),path:null,s:0}));let C=cut(P.map(p=>p.u)),rise=0,riseTo=0,open=spring(0,70,15),drg=-1,moved=0,free=0;const az=spring(-.42,60,14),done3=[0,0,0],cs=still?1:0;
+  const P=[[e_(0,2),2/3],[e_(1,3),1/3],[e_(5,7),.5]].map(([e,t])=>({e,t,u:uOf(e,t),path:null,s:0}));let C=cut(P.map(p=>p.u)),rise=0,riseTo=0,open=spring(0,70,15),drg=-1,moved=0,free=0;const az=spring(-.42,30,10.8),done3=[0,0,0],cs=still?1:0;
   const wp=(u,off,out3)=>{const k=io(seg(rise,(u.y*.5+u.z*.5)*.34,.66+(u.y*.5+u.z*.5)*.34));flat(u,out3);if(k>0){solid(u,sv);out3.lerp(sv,k)}if(off)out3.addScaledVector(off,1);return out3},sv=V(),off=V();
   const say=()=>{hd.forEach((b,i)=>{const p=P[i],[a]=ED[p.e];b.setAttribute('aria-valuenow',Math.round(p.t*60)/10);b.setAttribute('aria-valuetext',`ребро ${NM[a]}${NM[ED[p.e][1]]}, ${dec(p.t*6)} см от ${NM[a]}`);b.lastChild.textContent=drg===i?dec(p.t*6).replace(',0','')+' см':''});o.on&&o.on(C,riseTo>0)};
   const build=()=>{li=ni=0;gM.k=aM.k=0;const r=.0125,a=V(),b=V();const o2=clamp(open.v,0,1.2);
