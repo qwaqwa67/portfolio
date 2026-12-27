@@ -112,7 +112,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max
 .bk canvas:active{cursor:grabbing}
 .bk.live canvas{opacity:1}.bk.live svg{visibility:hidden}
 .bk-h{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:#6d6452;opacity:0;transition:opacity .4s;pointer-events:none;padding:0 14px;text-wrap:balance}
-.bk-h span+span{display:none}@media(hover:none){.bk-h span{display:none}.bk-h span+span{display:inline}}
+.bk-h span+span{display:none}@media(hover:none),(max-width:900px){.bk-h span{display:none}.bk-h span+span{display:inline}}
 @media(max-width:350px){.bk-h{font-size:12px;bottom:6px;padding:0 6px;letter-spacing:-.01em}}.bk.live .bk-h{opacity:1}.bk.used .bk-h{opacity:0}
 .bk-l{position:absolute;left:0;top:0;z-index:2;display:flex;align-items:center;gap:4px;background:#fff;border-radius:99px;padding:4px 5px 4px 16px;box-shadow:0 14px 30px -12px rgba(31,51,34,.45),0 0 0 1px rgba(47,74,50,.08);font-weight:700;font-size:14px;white-space:nowrap;will-change:transform}
 .bk-l[hidden]{display:none}
@@ -135,15 +135,21 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max
 .bk-d input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(31,51,34,.35),0 0 0 1px rgba(47,74,50,.12)}
 .bk-d input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(31,51,34,.35),0 0 0 1px rgba(47,74,50,.12)}
 .bk-d input:focus-visible{outline:3px solid var(--rose);outline-offset:-4px;border-radius:18px}
-@media(max-width:900px){.stage{padding:14px 14px 16px;gap:12px}.stage .pv.bk{height:clamp(300px,46svh,440px)}.stage .warn{min-height:0}.stage .warn:empty{display:none}
-  .bk-d div{display:grid;gap:0}.bk-d span{text-align:left}
-  .steps .fl{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 calc(-1*clamp(18px,2.4vw,26px));padding:2px clamp(18px,2.4vw,26px);scroll-padding:0 20px}.steps .fl::-webkit-scrollbar{display:none}
-  .steps .fl>div{flex:none;width:134px;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:8px;padding:12px 8px 10px;scroll-snap-align:start}.steps .fl img{width:58px;height:58px}.steps .fl small{display:block;line-height:1.3;min-height:2.6em}.steps .stp button{width:40px;height:40px}
-  /* букет остаётся на виду, пока листают шаги */
-  .builder{gap:14px}.builder>.stage{display:contents}.stage .pv.bk{order:1;border-radius:26px;box-shadow:0 0 0 1px var(--line),0 18px 30px -26px rgba(31,51,34,.6);z-index:3}
-  .bk-d{order:2}.steps{order:3}.stage .info{order:5}.stage .warn{order:4;padding:0 6px}.builder:has(.bk.live) .pcard{display:none}.builder:has(.bk.live) .card-row{grid-template-columns:minmax(0,1fr)}.bk-d,.stage .info{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:16px 18px 14px}
-  .bk-p{display:block}.bk-l{padding-left:14px}}
-@media(max-width:900px) and (min-height:600px){.stage .pv.bk{position:sticky;top:74px;height:clamp(280px,42svh,400px)}.builder:has(textarea:focus) .pv.bk{position:relative;top:0}}
+/* пока 3D грузится, на его месте снимок того же букета */
+.bk-i{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .5s;pointer-events:none}
+@media(min-width:901px){.bk-i{transform:scale(1.1);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent)}}.bk.soon:not(.was) .bk-i{opacity:1}.bk.soon:not(.was) svg{visibility:hidden}
+.blk h3 small{font:400 13px/1.35 Nunito,sans-serif;color:var(--mut);margin-left:auto;text-align:right;text-wrap:balance}
+.stp button,.bk-l button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* телефон: букет и все цветы на одном экране, ничего не едет за пальцем */
+@media(max-width:900px){.builder{gap:12px}.builder>.stage,.builder>.steps{display:contents}
+  .stage .pv.bk{order:1;height:clamp(290px,43svh,430px);border-radius:26px;box-shadow:0 0 0 1px var(--line)}
+  .steps .blk:nth-child(1){order:2}.stage .warn{order:3;min-height:0;padding:0 6px}.stage .warn:empty{display:none}.steps .blk:nth-child(2){order:4}.bk-d{order:5}.steps .blk:nth-child(3){order:6}.stage .info{order:7}
+  .bk-d,.stage .info{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:16px 18px 14px}.bk-d div{display:grid;gap:0}.bk-d span{text-align:left}
+  .blk{padding:16px 14px;gap:12px}.steps .fl{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .steps .fl>div{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:6px;padding:10px 3px 4px}.steps .fl img{width:46px;height:46px}.steps .fl small span{display:none}.steps .fl b{font-size:14px}
+  .steps .stp{gap:0;width:100%;padding:2px;justify-content:space-between}.steps .stp button{flex:1 1 0;width:auto;max-width:42px;height:40px;border-radius:20px}.steps .stp output{min-width:26px}
+  .builder:has(.bk.live) .pcard{display:none}.builder:has(.bk.live) .card-row{grid-template-columns:minmax(0,1fr)}.bk-p{display:block}.bk-l{padding-left:14px}}
+@media(min-width:601px) and (max-width:900px){.steps .fl{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* конструктор */
 .builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
 .stage{position:sticky;top:96px;background:#fff;border-radius:28px;box-shadow:0 0 0 1px var(--line);padding:24px;display:grid;gap:16px}
@@ -156,7 +162,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max
 .steps{display:grid;gap:14px}
 .blk{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:clamp(18px,2.4vw,26px);display:grid;gap:14px}
 .blk h3{display:flex;align-items:center;gap:10px;font-size:20px}
-.blk h3 i{font:700 13px Nunito,sans-serif;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--sand);display:grid;place-items:center}
+.blk h3 i{font:700 13px Nunito,sans-serif;font-style:normal;width:26px;height:26px;flex:none;border-radius:50%;background:var(--sand);display:grid;place-items:center}
 .fl{display:grid;gap:8px}
 .fl div{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px 8px 8px;border-radius:14px;background:var(--cream)}
 .fl svg{width:40px;height:40px}
@@ -173,7 +179,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max
 @media(max-width:900px){.dph{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .fl b{display:block;font-size:15px}
 .fl small{color:var(--mut);font-size:13px}
-@media(max-width:360px){.fl div{grid-template-columns:30px minmax(0,1fr) auto;gap:8px}.fl svg{width:30px;height:30px}.fl .stp button{width:30px;height:30px}}
+@media(max-width:360px){.fl div{grid-template-columns:30px minmax(0,1fr) auto;gap:8px}.fl svg{width:30px;height:30px}.blk{padding:14px 10px}.steps .stp output{min-width:24px;font-size:15px}.wraps span{font-size:12px;letter-spacing:-.01em}}
 .stp{display:flex;align-items:center;gap:4px;background:#fff;border-radius:99px;padding:3px;box-shadow:0 0 0 1px var(--line)}
 .stp button{width:34px;height:34px;border:0;border-radius:50%;background:transparent;font:700 18px Nunito,sans-serif;color:var(--gr);cursor:pointer}
 .stp button:hover{background:var(--sand)}
@@ -245,10 +251,10 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:
 footer.site a{color:#fff;text-decoration:none}
 @media(max-width:1080px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.links{display:none}.hero .wrap,.builder{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sv-stage{max-width:380px}.zones{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cards{gap:10px}.card .cb{padding:12px}.card h3{font-size:16px}.card p{display:none}.buy{flex-direction:column;align-items:stretch}.buy b{font-size:19px}.wraps{grid-template-columns:repeat(2,minmax(0,1fr))}.card-row{grid-template-columns:minmax(0,1fr)}.pcard{max-width:260px}.cta .btn{flex:1}.cartb span{display:none}.sort{width:100%}.timer{flex-wrap:wrap;gap:6px 14px}.sv-arr{width:40px;height:40px;margin-top:-20px}.sv-p{font-size:30px}.sv-row .btn{flex:1 1 100%}}
+@media(max-width:600px){.cards{gap:10px}.card .cb{padding:12px}.card h3{font-size:16px}.card p{display:none}.buy{flex-direction:column;align-items:stretch}.buy b{font-size:19px}.wraps{gap:6px}.wraps span{font-size:12.5px;line-height:1.25;padding:10px 2px}.card-row{grid-template-columns:minmax(0,1fr)}.pcard{max-width:260px}.cta .btn{flex:1}.cartb span{display:none}.sort{width:100%}.timer{flex-wrap:wrap;gap:6px 14px}.sv-arr{width:40px;height:40px;margin-top:-20px}.sv-p{font-size:30px}.sv-row .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
-<!--фото: flowers-01 flowers-02 flowers-03 flowers-04 flowers-06 flowers-07 flowers-08 flowers-09 flowers-10 flowers-11 flowers-12 flowers-13 flowers-14 flowers-15 flowers-16 flowers-17 flowers-18 flowers-19 flowers-20 flowers-21 flowers-22 flowers-23 flowers-24 flowers-25 flowers-26 flowers-27 flowers-28 flowers-30 flowers-29-2 -->
+<!--фото: flowers-01 flowers-02 flowers-03 flowers-04 flowers-06 flowers-07 flowers-08 flowers-09 flowers-10 flowers-11 flowers-12 flowers-13 flowers-14 flowers-15 flowers-16 flowers-17 flowers-18 flowers-19 flowers-20 flowers-21 flowers-22 flowers-23 flowers-24 flowers-25 flowers-26 flowers-27 flowers-28 flowers-30 flowers-29-2 buket-3d -->
 </head>
 <body>
 <div class="demo">Демо-сайт из портфолио. Цветочная «Стебелёк» придумана, но поводы дарить цветы настоящие. <a href="../index.html">Вернуться в портфолио</a></div>
@@ -293,13 +299,13 @@ footer.site a{color:#fff;text-decoration:none}
   <div class="sh"><h2>Соберите свой букет</h2><p>Выберите цветы и упаковку, напишите открытку. Флорист соберёт ровно так, как на экране.</p></div>
   <div class="builder">
     <div class="stage" aria-live="polite">
-      <div class="pv bk" id="bk"><svg viewBox="0 0 200 210" id="pv" role="img" aria-label="Предпросмотр вашего букета"></svg><canvas aria-hidden="true"></canvas><div class="bk-l" id="bkL" hidden></div><p class="bk-p" id="bkP" aria-hidden="true"></p><p class="bk-h" id="bkH"><span>Возьмите цветок и переставьте. Потяните в сторону, чтобы вынуть</span><span>Коснитесь цветка, его можно вынуть</span></p></div>
+      <div class="pv bk soon" id="bk"><svg viewBox="0 0 200 210" id="pv" role="img" aria-label="Предпросмотр вашего букета"></svg><img class="bk-i" src="img/buket-3d-s.jpg" alt="" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><div class="bk-l" id="bkL" hidden></div><p class="bk-p" id="bkP" aria-hidden="true"></p><p class="bk-h" id="bkH"><span>Возьмите цветок и переставьте. Потяните в сторону, чтобы вынуть</span><span>Коснитесь цветка, его можно вынуть</span></p></div>
       <div class="bk-d"><div><b id="bkD">День доставки</b><span id="bkT"></span></div><input type="range" id="bkR" min="0" max="10" step="1" value="0" aria-label="Каким букет будет через несколько дней"><p aria-hidden="true"><i>доставка</i><i>5 дней</i><i>10 дней</i></p></div>
       <div class="info"><div><small id="pvN">0 цветов</small><b id="pvP">0 р.</b></div><button class="btn rose" type="button" id="toCart">В корзину</button></div>
       <p class="warn" id="pvW"></p>
     </div>
     <div class="steps">
-      <div class="blk"><h3><i>1</i>Цветы</h3><div class="fl" id="fl"></div></div>
+      <div class="blk"><h3><i>1</i>Цветы<small>до 101 стебля, кнопки можно удерживать</small></h3><div class="fl" id="fl"></div></div>
       <div class="blk"><h3><i>2</i>Упаковка</h3><div class="wraps" id="wr"></div></div>
       <div class="blk"><h3><i>3</i>Открытка</h3>
         <div class="card-row"><div><textarea id="ct" maxlength="140" placeholder="Например: С днём рождения! Ты лучше всех цветов в этом букете." aria-label="Текст открытки"></textarea><div class="cnt"><span id="cc">0</span> / 140</div><div class="tpl" id="tpl"><button type="button">С днём рождения!</button><button type="button">Прости меня, пожалуйста</button><button type="button">Просто так. Люблю</button></div></div>
@@ -437,10 +443,10 @@ drawSv();
 /* конструктор */
 const mine=Object.fromEntries(F.map(f=>[f[0],0]));mine.peony=2;mine.rose=5;mine.euc=3;let wrap='kraft';
 const FI={rose:'flowers-17',peony:'flowers-18',tulip:'flowers-19',daisy:'flowers-20',hydr:'flowers-21',euc:'flowers-22'},WI={kraft:'flowers-23',pink:'flowers-24',black:'flowers-25',box:'flowers-26'};
-$('#fl').innerHTML=F.map(f=>`<div><img src="img/${FI[f[0]]}-t.jpg" alt="" loading="lazy" decoding="async"><span><b>${f[1]}</b><small>${f[2]} · ${String(f[3]).replace('.',',')} р.</small></span><span class="stp"><button type="button" data-f="${f[0]}" data-d="-1" aria-label="Убрать: ${f[1]}">−</button><output id="o-${f[0]}">0</output><button type="button" data-f="${f[0]}" data-d="1" aria-label="Добавить: ${f[1]}">+</button></span></div>`).join('');
+$('#fl').innerHTML=F.map(f=>`<div><img src="img/${FI[f[0]]}-t.jpg" alt="" loading="lazy" decoding="async"><span><b>${f[1]}</b><small><span>${f[2]} · </span>${String(f[3]).replace('.',',')} р.</small></span><span class="stp"><button type="button" data-f="${f[0]}" data-d="-1" aria-label="Убрать: ${f[1]}">−</button><output id="o-${f[0]}">0</output><button type="button" data-f="${f[0]}" data-d="1" aria-label="Добавить: ${f[1]}">+</button></span></div>`).join('');
 $('#wr').innerHTML=W.map((w,i)=>`<label><input type="radio" name="wr" value="${w[0]}" ${i===0?'checked':''}><span><i style="--c:${w[2]}"><img src="img/${WI[w[0]]}-xs.jpg" alt="" loading="lazy" decoding="async"></i>${w[1]}<small>${w[3]?'+'+w[3]+' р.':'бесплатно'}</small></span></label>`).join('');
 /* живой букет: _3d/sloi/buket.js. Сколько дней до полного цветения и когда начинает отцветать */
-let BK=null;const LIFE={rose:[3,8],peony:[2,5],tulip:[3,6],daisy:[1,8],hydr:[1,6]},NMS={rose:'розы',peony:'пионы',tulip:'тюльпаны',daisy:'ромашки',hydr:'гортензии'};
+let BK=null,dr0=0;const LIM=101,LIFE={rose:[3,8],peony:[2,5],tulip:[3,6],daisy:[1,8],hydr:[1,6]},NMS={rose:'розы',peony:'пионы',tulip:'тюльпаны',daisy:'ромашки',hydr:'гортензии'};
 const bk=$('#bk'),bkL=$('#bkL'),bkR=$('#bkR'),andL=l=>l.map(i=>NMS[i]).join(', ').replace(/, ([^,]*)$/,' и $1'),cap=t=>t[0].toUpperCase()+t.slice(1);
 const dayT=()=>{const d=+bkR.value,l=Object.keys(LIFE).filter(i=>mine[i]),bud=l.filter(i=>d<LIFE[i][0]),old=l.filter(i=>d>=LIFE[i][1]);$('#bkD').textContent=d?d+'-й день':'День доставки';
   const t=!l.length?'':!d?(bud.filter(i=>LIFE[i][0]>1).length?cap(andL(bud.filter(i=>LIFE[i][0]>1)))+' приедут в бутонах':'Букет приедет раскрытым'):old.length===l.length?'Пора за новым букетом':old.length?cap(andL(old))+' отцветают':bud.length?cap(andL(bud))+' раскрываются':'Букет в полном цвету';$('#bkT').textContent=t;bkR.setAttribute('aria-valuetext',$('#bkD').textContent+'. '+t)};
@@ -449,15 +455,20 @@ const bkOn=e=>{if(e.st==='drop'){mine[e.id]=Math.max(0,mine[e.id]-1);bkL.hidden=
   if(e.st==='none'||e.st==='move'&&!e.off){bkL.hidden=true;e.st==='move'&&bk.classList.add('used');return}
   const f=F.find(x=>x[0]===e.id),off=e.st==='move',key=off?'off':e.id;if(bkL.dataset.k!==key||bkL.hidden){bkL.dataset.k=key;bkL.className='bk-l'+(off?' off':'');bkL.innerHTML=off?'Отпустите, чтобы вынуть':`${f[1]}<small>${String(f[3]).replace('.',',')} р.</small><button type="button" data-b="-1" aria-label="Убрать: ${f[1]}">−</button><button type="button" data-b="1" aria-label="Добавить: ${f[1]}">+</button>`;bkL.hidden=false;bk.classList.add('used')}
   if(e.x!=null){/* пока цветок выбран, плашка стоит внизу и не закрывает букет; когда его тянут в сторону, подсказка идёт у пальца */const w=bkL.offsetWidth,W=bk.clientWidth,x=Math.max(8,Math.min(W-w-8,off?e.x-w/2:(W-w)/2));bkL.style.transform=`translate(${x}px,${off?Math.max(8,e.y-92):bk.clientHeight-bkL.offsetHeight-12}px)`}};
-bkL.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const id=bkL.dataset.k,n=F.reduce((s,f)=>s+mine[f[0]],0);if(+b.dataset.b>0&&n>=51)return;mine[id]=Math.max(0,mine[id]+ +b.dataset.b);if(!mine[id]){BK.unpick();bkL.hidden=true}drawPv()});
-addEventListener('DOMContentLoaded',()=>kit.scene(bk,{js:'__SL_BUKET__',name:'buket',data:()=>({comp:mine,wrap,card:ct.value,on:bkOn,pad:()=>innerWidth<=900?[20,30]:[10,40]})}).then(a=>{if(!a)return;BK=a;a.set({comp:mine,wrap,card:ct.value});a.day(+bkR.value)}));
+/* кнопку можно удерживать: сто одну розу не набирать по одной */
+let hT=0,hN=0;const hold=(box,q,f)=>{box.addEventListener('pointerdown',e=>{const b=e.target.closest(q);clearTimeout(hT);hN=0;if(!b||e.button)return;const t0=performance.now()+420,k=()=>{if(b.disabled||!b.offsetParent)return;/* счёт по времени: на занятом телефоне набор не замедляется */const t=performance.now()-t0,n=Math.max(1,Math.floor(t<1500?t/140:11+(t-1500)/55)-hN);hN+=n;f(b,n);hT=setTimeout(k,55)};hT=setTimeout(k,420)});box.addEventListener('click',e=>{const b=e.target.closest(q);if(hN&&e.detail){hN=0;return}hN=0;b&&!b.disabled&&f(b,1)});box.addEventListener('contextmenu',e=>e.target.closest(q)&&e.preventDefault())};
+for(const e of['pointerup','pointercancel','blur'])addEventListener(e,()=>clearTimeout(hT));
+bk.addEventListener('webglcontextlost',()=>{BK=null;bk.classList.add('was');$('#pv').innerHTML=bouquet(comp(),wrap)},true);
+const put=(id,k)=>{const n=F.reduce((s,f)=>s+mine[f[0]],0);mine[id]=Math.max(0,mine[id]+Math.min(k,LIM-n))};
+hold(bkL,'[data-b]',(b,n)=>{const id=bkL.dataset.k;put(id,n*+b.dataset.b);if(!mine[id]){BK.unpick();bkL.hidden=true}drawPv()});
+addEventListener('DOMContentLoaded',()=>kit.scene(bk,{js:'__SL_BUKET__',name:'buket',data:()=>({comp:mine,wrap,card:ct.value,on:bkOn,pad:()=>innerWidth<=900?[20,36]:[10,40]})}).then(a=>{if(!a)return;BK=a;a.set({comp:mine,wrap,card:ct.value});a.day(+bkR.value)}));
 const comp=()=>F.map(f=>[f[0],mine[f[0]]]).filter(x=>x[1]>0);
 const drawPv=()=>{const c=comp(),n=c.reduce((s,x)=>s+x[1],0),flowers=c.filter(x=>x[0]!=='euc').reduce((s,x)=>s+x[1],0);
-  $('#pv').innerHTML=bouquet(c,wrap);BK&&BK.set({comp:mine,wrap});dayT();$('#pvN').textContent=n+' '+pl(n,['стебель','стебля','стеблей']);$('#pvP').textContent=sp(n?price(c,wrap):0);$('#bkP').innerHTML=$('#pvN').textContent+' <b>'+$('#pvP').textContent+'</b>';
-  F.forEach(f=>{$('#o-'+f[0]).textContent=mine[f[0]];$(`[data-f="${f[0]}"][data-d="-1"]`).disabled=!mine[f[0]];$(`[data-f="${f[0]}"][data-d="1"]`).disabled=n>=51});
-  $('#pvW').textContent=!flowers?'Добавьте хотя бы один цветок, одной зелени мало.':flowers%2===0&&flowers<15?'Чётное число цветов: в Беларуси так дарят только в траурных случаях. Добавьте или уберите один.':n>=51?'Это максимум для одного букета. Для большего позвоните флористу.':'';
+  /* рисунок нужен, только пока нет 3D: сотня нарисованных цветов под сценой зря грузила телефон */if(!bk.classList.contains('live')){$('#pv').innerHTML=bouquet(c,wrap);dr0++&&bk.classList.add('was')}BK&&BK.set({comp:mine,wrap});dayT();$('#pvN').textContent=n+' '+pl(n,['стебель','стебля','стеблей']);$('#pvP').textContent=sp(n?price(c,wrap):0);$('#bkP').innerHTML=$('#pvN').textContent+' <b>'+$('#pvP').textContent+'</b>';
+  F.forEach(f=>{$('#o-'+f[0]).textContent=mine[f[0]];$(`[data-f="${f[0]}"][data-d="-1"]`).disabled=!mine[f[0]];$(`[data-f="${f[0]}"][data-d="1"]`).disabled=n>=LIM});
+  $('#pvW').textContent=!flowers?'Добавьте хотя бы один цветок, одной зелени мало.':flowers%2===0&&flowers<15?'Чётное число цветов: в Беларуси так дарят только в траурных случаях. Добавьте или уберите один.':n>=LIM?'Больше 101 стебля одной лентой не перевязать. Позвоните флористу, он соберёт корзину.':'';bkL.querySelectorAll('[data-b="1"]').forEach(b=>b.disabled=n>=LIM);
   $('#toCart').disabled=!flowers};
-$('#fl').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;mine[b.dataset.f]=Math.max(0,mine[b.dataset.f]+ +b.dataset.d);drawPv()});
+hold($('#fl'),'[data-f]',(b,n)=>{put(b.dataset.f,n*+b.dataset.d);drawPv()});
 $('#wr').addEventListener('change',e=>{wrap=e.target.value;drawPv()});
 const ct=$('#ct');const drawCard=()=>{$('#cc').textContent=ct.value.length;$('#pcT').textContent=ct.value.trim()||'Здесь появится ваш текст';BK&&BK.set({card:ct.value})};ct.addEventListener('input',drawCard);
 $('#tpl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ct.value=b.textContent;drawCard();matchMedia('(hover:hover)').matches&&ct.focus()});
