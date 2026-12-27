@@ -1,4 +1,4 @@
-"""Тело для «Что работает» (фитнес): модель MakeHuman (CC0) → сглаженный манекен, 26 костей, карта мышц.
+"""Тело для «Что работает» (фитнес): модель MakeHuman (CC0) → гладкий бесполый манекен, 26 костей, карта мышц.
 python -I atlet_up.py <папка с base.obj, rig.mhskel, w.mhw, *.target> <куда: k/atlet>"""
 import json
 import sys
@@ -16,7 +16,7 @@ for l in open(f'{SRC}/base.obj'):
     elif l.startswith('f ') and g == 'body':
         F.append([int(x.split('/')[0]) - 1 for x in l.split()[1:]])
 V = np.array(V)
-for n, k in (('caucasian-female-young', .4), ('universal-female-young-maxmuscle-averageweight', .45), ('universal-male-young-maxmuscle-averageweight', .62)):
+for n, k in (('caucasian-female-young', .4), ('universal-female-young-maxmuscle-averageweight', .30), ('universal-male-young-maxmuscle-averageweight', .76)):
     for l in open(f'{SRC}/{n}.target'):
         if l[0] != '#' and l.strip():
             i, x, y, z = l.split()
@@ -92,6 +92,44 @@ for it in range(130):
     v += (lap(v) - v) * k * .55
     if it % 2:
         v -= (lap(v) - v) * k * .12
+# ----- бесполый манекен: на груди, животе и в паху нет ни сосков, ни пупка, ни складок.
+# Обычное сглаживание оставляет на месте соска острый пик (там сходятся кольца сетки), поэтому перед туловища
+# заменяется гладким листом, который натянут по остальным точкам: соски, пупок и пах в расчёт не берутся
+from scipy.interpolate import RBFInterpolator
+near2 = lambda p, r: np.hypot(v[:, 0] - p[0], v[:, 1] - p[1]) < r
+bod = sum(w[:, bi(n)] for n in ('chest', 'sp2', 'sp1', 'pelvis')) + .5 * (w[:, bi('thigh.L')] + w[:, bi('thigh.R')])
+Fc = np.array([(f[0], f[1], f[2]) for f in F] + [(f[0], f[2], f[-1]) for f in F if len(f) > 3])
+nr = np.zeros_like(v)
+fn = np.cross(v[Fc[:, 1]] - v[Fc[:, 0]], v[Fc[:, 2]] - v[Fc[:, 0]])
+for i in range(3):
+    np.add.at(nr, Fc[:, i], fn)
+nr /= np.maximum(np.linalg.norm(nr, axis=1, keepdims=True), 1e-9)
+tp = tail('breast.L')
+zone = (bod > .5) & (fr > .1) & (nr[:, 2] > .12) & (v[:, 1] < HD['neck'][1] - .35) & (v[:, 1] > hipy - .75) & (np.abs(v[:, 0]) < 1.6)
+bad = np.zeros(len(v), bool)
+for s_ in (1, -1):
+    bad |= near2((tp[0] * s_, tp[1]), .62)
+bad |= (np.abs(v[:, 0]) < .6) & (np.abs(v[:, 1] - HD['sp2'][1]) < .7) | (np.abs(v[:, 0]) < .5) & (v[:, 1] < hipy + .5)
+ok = zone & ~bad
+print('сосок', np.round(tp, 2), 'опорных точек', ok.sum(), 'в зоне', zone.sum())
+lst = RBFInterpolator(v[ok][:, :2], v[ok][:, 2], kernel='thin_plate_spline', smoothing=.02)
+zn = v[:, 2].copy()
+zn[zone] = lst(v[zone][:, :2])
+e_ = zone.astype(float)
+for it in range(6):  # край листа сходит на нет
+    e_ = np.minimum(e_, np.clip(e_ + lap(e_[:, None])[:, 0] - e_, 0, 1) * .5 + e_ * .5)
+e_ = np.where(bad & zone, 1, ss(e_, .35, .95))
+v[:, 2] += (zn - v[:, 2]) * e_
+k = np.clip(bod * ss(fr, .1, .5), 0, 1)[:, None] * .5
+for it in range(10):
+    v += (lap(v) - v) * k * .5
+# талия и бёдра без женского изгиба, между ягодицами нет складки
+U = (v[:, 1] - v[:, 1].min()) / (v[:, 1].max() - v[:, 1].min()) * 1.74
+tw = np.clip(bod, 0, 1)
+v[:, 0] *= 1 + tw * (.17 * np.exp(-((U - 1.165) / .085) ** 2) - .035 * np.exp(-((U - .95) / .075) ** 2))
+k = np.clip(bod * ss(-nr[:, 2], -.1, .3) * ss(np.abs(v[:, 0]), .95, .45) * ss(v[:, 1], hipy - .5, hipy) * ss(v[:, 1], hipy + 2.4, hipy + 1.4), 0, 1)[:, None]
+for it in range(60):
+    v += (lap(v) - v) * k * .55
 H = v[:, 1].min()
 S = 1.74 / (top - H)  # рост 1,74 м
 mv = lambda p: (np.asarray(p) - [0, H, 0]) * S
@@ -169,9 +207,30 @@ for s, q in (('.L', 1), ('.R', -1)):
     for k in ('clav', ):
         fl += w[:, bi(k + s)] * y
     for k in ('uarm', 'farm', 'hand', 'fa', 'fb'):
-        fl += w[:, bi(k + s)] * (a[1] + .03 + (P - a) @ d)
+        fl += w[:, bi(k + s)] * (a[1] - (P - a) @ d)  # к кисти убывает, как и высота: на плече линии не обрываются
     for k in ('thigh', 'shin', 'foot', 'toe'):
         fl += w[:, bi(k + s)] * y
+# шаг между линиями одинаковый по всему телу: наклон поля выравнивается, поле восстанавливается по наклону (уравнение Пуассона)
+import scipy.sparse as sp
+from scipy.sparse.linalg import splu
+p0, p1, p2 = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
+fnn = np.cross(p1 - p0, p2 - p0)
+ar2 = np.maximum(np.linalg.norm(fnn, axis=1), 1e-10)
+fnn = fnn / ar2[:, None]
+gb = [np.cross(fnn, e) / ar2[:, None] for e in (p2 - p1, p0 - p2, p1 - p0)]  # наклон каждой из трёх вершин
+G_ = [sp.csr_matrix((np.concatenate([gb[k][:, c] for k in range(3)]), (np.tile(np.arange(len(T)), 3), np.concatenate([T[:, k] for k in range(3)]))), (len(T), len(P))) for c in range(3)]
+Ar = sp.diags(ar2 / 2)
+Lp = sum(g_.T @ Ar @ g_ for g_ in G_)
+lu = splu((Lp + sp.diags(np.full(len(P), 2e-5))).tocsc())
+f0 = fl.copy()
+for it in range(14):
+    gr = np.stack([g_ @ fl for g_ in G_], 1)
+    ln = np.linalg.norm(gr, axis=1, keepdims=True)
+    gr *= np.clip(ln, .82, 1.12) / np.maximum(ln, .06)
+    fl = lu.solve(sum(g_.T @ (Ar @ gr[:, c]) for c, g_ in enumerate(G_)) + 2e-5 * f0)
+ln = np.linalg.norm(np.stack([g_ @ fl for g_ in G_], 1), axis=1)
+print('наклон поля: 2, 10, 50, 98 %', np.percentile(ln, [2, 10, 50, 98]).round(2))
+fl += .06 - min(0, fl.min())
 o = np.argsort(-w, 1)[:, :4]
 q = np.take_along_axis(w, o, 1)
 q /= q.sum(1, keepdims=True)
