@@ -187,7 +187,7 @@ let scT=-1e3,tch=false;addEventListener('scroll',()=>scT=performance.now(),{pass
 const calmed=(max=5000)=>new Promise(ok=>{const t0=performance.now(),go=()=>!tch&&performance.now()-scT>150||performance.now()-t0>max?ok():setTimeout(go,50);go()});
 window.HOLD=window.HOLD||(()=>tch||performance.now()-scT<150?calmed(1500):0);
 const libs={},lib=u=>libs[u]||(libs[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete libs[u];s.remove();no(Error(u))};document.head.append(s)}));
-kit.scene=(el,{js,name,data,far=900})=>new Promise(ok=>{if(window.__kitBake||!el)return;const flat=e=>{el.classList.remove('soon');el.classList.add('flat');ok(null);e&&console.warn(e)};
+kit.scene=(el,{js,name,data,far=900})=>new Promise(ok=>{if(window.__kitBake||!el)return;/* кнопки у сцены отвечают сразу, серая вспышка касания лишняя */(el.closest('section,header')||el).style.setProperty('-webkit-tap-highlight-color','transparent');const flat=e=>{el.classList.remove('soon');el.classList.add('flat');ok(null);e&&console.warn(e)};
   if((navigator.connection||{}).saveData||!('IntersectionObserver' in window))return flat();
   const run=async()=>{try{await calmed();await lib(js);await calmed();if(!el.isConnected)return;const a=await window['SL_'+name].start(el,data());el.classList.remove('soon');el.api=a;ok(a)}catch(e){flat(e)}};
   const go=()=>{const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();run()},{rootMargin:far+'px 0px'});o.observe(el)};
