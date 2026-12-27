@@ -106,6 +106,43 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max
 .buy{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .buy b{font:700 22px "Playfair Display",serif}
 .buy .btn{min-height:42px;padding:0 16px;font-size:14px}
+/* живой букет */
+.stage .pv.bk{position:relative;aspect-ratio:auto;height:clamp(330px,calc(100svh - 400px),600px);overflow:hidden;background:radial-gradient(120% 90% at 50% 26%,#fffdf9,#f4ecdf 72%,#eadfcd)}
+.bk canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:pan-y;cursor:grab;transition:opacity .5s;-webkit-user-select:none;user-select:none}
+.bk canvas:active{cursor:grabbing}
+.bk.live canvas{opacity:1}.bk.live svg{visibility:hidden}
+.bk-h{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:#6d6452;opacity:0;transition:opacity .4s;pointer-events:none;padding:0 14px;text-wrap:balance}
+.bk.live .bk-h{opacity:1}.bk.used .bk-h{opacity:0}
+.bk-l{position:absolute;left:0;top:0;z-index:2;display:flex;align-items:center;gap:4px;background:#fff;border-radius:99px;padding:4px 5px 4px 16px;box-shadow:0 14px 30px -12px rgba(31,51,34,.45),0 0 0 1px rgba(47,74,50,.08);font-weight:700;font-size:14px;white-space:nowrap;will-change:transform}
+.bk-l[hidden]{display:none}
+.bk-p{display:none;position:absolute;right:12px;top:12px;background:rgba(255,253,249,.94);border-radius:99px;padding:7px 14px;font-size:13px;color:var(--mut);pointer-events:none;white-space:nowrap}.bk-p b{color:var(--ink);font-size:15px;margin-left:6px}
+.bk-l small{font-weight:400;color:var(--mut);margin:0 8px 0 4px;font-size:13px}
+.bk-l button{width:38px;height:38px;border:0;border-radius:50%;background:var(--cream);color:var(--gr);font:700 19px/1 Nunito,sans-serif;cursor:pointer}
+.bk-l button:hover{background:var(--sand)}
+.bk-l button:disabled{opacity:.3;cursor:default}
+.bk-l.off{background:var(--rasp);color:#fff;padding:11px 18px;pointer-events:none}
+.bk-d{display:none;gap:2px}
+.bk.live+.bk-d{display:grid}
+.bk-d div{display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-size:14px}
+.bk-d b{font-size:15px;white-space:nowrap}
+.bk-d span{color:var(--mut);text-align:right;min-height:1.6em}
+.bk-d p{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.bk-d i{font-style:normal}
+.bk-d input{appearance:none;-webkit-appearance:none;width:100%;height:36px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.bk-d input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#a9d18e,#f08aa6 45%,#d94b74 62%,#b98d63)}
+.bk-d input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#a9d18e,#f08aa6 45%,#d94b74 62%,#b98d63)}
+.bk-d input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(31,51,34,.35),0 0 0 1px rgba(47,74,50,.12)}
+.bk-d input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(31,51,34,.35),0 0 0 1px rgba(47,74,50,.12)}
+.bk-d input:focus-visible{outline:3px solid var(--rose);outline-offset:-4px;border-radius:18px}
+@media(max-width:900px){.stage{padding:14px 14px 16px;gap:12px}.stage .pv.bk{height:clamp(300px,46svh,440px)}.stage .warn{min-height:0}.stage .warn:empty{display:none}
+  .bk-d div{display:grid;gap:0}.bk-d span{text-align:left}
+  .steps .fl{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 calc(-1*clamp(18px,2.4vw,26px));padding:2px clamp(18px,2.4vw,26px);scroll-padding:0 20px}.steps .fl::-webkit-scrollbar{display:none}
+  .steps .fl>div{flex:none;width:134px;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:8px;padding:12px 8px 10px;scroll-snap-align:start}.steps .fl img{width:58px;height:58px}.steps .fl small{display:block;line-height:1.3;min-height:2.6em}.steps .stp button{width:40px;height:40px}
+  /* букет остаётся на виду, пока листают шаги */
+  .builder{gap:14px}.builder>.stage{display:contents}.stage .pv.bk{order:1;border-radius:26px;box-shadow:0 0 0 1px var(--line),0 18px 30px -26px rgba(31,51,34,.6);z-index:3}
+  .bk-d{order:2}.steps{order:3}.stage .info{order:4}.stage .warn{order:5;padding:0 6px}.bk-d,.stage .info{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:16px 18px 14px}
+  .bk-p{display:block}.bk-l{padding-left:14px}}
+@media(max-width:900px) and (min-height:600px){.stage .pv.bk{position:sticky;top:74px;height:clamp(280px,42svh,400px)}.builder:has(textarea:focus) .pv.bk{position:relative;top:0}}
 /* конструктор */
 .builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
 .stage{position:sticky;top:96px;background:#fff;border-radius:28px;box-shadow:0 0 0 1px var(--line);padding:24px;display:grid;gap:16px}
@@ -241,7 +278,7 @@ footer.site a{color:#fff;text-decoration:none}
     <div class="sv-row"><div class="sizes" role="group" aria-label="Размер букета" id="svS"></div><b class="sv-p" id="svP"></b><button class="btn rose" type="button" id="svAdd">В корзину</button></div>
     <div class="timer"><span class="clock" id="clk">--:--</span><span id="clkT">Считаю, успеем ли сегодня…</span></div>
     <div class="sv-thumbs" id="svT" role="group" aria-label="Другие букеты"></div>
-    <p class="sv-more"><a href="#katalog">Весь каталог</a><a href="#sobrat">Собрать свой букет</a></p>
+    <p class="sv-more"><a href="#katalog">Весь каталог</a><a href="#sobrat" id="svMod">Изменить этот букет</a></p>
   </div>
 </div></header>
 
@@ -252,10 +289,11 @@ footer.site a{color:#fff;text-decoration:none}
 </div></section>
 
 <section class="band" id="sobrat" style="background:var(--sand)"><div class="wrap">
-  <div class="sh"><h2>Соберите свой букет</h2><p>Выберите цветы, упаковку и напишите открытку. Флорист соберёт ровно так, как на картинке.</p></div>
+  <div class="sh"><h2>Соберите свой букет</h2><p>Выберите цветы и упаковку, напишите открытку. Флорист соберёт ровно так, как на экране.</p></div>
   <div class="builder">
     <div class="stage" aria-live="polite">
-      <div class="pv"><svg viewBox="0 0 200 210" id="pv" role="img" aria-label="Предпросмотр вашего букета"></svg></div>
+      <div class="pv bk" id="bk"><svg viewBox="0 0 200 210" id="pv" role="img" aria-label="Предпросмотр вашего букета"></svg><canvas aria-hidden="true"></canvas><div class="bk-l" id="bkL" hidden></div><p class="bk-p" id="bkP" aria-hidden="true"></p><p class="bk-h" id="bkH">Возьмите цветок и переставьте. Потяните в сторону, чтобы вынуть</p></div>
+      <div class="bk-d"><div><b id="bkD">День доставки</b><span id="bkT"></span></div><input type="range" id="bkR" min="0" max="10" step="1" value="0" aria-label="Каким букет будет через несколько дней"><p aria-hidden="true"><i>доставка</i><i>5 дней</i><i>10 дней</i></p></div>
       <div class="info"><div><small id="pvN">0 цветов</small><b id="pvP">0 р.</b></div><button class="btn rose" type="button" id="toCart">В корзину</button></div>
       <p class="warn" id="pvW"></p>
     </div>
@@ -391,6 +429,8 @@ $('#svT').innerHTML=svBy.map((i,j)=>`<button type="button" data-t="${j}" aria-la
 $('#svT').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t||+t.dataset.t===sv)return;sv=+t.dataset.t;drawSv(1)});
 $$('[data-sv]').forEach(a=>a.addEventListener('click',()=>{sv=(sv+ +a.dataset.sv+B.length)%B.length;drawSv(1);const t=$$('#svT button')[sv],r=$('#svT');if(t)r.scrollLeft=Math.max(0,t.offsetLeft-r.offsetLeft-r.clientWidth/2+29)}));
 $('#svS').addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(!z)return;svs=+z.dataset.z;drawSv(1)});
+/* готовый букет становится основой своего */
+$('#svMod').addEventListener('click',()=>{const b=B[svBy[sv]];F.forEach(f=>mine[f[0]]=0);sizeComp(b[1],SZ[svs][1]).forEach(([id,n])=>{if(id in mine)mine[id]=n});wrap=b[2];const w=document.querySelector(`#wr [value="${wrap}"]`);w&&(w.checked=true);drawPv()});
 $('#svAdd').addEventListener('click',()=>{const i=svBy[sv],b=B[i],c=sizeComp(b[1],SZ[svs][1]);addCart({name:b[0],size:SZ[svs][0],comp:c,wrap:b[2],ph:b[6],price:price(c,b[2]),ready:true})});
 drawSv();
 /* конструктор */
@@ -398,17 +438,29 @@ const mine=Object.fromEntries(F.map(f=>[f[0],0]));mine.peony=2;mine.rose=5;mine.
 const FI={rose:'flowers-17',peony:'flowers-18',tulip:'flowers-19',daisy:'flowers-20',hydr:'flowers-21',euc:'flowers-22'},WI={kraft:'flowers-23',pink:'flowers-24',black:'flowers-25',box:'flowers-26'};
 $('#fl').innerHTML=F.map(f=>`<div><img src="img/${FI[f[0]]}-t.jpg" alt="" loading="lazy" decoding="async"><span><b>${f[1]}</b><small>${f[2]} · ${String(f[3]).replace('.',',')} р.</small></span><span class="stp"><button type="button" data-f="${f[0]}" data-d="-1" aria-label="Убрать: ${f[1]}">−</button><output id="o-${f[0]}">0</output><button type="button" data-f="${f[0]}" data-d="1" aria-label="Добавить: ${f[1]}">+</button></span></div>`).join('');
 $('#wr').innerHTML=W.map((w,i)=>`<label><input type="radio" name="wr" value="${w[0]}" ${i===0?'checked':''}><span><i style="--c:${w[2]}"><img src="img/${WI[w[0]]}-xs.jpg" alt="" loading="lazy" decoding="async"></i>${w[1]}<small>${w[3]?'+'+w[3]+' р.':'бесплатно'}</small></span></label>`).join('');
+/* живой букет: _3d/sloi/buket.js. Сколько дней до полного цветения и когда начинает отцветать */
+let BK=null;const LIFE={rose:[3,8],peony:[2,5],tulip:[3,6],daisy:[1,8],hydr:[1,6]},NMS={rose:'розы',peony:'пионы',tulip:'тюльпаны',daisy:'ромашки',hydr:'гортензии'};
+const bk=$('#bk'),bkL=$('#bkL'),bkR=$('#bkR'),andL=l=>l.map(i=>NMS[i]).join(', ').replace(/, ([^,]*)$/,' и $1'),cap=t=>t[0].toUpperCase()+t.slice(1);
+const dayT=()=>{const d=+bkR.value,l=Object.keys(LIFE).filter(i=>mine[i]),bud=l.filter(i=>d<LIFE[i][0]),old=l.filter(i=>d>=LIFE[i][1]);$('#bkD').textContent=d?d+'-й день':'День доставки';
+  const t=!l.length?'':!d?(bud.filter(i=>LIFE[i][0]>1).length?cap(andL(bud.filter(i=>LIFE[i][0]>1)))+' приедут в бутонах':'Букет приедет раскрытым'):old.length===l.length?'Пора за новым букетом':old.length?cap(andL(old))+' отцветают':bud.length?cap(andL(bud))+' раскрываются':'Букет в полном цвету';$('#bkT').textContent=t;bkR.setAttribute('aria-valuetext',$('#bkD').textContent+'. '+t)};
+bkR.addEventListener('input',()=>{dayT();BK&&BK.day(+bkR.value);bk.classList.add('used')});
+const bkOn=e=>{if(e.st==='drop'){mine[e.id]=Math.max(0,mine[e.id]-1);bkL.hidden=true;bk.classList.add('used');drawPv();return}
+  if(e.st==='none'||e.st==='move'&&!e.off){bkL.hidden=true;e.st==='move'&&bk.classList.add('used');return}
+  const f=F.find(x=>x[0]===e.id),off=e.st==='move',key=off?'off':e.id;if(bkL.dataset.k!==key||bkL.hidden){bkL.dataset.k=key;bkL.className='bk-l'+(off?' off':'');bkL.innerHTML=off?'Отпустите, чтобы вынуть':`${f[1]}<small>${String(f[3]).replace('.',',')} р.</small><button type="button" data-b="-1" aria-label="Убрать: ${f[1]}">−</button><button type="button" data-b="1" aria-label="Добавить: ${f[1]}">+</button>`;bkL.hidden=false;bk.classList.add('used')}
+  if(e.x!=null){const w=bkL.offsetWidth,W=bk.clientWidth;bkL.style.transform=`translate(${Math.max(8,Math.min(W-w-8,e.x-w/2))}px,${Math.max(8,e.y-92)}px)`}};
+bkL.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const id=bkL.dataset.k,n=F.reduce((s,f)=>s+mine[f[0]],0);if(+b.dataset.b>0&&n>=51)return;mine[id]=Math.max(0,mine[id]+ +b.dataset.b);if(!mine[id]){BK.unpick();bkL.hidden=true}drawPv()});
+addEventListener('DOMContentLoaded',()=>kit.scene(bk,{js:'__SL_BUKET__',name:'buket',data:()=>({comp:mine,wrap,card:ct.value,on:bkOn,pad:()=>innerWidth<=900?[8,34]:[10,40]})}).then(a=>{if(!a)return;BK=a;a.set({comp:mine,wrap,card:ct.value});a.day(+bkR.value)}));
 const comp=()=>F.map(f=>[f[0],mine[f[0]]]).filter(x=>x[1]>0);
 const drawPv=()=>{const c=comp(),n=c.reduce((s,x)=>s+x[1],0),flowers=c.filter(x=>x[0]!=='euc').reduce((s,x)=>s+x[1],0);
-  $('#pv').innerHTML=bouquet(c,wrap);$('#pvN').textContent=n+' '+pl(n,['стебель','стебля','стеблей']);$('#pvP').textContent=sp(n?price(c,wrap):0);
+  $('#pv').innerHTML=bouquet(c,wrap);BK&&BK.set({comp:mine,wrap});dayT();$('#pvN').textContent=n+' '+pl(n,['стебель','стебля','стеблей']);$('#pvP').textContent=sp(n?price(c,wrap):0);$('#bkP').innerHTML=$('#pvN').textContent+' <b>'+$('#pvP').textContent+'</b>';
   F.forEach(f=>{$('#o-'+f[0]).textContent=mine[f[0]];$(`[data-f="${f[0]}"][data-d="-1"]`).disabled=!mine[f[0]];$(`[data-f="${f[0]}"][data-d="1"]`).disabled=n>=51});
   $('#pvW').textContent=!flowers?'Добавьте хотя бы один цветок, одной зелени мало.':flowers%2===0&&flowers<15?'Чётное число цветов: в Беларуси так дарят только в траурных случаях. Добавьте или уберите один.':n>=51?'Это максимум для одного букета. Для большего позвоните флористу.':'';
   $('#toCart').disabled=!flowers};
 $('#fl').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;mine[b.dataset.f]=Math.max(0,mine[b.dataset.f]+ +b.dataset.d);drawPv()});
 $('#wr').addEventListener('change',e=>{wrap=e.target.value;drawPv()});
-const ct=$('#ct');const drawCard=()=>{$('#cc').textContent=ct.value.length;$('#pcT').textContent=ct.value.trim()||'Здесь появится ваш текст'};ct.addEventListener('input',drawCard);
-$('#tpl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ct.value=b.textContent;drawCard();ct.focus()});
-$('#toCart').addEventListener('click',()=>{const c=comp();addCart({name:'Свой букет',size:'',comp:c,wrap,price:price(c,wrap),ready:false,card:ct.value.trim()})});
+const ct=$('#ct');const drawCard=()=>{$('#cc').textContent=ct.value.length;$('#pcT').textContent=ct.value.trim()||'Здесь появится ваш текст';BK&&BK.set({card:ct.value})};ct.addEventListener('input',drawCard);
+$('#tpl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ct.value=b.textContent;drawCard();matchMedia('(hover:hover)').matches&&ct.focus()});
+$('#toCart').addEventListener('click',()=>{const c=comp();addCart({name:'Свой букет',size:'',comp:c,wrap,price:price(c,wrap),ready:false,card:ct.value.trim(),im:BK?BK.shot(180).toDataURL('image/jpeg',.8):''})});
 drawPv();
 /* корзина */
 const LS='stebelek-cart';let cart=[];try{cart=JSON.parse(localStorage.getItem(LS))||[]}catch(e){}
@@ -432,7 +484,7 @@ const delivery=()=>sub()>=150?0:12;
 const PRm={code:null,pct:0},disc=()=>Math.round(sub()*PRm.pct/100);
 const drawD=()=>{if(!cart.length){step='cart';dBody.innerHTML=`<div class="cempty"><svg width="90" height="90" viewBox="0 0 200 210" aria-hidden="true">${bouquet([],'kraft')}</svg><b>В корзине пока пусто</b><span>Выберите готовый букет или соберите свой.</span><button class="btn" type="button" data-close>К букетам</button></div>`;dFoot.innerHTML='';$('#dT').textContent='Корзина';return}
   if(step==='cart'){$('#dT').textContent='Корзина';
-    dBody.innerHTML=cart.map((it,i)=>`<div class="ci"><span class="t">${it.ph?`<img src="img/${it.ph}-xs.jpg" alt="">`:`<svg viewBox="0 0 200 210" aria-hidden="true">${bouquet(it.comp,it.wrap)}</svg>`}</span><span><b>${esc(it.name)}${it.size?' · '+it.size:''}</b><small>${it.comp.map(([id,n])=>FA.find(f=>f[0]===id)[1].toLowerCase()+' '+n).join(', ')}</small>${it.card?`<small>Открытка: «${esc(it.card)}»</small>`:''}</span><span class="r"><strong>${sp(it.price)}</strong><button class="rm" type="button" data-rm="${i}">Удалить</button></span></div>`).join('')+(sub()<150?`<p style="font-size:13px;color:var(--mut);margin:4px 0 0">Добавьте ещё ${sp(150-sub())}, и доставка будет бесплатной.</p>`:'');
+    dBody.innerHTML=cart.map((it,i)=>`<div class="ci"><span class="t">${it.im?`<img src="${it.im}" alt="">`:it.ph?`<img src="img/${it.ph}-xs.jpg" alt="">`:`<svg viewBox="0 0 200 210" aria-hidden="true">${bouquet(it.comp,it.wrap)}</svg>`}</span><span><b>${esc(it.name)}${it.size?' · '+it.size:''}</b><small>${it.comp.map(([id,n])=>FA.find(f=>f[0]===id)[1].toLowerCase()+' '+n).join(', ')}</small>${it.card?`<small>Открытка: «${esc(it.card)}»</small>`:''}</span><span class="r"><strong>${sp(it.price)}</strong><button class="rm" type="button" data-rm="${i}">Удалить</button></span></div>`).join('')+(sub()<150?`<p style="font-size:13px;color:var(--mut);margin:4px 0 0">Добавьте ещё ${sp(150-sub())}, и доставка будет бесплатной.</p>`:'');
     dFoot.innerHTML=`<div id="pcW"></div><div class="row"><span>Букеты</span><span>${sp(sub())}</span></div>${disc()?`<div class="row"><span>Скидка по промокоду</span><span>−${sp(disc())}</span></div>`:''}<div class="row"><span>Доставка</span><span>${delivery()?sp(delivery()):'бесплатно'}</span></div><div class="tot"><small>Итого</small>${sp(sub()+delivery()-disc())}</div><button class="btn rose" type="button" id="toDel">Оформить доставку</button>`;
     window.kit&&kit.promo($('#pcW'),PRm,drawD);$('#toDel').onclick=()=>{step='del';drawD()};return}
   $('#dT').textContent='Доставка';
