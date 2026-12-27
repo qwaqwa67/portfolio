@@ -112,6 +112,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max
 .bk canvas:active{cursor:grabbing}
 .bk.live canvas{opacity:1}.bk.live svg{visibility:hidden}
 .bk-h{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:#6d6452;opacity:0;transition:opacity .4s;pointer-events:none;padding:0 14px;text-wrap:balance}
+.bk-h span+span{display:none}@media(hover:none){.bk-h span{display:none}.bk-h span+span{display:inline}}
 .bk.live .bk-h{opacity:1}.bk.used .bk-h{opacity:0}
 .bk-l{position:absolute;left:0;top:0;z-index:2;display:flex;align-items:center;gap:4px;background:#fff;border-radius:99px;padding:4px 5px 4px 16px;box-shadow:0 14px 30px -12px rgba(31,51,34,.45),0 0 0 1px rgba(47,74,50,.08);font-weight:700;font-size:14px;white-space:nowrap;will-change:transform}
 .bk-l[hidden]{display:none}
@@ -140,7 +141,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px;padding:0 max
   .steps .fl>div{flex:none;width:134px;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:8px;padding:12px 8px 10px;scroll-snap-align:start}.steps .fl img{width:58px;height:58px}.steps .fl small{display:block;line-height:1.3;min-height:2.6em}.steps .stp button{width:40px;height:40px}
   /* букет остаётся на виду, пока листают шаги */
   .builder{gap:14px}.builder>.stage{display:contents}.stage .pv.bk{order:1;border-radius:26px;box-shadow:0 0 0 1px var(--line),0 18px 30px -26px rgba(31,51,34,.6);z-index:3}
-  .bk-d{order:2}.steps{order:3}.stage .info{order:4}.stage .warn{order:5;padding:0 6px}.bk-d,.stage .info{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:16px 18px 14px}
+  .bk-d{order:2}.steps{order:3}.stage .info{order:5}.stage .warn{order:4;padding:0 6px}.builder:has(.bk.live) .pcard{display:none}.builder:has(.bk.live) .card-row{grid-template-columns:minmax(0,1fr)}.bk-d,.stage .info{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:16px 18px 14px}
   .bk-p{display:block}.bk-l{padding-left:14px}}
 @media(max-width:900px) and (min-height:600px){.stage .pv.bk{position:sticky;top:74px;height:clamp(280px,42svh,400px)}.builder:has(textarea:focus) .pv.bk{position:relative;top:0}}
 /* конструктор */
@@ -292,7 +293,7 @@ footer.site a{color:#fff;text-decoration:none}
   <div class="sh"><h2>Соберите свой букет</h2><p>Выберите цветы и упаковку, напишите открытку. Флорист соберёт ровно так, как на экране.</p></div>
   <div class="builder">
     <div class="stage" aria-live="polite">
-      <div class="pv bk" id="bk"><svg viewBox="0 0 200 210" id="pv" role="img" aria-label="Предпросмотр вашего букета"></svg><canvas aria-hidden="true"></canvas><div class="bk-l" id="bkL" hidden></div><p class="bk-p" id="bkP" aria-hidden="true"></p><p class="bk-h" id="bkH">Возьмите цветок и переставьте. Потяните в сторону, чтобы вынуть</p></div>
+      <div class="pv bk" id="bk"><svg viewBox="0 0 200 210" id="pv" role="img" aria-label="Предпросмотр вашего букета"></svg><canvas aria-hidden="true"></canvas><div class="bk-l" id="bkL" hidden></div><p class="bk-p" id="bkP" aria-hidden="true"></p><p class="bk-h" id="bkH"><span>Возьмите цветок и переставьте. Потяните в сторону, чтобы вынуть</span><span>Коснитесь цветка, чтобы вынуть или переставить</span></p></div>
       <div class="bk-d"><div><b id="bkD">День доставки</b><span id="bkT"></span></div><input type="range" id="bkR" min="0" max="10" step="1" value="0" aria-label="Каким букет будет через несколько дней"><p aria-hidden="true"><i>доставка</i><i>5 дней</i><i>10 дней</i></p></div>
       <div class="info"><div><small id="pvN">0 цветов</small><b id="pvP">0 р.</b></div><button class="btn rose" type="button" id="toCart">В корзину</button></div>
       <p class="warn" id="pvW"></p>
@@ -449,7 +450,7 @@ const bkOn=e=>{if(e.st==='drop'){mine[e.id]=Math.max(0,mine[e.id]-1);bkL.hidden=
   const f=F.find(x=>x[0]===e.id),off=e.st==='move',key=off?'off':e.id;if(bkL.dataset.k!==key||bkL.hidden){bkL.dataset.k=key;bkL.className='bk-l'+(off?' off':'');bkL.innerHTML=off?'Отпустите, чтобы вынуть':`${f[1]}<small>${String(f[3]).replace('.',',')} р.</small><button type="button" data-b="-1" aria-label="Убрать: ${f[1]}">−</button><button type="button" data-b="1" aria-label="Добавить: ${f[1]}">+</button>`;bkL.hidden=false;bk.classList.add('used')}
   if(e.x!=null){const w=bkL.offsetWidth,W=bk.clientWidth;bkL.style.transform=`translate(${Math.max(8,Math.min(W-w-8,e.x-w/2))}px,${Math.max(8,e.y-92)}px)`}};
 bkL.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const id=bkL.dataset.k,n=F.reduce((s,f)=>s+mine[f[0]],0);if(+b.dataset.b>0&&n>=51)return;mine[id]=Math.max(0,mine[id]+ +b.dataset.b);if(!mine[id]){BK.unpick();bkL.hidden=true}drawPv()});
-addEventListener('DOMContentLoaded',()=>kit.scene(bk,{js:'__SL_BUKET__',name:'buket',data:()=>({comp:mine,wrap,card:ct.value,on:bkOn,pad:()=>innerWidth<=900?[8,34]:[10,40]})}).then(a=>{if(!a)return;BK=a;a.set({comp:mine,wrap,card:ct.value});a.day(+bkR.value)}));
+addEventListener('DOMContentLoaded',()=>kit.scene(bk,{js:'__SL_BUKET__',name:'buket',data:()=>({comp:mine,wrap,card:ct.value,on:bkOn,pad:()=>innerWidth<=900?[20,30]:[10,40]})}).then(a=>{if(!a)return;BK=a;a.set({comp:mine,wrap,card:ct.value});a.day(+bkR.value)}));
 const comp=()=>F.map(f=>[f[0],mine[f[0]]]).filter(x=>x[1]>0);
 const drawPv=()=>{const c=comp(),n=c.reduce((s,x)=>s+x[1],0),flowers=c.filter(x=>x[0]!=='euc').reduce((s,x)=>s+x[1],0);
   $('#pv').innerHTML=bouquet(c,wrap);BK&&BK.set({comp:mine,wrap});dayT();$('#pvN').textContent=n+' '+pl(n,['стебель','стебля','стеблей']);$('#pvP').textContent=sp(n?price(c,wrap):0);$('#bkP').innerHTML=$('#pvN').textContent+' <b>'+$('#pvP').textContent+'</b>';
