@@ -224,7 +224,8 @@ footer a{color:var(--mus);text-decoration:none}
 .mmv{position:absolute;right:max(5vw,16px);top:18px;background:rgba(20,28,21,.86);border-radius:8px;padding:9px 16px 11px;text-align:right;min-width:142px}
 .mmv span{display:block;font-size:14px;color:#c9d1c2;line-height:1.3}.mmv b{font:700 34px/1.05 "Roboto Slab",serif;color:#8dff9c;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stn .hnt{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);background:rgba(20,28,21,.86);border-radius:8px;padding:9px 16px;font-size:15px;line-height:1.35;width:max-content;max-width:calc(100% - 32px);text-align:center;transition:opacity .35s}.stn.seen .hnt{opacity:0}
-.stn .do{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center}.stn .do button{pointer-events:auto;min-height:48px}
+.stn .do{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center}.stn .do button{pointer-events:auto;min-height:48px}.stn .do{flex-wrap:wrap;gap:10px}
+.clr{display:flex;align-items:center;gap:4px;background:rgba(20,28,21,.86);border-radius:8px;padding:2px 6px 2px 16px;font-size:15px;pointer-events:auto}.clr[hidden]{display:none}.stn .clr button{width:44px;min-height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}.clr i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);transition:box-shadow .2s}.clr button[aria-pressed=true] i{box-shadow:0 0 0 2px #141c15,0 0 0 4px #fff}
 .stc{max-width:1320px;margin:0 auto;padding:clamp(24px,3vw,36px) max(5vw,16px) clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:20px clamp(24px,3.4vw,52px);align-items:center}
 .stc label{display:grid;gap:8px;font-weight:600}.stc label>span{display:flex;justify-content:space-between;gap:12px}.stc output{font-family:"Roboto Slab",serif;white-space:nowrap}
 .stc input{width:100%;accent-color:var(--mus);height:28px;margin:0}
@@ -278,7 +279,7 @@ footer a{color:var(--mus);text-decoration:none}
     <div class="ui"><div class="lmp" id="stL" role="group" aria-label="Свет"><button type="button" data-k="0" aria-pressed="true">Обычный свет</button><button type="button" data-k="1" aria-pressed="false">Вдоль стены</button></div>
       <div class="mmv"><span>Перепад</span><b id="stM">14 мм</b></div>
       <span class="hnt" id="stH">Ведите правило вбок</span>
-      <div class="do"><button type="button" class="btn" id="stD">Выровнять до конца</button></div></div>
+      <div class="do"><div class="clr" id="stC" role="group" aria-label="Цвет стены" hidden><span>Покрасить</span></div><button type="button" class="btn" id="stD">Выровнять до конца</button></div></div>
   </div>
   <div class="stc"><label for="stA"><span>Площадь стен <output id="stAo">48 м²</output></span><input type="range" id="stA" min="8" max="200" step="1" value="48"></label>
     <dl id="stR" aria-live="polite"></dl>
@@ -430,17 +431,19 @@ draw();
  /* один раз показываю, что ползунок двигается */
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){let done=false;const io=new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=true;io.disconnect();const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1800);setX(Math.round(50-22*Math.sin(k*Math.PI)));if(k<1&&!hc.matches(':active'))requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),600)});io.observe(hc)}}
 /* стена при боковом свете: ровняют правилом, рядом считаются мешки, работа и срок */
-{const el=$('#stn'),U='__SLK_STENA__',A=$('#stA');let api=null,avg=11,touched=false;
- /* гипсовая смесь: 8,5 кг на м² при слое 10 мм, мешок 30 кг; работа по маякам 22 р./м²; бригада делает 40 м² в день, слой сохнет 2 мм в сутки */
- const R=()=>{const a=+A.value,t=Math.round(avg),bags=Math.ceil(a*t*.85*1.05/30),w=a*22,d=Math.max(1,Math.ceil(a/40)),dry=Math.ceil(t/2);return{a,t,bags,w,d,dry}};
- const draw=()=>{const r=R();$('#stAo').textContent=r.a+' м²';$('#stR').innerHTML=[['Средний слой',r.t+' мм'],['Смесь, 30 кг',`${r.bags} ${pl(r.bags,['мешок','мешка','мешков'])}`],['Работа',`от ${num(r.w)} р.`],['Срок и сушка',`${r.d} + ${r.dry} ${pl(r.dry,['день','дня','дней'])}`]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')};
+{const el=$('#stn'),U='__SLK_STENA__',A=$('#stA');let api=null,avg=11,touched=false,clr=null;const CL=[['Мел','#ebe5d8'],['Горчица','#d6a23c'],['Хвоя','#4c6a55'],['Терракота','#b4603f'],['Туман','#8ea3ad']];
+ /* гипсовая смесь: 8,5 кг на м² при слое 10 мм, мешок 30 кг; работа по маякам 22 р./м², покраска в два слоя 14 р./м²; бригада делает 40 м² в день, слой сохнет 2 мм в сутки */
+ const R=()=>{const a=+A.value,t=Math.round(avg),bags=Math.ceil(a*t*.85*1.05/30),w=a*(clr?36:22),d=Math.max(1,Math.ceil(a/40))+(clr?Math.max(1,Math.ceil(a/60)):0),dry=Math.ceil(t/2);return{a,t,bags,w,d,dry}};
+ const draw=()=>{const r=R();$('#stAo').textContent=r.a+' м²';$('#stR').innerHTML=[['Средний слой',r.t+' мм'],['Смесь, 30 кг',`${r.bags} ${pl(r.bags,['мешок','мешка','мешков'])}`],[clr?'Работа с покраской':'Работа',`от ${num(r.w)} р.`],['Срок и сушка',`${r.d} + ${r.dry} ${pl(r.dry,['день','дня','дней'])}`]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')};
  A.addEventListener('input',draw);draw();
  const light=k=>{$$('#stL button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));api&&api.light(k)};
  $('#stL').addEventListener('click',e=>{const b=e.target.closest('button');if(b){touched=true;light(+b.dataset.k)}});
- const D=$('#stD');D.addEventListener('click',()=>{if(!api)return;touched=true;if(D.dataset.r){D.removeAttribute('data-r');D.textContent='Выровнять до конца';api.begin();el.classList.remove('seen');light(1)}else{light(1);api.finish()}});
- const zn=$('#zN'),zi=zn.querySelector('input');$('#stG').addEventListener('click',()=>{const r=R(),t=`Штукатурка по маякам: ${r.a} м² стен, слой ${r.t} мм, ${r.bags} ${pl(r.bags,['мешок','мешка','мешков'])} смеси, работа от ${num(r.w)} р.`;zn.hidden=false;zn.querySelector('span').textContent=t;zi.value=t;zi.disabled=false});
+ const C=$('#stC'),off=()=>{C.hidden=true;clr=null;C.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',false));draw()};C.insertAdjacentHTML('beforeend',CL.map(([n,c],i)=>`<button type="button" data-i="${i}" aria-label="${n}" aria-pressed="false"><i style="--c:${c}"></i></button>`).join(''));
+ C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!api||!api.paint(CL[b.dataset.i][1]))return;clr=CL[b.dataset.i][0];C.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ const D=$('#stD');D.addEventListener('click',()=>{if(!api)return;touched=true;if(D.dataset.r){D.removeAttribute('data-r');D.textContent='Выровнять до конца';off();api.begin();el.classList.remove('seen');light(1)}else{light(1);api.finish()}});
+ const zn=$('#zN'),zi=zn.querySelector('input');$('#stG').addEventListener('click',()=>{const r=R(),t=`Штукатурка по маякам: ${r.a} м² стен, слой ${r.t} мм, ${r.bags} ${pl(r.bags,['мешок','мешка','мешков'])} смеси, ${clr?`покраска «${clr}» в 2 слоя, `:''}работа от ${num(r.w)} р.`;zn.hidden=false;zn.querySelector('span').textContent=t;zi.value=t;zi.disabled=false});
  zn.querySelector('button').addEventListener('click',()=>{zn.hidden=true;zi.value='';zi.disabled=true});$('#zf').addEventListener('reset',()=>{zn.hidden=true;zi.disabled=true});
- addEventListener('DOMContentLoaded',()=>kit.scene(el,{js:'__SL_STENA__',name:'stena',data:()=>({url:U,meta:__SLM_STENA__,on(r){$('#stM').textContent=r.mm+' мм';if(Math.abs(r.avg-avg)>.4){avg=r.avg;draw()}if(r.done){D.dataset.r=1;D.textContent='Начать заново';el.classList.add('seen')}}})}).then(a=>{api=a;if(!a)return;
+ addEventListener('DOMContentLoaded',()=>kit.scene(el,{js:'__SL_STENA__',name:'stena',data:()=>({url:U,meta:__SLM_STENA__,on(r){$('#stM').textContent=r.mm+' мм';if(Math.abs(r.avg-avg)>.4){avg=r.avg;draw()}if(r.done){D.dataset.r=1;D.textContent='Начать заново';el.classList.add('seen');C.hidden=false}}})}).then(a=>{api=a;if(!a)return;
   /* сначала обычный свет, через секунду лампа вдоль стены */const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();setTimeout(()=>{if(!touched)light(1)},1100)},{threshold:.55});o.observe(el)}))}
 $('#zf').addEventListener('submit',e=>{e.preventDefault();if(!window.kit||!kit.check(e.target))return;const f=e.target,no=2600+Math.floor(Math.random()*400);
  kit.modal(`<div class="kit-done" style="padding:clamp(24px,4vw,40px);display:grid;gap:12px;text-align:center;justify-items:center"><h3 style="font-size:24px;padding:0 34px;text-wrap:balance">Заявка № ${no} принята</h3><p style="color:var(--mut)">Прораб перезвонит в течение часа в рабочее время и согласует время замера. Замер бесплатный, смету пришлём за 3 дня.</p><button class="btn pine" type="button" data-kit-close>Хорошо</button></div>`);f.reset()});

@@ -40,8 +40,8 @@ if __name__ == '__main__':
         L = exr(f'{SRC_}/fot-z.exr'); d = L[[k for k in L if k.lower() in ('depth', 'z')][0]][..., 0]; z = np.where(d < 50, np.clip((3.35 - d) / .6, 0, 1), 0); z = size(z, A.shape[1], A.shape[0])[..., 0]
         for _ in range(3): z = np.maximum(z, 0); z = np.asarray(Image.fromarray((z * 255).astype(np.uint8)).resize((A.shape[1] // 8, A.shape[0] // 8), Image.BOX).resize((A.shape[1], A.shape[0]), Image.BICUBIC)) / 255
     K = min(15, len(use) * 3); h, w = A.shape; f = I[:, int(h * .14):int(h * .52), int(w * .26):int(w * .62)]; META['dir'] = [D[i] for i in use]; META['face'] = [[round(float(x), 5) for x in q.mean((0, 1))] for q in f]
-    pack('n', I, A, K, min(880, w), z); pack('nm', I, A, K, min(640, w), z); del I
+    pack('n', I, A, K, min(1080, w), z, 90); pack('nm', I, A, K, min(720, w), z, 90); del I
     if os.path.exists(f'{SRC_}/les{T}.exr'):
         D, use, I, A = load(f'{SRC_}/les{T}.exr'); h = A.shape[0]
-        for n, r, W in (('l1', .05, 300), ('l2', .025, 400), ('l3', .0085, 560)): J, a = disc(I, A, r * h); pack(n, J, a, min(6, len(use) * 3), min(W, h), q=95 if n < 'l3' else 90)
+        for n, r, W in (('l1', .05, 520), ('l2', .025, 640), ('l3', .0085, 880)): J, a = disc(I, A, r * h); pack(n, J, a, min(6, len(use) * 3), min(W, h), q=96 if n < 'l3' else 92)
     json.dump(META, open(f'{DST}/meta.json', 'w'), separators=(',', ':')); print('meta', os.path.getsize(f'{DST}/meta.json') // 1024, 'КБ')

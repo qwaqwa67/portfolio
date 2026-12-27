@@ -5,8 +5,11 @@ const R=Math.PI/180,CH=[0,1,2];
 /* цвет солнца сквозь воздух и небо вокруг */
 const air=e=>{const m=1/(Math.sin(Math.max(e,-.2)*R)+.50572*Math.pow(Math.max(e,-.2)+6.07995,-1.6364)),v=seg(e,-1.1,1.4);return[.062,.108,.205].map(k=>Math.exp(-m*k)*v)};
 const FR=`uniform sampler2D Nm,N1,N2,N3,N4,N5,Na,Am,A1,A2,Aa,Bm,B1,B2,Ba;uniform vec3 n0,nc[15],s0,sc[15],a0,ac[6],b0,bc[6],zen,hor,glo,halo;uniform vec4 par,mx;uniform vec4 sp;uniform float ex,xf,asp,wb,fl,tm;
+/* размытый фон меньше кадра: увеличивается по гладкой кривой, без квадратов */
+vec4 cub(sampler2D t,vec2 u){vec2 s=vec2(textureSize(t,0)),x=u*s-.5,f=fract(x);x-=f;vec2 f2=f*f,f3=f2*f,w0=(1.-f)*(1.-f)*(1.-f)/6.,w1=(4.-6.*f2+3.*f3)/6.,w3=f3/6.,w2=1.-w0-w1-w3,g0=w0+w1,g1=w2+w3,h0=(x-.5+w1/g0)/s,h1=(x+1.5+w3/g1)/s;
+  return(texture(t,h0)*g0.x+texture(t,vec2(h1.x,h0.y))*g1.x)*g0.y+(texture(t,vec2(h0.x,h1.y))*g0.x+texture(t,h1)*g1.x)*g1.y;}
 vec3 mean(sampler2D t,vec2 u,float m){return pow(texture(t,u).rgb,vec3(2.4))*m;}
-vec3 back(sampler2D m,sampler2D x,sampler2D y,vec2 u,float k,vec3 c0,vec3 c[6]){vec3 p=texture(x,u).rgb,q=texture(y,u).rgb;return mean(m,u,k)*max(c0+c[0]*p.x+c[1]*p.y+c[2]*p.z+c[3]*q.x+c[4]*q.y+c[5]*q.z,0.);}
+vec3 back(sampler2D m,sampler2D x,sampler2D y,vec2 u,float k,vec3 c0,vec3 c[6]){vec3 p=cub(x,u).rgb,q=cub(y,u).rgb;return pow(cub(m,u).rgb,vec3(2.4))*k*max(c0+c[0]*p.x+c[1]*p.y+c[2]*p.z+c[3]*q.x+c[4]*q.y+c[5]*q.z,0.);}
 void main(){vec2 u=q;/* окно шире кадра 4:5 — срезается низ, уже — бока */
   float A=.8;vec2 f=asp>A?vec2(u.x,1.-(1.-u.y)*A/asp):vec2((u.x-.42)*asp/A+.42,u.y);f=(f-vec2(.5,.98))*.955+vec2(.5,.98);float dz=texture(Na,clamp(f,0.,1.)).g;vec2 k=f-par.xy*(dz-.45);
   float in_=step(0.,k.x)*step(k.x,1.)*step(k.y,1.);vec3 na=texture(Na,k).rgb;float a=smoothstep(.02,.98,na.r)*in_;
@@ -15,8 +18,8 @@ void main(){vec2 u=q;/* окно шире кадра 4:5 — срезается 
     z=s0+sc[0]*p1.x+sc[1]*p1.y+sc[2]*p1.z+sc[3]*p2.x+sc[4]*p2.y+sc[5]*p2.z+sc[6]*p3.x+sc[7]*p3.y+sc[8]*p3.z+sc[9]*p4.x+sc[10]*p4.y+sc[11]*p4.z+sc[12]*p5.x+sc[13]*p5.y+sc[14]*p5.z;
   vec3 fig=mean(Nm,k,mx.x)*(max(c,0.)+max(z,0.))*in_;
   vec2 b=(f-.5)*vec2(.8,1.)*.93+.5+par.zw;
-  float al=texture(Aa,b).r;vec3 bk=back(Am,A1,A2,b,mx.y,a0,ac);
-  if(xf>0.){al=mix(al,texture(Ba,b).r,xf);bk=mix(bk,back(Bm,B1,B2,b,mx.z,b0,bc),xf);}
+  float al=cub(Aa,b).r;vec3 bk=back(Am,A1,A2,b,mx.y,a0,ac);
+  if(xf>0.){al=mix(al,cub(Ba,b).r,xf);bk=mix(bk,back(Bm,B1,B2,b,mx.z,b0,bc),xf);}
   /* небо за деревьями: к земле светлее, вокруг солнца теплее */
   float e=(f.y-.5)*15.4+1.;vec3 sk=mix(hor,zen,smoothstep(-1.,26.,e));vec2 d=(f-sp.xy)*vec2(.8,1.);float r=length(d);sk+=glo*(exp(-r*r*9.)+.55*exp(-r*3.2));float br=mix(.052,.022,smoothstep(0.,2.,fl));sk+=halo*smoothstep(br,br*.82,r)*sp.z;
   vec3 col=bk+(1.-al)*sk;col=fig+(1.-a)*col;
@@ -32,7 +35,7 @@ export function start(el,o){
   /* сила света с каждой стороны: солнце между соседними съёмками плюс небо и отсвет травы */
   const light=(e,a)=>{const L=new Float32Array(D.length*3),Z=new Float32Array(D.length*3),A=air(e),s=.02+.98*io(seg(e,-7.5,14)),gl=io(seg(e,-6,2))*(1-seg(e,7,28)),low=io(seg(e,16,-1)),bh=io(seg(e,-.5,-5.5)),E0=5.2;
     /* небо: в зените синее, к земле светлее, у солнца на закате тёплое; рассеянный свет впятеро слабее прямого, как в жизни */
-    const zen=[mix(.105,.060,low),mix(.180,.108,low),mix(.370,.250,low)].map((v,i)=>mix(v,[.045,.075,.200][i],bh)*s*1.3),hor=[mix(.300,.330,low),mix(.355,.255,low),mix(.420,.225,low)].map((v,i)=>mix(v,[.155,.180,.290][i],bh)*s*1.15),glo=[1.35,.60,.20].map(v=>v*gl*(.25+.75*seg(e,-5,1)));
+    const zen=[mix(.115,.082,low),mix(.180,.112,low),mix(.345,.182,low)].map((v,i)=>mix(v,[.058,.080,.158][i],bh)*s*1.3),hor=[mix(.300,.330,low),mix(.355,.255,low),mix(.420,.225,low)].map((v,i)=>mix(v,[.168,.180,.258][i],bh)*s*1.15),glo=[1.35,.60,.20].map(v=>v*gl*(.25+.75*seg(e,-5,1)));
     const sv=[Math.sin(a*R)*Math.cos(e*R),-Math.cos(a*R)*Math.cos(e*R),Math.sin(e*R)],gr=CH.map(i=>[.085,.105,.045][i]*(E0*A[i]*Math.max(0,sv[2])+hor[i]*2.2)/Math.PI*1.5);
     D.forEach(([q,z],i)=>{const c=[Math.sin(z*R)*Math.cos(q*R),-Math.cos(z*R)*Math.cos(q*R),Math.sin(q*R)],t=Math.max(0,c[0]*sv[0]+c[1]*sv[1]+c[2]*sv[2]),w=Math.pow(t,6);for(const k of CH)L[i*3+k]=(q<0?gr[k]:mix(hor[k],zen[k],Math.sqrt(Math.sin(Math.max(q,0)*R)))+glo[k]*w*.8)*OM[i]/3});
     /* солнце: две соседние высоты, на каждой два соседних азимута */
@@ -57,6 +60,7 @@ export function start(el,o){
   const api={st,set(v){Object.assign(st,v);sync()},
     async lens(i){st.f=i;if(cf.on){cf.on=false;cur=nxt;nxt=null;put('A',cur.t,7)}if(cur.i===i)return;const t=await get(i);if(st.f!==i||cur.i===i)return;nxt={i,t};put('B',t,11);if(still){cur=nxt;nxt=null;put('A',cur.t,7);paint();return}cf.v=0;cf.on=true;go()},
     shot(w=640){paint();const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*1.25);const a=cv.width/cv.height,x=c.getContext('2d');if(a>.8){const q=cv.height*.8;x.drawImage(cv,(cv.width-q)*.42,0,q,cv.height,0,0,c.width,c.height)}else{const q=cv.width/.8;x.drawImage(cv,0,0,cv.width,q,0,0,c.width,c.height)}return c},stop(){go.stop();S.stop()}};
+  {/* подсказка уходит сама, если её прочли */const w=new IntersectionObserver(e=>{if(e[0].isIntersecting){w.disconnect();setTimeout(()=>el.classList.add('seen'),7500)}},{threshold:.6});w.observe(el)}
   S.lost=()=>{el.classList.remove('live');el.classList.add('flat')};
   const nk=['m','b1','b2','b3','b4','b5','a'];
   return Promise.all([Promise.all(nk.map(x=>S.load(o.url+N+'-'+x+'.jpg',{mip:x==='a'}))),get(st.f)]).then(([n,t])=>{['Nm','N1','N2','N3','N4','N5','Na'].forEach((x,i)=>S.bind(x,i,n[i]));cur={i:st.f,t};put('A',t,7);const z=S.dot();['Bm','B1','B2','Ba'].forEach((x,i)=>S.bind(x,11+i,z));ready=true;S.fit();sync(true);paint();el.classList.add('live');go();return api})}
