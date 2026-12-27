@@ -149,4 +149,4 @@ float am=uA2.z*(uB==1?1.7:1.)*(1.+.8*wet)*(1.-.5*sm)*(1.-mtl);outgoingLight+=uLc
     pull(u,v,x,y,z=.1){let b=0,bd=9;for(let i=0;i<G.n;i++){const d=Math.hypot(G.w.pat[i*2]-u,G.w.pat[i*2+1]-v);if(d<bd){bd=d;b=i}}grab=pinch(b);grab.x+=x;grab.y+=y;grab.z+=z;pct=0;go()},drop:loose,spray,wat,lamp(x,y){lx.to=x;ly.to=y;go()},
     wetNow(){return[damp,drops.length]},get pct(){return pct*100},busy,end(n=400){for(let i=0;i<n&&(tk(1/60)||i<30);i++);S.settle()},stop:S.stop};
   await Promise.all([dress(o.cloth),get(o.cloth)]);await mount(o.cloth,o.color);for(const s of[fc,fh,fw])s.jump(s.to);api.test(mode);dk.jump(dk.to);S.fit();tk(0);await S.ready();tk(0);S.render(true);el.classList.add('live');wind=still?0:2;go();
-  /* остальные вещи готовятся, пока человек смотрит на первую */setTimeout(async()=>{for(const k in CLOTH){if(S.dead)return;await get(k);await dress(k)}},1800);return api}
+  /* остальные вещи готовятся, пока человек смотрит на первую */setTimeout(async()=>{try{for(const k in CLOTH){if(S.dead)return;await get(k);await dress(k)}}catch(e){/* сеть оборвалась: вещь догрузится, когда её выберут */}},1800);return api}
