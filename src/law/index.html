@@ -343,29 +343,31 @@ pane.addEventListener('submit',e=>{e.preventDefault();if(window.kit&&!kit.check(
 const scrollTop=()=>{const r=$('#forma .wz').getBoundingClientRect();if(r.top<0)$('#forma .wz').scrollIntoView({behavior:'smooth'})};
 $('#cases').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const id=C[+b.dataset.c][0];if(window.kit&&kit.go)kit.go('usluga',{id});else renderU(id)});
 /* первый экран: проверка срока */
-{const SIT=[['Уволили',2,0,30,'месяц на иск'],['Спор после ДТП',4,0,15,'15 дней на жалобу'],['Должны по расписке',3,0,1095,'3 года давности'],['Банк требует долг',3,2,1095,'3 года давности']];let si=0;
+{const SIT=[['Уволили',2,0,'1m','месяц на иск'],['Спор после ДТП',4,0,'15d','15 дней на жалобу'],['Должны по расписке',3,0,'36m','3 года давности'],['Банк требует долг',3,2,'36m','3 года давности']];let si=0;
  const dI=$('#dtI'),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
  const ago=n=>{const d=today0();d.setDate(d.getDate()-n);return d};
  dI.value=iso(ago(10));dI.max=iso(today0());
  const MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
  $('#sit').innerHTML=SIT.map((x,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===si}">${x[0]}<small>${x[4]}</small></button>`).join('');
- const since=()=>{const v=dI.value.split('-').map(Number);if(v.length<3||!v[0])return null;const d=new Date(v[0],v[1]-1,v[2]);return Math.round((today0()-d)/864e5)};
- /* одна костяшка — день, у долгих сроков — месяц */
- let D3=null;const long=x=>x[3]>60,cnt=x=>long(x)?36:x[3],put=()=>{const x=SIT[si],n=since();if(D3&&n!=null&&n>=0)D3.set({n:cnt(x),k:long(x)?(n>x[3]?37:Math.floor(n/x[3]*36)):n>x[3]?x[3]+1:n})};
+ const day=()=>{const v=dI.value.split('-').map(Number);return v.length<3||!v[0]?null:new Date(v[0],v[1]-1,v[2])},gap=(a,b)=>Math.round((b-a)/864e5),since=()=>{const d=day();return d?gap(d,today0()):null};
+ /* срок в месяцах истекает в то же число, а если его нет, в последний день месяца */
+ const shift=(d,m)=>{const e=new Date(d.getFullYear(),d.getMonth()+m,1);e.setDate(Math.min(d.getDate(),new Date(e.getFullYear(),e.getMonth()+1,0).getDate()));return e},per=x=>parseInt(x[3]),ends=(x,d,k=1)=>x[3].endsWith('m')?shift(d,k*per(x)):new Date(d.getFullYear(),d.getMonth(),d.getDate()+k*per(x));
+ /* стоит столько костяшек, сколько осталось дней, у долгих сроков костяшка — месяц */
+ let D3=null;const long=x=>per(x)>30,cnt=x=>long(x)?36:x[3]==='1m'?30:per(x),put=()=>{const x=SIT[si],d=day(),n=since();if(!D3||n==null||n<0)return;const e=ends(x,d),left=gap(today0(),e),c=cnt(x);D3.set({n:c,k:left<0?c+1:long(x)?Math.floor(n/gap(d,e)*36):Math.max(0,c-left)})};
  const dm=d=>`${d.getDate()} ${MG[d.getMonth()]} ${d.getFullYear()}`;
  const draw=()=>{const x=SIT[si],n=since(),r=$('#res');$$('#sit button').forEach((b,i)=>b.setAttribute('aria-pressed',i===si));
   if(n==null||n<0){r.className='res';r.innerHTML='<b>Укажите дату, когда это произошло</b>';return}
-  const left=x[3]-n,end=today0();end.setDate(end.getDate()+left);$('#domF').textContent=dm(end);
+  const end=ends(x,day()),left=gap(today0(),end);$('#domF').textContent=dm(end);
   r.className='res'+(left<0?' late':left<=7?' warn':'');
   r.innerHTML=left<0?`<span class="n">0</span><b>Срок прошёл ${Math.abs(left)} ${pl(Math.abs(left),['день','дня','дней'])} назад</b><span>Иногда его восстанавливают. Расскажите, что помешало</span>`
    :`<span class="n">${left}</span><b>${!left?'последний день':pl(left,['день остался','дня осталось','дней осталось'])}</b><span class="vh">Срок истекает ${dm(end)}</span>`;put()};
  $('#sit').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;si=+b.dataset.s;draw()});
  dI.addEventListener('input',draw);dI.addEventListener('change',draw);
- $$('[data-ago]').forEach(b=>b.addEventListener('click',()=>{dI.value=iso(ago(+b.dataset.ago));draw()}));
+ $$('[data-ago]').forEach(b=>b.addEventListener('click',()=>{dI.value=iso(b.dataset.ago==='30'?shift(today0(),-1):ago(+b.dataset.ago));draw()}));
  $('#chkGo').addEventListener('click',()=>{const x=SIT[si],n=since()||0;W.c=x[1];W.sub=x[2];W.when=n<7?'d7':n<=31?'m1':n<=183?'m6':n<=1095?'y3':'old';W.step=2;render()});
  draw();
- addEventListener('DOMContentLoaded',()=>kit.scene($('#dom'),{js:'__SL_SROKI__',name:'sroki',far:400,data:()=>({url:'__SLK_SROKI__',state:{n:cnt(SIT[si])},pick(i){const x=SIT[si];dI.value=iso(ago(long(x)?Math.min(Math.round(i*x[3]/36+(i?1:0)),x[3]):i));draw()}})}).then(a=>{if(!a)return;D3=a;setTimeout(put,500)}))}
+ addEventListener('DOMContentLoaded',()=>kit.scene($('#dom'),{js:'__SL_SROKI__',name:'sroki',far:400,data:()=>({url:'__SLK_SROKI__',state:{n:cnt(SIT[si])},pick(i){const x=SIT[si];const t=today0(),T=gap(ends(x,t,-1),t);let d;if(long(x))d=ago(Math.min(Math.round(i*T/36+(i?1:0)),T));else{const e=today0();e.setDate(e.getDate()+cnt(x)-i);d=ends(x,e,-1)}dI.value=iso(d>t?t:d);draw()}})}).then(a=>{if(!a)return;D3=a;setTimeout(put,500)}))}
 render();
 /* страница направления */
 const SV={fam:[['Консультация по семейному спору','до 1 часа, первые 20 минут бесплатно',60],['Соглашение об уплате алиментов','составление и нотариальное оформление',150],['Иск о расторжении брака и разделе имущества','подготовка иска и расчёт долей',250],['Представительство в суде','за одно заседание',180],['Брачный договор','разработка под ваши условия',220]],
