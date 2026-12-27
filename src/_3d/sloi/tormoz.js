@@ -1,6 +1,6 @@
 /* Автосервис, «тормоза по деталям»: передний тормоз из настоящих деталей. Пробег стирает колодки и диск в миллиметрах, узел разбирается,
    педаль сжимает колодки. Единица — 100 мм, ось колеса — X, наружу — плюс */
-import{live,rest,pbr,Vector3,Mesh,Color,clamp,mix,seg,io,out,drag,calm,h as mkEl}from'./live.js';
+import{live,rest,pbr,Vector3,Mesh,Color,clamp,mix,seg,io,out,drag,calm,glide,h as mkEl}from'./live.js';
 import{Group,CanvasTexture,SRGBColorSpace,PlaneGeometry,InstancedMesh,Matrix4,Raycaster,Vector2}from'three';
 import{turned,slab,sector,ring,hole,rod,hex,tube,at,join,pol,crease,lathe}from'./geo.js';
 const T=Math.PI*2,AC=.62;/* где на диске стоит суппорт: от верха к зрителю */
@@ -48,12 +48,12 @@ export async function start(el,o){
   await rest();
   const pi=part('piston',[-1.55,.62]);{const[z,y]=pol(1.22,0);add(rot(at(turned([[-.62,0],[-.62,.24],[-.2,.24],[-.2,.19],[-.5,.19],[-.5,0]],.012,48),0,y,-z)),steel,pi,.5);add(rot(at(turned([[-.3,.24],[-.28,.285],[-.24,.285],[-.22,.24]],.01,48),0,y,-z)),rub,pi,.5)}
   const nz=parts;/* --- состояние --- */
-  let ex=0,exTo=0,wear=-1,wTo=0,ped=0,pTo=0,spin=.0,vel=0,heat=0,sel=null,mode='all';const C={az:.86,azT:.86,el:.17,elT:.17},rad=new Vector3(0,Math.cos(AC),Math.sin(AC));let wd=-1,az0=.86;
+  let ex=0,exTo=0,wear=-1,wTo=0,ped=0,pTo=0,spin=.0,vel=0,heat=0,sel=null,mode='all';const C={az:.86,azT:.86,el:.17,elT:.17},rad=new Vector3(0,Math.cos(AC),Math.sin(AC));let wd=-1,azD=.86;
   const km2=k=>{const pad=clamp(12-k/45000*10,.6,12),disc=25-k/45000*1.1-(pad<2?(k-45000)/15000*.7:0);return{pad,disc}};
   const pose=()=>{const e=io(ex),w=km2(wear),mx=S.w>900?1.34:1;for(const k in parts){const p=parts[k],q=p.ex;p.g.position.set(q[0]*e*mx,rad.y*q[1]*e,rad.z*q[1]*e)}
     const lt=w.pad/100,free=.012*(1-ped)*(1-e);for(const p of pads){p.f.scale.x=lt;p.g.position.x+=p.sd*(.125+lt+free)}nz.piston.g.position.x+=-(lt-.12)*-1*0+(.12-lt)*(1-e)*.95;/* плавающий суппорт подтягивается к стёртой колодке */nz.caliper.g.position.x+=-(.12-lt)*(1-e)*.95;
     D.rotation.x=spin;hub.rotation.x=spin;D.updateMatrixWorld();const h=cal.getObjectByName('hose');h.visible=e<.35;U.wear.value=clamp((25-w.disc)/1.6)};
-  let pb=o.pad(0)[1];/* снизу появляется педаль: картинка отъезжает плавно */
+  let pb=o.pad(0)[1],shp=0;const PV={};/* снизу появляется педаль: картинка отъезжает плавно */
   const fit=()=>{const A=S.w/S.h,f=S.cam.fov*Math.PI/360,e=io(ex),sm=S.w<700,[tp,,lf]=o.pad(e),bt=pb,aw=S.w-lf,ah=S.h-tp-bt,hw=mix(1.95,sm?2.6:3.4,e),hh=mix(1.85,sm?2.1:2.3,e),s=Math.max(hw*S.w/aw/A,hh*S.h/ah),d=s/Math.tan(f)+.6,cx=mix(-.15,sm?-.66:-.5,e),cy=mix(.0,.36,e),ca=Math.cos(C.el),kx=lf/2*2*s/S.h,ky=(bt-tp)/2*2*s/S.h;/* сдвиг кадра под текст */
     const dir=new Vector3(Math.sin(C.az)*ca,Math.sin(C.el),Math.cos(C.az)*ca),rt=new Vector3(Math.cos(C.az),0,-Math.sin(C.az)),up=new Vector3().crossVectors(dir,rt).multiplyScalar(1),c=new Vector3(cx,cy,.1).addScaledVector(rt,-kx).addScaledVector(up,-ky);S.cam.near=Math.max(.1,d-7);S.cam.far=d+12;S.cam.position.copy(c).addScaledVector(dir,d);S.cam.lookAt(c);S.cam.updateProjectionMatrix();S.cam.updateMatrixWorld();S.view(mix(2.5,3.9,e),mix(-.2,-.5,e),0,.1)};
   /* --- подписи с выносками --- */
@@ -64,11 +64,11 @@ export async function start(el,o){
   let hov=null;const tick=d=>{let mv=false;const go=(a,b,s,e=.0008)=>{const x=b-a;if(Math.abs(x)<e)return b;mv=true;return still?b:a+x*Math.min(1,s*d)};
     if(ex!==exTo){const v=d/1.35;ex=still?exTo:clamp(ex+clamp(exTo-ex,-v,v));mv=true}const w0=wear;wear=wear<0?wTo:go(wear,wTo,9,40);const dw=Math.round(km2(wear).disc*20);if(dw!==wd){wd=dw;mkDisc(clamp((25-km2(wear).disc)/1.7))}
     ped=go(ped,pTo,11);const want=pTo?0:mode==='run'?9:0;if(mode==='run'){const a=pTo?-13:5;vel=clamp(vel+a*d,0,9);if(vel>0||pTo)mv=true;spin+=vel*d;heat=clamp(heat+(pTo&&vel>.4?d*1.1:-d*.4));}else{if(vel>0){vel=Math.max(0,vel-8*d);spin+=vel*d;mv=true}heat=Math.max(0,heat-d*.8)}if(heat>0)mv=true;U.heat.value=heat*heat;
-    C.azT=clamp(C.azT,.3,1.3);C.az=go(C.az,C.azT-(exTo?.17:0),6);C.el=go(C.el,C.elT,8);pb=go(pb,o.pad(io(ex))[1],7,.3);pose();fit();label();if(o.state&&w0!==wear)o.state(km2(wear),wear);return mv};
+    C.azT=clamp(C.azT,.3,1.3);{const P={shp,pb};if(still){P.shp=exTo?.17:0;P.pb=o.pad(io(ex))[1]}else{glide(P,PV,'shp',exTo?.17:0,7,d)&&(mv=true);glide(P,PV,'pb',o.pad(io(ex))[1],8,d,.3)&&(mv=true)}shp=P.shp;pb=P.pb}azD=go(azD,C.azT,9);C.az=azD-shp;C.el=go(C.el,C.elT,8);pose();fit();label();if(o.state&&w0!==wear)o.state(km2(wear),wear);return mv};
   mkDisc(0);const go=S.run(tick);
   /* нажать на деталь */
   const rc=new Raycaster,hit=e=>{const r=cv.getBoundingClientRect();rc.setFromCamera(new Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),S.cam);const h=rc.intersectObjects(Object.values(parts).map(p=>p.g),true)[0];if(!h)return null;for(const k in parts){let x=h.object;while(x){if(x===parts[k].g)return k;x=x.parent}}};
   let m0=0;drag(cv,{start(){m0=0},move(dx){m0+=Math.abs(dx);C.azT-=dx/S.w*2.6;go()},end(){}});cv.addEventListener('click',e=>{if(m0>8)return;const k=hit(e);if(k)o.pick(k)});
   if(matchMedia('(hover:hover)').matches&&!still)cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const r=cv.getBoundingClientRect();C.elT=.17+((e.clientY-r.top)/r.height-.5)*.12;go()},{passive:true});
-  const api={S,mode(m){mode=m;exTo=m==='parts'?1:0;if(m!=='run')pTo=0;go()},pedal(v){pTo=v?1:0;go()},km(k){wTo=k;go()},select(k){sel=k;marks();go()},end(){pb=o.pad(exTo)[1];ex=exTo;wear=wTo;C.az=C.azT-(exTo?.17:0);for(let i=0;i<3;i++)tick(.05);S.settle()},stop:S.stop};
+  const api={S,mode(m){mode=m;exTo=m==='parts'?1:0;if(m!=='run')pTo=0;go()},pedal(v){pTo=v?1:0;go()},km(k){wTo=k;go()},select(k){sel=k;marks();go()},end(){pb=o.pad(exTo)[1];ex=exTo;wear=wTo;azD=C.azT;shp=exTo?.17:0;for(let i=0;i<3;i++)tick(.05);S.settle()},stop:S.stop};
   S.size=()=>fit();await S.ready();tick(0);S.render(true);el.classList.add('live');go();return api}

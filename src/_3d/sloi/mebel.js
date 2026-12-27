@@ -1,6 +1,6 @@
 /* Мебель, «шкаф из чертежа»: чертёж становится шкафом по введённым размерам, края тянут пальцем, внутри меняют наполнение,
    а «Детали» раскладывают шкаф на листы ЛДСП 2750 × 1830. Список деталей считает страница (partsOf), здесь он только оживает. */
-import{live,slabs,basis,tex,Vector3,Quaternion,Mesh,clamp,mix,io,out,drag,calm,h as mkEl}from'./live.js';
+import{live,slabs,basis,tex,Vector3,Quaternion,Mesh,clamp,mix,io,out,drag,calm,glide,h as mkEl}from'./live.js';
 import{PlaneGeometry,MeshBasicMaterial,CanvasTexture}from'three';
 const MM=.001,SHEET=[2750,1830],KERF=4,MAX=340,X=new Vector3(1,0,0),Y=new Vector3(0,1,0),Z=new Vector3(0,0,1),ID=new Quaternion;
 /* раскладка на листы: полосы по ширине, внутри полосы детали по длине */
@@ -60,8 +60,8 @@ export async function start(el,o){
   pull(bW,'W',600,4800,2);pull(bH,'H',1200,3000,-1);
   drag(cv,{start(){auto=false;return mode!=='front'},move(dx){swayTo=clamp(swayTo-dx/S.w*2.2,mode==='cut'?-.25:-.5,mode==='cut'?.25:1.15);S.go()},end(){}});
   if(matchMedia('(hover:hover)').matches&&!still)el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const r=cv.getBoundingClientRect();tiltTo=-((e.clientY-r.top)/r.height-.5)*.09;S.go()},{passive:true});
-  const D3=new Vector3;let last=0;
-  const tick=d=>{T+=d;let mv=false,i=0;const k=1-Math.exp(-(mode==='front'?7:4.2)*d);for(const n in C){const e=G[n]-C[n];if(Math.abs(e)>(n==='f'?.02:.0008)){C[n]+=still?e:e*k;mv=true}else C[n]=G[n]}
+  const D3=new Vector3,CV={};let last=0;
+  const tick=d=>{T+=d;let mv=false,i=0;for(const n in C){if(still){if(C[n]!==G[n])mv=true;C[n]=G[n]}else if(glide(C,CV,n,G[n],mode==='front'?9.5:6.4,d,n==='f'?.02:.0008))mv=true}
     for(const[a,b,s]of[[sway,swayTo,0],[tilt,tiltTo,1]]){const e=b-a;if(Math.abs(e)>.0006){s?tilt+=still?e:e*Math.min(1,7*d):sway+=still?e:e*Math.min(1,9*d);mv=true}}
     place();const all=[...P.values(),...bases];ord=[];for(const p of all){const c=cur(p),dn=T-p.t0>=p.dur;if(!dn)mv=true;if(dn&&p.dead){P.delete(p.k);paint=true;continue}if(c.h.x<2e-4&&c.h.y<2e-4)continue;if(i>=MAX)break;B.set(i,c.p,c.q,c.h);if(paint){const g=grainOf(p.d0);B.paint(i,{...MAT(p.m,st.c),bevel:p.m==='mir'||p.m==='gls'?.0016:.0011,grain:g.g,u:p.u,v:p.v})}i++}
     const n=i;if(paint||n!==last){let j=0;for(const p of all){if(P.has(p.k)||p.k.startsWith('base')){const c=p.b;if(j<n&&cur(p).h.x>=2e-4||cur(p).h.y>=2e-4){const g=grainOf(p.d0);B.paint(j++,{...MAT(p.m,st.c),bevel:.0012,grain:g.g,u:p.u,v:p.v})}}}}B.done(n,paint||n!==last);paint=false;last=n;

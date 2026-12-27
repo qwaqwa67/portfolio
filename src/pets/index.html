@@ -192,7 +192,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 max
 .ks-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;min-height:56px}.ks-b .btn{min-height:56px}.ks-b .btn.ghost{background:#fff}
 #ksP{touch-action:none;-webkit-tap-highlight-color:transparent}#ksP.on{transform:scale(.97);background:var(--org-d)}
 .ks:has(.flat){display:none}
-@media(max-width:900px){.ks{display:flex;flex-direction:column;padding-bottom:44px}.ks-p{display:contents}.ks-p>*{margin-left:max(5vw,16px);margin-right:max(5vw,16px)}.ks h2{order:-5;padding-top:48px}.ks-l{order:-4}.ks-w{order:-3;margin-top:18px}.ks-st{order:-2;height:min(58svh,480px);min-height:380px}.ks-st canvas{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}.ks-b{order:-1;margin-top:6px}.ks-r{order:0;margin-top:22px}.ks-r:empty{display:none}.ks-r b{font-size:46px}.ks-b .btn{flex:1 1 40%}}
+@media(max-width:900px){.ks{display:flex;flex-direction:column;padding-bottom:44px}.ks-p{display:contents}.ks-p>*{margin-left:max(5vw,16px);margin-right:max(5vw,16px)}.ks h2{order:-5;padding-top:48px}.ks-l{order:-4}.ks-w{order:-3;margin-top:18px}.ks-st{order:-2;height:min(58svh,480px);min-height:380px}.ks-st canvas{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}.ks-b{order:-1;margin-top:6px}.ks-r{order:0;margin-top:22px;min-height:128px}.ks-r:empty{display:none}.ks-r b{font-size:46px}.ks-b .btn{flex:1 1 40%}}
 /* заказы */
 .orders{display:grid;gap:12px}
 .ord{background:#fff;border-radius:24px;box-shadow:0 0 0 2px var(--line);padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
@@ -394,19 +394,19 @@ const say=()=>{$('#ksL').textContent=`Сколько корма в день н�
 const btn=(...on)=>{const f=document.activeElement;for(const k in B)B[k].hidden=!on.includes(k);if(f&&f.hidden&&on[0])B[on[0]].focus({preventScroll:true})};
 const range=()=>{wI.min=M.pet==='cat'?1:2;wI.max=M.pet==='cat'?9:45;wI.value=M.w};
 const text=(b,t)=>{$('#ksR').innerHTML=(b?`<b>${b}</b>`:'')+(t?`<p>${t}</p>`:'')};
-const idle=()=>{text('','');btn('P');B.P.textContent='Держите, чтобы насыпать'};
+const idle=()=>{text('0 г','Насыпьте столько, сколько кладёте обычно.');btn('P');B.P.textContent='Держите, чтобы насыпать'};
 const res=x=>{const c=pet(),[w,pr]=c.p[7][c.bi],d=x.g-x.norm,k=Math.round(Math.abs(d)/x.norm*100),yr=Math.abs(d)*365/1000,days=Math.floor(w*1000/x.norm);
   if(x.st==='ok'){text(x.g+' г',`Это норма на день. Пакета ${pack(w)} хватит на ${days} ${pl(days,['день','дня','дней'])}.`);B.A.textContent='В корзину, '+rub(pr);btn('A','G');return}
   if(k<=8){text(x.g+' г',`Норма ${x.norm} г. Рука у вас точная, можно без весов.`);B.A.textContent='В корзину, '+rub(pr);btn('A','G');return}
   text(x.g+' г',d>0?`Это на ${k} % больше нормы. За год набежит ${Math.round(yr)||1} кг лишнего корма на ${rub(Math.round(yr/w*pr))}`:`Это на ${k} % меньше нормы. ${M.pet==='cat'?'Кошка':'Собака'} напомнит об этом в 5 утра.`);btn('N','G')};
-const on=x=>{if(x.st==='idle')idle();else if(x.st==='pour'){text('','')}else if(x.st==='count'){text('','');btn()}else res(x)};
+const on=x=>{if(x.st==='idle')idle();else if(x.st==='pour')text('? г','Весы пока молчат, чтобы не подсказывать.');else if(x.st==='count'){text('? г','Считаем до гранулы.');btn()}else res(x)};
 const fresh=lab=>{say();idle();api&&api.pet(pet(),lab)};
 /* держать: кнопка, сама сцена, пробел или Enter */
 const down=e=>{if(!api||e.button||api.state!=='idle'||!api.pour())return;B.P.classList.add('on');B.P.textContent='Отпустите, когда хватит'},up=()=>{if(!B.P.classList.contains('on'))return;B.P.classList.remove('on');api.stop()};
 B.P.addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('blur',up);B.P.addEventListener('contextmenu',e=>e.preventDefault());
 B.P.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();down(e)}});B.P.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();up()}});
 {const c=el.querySelector('canvas');let t=0,x=0,y=0;c.addEventListener('pointerdown',e=>{if(e.button)return;x=e.clientX;y=e.clientY;clearTimeout(t);t=setTimeout(()=>down(e),e.pointerType==='touch'?170:0)});c.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>9)clearTimeout(t)});for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>clearTimeout(t));c.addEventListener('contextmenu',e=>e.preventDefault())}
-B.N.onclick=()=>{btn();text('','');api.norm()};B.G.onclick=()=>{btn();api.reset()};
+B.N.onclick=()=>{btn();text('? г','Отмеряем норму.');api.norm()};B.G.onclick=()=>{btn();api.reset()};
 B.A.onclick=()=>{const c=pet();add(c.p[0],c.bi)};
 let tm=0;wI.addEventListener('input',()=>{M.w=+wI.value;say();clearTimeout(tm);tm=setTimeout(()=>fresh(false),220)});
 $$('[name=kspet]').forEach(i=>i.addEventListener('change',()=>{M={pet:i.value,age:'adult',act:1,sens:false,w:i.value==='cat'?4.5:12};range();fresh(true)}));
