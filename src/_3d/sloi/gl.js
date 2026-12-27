@@ -16,25 +16,25 @@ const pic=async u=>{const i=new Image;i.decoding='async';i.src=u;await i.decode(
 const rest=()=>window.HOLD?.()||new Promise(ok=>requestAnimationFrame(()=>ok()));
 export const stage=(cv,frag,{max=1.7e6,alpha=true}={})=>{
   const g=cv.getContext('webgl2',{alpha,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:'low-power'});if(!g)return null;
-  const S={g,w:0,h:0,k:1,dead:false,T:new Map,draw:()=>{}};
+  let gone=false;const S={g,w:0,h:0,k:1,get dead(){return gone||g.isContextLost()},T:new Map,draw:()=>{}};
   const sh=(t,c)=>{const s=g.createShader(t);g.shaderSource(s,c);g.compileShader(s);return s},P=g.createProgram(),a=sh(g.VERTEX_SHADER,VS),b=sh(g.FRAGMENT_SHADER,HEAD+frag);
   g.attachShader(P,a);g.attachShader(P,b);g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS)){console.warn(g.getShaderInfoLog(b)||g.getProgramInfoLog(P));return null}
   g.useProgram(P);g.bindVertexArray(g.createVertexArray());g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);
   const L=new Map,loc=n=>{let l=L.get(n);if(l===undefined)L.set(n,l=g.getUniformLocation(P,n));return l};
   /* f('имя', число | массив 2–4) и v('имя', размер, длинный массив) */
-  S.f=(n,...v)=>{const l=loc(n);if(l)g['uniform'+v.length+'f'](l,...v)};S.v=(n,k,v)=>{const l=loc(n+'[0]')||loc(n);if(l)g['uniform'+k+'fv'](l,v)};S.i=(n,v)=>{const l=loc(n);if(l)g.uniform1i(l,v)};
+  S.f=(n,...v)=>{const l=loc(n);if(l)g['uniform'+v.length+'f'](l,...v)};S.v=(n,k,v)=>{const l=loc(n+'[0]')||loc(n);if(l)g['uniform'+k+'fv'](l,v)};S.i=(n,v)=>{const l=loc(n);if(l)g.uniform1i(l,v)};S.m=(n,v)=>{const l=loc(n);if(l)g.uniformMatrix3fv(l,false,v)};
   const fresh=()=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);return t};
   const par=(mip,wrap)=>{g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,mip?g.LINEAR_MIPMAP_LINEAR:g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);const w=wrap?g.REPEAT:g.CLAMP_TO_EDGE;g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,w);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,w)};
   S.load=async(u,{mip=true,wrap=false}={})=>{const i=await pic(u);await rest();if(S.dead)return null;g.activeTexture(g.TEXTURE15);const t=fresh();g.texImage2D(g.TEXTURE_2D,0,g.RGB8,g.RGB,g.UNSIGNED_BYTE,i);if(mip)g.generateMipmap(g.TEXTURE_2D);par(mip,wrap);t.w=i.naturalWidth;t.h=i.naturalHeight;return t};
   S.dot=(c=[0,0,0])=>{g.activeTexture(g.TEXTURE15);const t=fresh();g.texImage2D(g.TEXTURE_2D,0,g.RGB8,1,1,0,g.RGB,g.UNSIGNED_BYTE,new Uint8Array(c));par(false);return t};
   S.bind=(n,slot,t)=>{g.activeTexture(g.TEXTURE0+slot);g.bindTexture(g.TEXTURE_2D,t);S.i(n,slot)};S.drop=t=>t&&g.deleteTexture(t);
   /* данные со скрипта (поле скоростей и т. п.): маленькая плавающая картинка */
-  S.grid=(w,h)=>{g.activeTexture(g.TEXTURE15);const t=fresh();par(false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA16F,w,h,0,g.RGBA,g.FLOAT,null);t.put=a=>{g.activeTexture(g.TEXTURE15);g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texSubImage2D(g.TEXTURE_2D,0,0,0,w,h,g.RGBA,g.FLOAT,a);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true)};return t};
-  S.fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const k=Math.min(devicePixelRatio||1,2,Math.sqrt(max/(w*h)))*grade();if(w===S.w&&h===S.h&&k===S.k)return;S.w=w;S.h=h;S.k=k;cv.width=Math.round(w*k);cv.height=Math.round(h*k);g.viewport(0,0,cv.width,cv.height);S.draw(true)};
+  S.grid=(w,h)=>{g.activeTexture(g.TEXTURE15);const t=fresh();par(false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA16F,w,h,0,g.RGBA,g.FLOAT,null);t.put=a=>{if(S.dead)return;g.activeTexture(g.TEXTURE15);g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texSubImage2D(g.TEXTURE_2D,0,0,0,w,h,g.RGBA,g.FLOAT,a);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true)};return t};
+  S.fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||S.dead)return;const k=Math.min(devicePixelRatio||1,2,Math.sqrt(max/(w*h)))*grade();if(w===S.w&&h===S.h&&k===S.k)return;S.w=w;S.h=h;S.k=k;cv.width=Math.round(w*k);cv.height=Math.round(h*k);g.viewport(0,0,cv.width,cv.height);S.draw(true)};
   S.paint=()=>{g.drawArrays(g.TRIANGLES,0,3)};
   const ro=new ResizeObserver(()=>S.fit()),un=watch(S);ro.observe(cv);
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();S.stop();S.lost&&S.lost()});
-  S.stop=()=>{if(S.dead)return;S.dead=true;ro.disconnect();un()};return S};
+  S.stop=()=>{if(gone)return;gone=true;ro.disconnect();un()};return S};
 /* цвет лампы по температуре: 2700 тёплый … 6000 холодный, яркость одинаковая */
 export const kelvin=(k,wb=3750)=>{const c=t=>{t/=100;const r=t<=66?255:329.7*Math.pow(t-60,-.1332),g=t<=66?99.47*Math.log(t)-161.1:288.1*Math.pow(t-60,-.0755),b=t>=66?255:t<=19?0:138.5*Math.log(t-10)-305;return[r,g,b].map(v=>Math.pow(clamp(v/255),2.2))},a=c(k),w=c(wb),q=a.map((v,i)=>v/w[i]),l=q[0]*.2126+q[1]*.7152+q[2]*.0722;return q.map(v=>v/l)};
 /* значение, которое догоняет цель; true, пока меняется */

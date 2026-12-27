@@ -523,7 +523,7 @@ const t9=(i,q)=>{C.t[9][i]-=q;calc();drawGrid()};
 /* события */
 tsel.addEventListener('change',calc);
 $('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$$('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#hBox').hidden=$('#doorBox').hidden=mode==='floor';calc()});
-['#dL','#dW','#dH'].forEach(id=>$(id).addEventListener('input',calc));
+['#dL','#dW','#dH'].forEach(id=>{const e=$(id);/* пока число набирают, комната не скачет к крайнему размеру */e.addEventListener('input',()=>{const x=parseFloat(e.value);if(e===document.activeElement&&!(x>=+e.min&&x<=+e.max))return;calc()});e.addEventListener('change',()=>{const x=val(id);if(parseFloat(e.value)!==x){e.value=x;calc()}})});
 $('#lay').addEventListener('change',calc);$('#door').addEventListener('change',calc);$('#mix').addEventListener('change',calc);$('#grt').addEventListener('change',calc);
 $('#pvA').addEventListener('click',()=>{al=true;calc()});$('#trn').addEventListener('click',()=>{trn=!turned(C.t,C.lay);if(!al)sh={x:0,y:0};calc()});$('#lay').addEventListener('change',()=>{trn=null},true);tsel.addEventListener('change',()=>{trn=null;if(!al)sh={x:0,y:0}},true);$('#mode').addEventListener('click',()=>{if(!al)sh={x:0,y:0}},true);$('#pvN').addEventListener('click',()=>PL&&PL.near(!$('#pvN').dataset.on));
 /* живая комната */

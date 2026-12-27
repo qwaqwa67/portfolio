@@ -405,7 +405,7 @@ const fresh=lab=>{say();idle();api&&api.pet(pet(),lab)};
 const down=e=>{if(!api||e.button||api.state!=='idle'||!api.pour())return;B.P.classList.add('on');B.P.textContent='Отпустите, когда хватит'},up=()=>{if(!B.P.classList.contains('on'))return;B.P.classList.remove('on');api.stop()};
 B.P.addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('blur',up);B.P.addEventListener('contextmenu',e=>e.preventDefault());
 B.P.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();down(e)}});B.P.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();up()}});
-{const c=el.querySelector('canvas');let t=0,x=0,y=0;c.addEventListener('pointerdown',e=>{if(e.button)return;x=e.clientX;y=e.clientY;clearTimeout(t);t=setTimeout(()=>down(e),e.pointerType==='touch'?170:0)});c.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>9)clearTimeout(t)});for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>clearTimeout(t));c.addEventListener('contextmenu',e=>e.preventDefault())}
+{const c=el,no=e=>e.target.localName!=='canvas';let t=0,x=0,y=0;c.addEventListener('pointerdown',e=>{if(e.button||no(e))return;x=e.clientX;y=e.clientY;clearTimeout(t);t=setTimeout(()=>down(e),e.pointerType==='touch'?170:0)});c.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>9)clearTimeout(t)});for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>clearTimeout(t));c.addEventListener('contextmenu',e=>{no(e)||e.preventDefault()})}
 B.N.onclick=()=>{btn();text('? г','Отмеряем норму.');api.norm()};B.G.onclick=()=>{btn();api.reset()};
 B.A.onclick=()=>{const c=pet();add(c.p[0],c.bi)};
 let tm=0;wI.addEventListener('input',()=>{M.w=+wI.value;say();clearTimeout(tm);tm=setTimeout(()=>fresh(false),220)});
@@ -413,7 +413,7 @@ $$('[name=kspet]').forEach(i=>i.addEventListener('change',()=>{M={pet:i.value,ag
 /* ответы из подбора приходят сюда */
 const from=()=>{if(q!==4)return;const a=ans(),k=JSON.stringify(a);if(k===last)return;last=k;M={...a};$(`[name=kspet][value=${a.pet}]`).checked=true;range();fresh(true)};qf.addEventListener('change',()=>setTimeout(from));$('#qx').addEventListener('click',()=>setTimeout(from));
 range();say();idle();
-addEventListener('DOMContentLoaded',()=>kit.scene(el,{js:'__SL_KORM__',name:'korm',data:()=>({bg:'#ffc94f',pet:pet(),good:g=>Math.abs(g-pet().norm)/pet().norm<=.08,on,pad:()=>innerWidth<=900?[4,34,0]:[40,46,Math.round(Math.max(0,(innerWidth-1200)/2)+innerWidth*.05+Math.min(400,innerWidth*.36)*.92)]})}).then(a=>{api=a}))}
+addEventListener('DOMContentLoaded',()=>kit.scene(el,{js:'__SL_KORM__',name:'korm',data:()=>({bg:'#ffc94f',pet:pet(),good:g=>Math.abs(g-pet().norm)/pet().norm<=.08,on,pad:()=>innerWidth<=900?[4,34,0]:[40,46,Math.round(Math.max(0,(innerWidth-1200)/2)+innerWidth*.05+Math.min(400,innerWidth*.36)*.92)]})}).then((a,re)=>{api=a;if(re){up();idle()}}))}
 /* подписка */
 const spS=$('#sp'),pkS=$('#spk');const foods=P.filter(p=>p[3]==='food');
 spS.innerHTML=foods.map(p=>`<option value="${p[0]}" data-ic="letter:${p[2]==='cat'?'К':'С'}">${esc(p[1])}</option>`).join('');

@@ -391,7 +391,7 @@ K.addEventListener('input',()=>{tch=true;A&&A.km(+K.value);draw()});g('tzM').add
 g('tzG').addEventListener('click',()=>{const x=st(),L=x.pad>6?[1]:[2,3];L.forEach(i=>{cf.querySelector(`#jobs input[value="${i}"]`).checked=true});cf.dispatchEvent(new Event('change',{bubbles:true}));if(window.kit){kit.toast('Добавлено в расчёт',L.map(i=>jobs[i][0]).join(', ')+'.');kit.go&&kit.go('kalkulyator')}});
 draw();addEventListener('DOMContentLoaded',()=>kit.scene(el,{js:'__SL_TORMOZ__',name:'tormoz',data:()=>({names:{shield:'Пыльник',hub:'Ступица',piston:'Поршень',bracket:'Скоба',pin:'Колодка',disc:'Диск',pout:'Колодка',caliper:'Суппорт'},
   /* сколько места заняли заголовок и кнопки: сверху, снизу, слева */pad:e=>innerWidth<=700?[150-20*e,(md==='run'?130:64)+44*e,0]:[98+38*e,40+36*e,innerWidth>1000?Math.round(el.clientWidth*(.3-.24*e)):0],
-  pick(k){tch=true;sel=sel===k&&md==='parts'?null:k;if(md!=='parts'){md='parts';mode('parts')}A.select(sel);draw()}})}).then(a=>{if(!a)return;A=a;a.km(+K.value);draw();
+  pick(k){tch=true;sel=sel===k&&md==='parts'?null:k;if(md!=='parts'){md='parts';mode('parts')}A.select(sel);draw()}})}).then((a,re)=>{if(!a)return;A=a;a.km(+K.value);draw();if(re){const s=sel;mode(md);if(s&&md==='parts'){sel=s;a.select(s);draw()}return}
   const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();setTimeout(()=>{if(!tch)mode('parts')},1100)},{threshold:.55});o.observe(el)}))}
 const bj=document.getElementById('bj');
 const hfmt=h=>{const m=Math.round(h*60/10)*10;return m<60?m+' мин':Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':'')};

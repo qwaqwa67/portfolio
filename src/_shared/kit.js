@@ -187,9 +187,14 @@ let scT=-1e3,tch=false;addEventListener('scroll',()=>scT=performance.now(),{pass
 const calmed=(max=5000)=>new Promise(ok=>{const t0=performance.now(),go=()=>!tch&&performance.now()-scT>150||performance.now()-t0>max?ok():setTimeout(go,50);go()});
 window.HOLD=window.HOLD||(()=>tch||performance.now()-scT<150?calmed(1500):0);
 const libs={},lib=u=>libs[u]||(libs[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete libs[u];s.remove();no(Error(u))};document.head.append(s)}));
-kit.scene=(el,{js,name,data,far=900})=>new Promise(ok=>{if(window.__kitBake||!el)return;/* кнопки у сцены отвечают сразу, серая вспышка касания лишняя */(el.closest('section,header')||el).style.setProperty('-webkit-tap-highlight-color','transparent');const flat=e=>{el.classList.remove('soon');el.classList.add('flat');ok(null);e&&console.warn(e)};
-  if((navigator.connection||{}).saveData||!('IntersectionObserver' in window))return flat();
-  const run=async()=>{try{await calmed();await lib(js);await calmed();if(!el.isConnected)return;const a=await window['SL_'+name].start(el,data());el.classList.remove('soon');el.api=a;ok(a)}catch(e){flat(e)}};
+/* kit.scene(…).then(f): f зовётся с готовой сценой, а если сцену пришлось поднять заново — ещё раз, со вторым доводом true */
+kit.scene=(el,{js,name,data,far=900})=>{const F=[];let last=null,up=0,cl=null,own=null;const tell=(a,re)=>{last={a};for(const f of F)f(a,re)},res={then(f){F.push(f);last&&f(last.a,false);return res}};if(window.__kitBake||!el)return res;
+  /* кнопки у сцены отвечают сразу, серая вспышка касания лишняя */(el.closest('section,header')||el).style.setProperty('-webkit-tap-highlight-color','transparent');const flat=e=>{el.classList.remove('soon');el.classList.add('flat');tell(null,false);e&&console.warn(e)};
+  if((navigator.connection||{}).saveData||!('IntersectionObserver' in window)){flat();return res}
+  const run=async re=>{try{await calmed();await lib(js);await calmed();if(!el.isConnected)return;const cv=el.querySelector('canvas');if(!cl){cl=cv.cloneNode();own=new Set(el.children)}const a=await window['SL_'+name].start(el,data());if(cv!==el.querySelector('canvas'))return;el.classList.remove('soon');el.api=a;tell(a,!!re)}catch(e){flat(e)}};
+  /* телефон забрал у страницы видеопамять (свернули браузер, открыли много вкладок): сцена возвращается сама, до трёх раз */
+  const again=()=>{const cv=el.querySelector('canvas'),n=cl.cloneNode();for(const x of[...el.children])if(x!==cv&&!own.has(x))x.remove();own.delete(cv);own.add(n);cv.replaceWith(n);run(true)};
+  el.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!cl||e.target!==el.querySelector('canvas'))return;if(up++>2)return;setTimeout(()=>{el.classList.remove('flat','live');el.classList.add('soon')});const w=()=>document.hidden?document.addEventListener('visibilitychange',w,{once:true}):setTimeout(()=>document.hidden?w():again(),700);w()},true);
   const go=()=>{const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();run()},{rootMargin:far+'px 0px'});o.observe(el)};
-  document.readyState==='complete'?go():addEventListener('load',()=>setTimeout(go,120),{once:true})});
+  document.readyState==='complete'?go():addEventListener('load',()=>setTimeout(go,120),{once:true});return res};
 })();

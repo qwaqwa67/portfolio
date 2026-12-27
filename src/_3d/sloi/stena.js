@@ -86,5 +86,5 @@ export function start(el,o){
     walk(x0,x1,yy){held=true;take();by.v=by.to=yy<0?L/2-.03:H-L/2+.03;bx.v=bx.to=x0*W;for(let i=0;i<40;i++){goal(mix(x0,x1,i/39)*W,by.to);step(.016)}held=false},
     paint(h){if(!done)return false;if(K.on){/* новый цвет поверх недокрашенного */K.a=K.b;K.o=1}K.b=lin(h);K.f=1e-4;K.x=K.w/2;K.on=true;show.to=0;if(still)show.v=0;go();return true},
     line(){return 1-yl()/H},shot(w=640){paint();const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*S.h/S.w);c.getContext('2d').drawImage(cv,0,0,c.width,c.height);return c},stop(){go.stop();S.stop()}};
-  S.lost=()=>{el.classList.remove('live');el.classList.add('flat')};
+  S.lost=()=>{go.stop();el.classList.remove('live');el.classList.add('flat')};
   return Promise.all([S.load(o.url+'c'+sf+'.jpg'),S.load(o.url+'n'+sf+'.jpg')]).then(([c,n])=>{S.bind('C',0,c);S.bind('N',1,n);G=S.grid(GW,GH);S.bind('G',2,G);ready=true;S.fit();fit();api.begin(o.f);if(o.light!=null){key.v=key.to=las.v=las.to=o.light}paint();el.classList.add('live');return api})}

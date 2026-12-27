@@ -60,7 +60,7 @@ export async function start(el,o){
     b.addEventListener('keydown',e=>{const n={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10}[e.key];if(!n)return;e.preventDefault();o.on(k,clamp(st[k]+n*10,lo,hi))})};
   pull(bW,'W',600,4800,2);pull(bH,'H',1200,3000,-1);
   drag(cv,{start(){auto=false;return mode!=='front'},move(dx){swayTo=clamp(swayTo-dx/S.w*2.2,mode==='cut'?-.25:-.5,mode==='cut'?.25:1.15);S.go()},end(){}});
-  if(matchMedia('(hover:hover)').matches&&!still)el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const r=cv.getBoundingClientRect();tiltTo=-((e.clientY-r.top)/r.height-.5)*.09;S.go()},{passive:true});
+  if(matchMedia('(hover:hover)').matches&&!still)el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||S.dead)return;const r=cv.getBoundingClientRect();tiltTo=-((e.clientY-r.top)/r.height-.5)*.09;S.go()},{passive:true});
   const D3=new Vector3,CV={};let last=0;
   const tick=d=>{T+=d;let mv=false,i=0;for(const n in C){if(still){if(C[n]!==G[n])mv=true;C[n]=G[n]}else if(glide(C,CV,n,G[n],mode==='front'?9.5:6.4,d,n==='f'?.02:.0008))mv=true}
     for(const[a,b,s]of[[sway,swayTo,0],[tilt,tiltTo,1]]){const e=b-a;if(Math.abs(e)>.0006){s?tilt+=still?e:e*Math.min(1,7*d):sway+=still?e:e*Math.min(1,9*d);mv=true}}

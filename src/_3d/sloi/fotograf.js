@@ -55,12 +55,12 @@ export function start(el,o){
   const sync=j=>{el_.to=st.e;let t=st.rel-rl.v;t=((t+180)%360+360)%360-180;rl.to=rl.v+t;if(still||j){el_.v=el_.to;rl.v=rl.to}go()};
   /* тянешь кадр вбок — обходишь модель: солнце уходит за спину, вбок или в лицо */
   drag(cv,{start:()=>{el.classList.add('held')},move(dx,dy,e,far){if(far<4)return;st.rel=((st.rel-dx*.42)%360+360)%360;px.to=clamp(px.to+dx*.012,-1,1);el.classList.add('seen');sync();o.on&&o.on(st)},end(){el.classList.remove('held');px.to=0;go()}});
-  if(matchMedia('(hover:hover)').matches&&!still)el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||el.classList.contains('held'))return;const r=el.getBoundingClientRect();px.to=((e.clientX-r.left)/r.width-.5)*1.4;py.to=((e.clientY-r.top)/r.height-.5)*1.2;go()},{passive:true});
+  if(matchMedia('(hover:hover)').matches&&!still)el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||S.dead||el.classList.contains('held'))return;const r=el.getBoundingClientRect();px.to=((e.clientX-r.left)/r.width-.5)*1.4;py.to=((e.clientY-r.top)/r.height-.5)*1.2;go()},{passive:true});
   cv.tabIndex=0;cv.addEventListener('keydown',e=>{const k={ArrowLeft:-10,ArrowRight:10}[e.key];if(!k)return;e.preventDefault();api.set({rel:(st.rel+k+360)%360});o.on&&o.on(st)});
   const api={st,set(v){Object.assign(st,v);sync()},
     async lens(i){st.f=i;if(cf.on){cf.on=false;cur=nxt;nxt=null;put('A',cur.t,7)}if(cur.i===i)return;const t=await get(i);if(st.f!==i||cur.i===i)return;nxt={i,t};put('B',t,11);if(still){cur=nxt;nxt=null;put('A',cur.t,7);paint();return}cf.v=0;cf.on=true;go()},
     shot(w=640){paint();const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*1.25);const a=cv.width/cv.height,x=c.getContext('2d');if(a>.8){const q=cv.height*.8;x.drawImage(cv,(cv.width-q)*.42,0,q,cv.height,0,0,c.width,c.height)}else{const q=cv.width/.8;x.drawImage(cv,0,0,cv.width,q,0,0,c.width,c.height)}return c},stop(){go.stop();S.stop()}};
   {/* подсказка уходит сама, если её прочли */const w=new IntersectionObserver(e=>{if(e[0].isIntersecting){w.disconnect();setTimeout(()=>el.classList.add('seen'),7500)}},{threshold:.6});w.observe(el)}
-  S.lost=()=>{el.classList.remove('live');el.classList.add('flat')};
+  S.lost=()=>{go.stop();el.classList.remove('live');el.classList.add('flat')};
   const nk=['m','b1','b2','b3','b4','b5','a'];
   return Promise.all([Promise.all(nk.map(x=>S.load(o.url+N+'-'+x+'.jpg',{mip:x==='a'}))),get(st.f)]).then(([n,t])=>{['Nm','N1','N2','N3','N4','N5','Na'].forEach((x,i)=>S.bind(x,i,n[i]));cur={i:st.f,t};put('A',t,7);const z=S.dot();['Bm','B1','B2','Ba'].forEach((x,i)=>S.bind(x,11+i,z));ready=true;S.fit();sync(true);paint();el.classList.add('live');go();return api})}

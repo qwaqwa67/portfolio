@@ -32,7 +32,7 @@ def cape(v, folds=True, NA=360, NZ=150):
     dn = np.clip((1.30 - Z) / .5, 0, 1)[:, None]; H = H + .013 + .055 * dn ** 1.2; dH = (np.roll(H, -1, 1) - np.roll(H, 1, 1)) / (2 * a[1]); P = C + H[..., None] * D + dH[..., None] * np.stack([-np.sin(a), np.cos(a)], 1); V = np.concatenate([P, np.broadcast_to(Z[:, None, None], (NZ, NA, 1))], 2)
     if folds:
         r = np.random.default_rng(5); th = a[None] + .10 * dn * np.sin(3 * a[None] + 1) + .05 * np.sin(Z[:, None] * 9 + 2 * a[None]); w = 0
-        for f_, A in ((13, 1.0), (21, .6), (34, .28)): s_ = np.sin(f_ * th + r.uniform(0, 6.28) + 1.6 * np.sin(3 * th + r.uniform(0, 6.28))); w = w + A * (1 - np.abs(s_)) ** 1.7
+        for f_, A in ((13, 1.0), (21, .6), (34, .28)): s_ = np.sin(f_ * th + r.uniform(0, 6.28) + 1.6 * np.sin(3 * th + r.uniform(0, 6.28))); w = w + A * (1 - np.abs(s_)) ** 2 * (1.5 - .5 * (1 - np.abs(s_)))
         A = np.clip((1.335 - Z) / .34, 0, 1)[:, None] ** 1.35; V[..., :2] += D * ((w - 1.15) * .021 * A)[..., None]
     F = [(j * NA + i, (j + 1) * NA + i, (j + 1) * NA + (i + 1) % NA, j * NA + (i + 1) % NA) for j in range(NZ - 1) for i in range(NA)]; return V.reshape(-1, 3), np.array(F)
 
@@ -66,6 +66,29 @@ def scalp(v, f, n):
     c = v[f].mean(1); d = c - H0; a = np.linalg.norm(np.cross(v[f[:, 2]] - v[f[:, 0]], v[f[:, 3]] - v[f[:, 1]]), axis=1) / 2; az = np.degrees(np.arctan2(np.abs(d[:, 0]), d[:, 1]))  # 0 — затылок, 180 — лицо
     lim = np.interp(az, [0, 40, 75, 95, 120, 150, 180], [1.425, 1.432, 1.455, 1.50, 1.535, 1.562, 1.568]); ok = c[:, 2] > lim; g = f[ok]; a = a[ok] / a[ok].sum(); i = rng.choice(len(g), n, p=a); s, t = rng.random((2, n, 1)); q = v[g[i]]
     return (q[:, 0] * (1 - s) + q[:, 1] * s) * (1 - t) + (q[:, 3] * (1 - s) + q[:, 2] * s) * t
+
+
+def tidy(Q):
+    """порядок слоёв: волосы от шеи лежат под волосами с темени; контур причёски без бугров и ступеней"""
+    from scipy.ndimage import gaussian_filter as gf, gaussian_filter1d as g1
+    M = Q.shape[1]; tt = np.linspace(0, 1, M)[None]; lo, h, nx, nz = np.array([-.16, 1.0]), .004, 80, 170; rz = Q[:, 0, 2]; up = rz > 1.535
+    # наружная поверхность: где лежат верхние волосы сзади
+    a = np.linspace(0, 1, 4, endpoint=False)[None, None, :, None]; s = (Q[up][:, :-1, None] * (1 - a) + Q[up][:, 1:, None] * a).reshape(-1, 3); s = s[s[:, 1] > -.10]; i = np.clip(((s[:, [0, 2]] - lo) / h).astype(int), 0, [nx - 1, nz - 1]); k = i[:, 0] * nz + i[:, 1]; o = np.argsort(k); ks, ys = k[o], s[o, 1]
+    E = np.zeros(nx * nz); W = np.zeros(nx * nz); st = np.flatnonzero(np.r_[True, ks[1:] != ks[:-1]]); en = np.r_[st[1:], len(ks)]
+    for u, v in zip(st, en):
+        if v - u > 12: E[ks[u]] = np.percentile(ys[u:v], 72); W[ks[u]] = min(v - u, 200)
+    E, W = E.reshape(nx, nz), W.reshape(nx, nz); sg = (4.5, 3.2); E = gf(E * W, sg) / np.maximum(gf(W, sg), 1e-3); ok = gf(W, sg) > 2
+    def env(x, z):
+        u = np.clip((x - lo[0]) / h - .5, 0, nx - 1.01); v = np.clip((z - lo[1]) / h - .5, 0, nz - 1.01); i, j = u.astype(int), v.astype(int); f, g = u - i, v - j
+        return (E[i, j] * (1 - f) + E[i + 1, j] * f) * (1 - g) + (E[i, j + 1] * (1 - f) + E[i + 1, j + 1] * f) * g, ok[i, j]
+    y0, k = env(Q[..., 0], Q[..., 2]); r = rng.random((len(Q), 1)); lk = rng.normal(0, 1, (64, 40)); lk = lk[np.clip(((Q[:, 0, 0] + .16) / .005).astype(int), 0, 63), np.clip(((Q[:, 0, 2] - 1.4) / .0065).astype(int), 0, 39)][:, None]  # пряди: одни лежат выше соседних, другие ниже
+    y1 = y0 + .0032 * lk * np.clip(tt * 4, 0, 1); dp = np.where(up[:, None], -.0012 - .0045 * r, .003 + .010 * r + .06 * np.clip(1.535 - rz, 0, .1)[:, None])
+    ov = np.clip(Q[..., 1] - (np.where(up[:, None], y1, y0) - dp), 0, .08) * k * np.clip(tt * 9, 0, 1); over = np.where(up[:, None], ov - .004 * np.tanh(ov / .008), ov); Q[..., 1] -= over; print('спрятано вглубь', (over > .002).mean().round(3))
+    # контур: сверху по углу вокруг середины головы, ниже по высоте
+    c = np.array([0, 1.47]); d = Q[..., [0, 2]] - c; an = np.arctan2(d[..., 0], np.maximum(d[..., 1], 1e-4)); R_ = np.linalg.norm(d, axis=-1); top = d[..., 1] > 0; B = np.linspace(-np.pi / 2, np.pi / 2, 73); b = np.clip(np.digitize(an, B) - 1, 0, 71); m = np.array([np.percentile(R_[top & (b == q)], 98.5) for q in range(72)]); m = m * .75 + m[::-1] * .25; m = g1(m, 3.4, mode='nearest'); lim = np.interp(an, (B[1:] + B[:-1]) / 2, m); fl = .0022 * rng.random((len(Q), 1)) ** 4
+    ex = np.maximum(R_ - lim - fl, 0); f = np.where(top, (R_ - ex + .003 * np.tanh(ex / .010)) / np.maximum(R_, 1e-6), 1); Q[..., 0] = c[0] + d[..., 0] * f; Q[..., 2] = c[1] + d[..., 1] * f
+    Z = np.arange(1.0, 1.475, .01); bz = np.clip(np.digitize(Q[..., 2], Z) - 1, 0, len(Z) - 1); low = Q[..., 2] < 1.47; w = np.array([np.percentile(np.abs(Q[..., 0][low & (bz == q)]), 98.5) if (low & (bz == q)).sum() > 200 else np.nan for q in range(len(Z))]); g = ~np.isnan(w); w = np.interp(Z, Z[g], w[g]); w[-1] = w[-2] = m[[0, -1]].mean(); w = g1(w, 2., mode='nearest'); L = np.interp(Q[..., 2], Z + .005, w) + fl
+    Q[..., 0] = np.where(low, np.sign(Q[..., 0]) * (np.minimum(np.abs(Q[..., 0]), L) + .0035 * np.tanh(np.maximum(np.abs(Q[..., 0]) - L, 0) / .010)), Q[..., 0]); return Q
 
 
 WAVE = float(os.environ.get('WAVE', .015))
@@ -116,6 +139,7 @@ def geo(NG=5600, NC=int(os.environ.get('NC', 92000)), N=60):
     # улетевшие волоски убрать: на каждой высоте граница — контур основной массы, чуть шире для пушка
     bi = np.clip(np.digitize(Q[..., 2], B), 0, len(B)); lim = np.array([np.percentile(np.abs(Q[..., 0][bi == b]), 98.6) if (bi == b).sum() > 50 else .02 for b in range(len(B) + 1)]); lim = np.convolve(np.pad(lim, 3, 'edge'), np.ones(7) / 7, 'valid'); lim = np.minimum(lim, np.interp(np.r_[B[0], B], [1.0, 1.2, 1.36, 1.44, 1.52, 1.6], [.128, .134, .130, .122, .120, .115]))
     ok = (Q[..., 2].max(1) < v[:, 2].max() + .0145) & ((np.abs(Q[..., 0]) - lim[bi] - .0025 * rng.random((len(Q), 1)) ** 3).max(1) < .002); print('убрано', (~ok).mean().round(3)); Q = Q[ok]
+    Q = tidy(Q)
     np.savez(GEO, q=Q.astype(np.float32), g=P.astype(np.float32)); print('волос', Q.shape, f'{time.time() - t0:.0f} с')
 
 
@@ -129,8 +153,8 @@ def solid(name, v, f, m):
 
 hd = v[:, 2] > 1.36; g = f[hd[f].all(1)]; sk = mat('kozha', (.52, .34, .27), .85, Specular_IOR_Level=.15, Subsurface_Weight=.4, Subsurface_Radius=(1, .35, .2), Subsurface_Scale=.008); solid('golova', v, g, sk)
 # накидка: плотный атлас с мягким блеском, по горловине белый воротничок
-at = mat('atlas', (.235, .155, .36), .34, Sheen_Weight=.25, Sheen_Roughness=.45, Anisotropic=.5); T_ = at.node_tree
-co = T_.nodes.new('ShaderNodeTexCoord'); wv = T_.nodes.new('ShaderNodeTexNoise'); mp = T_.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (900, 140, 900); T_.links.new(co.outputs['Object'], mp.inputs[0]); T_.links.new(mp.outputs[0], wv.inputs['Vector']); bu = T_.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .10; bu.inputs['Distance'].default_value = .0006; T_.links.new(wv.outputs[0], bu.inputs['Height']); T_.links.new(bu.outputs[0], T_.nodes['Principled BSDF'].inputs['Normal'])
+at = mat('atlas', (.235, .155, .36), .52, Sheen_Weight=.35, Sheen_Roughness=.5); T_ = at.node_tree
+co = T_.nodes.new('ShaderNodeTexCoord'); wv = T_.nodes.new('ShaderNodeTexNoise'); mp = T_.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (900, 140, 900); T_.links.new(co.outputs['Object'], mp.inputs[0]); T_.links.new(mp.outputs[0], wv.inputs['Vector']); bu = T_.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .05; bu.inputs['Distance'].default_value = .0006; T_.links.new(wv.outputs[0], bu.inputs['Height']); T_.links.new(bu.outputs[0], T_.nodes['Principled BSDF'].inputs['Normal'])
 cv_, cf_ = cape(v); no = solid('nakidka', cv_, cf_, at); q = no.modifiers.new('t', 'SOLIDIFY'); q.thickness = .0016; q.offset = -1
 NA = 360; r = cv_[:NA]; c0 = r.mean(0); n_ = (r - c0) * [1, 1, 0]; n_ /= np.linalg.norm(n_, axis=1, keepdims=True); rows = [(-.004, -.006), (.0015, .004), (.001, .020), (-.0005, .030), (-.003, .031), (-.0035, .02), (-.003, .0)]
 VV = np.concatenate([r + n_ * a + [0, 0, b] for a, b in rows]); FF = [(j * NA + i, (j + 1) * NA + i, (j + 1) * NA + (i + 1) % NA, j * NA + (i + 1) % NA) for j in range(len(rows) - 1) for i in range(NA)]; solid('vorot', VV, np.array(FF), mat('vorot', (.88, .87, .86), .8))

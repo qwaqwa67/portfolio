@@ -22,12 +22,18 @@ def fill(c, m, lv=(3, 6, 12, 24, 48, 96, 192)):
 
 L = {k: exr(f'{SRC_}/vol-{k}.exr') for k in ('a', 'b', 'telo', 'ten')}; H, W = max((x['A'].shape for x in L.values())); fit = lambda a: a if a.shape[:2] == (H, W) else res(a, W, H, Image.BICUBIC)
 lit = lambda k, f: np.maximum(fit(sum(clean(L[k]['Combined_' + n], L[k]) * .5 * s + L[k]['Combined_' + n] * .5 * s if k in 'ab' else clean(L[k]['Combined_' + n], L[k]) * s for n, s in F[f])), 0)
-T = {f: lit('telo', f) for f in F}; Ta = fit(L['telo']['A'][..., None])[..., 0]; q = L['b']; one = lambda a: a.reshape(a.shape[0], a.shape[1], -1)[..., 0]; m = fit(np.stack([one(q[n]) for n in ('maska', 'dlina', 'sluch')], -1)); M = np.clip(m[..., 0], 0, 1); g = M > .02
+T = {f: lit('telo', f) for f in F}; Ta = fit(L['telo']['A'][..., None])[..., 0]; q = L['b']; one = lambda a: a.reshape(a.shape[0], a.shape[1], -1)[..., 0]; m = fit(np.stack([one(q[n]) for n in ('maska', 'dlina', 'sluch')], -1)); M = np.clip(m[..., 0], 0, 1)
+# макушка: пучки, которые торчат над гладкой линией головы, убираем (контур сглажен кругом, ниже 38 % кадра не трогаем)
+from scipy import ndimage as nd
+qk = 4; mk = res(M[..., None], W // qk, H // qk, Image.BOX)[..., 0] > .6; rr = round(W * .05 / qk); yy, xx = np.ogrid[-rr:rr + 1, -rr:rr + 1]
+op = nd.binary_opening(np.pad(mk, rr), xx * xx + yy * yy <= rr * rr)[rr:-rr, rr:-rr]; dist = nd.distance_transform_edt(~op) - nd.distance_transform_edt(op)
+dist = res(nd.gaussian_filter(dist.astype(np.float32), 1.5)[..., None], W, H, Image.BICUBIC)[..., 0] * qk; niz = np.clip((np.arange(H)[:, None] / H - .24) / .14, 0, 1)
+M = M * np.maximum(np.clip(1 - (dist - W * .0005) / (W * .0032), 0, 1), niz); g = M > .02
 dl = np.where(g, m[..., 1] / np.maximum(M, .02), 0); sl = np.where(g, m[..., 2] / np.maximum(M, .02), .5); dl = fill(dl[..., None], M)[..., 0]; sl = fill(sl[..., None], M)[..., 0]
 # тень от волос на накидке: фигура, где волосы есть, но камере не видны
 hb = sum(lit('ten', f) for f in F).mean(-1); tb = sum(T.values()).mean(-1); sh = np.clip(blur((hb / np.maximum(tb, 1e-3))[..., None], 5)[..., 0], .1, 1); sh = np.where(Ta > .9, sh, 1)
 # в слое только волосы: цвет — это свет, делённый на закрытие. Там, где волосы редкие, берём его у соседних сплошных
-TR = np.clip((M - .35) / .5, 0, 1); C = {}
+TR = np.clip((nd.minimum_filter(blur(M[..., None], 3)[..., 0], round(W * .011)) - .7) / .25, 0, 1); C = {}
 for k in 'ab':
     for f in F: v = lit(k, f) / np.maximum(M, .05)[..., None]; C[k + f] = np.maximum(v * TR[..., None] + fill(v, np.maximum(TR, 1e-3)) * (1 - TR)[..., None], 0)
 mx = float(max(np.percentile(v[M > .5], 99.8) for v in C.values())); tm = float(np.percentile(sum(T.values()), 99.9)); G = 1 / 2.4; kb = {}

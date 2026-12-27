@@ -352,7 +352,7 @@ $('#cat').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!
  else window.kit&&kit.toast(x[1],'Это сложное изделие: мастер приедет на замер и посчитает. Оставьте телефон в форме ниже');});
 drawCat();
 /* расчёт: корпус по м² ЛДСП, фасады по типу, фурнитура по секциям */
-const S={sec:3,fill:[]};const v=(id,a,b)=>Math.max(a,Math.min(b,+$(id).value||a));
+const S={sec:3,fill:[]};const v=(id,a,b)=>Math.max(a,Math.min(b,Math.round(+$(id).value)||a));
 const autoSec=()=>Math.max(1,Math.min(6,Math.round(v('#dW',600,4800)/800)));
 /*PARTS*/
 /* шкаф по деталям: корпус, фасады, наполнение секций. По ним считается цена, рисуется 3D и раскладка на листы (_3d/sloi/mebel.js). Всё в миллиметрах, плита 16 мм */
@@ -401,7 +401,7 @@ const view=m=>{if(!M3)return;M3.to(m);$$('#mds button').forEach(b=>b.setAttribut
 $('#mds').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){S.touch=true;view(b.dataset.m)}});
 addEventListener('DOMContentLoaded',()=>{const el=$('#m3');kit.scene(el,{js:'__SL_MEBEL__',name:'mebel',data:()=>({url:'__SLK_MEBEL__',state:stt(),parts:s=>shape(s).L,secs:s=>shape(s).S,
   /* где на чертеже нарисован шкаф: 3D встаёт ровно на то же место */paper(){const r=el.querySelector('#dr svg').getBoundingClientRect(),c=el.getBoundingClientRect(),k=Math.min(r.width/520,r.height/DR.vh),x=r.left-c.left+(r.width-520*k)/2,y=r.top-c.top+(r.height-DR.vh*k)/2;return{x:x+DR.x*k,y:y+DR.y*k,w:DR.w*k,h:DR.h*k}},
-  on(k,v){S.touch=true;if(k==='fill'){const g=shape(stt()).S;S.fill=g.map((x,i)=>x.t==='hall'?null:i===v?FILLS[(FILLS.indexOf(x.t)+1)%3]:x.t)}else{$('#d'+k).value=v;if(k==='W'){const n=autoSec();if(n!==S.sec){S.sec=n;S.fill=[]}}}draw()}})}).then(a=>{if(!a)return;M3=a;draw();
+  on(k,v){S.touch=true;if(k==='fill'){const g=shape(stt()).S;S.fill=g.map((x,i)=>x.t==='hall'?null:i===v?FILLS[(FILLS.indexOf(x.t)+1)%3]:x.t)}else{$('#d'+k).value=v;if(k==='W'){const n=autoSec();if(n!==S.sec){S.sec=n;S.fill=[]}}}draw()}})}).then((a,re)=>{if(!a)return;M3=a;draw();if(re){const b=$('#mds [aria-pressed=true]');b&&view(b.dataset.m);return}
   /* чертёж сам оживает, когда до него долистали */const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();setTimeout(()=>{if(!S.touch)view('shut')},900)},{threshold:.6});o.observe(el)})});
 $('#sm').onclick=()=>{S.sec--;S.fill=[];draw()};$('#sp').onclick=()=>{S.sec++;S.fill=[];draw()};
 /* первый экран: чертёж с размерами */
@@ -423,7 +423,8 @@ $('#sm').onclick=()=>{S.sec--;S.fill=[];draw()};$('#sp').onclick=()=>{S.sec++;S.
  [hW,hH].forEach(el=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'');drawH()});el.addEventListener('blur',()=>{if(el===hW)hW.value=W;else hH.value=H})});
  $('#hGo').addEventListener('click',()=>{$('#dW').value=W;$('#dH').value=H;$('#dD').value=D;const c=$('[name=k][value=coupe]');if(c)c.checked=true;const f=$('[name=f][value=combo]');if(f)f.checked=true;S.sec=autoSec();draw();$('#raschet').scrollIntoView({behavior:'smooth',block:'start'})});
  drawH()}
-['#dW','#dH','#dD'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='#dW'){const n=autoSec();if(n!==S.sec){S.sec=n;S.fill=[]}}draw()}));
+['#dW','#dH','#dD'].forEach(id=>$(id).addEventListener('input',()=>{/* пока число набирают, шкаф не скачет к крайнему размеру */const e=$(id);if(e===document.activeElement&&(+e.value<+e.min||+e.value>+e.max))return;if(id==='#dW'){const n=autoSec();if(n!==S.sec){S.sec=n;S.fill=[]}}draw()}));
+['#dW','#dH','#dD'].forEach(id=>$(id).addEventListener('change',()=>{const e=$(id),x=v(id,+e.min,+e.max);if(+e.value!==x){e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))}}));
 $('#cf').addEventListener('change',e=>{if(['k','f','c'].includes(e.target.name))draw()});
 /* загрузка эскиза: превью картинки и имя файла */
 const up=$('#up'),fi=$('#file');

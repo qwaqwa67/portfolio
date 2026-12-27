@@ -28,7 +28,7 @@ void main(){vec2 p=(q*2.-1.)*tn;float cs=cos(cam.y),sn=sin(cam.y);vec3 d=vec3(p.
   vec3 g=vec3(0.);for(int i=0;i<4;i++){vec2 k=vec2(i&1,i>>1)-.5;g+=lit(A0,R0,S0,T0,U0,D0,u+k*vec2(.013,.021),max(b,4.6),vec3(0.));}
   c+=g*.25*.03;c*=ex;vec2 v=q-.5;c*=1.-dot(v,v)*.42;c=film(c);c=mix(c,c*c*(3.-2.*c),.32);o=vec4(dith(c),1.);}`;
 export function start(el,o){
-  const cv=el.querySelector('canvas'),box=el.querySelector('.lp'),still=calm(),S=stage(cv,FRAG,{max:o.max||1.7e6});if(!S)throw Error('webgl2');
+  const cv=el.querySelector('canvas'),box=el.querySelector('.lp'),still=calm(),S=stage(cv,FRAG,{max:o.max||1.7e6});if(!S)throw Error('webgl2');box.textContent='';
   const mob=Math.min(innerWidth,innerHeight)<700&&matchMedia('(pointer:coarse)').matches,tag=mob?'m':'',M=o.meta;
   const st={fin:o.fin||'gl',on:Array.from({length:8},()=>true),lu:true,ko:true,to:true,K:o.K||3600,ck:null,t:0};
   const w=Array.from({length:12},()=>ease(0,9,.004)),dayV=ease(1,2.2,.002),kv=ease(st.K,5,4),ev=ease(1,2.4,.002),yaw=spring(-4*R,60,17,1e-4),pit=spring(14*R,60,17,1e-4),sweep={v:0,on:false};
@@ -61,17 +61,17 @@ export function start(el,o){
   let vx=0,vy=0,lt=0,scr=0;const k=()=>2*Math.atan(TY()[0])/S.w;
   drag(cv,{start:()=>{vx=vy=0;el.classList.add('held')},move(dx,dy,e,far){if(far<4)return;const l=lim(),q=e.pointerType==='mouse'?1:0,n=e.timeStamp,dt=Math.max(8,n-lt);lt=n;vx=mix(vx,dx/dt,.5);vy=q?mix(vy,dy/dt,.5):0;yaw.to=clamp(yaw.to-dx*k(),-l.y,l.y);if(q)pit.to=clamp(pit.to+dy*k(),l.p0,l.p1);yaw.v=mix(yaw.v,yaw.to,.6);pit.v=mix(pit.v,pit.to,.6);el.classList.add('seen');go()},
     end(){el.classList.remove('held');const l=lim();if(performance.now()-lt<80){yaw.to=clamp(yaw.to-vx*k()*190,-l.y,l.y);pit.to=clamp(pit.to+vy*k()*140,l.p0,l.p1)}go()}});
-  if(matchMedia('(hover:hover)').matches&&!still)el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();hx.to=((e.clientX-r.left)/r.width-.5)*5*R;hy.to=(.5-(e.clientY-r.top)/r.height)*3*R;go()},{passive:true});
+  if(matchMedia('(hover:hover)').matches&&!still)el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||S.dead)return;const r=el.getBoundingClientRect();hx.to=((e.clientX-r.left)/r.width-.5)*5*R;hy.to=(.5-(e.clientY-r.top)/r.height)*3*R;go()},{passive:true});
   cv.tabIndex=0;cv.addEventListener('keydown',e=>{const l=lim(),d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d)return;e.preventDefault();yaw.to=clamp(yaw.to+d[0]*10*R,-l.y,l.y);pit.to=clamp(pit.to+d[1]*7*R,l.p0,l.p1);go()});
   /* листаешь страницу — взгляд поднимается к потолку */
-  const onS=()=>{const r=el.getBoundingClientRect(),n=clamp(-r.top/r.height)*13*R;if(!still&&Math.abs(n-scr)>1e-4&&r.bottom>0){scr=n;go()}};addEventListener('scroll',onS,{passive:true});
+  const onS=()=>{if(S.dead){removeEventListener('scroll',onS);return}const r=el.getBoundingClientRect(),n=clamp(-r.top/r.height)*13*R;if(!still&&Math.abs(n-scr)>1e-4&&r.bottom>0){scr=n;go()}};addEventListener('scroll',onS,{passive:true});
   const api={st,
     tap(i){if(i<8)st.on[i]=!st.on[i];else if(i===8)st.lu=!st.lu;else st.to=!st.to;el.classList.add('tapped');sync()},
     set(k,v){if(k==='spots')st.on.fill(v);else if(k==='K'){st.K=v;kv.to=v;if(still)kv.v=v}else if(k==='t'){dayV.to=v;if(still)dayV.v=v;st.t=v;go();return}else if(k==='ck'){st.ck=v;if(v)st.ko=true}else st[k]=v;sync(k==='spots'?1:0)},
     async fin(f){if(f===st.fin&&!next)return;const p=get(f);el.classList.add('wait');try{const t=await p;if(api.want!==f)return;el.classList.remove('wait');if(sweep.on){cur=next;put(cur,0)}st.fin=f;if(still){cur=t;cur.p=p;cur.f=f;put(cur,0);keep()}else{next=t;next.p=p;next.f=f;put(next,1);sweep.v=0;sweep.on=true}sync()}catch(e){el.classList.remove('wait')}},
     look(y,p){yaw.to=y*R;pit.to=p*R;go()},stop(){go.stop();S.stop();removeEventListener('scroll',onS)}};
   api.want=st.fin;const fin=api.fin;api.fin=f=>{api.want=f;return fin(f)};
-  S.lost=()=>{el.classList.remove('live');el.classList.add('flat')};
+  S.lost=()=>{go.stop();el.classList.remove('live');el.classList.add('flat')};
   return get(st.fin).then(t=>{cur=t;cur.p=sets.get(st.fin);cur.f=st.fin;put(cur,0);for(let i=6;i<12;i++)S.bind(['A1','R1','S1','T1','U1','D1'][i-6],i,black);S.fit();
     /* день, лампы выключены — и вечер опускается, лампы загораются по одной */
     if(o.now||still){dayV.v=dayV.to=o.day??0;sync();w.forEach(x=>x.v=x.to);paint();ev.v=ev.to}

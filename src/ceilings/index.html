@@ -409,7 +409,7 @@ fillEd();all();
  $('#cks').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;ck=b.dataset.ck;const c=CK.find(x=>x[0]===ck);if(api){api.st.ck=c[3]||null;api.set('ko',!!ck)}draw()});
  $('#cgo').addEventListener('click',()=>{Object.assign(R[cur],draw.r);fillEd();all()});
  draw();
- addEventListener('DOMContentLoaded',()=>kit.scene(room,{js:'__SL_POTOLKI__',name:'potolki',data:()=>({url:U,meta:__SLM_POTOLKI__,fin:ht,K:+$('#ctk').value})}).then(a=>{api=a;if(!a)flat();else if(ht!==a.st.fin)a.fin(ht)}))}
+ addEventListener('DOMContentLoaded',()=>kit.scene(room,{js:'__SL_POTOLKI__',name:'potolki',data:()=>({url:U,meta:__SLM_POTOLKI__,fin:ht,K:+$('#ctk').value})}).then((a,re)=>{api=a;if(!a){flat();return}if(ht!==a.st.fin)a.fin(ht);if(re){SC[scn](a);const c=CK.find(x=>x[0]===ck);a.st.ck=(c&&c[3])||null;a.set('ko',!!ck);a.set('K',+$('#ctk').value)}}))}
 /* до и после: три объекта, фото ceilings-01…03 */
 const CS=[['Гостиная 24 м²','глянец, 7 светильников, 1 день','#e9f2ff'],['Кухня 11 м²','матовый, парящий профиль','#7fb3ff'],['Детская 14 м²','звёздное небо, 4 часа','#0f1a33']];
 let ck=0;$('#cases').innerHTML=CS.map((c,i)=>`<button type="button" aria-pressed="${!i}" data-k="${i}"><i style="background:${c[2]};box-shadow:inset 0 0 0 1px #d6dfec"></i><b>${c[0]}</b><small>${c[1]}</small></button>`).join('');

@@ -15,14 +15,16 @@ vec4 hair(vec2 p,float lo,float hi){vec2 r=bend(p);if(r.x<0.||r.x>1.||r.y<0.||r.
   vec3 xl=texture(aL,r).rgb,yl=texture(bL,r).rgb,xr=texture(aR,r).rgb,yr=texture(bR,r).rgb,xt=texture(aT,r).rgb,yt=texture(bT,r).rgb;
   float w=smoothstep(d*.8-.02,d*.8+.18,dye*1.02+(s-.5)*.08),kp=zone(te.x,d,s)*(1.-w),kn=zone(te.y,d,s)*w,k0=1.-kp-kn;mat3 A=na*k0+pa*kp+ta*kn,B=nb*k0+pb*kp+tb*kn;
   vec3 c=lev(A,B,xl,yl)*lt.x+lev(A,B,xr,yr)*lt.y+lev(A,B,xt,yt)*lt.z;
+  float sp=pow(yl.b,2.4)*lt.x+pow(yr.b,2.4)*lt.y+pow(yt.b,2.4)*lt.z,ln=clamp((cut.w-r.y)/(cut.w-cut.z),0.,1.);c=max(c-sp*.72,0.);{float lc=dot(c,vec3(.3,.55,.15));c=max(mix(vec3(lc),c,1.10),0.)*1.42;}
+  float ring=exp(-pow((ln-.26-.035*sin(p.x*9.+1.)-(s-.5)*.03)/.055,2.))+.42*exp(-pow((ln-.60+.04*sin(p.x*7.)-(s-.5)*.04)/.075,2.));c+=(sp*mix(.35,2.6,ring)+.030*ring*(lt.x+lt.y)*.5)*mix(.55,1.25,s)*mix(vec3(1.),normalize(c+.02)*1.732,.45);
   float g=clamp((cut.w-p.y)/(cut.w-cut.z),0.,1.);if(wav>0.){float f=p.x*15.,i=floor(f),t=smoothstep(.2,.8,fract(f)),h=mix(h12(vec2(i,3.)),h12(vec2(i+1.,3.)),t);c*=1.+wav*smoothstep(.25,.7,clamp((cut.w-p.y)/(cut.w-max(cut.x,cut.z)),0.,1.))*(.42*cos(g*21.+h*5.+p.x*7.)+.1);}
-  /* мокрая краска чуть темнее на границе */c*=1.-.35*smoothstep(.0,.5,w)*smoothstep(1.,.5,w);return vec4(c*mx*mix(.82,1.12,s),a);}
+  /* мокрая краска чуть темнее на границе */c*=1.-.35*smoothstep(.0,.5,w)*smoothstep(1.,.5,w);/* по краю прядей просвет, там тон чуть глубже */c*=mix(.62,1.,smoothstep(.2,.97,m.r));return vec4(c*mx*mix(.82,1.12,s),a);}
 void main(){vec2 u=win.xy+q*win.zw;vec3 f=texture(Ff,u).rgb;float in_=step(0.,u.x)*step(u.x,1.)*step(0.,u.y)*step(u.y,1.);
   /* фон цвета страницы и арка за спиной, как на первом экране салона */vec2 v=(u-vec2(.5,.56))*vec2(1.,1.25);float R=.40,ad=v.y>0.?length(v)-R:abs(v.x)-R,px=1.25/(asp*0.+gl_FragCoord.y*0.+600.);vec3 b=mix(bg,mix(arch,arch*vec3(.93,.90,.96),clamp(-v.y*.8,0.,1.)),smoothstep(px,-px,ad)),lb=pow(b,GM);
   float near=1.-smoothstep(-.05,.10,cut.x-u.y);float sh=mix(1.,f.g,near);vec3 c=mix(lb/ex,pow(texture(Tt,u).rgb,GM)*tm*sh*(.55+.45*dot(lt,vec3(.4,.3,.3))),smoothstep(.02,.98,f.r)*in_);
   vec4 h=hair(u,cut.x,2.);c=mix(c,h.rgb,h.a*in_);
   if(fall>0.){float t=fall;vec2 p=u+vec2((u.x-.5)*-.10*t+.015*sin(t*9.+u.x*8.)*t,t*t*.95);p.x+=(h12(vec2(floor(u.x*40.),7.))-.5)*.03*t;vec4 z=hair(p,cut.y,fy);z.a*=1.-smoothstep(.55,1.,t);c=mix(c,z.rgb,z.a);h.a=max(h.a,z.a);}
-  c*=ex;vec3 s=1.-exp(-c*1.05);s=pow(s,vec3(1./2.2));s=mix(s,s*s*(3.-2.*s),.25);
+  c*=ex;vec3 s=1.-exp(-c*1.05);{/* яркие места не уходят в жёлтый */float M=max(c.r,max(c.g,c.b));s=mix(s,c*(1.-exp(-M*1.05))/max(M,1e-4),.75*h.a);}s=pow(s,vec3(1./2.2));s=mix(s,s*s*(3.-2.*s),.25);
   /* фон ровно цвета страницы, без сжатия яркости */float fig=max(smoothstep(.02,.98,f.r),h.a)*in_;o=vec4(dith(mix(b,s,clamp(fig,0.,1.))),1.);}`;
 /* веса шести уровней для поглощения одного канала */
 const wt=x=>{const w=[0,0,0,0,0,0],l=Math.log(clamp(x,LV[0],LV[5]));let i=0;while(i<4&&Math.log(LV[i+1])<l)i++;const a=Math.log(LV[i]),b=Math.log(LV[i+1]),t=clamp((l-a)/(b-a));w[i]=1-t;w[i+1]=t;return w};
@@ -40,13 +42,13 @@ export function start(el,o){
   /* окно: фигура целиком, срез по краям блока */
 const fit=()=>{const A=S.w/S.h,B=.8;let h=.93,w=h*A/B;if(w<.88){w=.88;h=w*B/A}win=[.5-w/2,.015,w,h]};
   const at=e=>{const r=cv.getBoundingClientRect();return[win[0]+(e.clientX-r.left)/r.width*win[2],win[1]+(1-(e.clientY-r.top)/r.height)*win[3]]};
-  const m3=(n,v)=>{const l=g.getUniformLocation(g.getParameter(g.CURRENT_PROGRAM),n);g.uniformMatrix3fv(l,false,v)};
+  const m3=S.m;
   const paint=()=>{if(!ready||S.dead||!S.w)return;fit();const T=o.tones,n=mats(T.nat),p=mats(T[prev.tone]),t=mats(T[st.tone]);m3('na',n[0]);m3('nb',n[1]);m3('pa',p[0]);m3('pb',p[1]);m3('ta',t[0]);m3('tb',t[1]);
     const a=lx.v,b=ly.v;S.f('lt',mix(1.5,.25,a),mix(.2,1.6,a),mix(1.15,.55,b));S.f('bg',...o.bg);S.f('arch',...o.arch);S.f('cut',cy.v,cy.v,M.bot,M.top);S.f('te',prev.tech,st.tech,0,0);S.f('asp',S.w/S.h);S.f('mx',M.mx);S.f('tm',M.tm);S.f('dye',dye.v);S.f('wav',wv.v);S.f('fall',fall);S.f('fy',fy);S.f('ex',1.75);S.f('win',...win);S.paint()};
   const step=d=>{if(!ready)return false;let m=false;for(const x of[cy,dye,wv,lx,ly])m=x.step(d)||m;if(live){live=sim(d)?1:0;m=m||!!live}if(fall>0){fall+=d/.85;if(fall>=1)fall=0;m=true}paint();return m};
   const go=loop(el,step);S.draw=f=>{if(f)paint();go()};
   drag(cv,{start(e){hold=at(e);el.classList.add('held')},move(dx,dy,e){const p=at(e),x=p[0]-hold[0],y=p[1]-hold[1];hold=p;if(Math.abs(x)+Math.abs(y)>.001){el.classList.add('seen');push(p,x,y);go()}},end(){el.classList.remove('held')}});
-  if(matchMedia('(hover:hover)').matches&&!still){let l=null;el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();lx.to=clamp((e.clientX-r.left)/r.width);ly.to=clamp((e.clientY-r.top)/r.height);const p=at(e);if(l&&!el.classList.contains('held'))push(p,(p[0]-l[0])*.28,(p[1]-l[1])*.2,.08);l=p;go()},{passive:true})}
+  if(matchMedia('(hover:hover)').matches&&!still){let l=null;el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||S.dead)return;const r=el.getBoundingClientRect();lx.to=clamp((e.clientX-r.left)/r.width);ly.to=clamp((e.clientY-r.top)/r.height);const p=at(e);if(l&&!el.classList.contains('held'))push(p,(p[0]-l[0])*.28,(p[1]-l[1])*.2,.08);l=p;go()},{passive:true})}
   const api={st,px:y=>(1-(y-win[1])/win[3])*S.h,back:p=>win[1]+(1-p/S.h)*win[3],bot:M.bot,top:M.top,
     /* линия стрижки: короче — отрезанное падает, длиннее — возвращается */
     cut(y,drop){if(drop&&y>cy.v+.004&&!still){fy=y;const lo=cy.v;fall=.001;cy.v=y;S.f('cut',y,lo,M.bot,M.top);cutLo=lo;for(let i=0;i<GX;i++)for(let j=0;j<GY;j++)VY[j*GX+i]+=.05;live=1}st.y=cy.to=y;if(still)cy.v=y;go()},
@@ -55,5 +57,5 @@ const fit=()=>{const A=S.w/S.h,B=.8;let h=.93,w=h*A/B;if(w<.88){w=.88;h=w*B/A}wi
     light(x,y){lx.to=x;ly.to=y;go()},push(p,x,y){push(p,x,y);go()},
     shot(w=640){paint();const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*S.h/S.w);c.getContext('2d').drawImage(cv,0,0,c.width,c.height);return c},stop(){go.stop();S.stop()}};
   let cutLo=0;const p0=S.f;S.f=(n,...v)=>p0(n,...(n==='cut'?[v[0],fall>0?cutLo:v[0],v[2],v[3]]:v));
-  S.lost=()=>{el.classList.remove('live');el.classList.add('flat')};
+  S.lost=()=>{go.stop();el.classList.remove('live');el.classList.add('flat')};
   return Promise.all(['aL','aR','aT','bL','bR','bT','m','t','f'].map(n=>S.load(U+n+sfx+'.jpg',{mip:false}))).then(T=>{['aL','aR','aT','bL','bR','bT','Mm','Tt','Ff'].forEach((n,i)=>S.bind(n,i,T[i]));grid=S.grid(GX,GY);grid.put(TX);S.bind('Dd',9,grid);ready=true;S.fit();paint();el.classList.add('live');go();return api})}

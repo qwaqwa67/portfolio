@@ -75,7 +75,7 @@ void main(){vec4 c=texture2D(t,q);if(fk>0.)c=mix(c,texture2D(o,q),fk);float a=cl
   const ro=new ResizeObserver(()=>S.fit()),un=watch(S);ro.observe(cv);
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();S.stop();el.classList.remove('live');el.classList.add('flat')});
   S.stop=()=>{if(S.dead)return;S.dead=true;S.go&&S.go.stop&&S.go.stop();ro.disconnect();un();R.dispose()};
-  S.ready=async()=>{S.fit();await(window.HOLD?.()||0);await R.compileAsync(scene,cam)};return S};
+  S.ready=async()=>{S.fit();await(window.HOLD?.()||0);await R.compileAsync(scene,cam)};/* размер известен сразу: иначе первый расчёт камеры делит ноль на ноль и сцена пустая */S.fit();if(!S.w){S.w=innerWidth;S.h=Math.round(innerHeight*.6)}return S};
 
 /* Плиты: любое число прямоугольных деталей одним вызовом. У каждой свой размер, фаска, цвет, шероховатость и направление волокон */
 export const slabs=(n,{map=null,scale=1,patch}={})=>{
