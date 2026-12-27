@@ -101,7 +101,8 @@ export async function start(el,o){
   /* ===== состояние ===== */
   let T=null,sc='karies',f=0,fTo=0,open=1,cl=0,clTo=0,beat=0,tt=0,exiting=null;const cam={az:-.3,el:.13,H:4.6,C:new Vector3(0,.55,.4)},aim={az:-.3,el:.13,H:4.6,C:new Vector3(0,.55,.4)};let dAz=0,dEl=0;const W=new Vector3,rt=new Vector3,up=new Vector3,dir=new Vector3;
   const frame=()=>{const[tp,bt,lf]=o.pad(!!T),aw=S.w-lf,ah=S.h-tp-bt;if(!T){aim.az=-.3;aim.el=.12;const A=S.w/S.h;aim.H=Math.max(4.35*S.h/ah,4.3*S.w/aw/A);aim.C.set(0,.75,.4)}else{aim.az=clamp(Math.atan2(T.b.x,T.b.z),-1.75,1.75);aim.el=T.up?-.13:.2;aim.H=Math.max(2.05*S.h/ah,1.5*S.w/aw/(S.w/S.h));aim.C.copy(T.o).addScaledVector(T.a,(T.top+T.low)/2+.16)}};
-  const shoot=()=>{const[tp,bt,lf]=o.pad(!!T),e=cam.el+dEl,z=cam.az+dAz,ce=Math.cos(e),D=cam.H/Math.tan(S.cam.fov*Math.PI/360)+1.5;dir.set(Math.sin(z)*ce,Math.sin(e),Math.cos(z)*ce);rt.set(Math.cos(z),0,-Math.sin(z));up.crossVectors(dir,rt);const px=2*cam.H/S.h;W.copy(cam.C).addScaledVector(rt,-lf/2*px).addScaledVector(up,-(bt-tp)/2*px);S.cam.near=Math.max(.5,D-12);S.cam.far=D+18;S.cam.position.copy(W).addScaledVector(dir,D);S.cam.lookAt(W);S.cam.updateProjectionMatrix();S.cam.updateMatrixWorld();S.view(mix(5.4,2.7,cl),mix(0,cam.C.x,cl),mix(0,cam.C.y,cl),mix(1,cam.C.z,cl))};
+  const pd=[...o.pad(false)];/* поля кадра меняются вместе с наездом камеры */
+  const shoot=()=>{const[tp,bt,lf]=pd,e=cam.el+dEl,z=cam.az+dAz,ce=Math.cos(e),D=cam.H/Math.tan(S.cam.fov*Math.PI/360)+1.5;dir.set(Math.sin(z)*ce,Math.sin(e),Math.cos(z)*ce);rt.set(Math.cos(z),0,-Math.sin(z));up.crossVectors(dir,rt);const px=2*cam.H/S.h;W.copy(cam.C).addScaledVector(rt,-lf/2*px).addScaledVector(up,-(bt-tp)/2*px);S.cam.near=Math.max(.5,D-12);S.cam.far=D+18;S.cam.position.copy(W).addScaledVector(dir,D);S.cam.lookAt(W);S.cam.updateProjectionMatrix();S.cam.updateMatrixWorld();S.view(mix(5.4,2.7,cl),mix(0,cam.C.x,cl),mix(0,cam.C.y,cl),mix(1,cam.C.z,cl))};
   const place=(g,t,u,v,b,sp=0,tilt=0)=>{/* инструмент вдоль оси зуба */g.position.copy(t.o).addScaledVector(t.m,u).addScaledVector(t.a,v).addScaledVector(t.b,b);const e=g.matrix.elements,y=t.a.clone().addScaledVector(t.m,tilt).normalize(),zz=t.b.clone().addScaledVector(y,-t.b.dot(y)).normalize(),xx=new Vector3().crossVectors(y,zz);g.matrix.makeBasis(xx,y,zz);g.quaternion.setFromRotationMatrix(g.matrix);if(sp)g.rotateY(sp)};
   const pose=()=>{const e=io(cl),jaw=T?T.up:null;const op=mix(.46,0,e);gx.up.rotation.x=-op;/* петля сзади */{const hy=.9,hz=-3.6,c=Math.cos(-op),s=Math.sin(-op);gx.up.position.y=hy-(hy*c-hz*s);gx.up.position.z=hz-(hy*s+hz*c)}
     if(jaw!==null||exiting!==null){const u=jaw??exiting;if(u)gx.lo.position.y=-9*e;else gx.lo.position.y=0;if(!u){gx.up.position.y+=8*e}}else{gx.lo.position.y=0}
@@ -124,7 +125,7 @@ export async function start(el,o){
   const use=t=>{for(const M of[tM,cM])M.geometry=t.g;gx[t.up?'up':'lo'].add(tM,cM,tl);US.uO.value.copy(t.o);US.uA.value.copy(t.a);US.uM.value.copy(t.m);US.uB.value.copy(t.b);US.uTop.value=t.top};
   const tick=d=>{let mv=false;tt+=d;const go=(a,b,s,e=.0008)=>{const q=b-a;if(Math.abs(q)<e)return b;mv=true;return still?b:a+q*Math.min(1,s*d)};
     frame();const v=d/1.15;if(cl!==clTo){cl=still?clTo:clamp(cl+clamp(clTo-cl,-v,v));mv=true}if(!clTo&&!cl)exiting=null;
-    for(const k of['az','el','H'])cam[k]=go(cam[k],aim[k],4.6);for(const k of['x','y','z'])cam.C[k]=go(cam.C[k],aim.C[k],4.6);dAz=go(dAz,dAz,8);
+    for(const k of['az','el','H'])cam[k]=go(cam[k],aim[k],4.6);for(const k of['x','y','z'])cam.C[k]=go(cam.C[k],aim.C[k],4.6);{const q=o.pad(!!T);for(let i=0;i<3;i++)pd[i]=go(pd[i],q[i],4.6,.3)}
     if(f!==fTo){const q=fTo>f?Math.min(fTo-f,d*o.speed(f)):Math.max(fTo-f,-d*5);f=still?fTo:f+q;mv=true;o.on&&o.on(f)}
     if(T&&sc==='pulpit'&&f<1.3&&cl>.5&&!still&&tt<bt0+6){beat=.5+.5*Math.sin(tt*7);mv=true}else beat=1;
     if(T&&(sc==='karies'||sc==='pulpit')){const k=[T.id,sc,f.toFixed(3),beat.toFixed(2)].join();if(k!==lp){lp=k;paint(T,sc,f,beat)}}
@@ -137,5 +138,5 @@ export async function start(el,o){
   const api={S,roots:no=>anat(teeth.find(t=>t.no===no)).roots.length,
     tooth(no){const t=no?teeth.find(q=>q.no===no):null;UT.uHov.value=-1;if(t&&T&&t.up!==T.up)cl=Math.min(cl,.6);if(!t&&T)exiting=T.up;T=t;if(t)use(t);clTo=t?1:0;dAz=0;bt0=tt;lp='';go()},
     scene(s,at=0){sc=s;f=fTo=at;lp='';bt0=tt;go()},to(v,jump){fTo=v;if(jump){f=v;o.on&&o.on(f)}go()},get f(){return f},
-    end(){f=fTo;cl=clTo;frame();Object.assign(cam,{az:aim.az,el:aim.el,H:aim.H});cam.C.copy(aim.C);tick(.02);S.settle()},stop:S.stop};
+    end(){f=fTo;cl=clTo;frame();o.pad(!!T).forEach((v,i)=>pd[i]=v);Object.assign(cam,{az:aim.az,el:aim.el,H:aim.H});cam.C.copy(aim.C);tick(.02);S.settle()},stop:S.stop};
   S.size=()=>{};frame();Object.assign(cam,{az:aim.az-.5,el:aim.el+.1,H:aim.H*1.12});cam.C.copy(aim.C);await S.ready();tick(0);S.render(true);el.classList.add('live');go();return api}

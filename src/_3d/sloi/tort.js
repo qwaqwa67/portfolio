@@ -115,7 +115,7 @@ else{/* ягодная прослойка */float g=vn(vec3(q*vec2(26.,34.),6.))
     dish.visible=ds.v>.01;place();if(deco())mv=true;cam();return mv};
   let tBuild=0;const go=S.run(tk);
   /* новое состояние: пересобирается только то, что изменилось */
-  const set=c=>{const a=cfg;cfg={...c,dec:[...c.dec]};const size=!a||shapeOf(a.kg).R.join()!==shapeOf(cfg.kg).R.join(),fill=!a||a.fill!==cfg.fill,ds=!a||a.dec.join()!==cfg.dec.join();if(size){build();tBuild=clock;hh.to=top+(cfg.dec.includes(3)||cfg.dec.includes(2)?.42:.2);T0.base=clock+.35;for(const i of[0,2,3])T0['d'+i]=clock+.45}if(fill||!a){paint();if(!size)T0.base=clock}
+  const set=c=>{const a=cfg;cfg={...c,dec:[...c.dec]};const size=!a||shapeOf(a.kg).R.join()!==shapeOf(cfg.kg).R.join(),fill=!a||a.fill!==cfg.fill,ds=!a||a.dec.join()!==cfg.dec.join();if(a&&!size&&(fill||ds))S.fade();if(size){build();tBuild=clock;hh.to=top+(cfg.dec.includes(3)||cfg.dec.includes(2)?.42:.2);T0.base=clock+.35;for(const i of[0,2,3])T0['d'+i]=clock+.45}if(fill||!a){paint();if(!size)T0.base=clock}
     if(ds&&a){for(const i of cfg.dec)if(!a.dec.includes(i))T0['d'+i]=clock;hh.to=top+(cfg.dec.includes(3)||cfg.dec.includes(2)?.42:.2)}gz.to=cfg.dec.includes(2)?1:0;if(size||fill||ds)decor();const s=cfg.dec.includes(1)?(cfg.text||'С праздником!'):'';if(s!==line){const add=line&&s.startsWith(line.slice(0,-1))||s&&line.startsWith(s);write(s);if(!add){U.uTt.value=0;tw=clock+(size?.6:.1)}else U.uTt.value=1}else if(size&&s){U.uTt.value=0;tw=clock+.7}go()};
   const doCut=v=>{want=v;if(v){if(pull.to===1||kn>=0)return;az.to=0;kn=0;ds.to=1}else{kn=-1;pull.to=0;ds.to=0}go()};
   drag(cv,{move(dx,dy,e,far){if(far<6)return;az.to=clamp(az.to+dx/S.w*3,-1.1,1.1);go()},tap(){o.tap&&o.tap()}});
