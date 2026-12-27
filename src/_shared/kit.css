@@ -34,7 +34,7 @@ body.kit-lock{overflow:hidden}
 /* согласие, политика, реквизиты, телефон в шапке, cookie */
 .kit-consent{display:flex!important;align-items:flex-start;gap:10px;font-size:14px!important;line-height:1.4;font-weight:400!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer;margin:2px 0;text-align:left}
 .kit-consent input{flex:none;width:18px!important;height:18px!important;min-height:0!important;margin:1px 0 0!important;padding:0!important;accent-color:currentColor;cursor:pointer}
-.kit-consent span{opacity:.8}
+.kit-consent span{opacity:.94}
 .kit-consent a{color:inherit;text-decoration:underline}
 .kit-consent input[aria-invalid=true]{outline:2px solid var(--k-er,#d33);outline-offset:2px}
 .kit-doc{padding:28px 28px 24px;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--k-ink,#1a1d23)}

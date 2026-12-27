@@ -2,7 +2,7 @@
    Тело — манекен MakeHuman (CC0) с 26 костями. Поза задана целями (таз, стопы, кисти), колени и локти считаются сами, поэтому стопы и ладони не скользят.
    Нажали на мышцу — видно, какое упражнение её нагружает; «частая ошибка» показывает тот же подход с неправильной техникой. */
 import{Scene,PerspectiveCamera,WebGLRenderer,BufferGeometry,BufferAttribute,ShaderMaterial,Points,Mesh,PlaneGeometry,Vector2,Vector3,Vector4,Quaternion,Matrix4,Color,AdditiveBlending,DoubleSide}from'three';
-import{clamp,mix,seg,calm,loop,spring,drag,watch,grade}from'../house/str/lib.js';
+import{clamp,mix,seg,calm,loop,spring,drag,watch,grade,noGpu}from'../house/str/lib.js';
 const V=(x=0,y=0,z=0)=>new Vector3(x,y,z),R=Math.PI/180,rest=()=>new Promise(r=>setTimeout(r)),io=t=>t*t*(3-2*t);
 /* ===== упражнения. A начало, B конечная точка, E ошибка (замены для B), EA (замены для A). Правая сторона, если не задана, повторяет левую */
 const fl=(x,z,t=0,y=.073)=>({fl:[x,y,z],ffl:[Math.sin(t*R),0,Math.cos(t*R)],kl:[Math.sin(t*R),0,Math.cos(t*R)]}),UP={ful:[0,1,0]},BAR={fc:1,hs:1};
@@ -54,7 +54,7 @@ float l=1./length(q);q*=l;d*=l;P=p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p)+2.*(q.w*
 export async function start(el,o){
   const cv=el.querySelector('canvas'),still=calm(),small=Math.min(innerWidth,screen.width||9999)<700,meta=o.meta,B=meta.bones,bi=n=>B.indexOf(n),AT0=meta.at.map(p=>V(...p));
   const buf=await(await fetch(o.url+'telo.bin')).arrayBuffer(),hd=new Uint32Array(buf,0,2),nv=hd[0],nt=hd[1],D=new Int16Array(buf,8,nv*9),T=new Uint16Array(buf,8+nv*18,nt*3),q0=8+nv*18+nt*6,BI=new Uint8Array(buf,q0,nv*4),BW=new Uint8Array(buf,q0+nv*4,nv*4);await rest();
-  const rd=new WebGLRenderer({canvas:cv,alpha:false,antialias:false,powerPreference:'high-performance'});rd.setClearColor(new Color(o.bg||'#0e0e11'),1);const sc=new Scene,cam=new PerspectiveCamera(24,1,.1,30);
+  const rd=new WebGLRenderer({canvas:cv,alpha:false,antialias:false,powerPreference:'high-performance'});if(noGpu(rd.getContext())){rd.dispose();throw Error('webgl2: без видеокарты')}rd.setClearColor(new Color(o.bg||'#0e0e11'),1);const sc=new Scene,cam=new PerspectiveCamera(24,1,.1,30);
   /* ===== точки: линии вокруг тела, бусины через равные промежутки */
   const step=small?.0112:.0086,gap=small?.0072:.0056,pos=[],nor=[],bn=[],wt=[],mu=[],ex=[];
   const vp=(i,c)=>D[i*9+c]/16000,vn=(i,c)=>D[i*9+4+c]/32000;

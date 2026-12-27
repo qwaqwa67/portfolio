@@ -4,7 +4,7 @@
 import{WebGLRenderer,Scene,PerspectiveCamera,OrthographicCamera,DirectionalLight,WebGLRenderTarget,HalfFloatType,LinearSRGBColorSpace,NoToneMapping,PCFShadowMap,Mesh,PlaneGeometry,ShaderMaterial,
   CustomBlending,NoBlending,AddEquation,ConstantAlphaFactor,OneMinusConstantAlphaFactor,Vector2,Vector3,Color,MeshStandardMaterial,MeshLambertMaterial,MeshDepthMaterial,RGBADepthPacking,PMREMGenerator,
   BoxGeometry,MeshBasicMaterial,BackSide,ShaderChunk,InstancedMesh,BufferGeometry,Float32BufferAttribute,InstancedBufferAttribute,TextureLoader,RepeatWrapping,SRGBColorSpace,NoColorSpace,Matrix4,Quaternion}from'three';
-import{watch,grade,loop,clamp,mix,calm}from'../house/str/lib.js';
+import{watch,grade,loop,clamp,mix,calm,noGpu}from'../house/str/lib.js';
 export*from'../house/str/lib.js';
 export{Vector2,Vector3,Color,Matrix4,Quaternion,Mesh};
 const FS='varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}';
@@ -28,7 +28,7 @@ export const studioEnv=(R,panels,amb=.35)=>{const s=new Scene,g=new BoxGeometry(
 
 export const live=(el,cv,o={})=>{
   const small=matchMedia('(pointer:coarse)').matches,q0=window.__q||{}/* проверки: быстрее */,N=q0.n||o.frames||44,L4=o.dome||4,max=q0.px||o.max||(small?1.3e6:1.9e6);
-  let R;try{R=new WebGLRenderer({canvas:cv,alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'low-power'})}catch(e){throw Error('webgl2')}
+  let R;try{R=new WebGLRenderer({canvas:cv,alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'low-power'})}catch(e){throw Error('webgl2')}if(noGpu(R.getContext())){R.dispose();throw Error('webgl2: без видеокарты')}
   R.outputColorSpace=LinearSRGBColorSpace;R.toneMapping=NoToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=PCFShadowMap;R.setClearColor(0,0);R.autoClear=true;R.info.autoReset=false;
   const scene=new Scene,cam=new PerspectiveCamera(o.fov||28,1,.05,60),S={R,scene,cam,w:0,h:0,k:1,n:0,dead:false,small,lost:0};
   scene.environment=studioEnv(R,o.panels||[[0,3.9,0,5,.1,4,5],[-5.9,1.4,1,.1,4,5,3.2],[5.9,1.2,2,.1,3,3,1.6],[0,1.2,5.9,6,2.2,.1,1.2]],o.amb);scene.environmentIntensity=o.env??1;
@@ -65,7 +65,7 @@ void main(){vec4 c=texture2D(t,q);if(fk>0.)c=mix(c,texture2D(o,q),fk);float a=cl
   S.fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||S.dead)return;const k=Math.min(devicePixelRatio||1,2,Math.sqrt(max/(w*h)))*grade();if(w===S.w&&h===S.h&&k===S.k&&cur)return;const re=w!==S.w||h!==S.h;S.w=w;S.h=h;S.k=k;if(re)fd=got=0;const a=Math.round(w*k),b=Math.round(h*k);R.setPixelRatio(1);R.setSize(a,b,false);
     if(!cur){cur=new WebGLRenderTarget(a,b,{type:HalfFloatType,samples:4});acc=new WebGLRenderTarget(a,b,{type:HalfFloatType,depthBuffer:false})}else{cur.setSize(a,b);acc.setSize(a,b)}cam.aspect=w/h;cam.updateProjectionMatrix();S.n=0;re&&S.size&&S.size();if(S.seen)S.render(true);/* без пустого кадра, когда поменялся размер или чёткость */S.go&&S.go()};
   /* tick(d) двигает сцену и говорит, есть ли движение */
-  S.run=tick=>{const still=calm();S.tk=tick;S.go=loop(el,d=>{if(S.dead||window.__frz/* снимок в проверках */)return false;const m=tick(d);if(m&&!still){S.render(true);return true}if(m)S.n=0;S.render(false);if(still)while(S.n<Math.min(N,20))S.render(false);return(S.n<N||fd>0)&&2});const kick=S.go;S.kick=()=>{S.n=0;kick()};S.go=S.kick;return S.kick};
+  S.run=tick=>{const still=calm();let q0=0;S.tk=tick;S.go=loop(el,d=>{if(S.dead||window.__frz/* снимок в проверках */)return false;const m=tick(d);if(m&&!still){S.render(true);return true}if(m)S.n=0;if(!S.n)q0=performance.now();S.render(false);if(still)while(S.n<Math.min(N,20))S.render(false);/* слабая видеокарта: тени уже мягкие, дальше греть телефон незачем */return(S.n<N&&(S.n<14||window.__q||performance.now()-q0<2600)||fd>0)&&2});const kick=S.go;S.kick=()=>{S.n=0;kick()};S.go=S.kick;return S.kick};
   S.view=(r,x,y,z)=>{rad=r;c.set(x,y,z);size()};
   /* снимок: дождаться чистых теней */
   S.settle=(n=N)=>{S.n=0;fd=got=0;while(S.n<n)S.render(false)};

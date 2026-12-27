@@ -1,6 +1,6 @@
 /* Движок «слоёв»: сцена заранее снята в Blender по частям (свет, цвет, форма), а браузер складывает её заново на каждом кадре.
    Один прямоугольник и один шейдер, без Three.js: на телефоне это дешевле обычного видео, картинка при этом как на фото. */
-import{watch,grade,mix,clamp}from'../house/str/lib.js';
+import{watch,grade,mix,clamp,noGpu}from'../house/str/lib.js';
 export*from'../house/str/lib.js';
 const VS=`#version 300 es
 out vec2 q;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);q=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
@@ -15,7 +15,7 @@ vec3 dith(vec3 c){return c+(h12(gl_FragCoord.xy)-.5)/255.;}
 const pic=async u=>{const i=new Image;i.decoding='async';i.src=u;await i.decode();return i};
 const rest=()=>window.HOLD?.()||new Promise(ok=>requestAnimationFrame(()=>ok()));
 export const stage=(cv,frag,{max=1.7e6,alpha=true}={})=>{
-  const g=cv.getContext('webgl2',{alpha,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:'low-power'});if(!g)return null;
+  const g=cv.getContext('webgl2',{alpha,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:'low-power'});if(!g)return null;if(noGpu(g))return null;
   let gone=false;const S={g,w:0,h:0,k:1,get dead(){return gone||g.isContextLost()},T:new Map,draw:()=>{}};
   const sh=(t,c)=>{const s=g.createShader(t);g.shaderSource(s,c);g.compileShader(s);return s},P=g.createProgram(),a=sh(g.VERTEX_SHADER,VS),b=sh(g.FRAGMENT_SHADER,HEAD+frag);
   g.attachShader(P,a);g.attachShader(P,b);g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS)){console.warn(g.getShaderInfoLog(b)||g.getProgramInfoLog(P));return null}

@@ -29,3 +29,6 @@ export const drag=(el,{start,move,end,tap})=>{let id=null,x0=0,y0=0,x1=0,y1=0,t0
 export const seenOnce=(el,f,k=.45)=>{const o=new IntersectionObserver(e=>{if(e.some(q=>q.isIntersecting)){o.disconnect();f()}},{threshold:k});o.observe(el);return()=>o.disconnect()};
 /* чужое полотно (WebGL) слушается того же регулятора качества */
 export const watch=b=>{G.B.add(b);return()=>G.B.delete(b)},grade=()=>G.q;
+/* видеоускорения нет, WebGL считает процессор (SwiftShader, llvmpipe, Basic Render): кадр идёт секунду и держит всю страницу, лучше сразу обычный вид.
+   window.__q — проверки в песочнице, там видеокарты нет */
+export const noGpu=g=>{if(window.__q)return false;const n=[];try{n.push(g.getParameter(g.RENDERER));const x=g.getExtension('WEBGL_debug_renderer_info');x&&n.push(g.getParameter(x.UNMASKED_RENDERER_WEBGL))}catch(e){}return/swiftshader|llvmpipe|softpipe|software|basic render/i.test(n.join())};

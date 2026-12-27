@@ -17,7 +17,7 @@
    TYPE Spectral (заголовки) + IBM Plex Sans (текст)
    LAYOUT экран 1; виды дел; пошаговая форма с итогом; юристы; контакты */
 :root{--cs-accent:#141a2e;--cs-ring:rgba(184,160,122,.4);--cs-border:1px solid #ddd7cb;--cs-radius:4px;--cs-icbg:#efe9dc;--cs-hl:#f6f4ef;--cs-shadow:0 20px 40px -16px rgba(20,26,46,.35),0 0 0 1px rgba(20,26,46,.08);color-scheme:light;
-  --nv:#141a2e;--nv-2:#1f2742;--br:#b8a07a;--br-d:#9a8359;--paper:#f6f4ef;--wax:#9e3b32;--ok:#2f7a55;--ink:#151822;--mut:#626777;--line:#ddd7cb}
+  --nv:#141a2e;--nv-2:#1f2742;--br:#b8a07a;--br-d:#826e49;--paper:#f6f4ef;--wax:#9e3b32;--ok:#2f7a55;--ink:#151822;--mut:#626777;--line:#ddd7cb}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -73,7 +73,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 .dom-i{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .2s .7s}.dom.live .dom-i{opacity:0}.dom canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s;touch-action:pan-y}.dom.live canvas{opacity:1}.dom.flat canvas{display:none}
 .dl{position:absolute;left:0;top:0;font:500 14px/1 "IBM Plex Sans",sans-serif;padding:7px 11px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .4s .3s;pointer-events:none}.dom.live .dl{opacity:1}
 .dl.now{background:#e2c48f;color:#141a2e}.dl.fin{background:#a63a30;color:#fff}.dom.late .now{opacity:0!important}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dom.flat .vh,.dom.soon .vh{position:static;width:auto;height:auto;clip-path:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dom.flat .vh,.dom.soon .vh{top:calc(100% + clamp(66px,20vw,112px));left:50%;transform:translateX(-50%);width:auto;height:auto;clip-path:none;white-space:nowrap;padding:7px 11px;border-radius:3px;background:#a63a30;color:#fff;font-size:14px;line-height:1}
 .res{position:absolute;left:50%;top:45.5%;transform:translate(-50%,-50%);width:52%;text-align:center;display:grid;justify-items:center;gap:6px;pointer-events:none}
 .res .n{font:500 clamp(74px,9.4vw,136px)/.8 Spectral,serif;color:#f6f0e2;font-variant-numeric:lining-nums tabular-nums}
 .res b{font-weight:500;font-size:clamp(16px,1.35vw,19px);line-height:1.3}.res span:not(.n){font-size:clamp(14px,1.1vw,15.5px);line-height:1.4;color:#aab0c2}
