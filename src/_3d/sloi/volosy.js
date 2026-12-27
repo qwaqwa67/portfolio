@@ -19,7 +19,7 @@ vec3 lev(mat3 a,mat3 b,vec3 x,vec3 y){return pow(max(a*x+b*y,0.),GM);}
 float zone(float kind,float d,float s){/* где лежит краска: вся длина, балаяж, омбре, мелирование */
   if(kind<.5)return 1.;if(kind<1.5)return smoothstep(.16,.74,d+(s-.5)*.62)*mix(.55,1.,s);if(kind<2.5)return smoothstep(.34,.66,d+(s-.5)*.16);return smoothstep(.47,.60,s)*smoothstep(0.,.05,d);}
 void main(){vec2 r=box.xy+q*box.zw;vec3 m=texture(Mm,r).rgb;float a=smoothstep(.04,.9,m.r),d=m.g,s=m.b;if(a<.003){o=vec4(0.);return;}
-  r.y+=.034*smoothstep(rg.x+.075,rg.x,r.y);vec3 xl=texture(aL,r).rgb,yl=texture(bL,r).rgb,xr=texture(aR,r).rgb,yr=texture(bR,r).rgb,xt=texture(aT,r).rgb,yt=texture(bT,r).rgb;
+  r.y+=.070*smoothstep(rg.x+.150,rg.x,r.y);vec3 xl=texture(aL,r).rgb,yl=texture(bL,r).rgb,xr=texture(aR,r).rgb,yr=texture(bR,r).rgb,xt=texture(aT,r).rgb,yt=texture(bT,r).rgb;
   float w=smoothstep(d*.8-.02,d*.8+.18,dye*1.02+(s-.5)*.08),kp=zone(te.x,d,s)*(1.-w),kn=zone(te.y,d,s)*w,k0=1.-kp-kn;mat3 A=na*k0+pa*kp+ta*kn,B=nb*k0+pb*kp+tb*kn;
   vec3 c=lev(A,B,xl,yl)*lt.x+lev(A,B,xr,yr)*lt.y+lev(A,B,xt,yt)*lt.z;
   float sp=pow(yl.b,2.4)*lt.x+pow(yr.b,2.4)*lt.y+pow(yt.b,2.4)*lt.z,ln=clamp((rg.y-r.y)/(rg.y-rg.x),0.,1.);c=max(c-sp*.72,0.);{float lc=dot(c,vec3(.3,.55,.15));c=max(mix(vec3(lc),c,1.10),0.)*1.42;}
