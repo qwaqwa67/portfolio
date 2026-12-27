@@ -387,7 +387,7 @@ ${cta('Не нашли ответ?','Спросите меня напрямую.
 
 <section class="sec gray" id="cena"><div class="in buy">
   <div class="rv"><h2>${esc(T.t)}</h2><p class="big"><small>от </small>${nb(T.p)}<small style="vertical-align:0;margin:0 0 0 .1em"> BYN</small></p>
-    ${n.note?`<p>${esc(n.note)}</p>`:''}<p>${esc(T.s)}. Опишите задачу, и я рассчитаю точную стоимость и сроки. Это бесплатно и ни к чему не обязывает.</p>
+    <p>${esc(n.note||'3D-сцена, которую вы видите в\u00a0демо, в эту цену не входит: она стоит от\u00a0500\u00a0BYN и добавляется по желанию.')}</p><p>${esc(T.s)}. Опишите задачу, и я рассчитаю точную стоимость и сроки. Это бесплатно и ни к чему не обязывает.</p>
     <div class="links"><a class="pill" href="${root}kalkulyator/?s=${n.demo}">Рассчитать стоимость</a><a class="more" href="${root}ceny/">Все цены</a></div></div>
   <ul class="rv" style="--d:.1s">${INCL.map(([a,b])=>`<li>${ic('check')}<span>${a}<small>${b}</small></span></li>`).join('')}</ul>
 </div></section>
