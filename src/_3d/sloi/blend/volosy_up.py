@@ -20,19 +20,18 @@ def fill(c, m, lv=(3, 6, 12, 24, 48, 96, 192)):
     return o / np.maximum(w, 1e-4)
 
 
-L = {k: exr(f'{SRC_}/vol-{k}.exr') for k in ('a', 'b', 'telo')}; H, W = max((x['A'].shape for x in L.values())); fit = lambda a: a if a.shape[:2] == (H, W) else res(a, W, H, Image.BICUBIC)
-lit = lambda k, f: np.maximum(fit(sum(clean(L[k]['Combined_' + n], L[k]) * .5 * s + L[k]['Combined_' + n] * .5 * s if k != 'telo' else clean(L[k]['Combined_' + n], L[k]) * s for n, s in F[f])), 0)
+L = {k: exr(f'{SRC_}/vol-{k}.exr') for k in ('a', 'b', 'telo', 'ten')}; H, W = max((x['A'].shape for x in L.values())); fit = lambda a: a if a.shape[:2] == (H, W) else res(a, W, H, Image.BICUBIC)
+lit = lambda k, f: np.maximum(fit(sum(clean(L[k]['Combined_' + n], L[k]) * .5 * s + L[k]['Combined_' + n] * .5 * s if k in 'ab' else clean(L[k]['Combined_' + n], L[k]) * s for n, s in F[f])), 0)
 T = {f: lit('telo', f) for f in F}; Ta = fit(L['telo']['A'][..., None])[..., 0]; q = L['b']; one = lambda a: a.reshape(a.shape[0], a.shape[1], -1)[..., 0]; m = fit(np.stack([one(q[n]) for n in ('maska', 'dlina', 'sluch')], -1)); M = np.clip(m[..., 0], 0, 1); g = M > .02
 dl = np.where(g, m[..., 1] / np.maximum(M, .02), 0); sl = np.where(g, m[..., 2] / np.maximum(M, .02), .5); dl = fill(dl[..., None], M)[..., 0]; sl = fill(sl[..., None], M)[..., 0]
-# тень от волос на плечах: там, где волос нет, сравнить снимки с волосами и без
-clear = ((M < .01) & (Ta > .9)).astype(np.float32); hb = sum(lit('b', f) for f in F).mean(-1); tb = sum(T.values()).mean(-1); sh = fill(np.clip(hb / np.maximum(tb, 1e-3), 0, 1.2)[..., None], np.maximum(clear, 1e-3), (6, 12, 24, 48, 96, 192, 384))[..., 0]; sh = np.clip(blur(sh[..., None], 8)[..., 0], .1, 1)
-# цвету верим только там, где волосы сплошные: на тонких прядях из него вычтена спина, и он уходит в зелень
-TR = np.asarray(Image.fromarray(((M > .93) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(21))) / 255.
-C = {}
+# тень от волос на накидке: фигура, где волосы есть, но камере не видны
+hb = sum(lit('ten', f) for f in F).mean(-1); tb = sum(T.values()).mean(-1); sh = np.clip(blur((hb / np.maximum(tb, 1e-3))[..., None], 5)[..., 0], .1, 1); sh = np.where(Ta > .9, sh, 1)
+# в слое только волосы: цвет — это свет, делённый на закрытие. Там, где волосы редкие, берём его у соседних сплошных
+TR = np.clip((M - .35) / .5, 0, 1); C = {}
 for k in 'ab':
-    for f in F: C[k + f] = np.maximum(fill((lit(k, f) - (1 - M)[..., None] * T[f] * sh[..., None]) / np.maximum(M, .05)[..., None], TR), 0)
+    for f in F: v = lit(k, f) / np.maximum(M, .05)[..., None]; C[k + f] = np.maximum(v * TR[..., None] + fill(v, np.maximum(TR, 1e-3)) * (1 - TR)[..., None], 0)
 mx = float(max(np.percentile(v[M > .5], 99.8) for v in C.values())); tm = float(np.percentile(sum(T.values()), 99.9)); G = 1 / 2.4; kb = {}
-for sfx, w, q in (('', min(900, W), 84), ('s', min(620, W), 80)):
+for sfx, w, q in (('', min(1100, W), 84), ('s', min(700, W), 82)):
     h = round(w * H / W); n = 0
     for k, v in C.items(): n += jpg(res((np.clip(v, 0, mx) / mx) ** G, w, h).clip(0, 1), f'{DST}/{k}{sfx}.jpg', q)
     n += jpg(res((np.clip(sum(T.values()), 0, tm) / tm) ** G, w, h).clip(0, 1), f'{DST}/t{sfx}.jpg', 88); n += jpg(res(np.stack([M, dl, sl], -1), w, h).clip(0, 1), f'{DST}/m{sfx}.jpg', 90); n += jpg(res(np.stack([Ta, sh, Ta * 0], -1), w, h).clip(0, 1), f'{DST}/f{sfx}.jpg', 90); kb[sfx or 'пк'] = n // 1024

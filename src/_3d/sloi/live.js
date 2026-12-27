@@ -3,7 +3,7 @@
    за полсекунды тени становятся мягкими, как на студийном снимке. Фон прозрачный, тень ложится прямо на страницу. */
 import{WebGLRenderer,Scene,PerspectiveCamera,OrthographicCamera,DirectionalLight,WebGLRenderTarget,HalfFloatType,LinearSRGBColorSpace,NoToneMapping,PCFShadowMap,Mesh,PlaneGeometry,ShaderMaterial,
   CustomBlending,NoBlending,AddEquation,ConstantAlphaFactor,OneMinusConstantAlphaFactor,Vector2,Vector3,Color,MeshStandardMaterial,MeshLambertMaterial,MeshDepthMaterial,RGBADepthPacking,PMREMGenerator,
-  BoxGeometry,MeshBasicMaterial,BackSide,InstancedMesh,BufferGeometry,Float32BufferAttribute,InstancedBufferAttribute,TextureLoader,RepeatWrapping,SRGBColorSpace,NoColorSpace,Matrix4,Quaternion}from'three';
+  BoxGeometry,MeshBasicMaterial,BackSide,ShaderChunk,InstancedMesh,BufferGeometry,Float32BufferAttribute,InstancedBufferAttribute,TextureLoader,RepeatWrapping,SRGBColorSpace,NoColorSpace,Matrix4,Quaternion}from'three';
 import{watch,grade,loop,clamp,mix,calm}from'../house/str/lib.js';
 export*from'../house/str/lib.js';
 export{Vector2,Vector3,Color,Matrix4,Quaternion,Mesh};
@@ -11,6 +11,10 @@ const FS='varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}'
 /* дать странице вздохнуть между тяжёлыми кусками сборки */
 export const rest=async()=>{await new Promise(r=>setTimeout(r));await(window.HOLD?.()||0)};
 const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
+/* тени в движении: широкое мягкое пятно вместо пяти резких контуров. Точек больше только там, где пятно широкое.
+   Глубина каждой точки поправлена на наклон самой поверхности, иначе широкое пятно оставляет на ней грязь */
+{const k='shadowmap_pars_fragment',s=ShaderChunk[k],a=s.indexOf('float shadow = 1.0;'),b=s.indexOf('vec2 radius = shadowRadius'),c=s.indexOf(') * 0.2;',b);if(a>0&&b>a&&c>b&&!s.includes('zS'))ShaderChunk[k]=s.slice(0,a)+`vec3 sX=dFdx(shadowCoord.xyz),sY=dFdy(shadowCoord.xyz);float dT=sX.x*sY.y-sX.y*sY.x;vec2 zS=abs(dT)>1e-12?clamp(vec2(sX.z*sY.y-sX.y*sY.z,sX.x*sY.z-sX.z*sY.x)/dT,-2.5,2.5):vec2(0.);
+`+s.slice(a,b)+`vec2 radius=shadowRadius*texelSize;float phi=interleavedGradientNoise(gl_FragCoord.xy)*PI2;int nT=shadowRadius>9.?14:shadowRadius>4.5?9:5;float zB=shadowRadius>4.5?length(radius)*.12:0.;shadow=0.;for(int i=0;i<nT;i++){vec2 o=vogelDiskSample(i,nT,phi)*radius;shadow+=texture(shadowMap,vec3(shadowCoord.xy+o,shadowCoord.z+dot(o,zS)-zB));}shadow/=float(nT);`+s.slice(c+8)}
 /* без рассеянного света от окружения: его дают лампы с тенями, окружение остаётся только в отражениях */
 const noAmb=s=>{s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_maps>','#ifdef USE_ENVMAP\nfloat occ=mix(clamp(dot(reflectedLight.directDiffuse,vec3(.333))/max(dot(BRDF_Lambert(material.diffuseColor),vec3(.333))*2.2,1e-3),.22,1.),1.,metalnessFactor);radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*occ;\n#endif')};
 /* материал: краска, металл, резина, стекло */
@@ -35,8 +39,8 @@ export const live=(el,cv,o={})=>{
   const ax=new Vector3(...D.axis).normalize(),ax1=new Vector3(0,1,0).cross(ax).lengthSq()<1e-4?new Vector3(1,0,0):new Vector3(0,1,0).cross(ax).normalize(),ax2=new Vector3().crossVectors(ax,ax1),kd=new Vector3(...K.dir).normalize(),k1=new Vector3(0,1,0).cross(kd).normalize(),k2=new Vector3().crossVectors(kd,k1),v=new Vector3;
   const put=(l,d)=>{l.target.position.copy(c);l.position.copy(c).addScaledVector(d,rad*2);l.updateMatrixWorld();l.target.updateMatrixWorld()};
   const soft=(n,a,b)=>mix(a,b,clamp(n/14));/* первые кадры складываются из мягких теней, дальше они уже не нужны */
-  const lamps=n=>{const a=n?halton(n,2)*6.283:0,r=n?Math.sqrt(halton(n,3))*K.soft:0;put(key,v.copy(kd).addScaledVector(k1,Math.cos(a)*r).addScaledVector(k2,Math.sin(a)*r).normalize());key.intensity=K.pow;key.shadow.radius=n?soft(n,o.blur||3.2,1.2):o.blur||3.2;
-    dome.forEach((l,i)=>{const u=n?halton(n+i*7,2):.5,w=n?halton(n+i*11,3)*.84:.42,f=(i+u)/L4*6.283+.6,s=Math.sqrt(w),z=Math.sqrt(1-w);put(l,v.copy(ax).multiplyScalar(z).addScaledVector(ax1,Math.cos(f)*s).addScaledVector(ax2,Math.sin(f)*s).normalize());l.intensity=D.pow*3.1416/(L4*Math.max(z,.3));l.shadow.radius=n?soft(n,o.blur||4,1.5):o.blur||4})};
+  const lamps=n=>{const a=n?halton(n,2)*6.283:0,r=n?Math.sqrt(halton(n,3))*K.soft:0;put(key,v.copy(kd).addScaledVector(k1,Math.cos(a)*r).addScaledVector(k2,Math.sin(a)*r).normalize());key.intensity=K.pow;key.shadow.radius=n?soft(n,o.blur||6,1.2):o.blur||6;
+    dome.forEach((l,i)=>{const u=n?halton(n+i*7,2):.5,w=n?halton(n+i*11,3)*.84:.42,f=(i+u)/L4*6.283+.6,s=Math.sqrt(w),z=Math.sqrt(1-w);put(l,v.copy(ax).multiplyScalar(z).addScaledVector(ax1,Math.cos(f)*s).addScaledVector(ax2,Math.sin(f)*s).normalize());l.intensity=D.pow*3.1416/(L4*Math.max(z,.3));l.shadow.radius=n?soft(n,(o.blur||6)*3.6,1.5):(o.blur||6)*3.6})};
   /* пол: видна только тень, краска страницы остаётся своей */
   S.floor=(w=20,{y=0,k=.62,color='#2a1c10',rot=true}={})=>{const m=new MeshLambertMaterial({color:'#fff',transparent:true,depthWrite:false});const u={l0:{value:1},sk:{value:k},sc:{value:new Color(color)}};S.fl=u;m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.fragmentShader='uniform float l0,sk;uniform vec3 sc;\n'+s.fragmentShader.replace('#include <lights_fragment_maps>','').replace('#include <opaque_fragment>','float sL=dot(outgoingLight,vec3(.333))/l0;float sa=clamp(1.-sL,0.,1.)*sk;gl_FragColor=vec4(sc*sa,sa);').replace('#include <premultiplied_alpha_fragment>','')};
     m.premultipliedAlpha=true;const f=new Mesh(new PlaneGeometry(w,w),m);if(rot)f.rotation.x=-Math.PI/2;f.position.y=y;f.receiveShadow=true;f.renderOrder=-1;scene.add(f);S.ground=f;return f};

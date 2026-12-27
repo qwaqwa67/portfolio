@@ -15,10 +15,10 @@ S = [f's{i}' for i in range(len(SPOTS))]
 groups('day', *S, 'lu', 'ko', 'to', 'zv')
 
 # --- материалы
-wall = mat('wall', (.70, .675, .63), .8)
+wall = mat('wall', (.80, .775, .73), .8)
 deep = mat('deep', (.085, .118, .19), .7)
 white = mat('white', (.86, .86, .85), .35)
-floor = texmat('floor', 'herringbone_parquet', .55, tint=(1.0, .97, .92), bump=.5, sat=.55)
+floor = texmat('floor', 'herringbone_parquet', .55, tint=(1.6, 1.6, 1.56), bump=.5, sat=.4)
 black = mat('black', (.012, .012, .014), .38); brass = mat('brass', (.75, .52, .24), .24, 1)
 sofa = texmat('sofa', 'rough_linen', 3.2, tint=(.74, .71, .66), bump=.8, rough=.9)
 blue = texmat('blue', 'cotton_jersey', 5, tint=(.24, .38, .62), rough=.9); mus = texmat('mus', 'cotton_jersey', 5, tint=(.86, .58, .18), rough=.9)
@@ -30,6 +30,23 @@ ceil = mat('ceil', C, {'mat': .85, 'sat': .30, 'gl': .018, 'tex': .95, 'star': .
 if FIN == 'tex':
     ceil = texmat('ceil', 'rough_linen', 1.4, tint=(1.0, .97, .92), rough=.95, bump=1.0)
 
+
+def shine(m, strength, seen=None, limb=0):
+    """добавить материалу свечение: комнату освещает strength, глаз видит seen (к краю шара слабее на limb)"""
+    T = m.node_tree; o = next(n for n in T.nodes if n.type == 'OUTPUT_MATERIAL'); b = o.inputs[0].links[0].from_socket
+    a, e, lp, mx = (T.nodes.new(n) for n in ('ShaderNodeAddShader', 'ShaderNodeEmission', 'ShaderNodeLightPath', 'ShaderNodeMix')); mx.data_type = 'FLOAT'
+    mx.inputs[2].default_value = strength; mx.inputs[3].default_value = strength if seen is None else seen
+    T.links.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); T.links.new(mx.outputs[0], e.inputs[1])
+    if limb:
+        w, q, k = T.nodes.new('ShaderNodeLayerWeight'), T.nodes.new('ShaderNodeMath'), T.nodes.new('ShaderNodeMath'); w.inputs[0].default_value = .5
+        q.operation = 'MULTIPLY_ADD'; q.inputs[1].default_value = -limb; q.inputs[2].default_value = 1; k.operation = 'MULTIPLY'; k.inputs[1].default_value = seen
+        T.links.new(w.outputs['Facing'], q.inputs[0]); T.links.new(q.outputs[0], k.inputs[0]); T.links.new(k.outputs[0], mx.inputs[3])
+    T.links.new(b, a.inputs[0]); T.links.new(e.outputs[0], a.inputs[1]); T.links.new(a.outputs[0], o.inputs[0]); return m
+
+
+# слой «zv» — не свет, а маска полотна: по ней браузер рисует звёзды, свет в комнату она не даёт
+shine(ceil, 0, 1); ceil.cycles.emission_sampling = 'NONE'
+
 # --- коробка
 g = .03  # зазор «парящего» контура
 wy0, wy1, wz0, wz1 = .9, 3.5, .02, 2.42  # окно в левой стене
@@ -39,7 +56,7 @@ quad('pra', (W, D, 0), (W, 0, 0), (W, 0, H + .1), (W, D, H + .1), wall)
 quad('zad', (W, 0, 0), (0, 0, 0), (0, 0, H + .1), (W, 0, H + .1), wall)
 for a, b, z0, z1 in ((0, wy0, 0, H + .1), (wy1, D, 0, H + .1), (wy0, wy1, wz1, H + .1), (wy0, wy1, 0, wz0)):
     quad('lev', (0, a, z0), (0, b, z0), (0, b, z1), (0, a, z1), wall)
-quad('pot', (g, g, H), (g, D - g, H), (W - g, D - g, H), (W - g, g, H), ceil)
+quad('pot', (g, g, H), (g, D - g, H), (W - g, D - g, H), (W - g, g, H), ceil).lightgroup = 'zv'
 quad('nad', (-.3, -.3, H + .1), (W + .3, -.3, H + .1), (W + .3, D + .3, H + .1), (-.3, D + .3, H + .1), mat('nad', (.6, .6, .6)))
 # контур: светящаяся полоса в зазоре
 ko = glow('ko', 26)
@@ -147,16 +164,16 @@ art((2.78, D, 1.62), 0, .62, .84, [('h', 0, -.10, .22, (.42, .55, .72)), ('o', -
 art((W, 1.55, 1.52), -90, 1.15, .78, [('h', -.25, -.28, .30, (.10, .16, .30)), ('h', .22, -.28, .24, (.62, .72, .84)), ('o', .16, .16, .10, (.86, .52, .20))])
 
 # --- лампы
-ring = mat('ring', (.8, .8, .8), .25)
+ring = mat('ring', (.82, .82, .82), .22); opal = lambda n, *k: shine(mat(n, (.90, .90, .885), .22), *k)  # матовое белое стекло: выключенная лампа остаётся белой, а не чёрной
 for i, (x, y) in enumerate(SPOTS):
     bpy.ops.mesh.primitive_torus_add(location=(x, y, H - .002), major_radius=.047, minor_radius=.006, major_segments=40); bpy.context.object.data.materials.append(ring)
-    bpy.ops.mesh.primitive_circle_add(vertices=40, radius=.042, fill_type='NGON', location=(x, y, H - .003), rotation=(math.pi, 0, 0)); o = bpy.context.object; o.data.materials.append(glow('g', 55)); o.lightgroup = S[i]
+    bpy.ops.mesh.primitive_circle_add(vertices=40, radius=.042, fill_type='NGON', location=(x, y, H - .003), rotation=(math.pi, 0, 0)); o = bpy.context.object; o.data.materials.append(opal('g', 55, 1.9)); o.lightgroup = S[i]
     o.visible_diffuse = False
     spot('sp', (x, y, H - .012), (x, y, 0), 34, 78, .75, .035, group=S[i])
 # люстра: три матовых шара на латуни
 for k, (dx, dy, z) in enumerate(((0, .0, 2.02), (.30, .12, 2.22), (-.24, .20, 2.30))):
     x, y = 2.75 + dx, 2.4 + dy
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=(.13, .10, .085)[k], location=(x, y, z), segments=48, ring_count=24); o = bpy.context.object; o.data.shade_smooth(); o.data.materials.append(glow('sh', 9)); o.lightgroup = 'lu'
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=(.13, .10, .085)[k], location=(x, y, z), segments=48, ring_count=24); o = bpy.context.object; o.data.shade_smooth(); o.data.materials.append(opal('sh', 9, 3.4, .72)); o.lightgroup = 'lu'
     bpy.ops.mesh.primitive_cylinder_add(radius=.006, depth=H - z - .08, location=(x, y, (H + z + .08) / 2)); bpy.context.object.data.materials.append(brass)
     bpy.ops.mesh.primitive_cylinder_add(radius=.03, depth=.03, location=(x, y, z + (.13, .10, .085)[k] + .008)); bpy.context.object.data.materials.append(brass)
 bpy.ops.mesh.primitive_cylinder_add(radius=.17, depth=.025, vertices=64, location=(2.77, 2.5, H - .013)); bpy.context.object.data.materials.append(brass)
@@ -168,13 +185,6 @@ n = 64; sh = bpy.data.materials.new('abaj'); sh.node_tree or setattr(sh, 'use_no
 V = [((.15 if j else .21) * math.cos(i / n * 6.2832) + tx, (.15 if j else .21) * math.sin(i / n * 6.2832) + ty, 1.36 + .28 * j) for j in (0, 1) for i in range(n)]
 obj('ab', V, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], sh, None, True)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=.045, location=(tx, ty, 1.50)); o = bpy.context.object; o.data.materials.append(glow('t', 70)); o.lightgroup = 'to'
-# звёзды: концы световодов
-if FIN == 'star':
-    V, F = [], []; zm = glow('zv', 60)
-    for i in range(420):
-        x, y = R.uniform(.1, W - .1), R.uniform(.1, D - .1); r = .0016 + .0045 * R.random() ** 6; b = len(V)
-        V += [(x + r * math.cos(k * 1.0472), y + r * math.sin(k * 1.0472), H - .002) for k in range(6)]; F.append(tuple(b + k for k in range(5, -1, -1)))
-    o = obj('zv', V, F, zm); o.lightgroup = 'zv'
 # день за окном
 world(ph.hdri('kloppenheim_06', '2k'), 2.6, 205, group='day')
 sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 13; sun.angle = .02; so = bpy.data.objects.new('sun', sun); s.collection.objects.link(so); so.rotation_euler = Vector((.86, .22, -.52)).to_track_quat('-Z', 'Y').to_euler(); so.lightgroup = 'day'
