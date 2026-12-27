@@ -2,7 +2,7 @@
    python volosy_up.py <папка EXR> <папка вывода>"""
 import sys, json
 from lib import *
-from PIL import Image
+from PIL import Image, ImageFilter
 SRC_, DST = sys.argv[1], sys.argv[2]; os.makedirs(DST, exist_ok=True)
 F = {'L': (('sl', 1), ('sf', .45)), 'R': (('sr', 1), ('sf', .3)), 'T': (('st', 1), ('sf', .25))}
 res = lambda a, w, h, f=Image.HAMMING: np.stack([np.asarray(Image.fromarray(a[..., i].astype(np.float32), 'F').resize((w, h), f)) for i in range(a.shape[2])], -1)
@@ -26,9 +26,11 @@ T = {f: lit('telo', f) for f in F}; Ta = fit(L['telo']['A'][..., None])[..., 0];
 dl = np.where(g, m[..., 1] / np.maximum(M, .02), 0); sl = np.where(g, m[..., 2] / np.maximum(M, .02), .5); dl = fill(dl[..., None], M)[..., 0]; sl = fill(sl[..., None], M)[..., 0]
 # тень от волос на плечах: там, где волос нет, сравнить снимки с волосами и без
 clear = ((M < .01) & (Ta > .9)).astype(np.float32); hb = sum(lit('b', f) for f in F).mean(-1); tb = sum(T.values()).mean(-1); sh = fill(np.clip(hb / np.maximum(tb, 1e-3), 0, 1.2)[..., None], np.maximum(clear, 1e-3), (6, 12, 24, 48, 96, 192, 384))[..., 0]; sh = np.clip(blur(sh[..., None], 8)[..., 0], .1, 1)
+# цвету верим только там, где волосы сплошные: на тонких прядях из него вычтена спина, и он уходит в зелень
+TR = np.asarray(Image.fromarray(((M > .93) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(21))) / 255.
 C = {}
 for k in 'ab':
-    for f in F: C[k + f] = np.maximum(fill((lit(k, f) - (1 - M)[..., None] * T[f] * sh[..., None]) / np.maximum(M, .05)[..., None], np.where(M > .3, M, 0)), 0)
+    for f in F: C[k + f] = np.maximum(fill((lit(k, f) - (1 - M)[..., None] * T[f] * sh[..., None]) / np.maximum(M, .05)[..., None], TR), 0)
 mx = float(max(np.percentile(v[M > .5], 99.8) for v in C.values())); tm = float(np.percentile(sum(T.values()), 99.9)); G = 1 / 2.4; kb = {}
 for sfx, w, q in (('', min(900, W), 84), ('s', min(620, W), 80)):
     h = round(w * H / W); n = 0

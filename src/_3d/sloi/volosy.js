@@ -32,10 +32,11 @@ export function start(el,o){
   const st={y:o.y??M.bot-.02,tone:o.tone,tech:o.tech||0,wave:!!o.wave},cy=ease(st.y,9,.0004),dye=ease(1,1.15,.002),wv=ease(st.wave?1:0,3.2,.002),lx=ease(.42,4,.002),ly=ease(.5,4,.002);let prev={tone:st.tone,tech:st.tech},fall=0,fy=0,ready=false,win=[0,0,1,1],hold=null;
   const N=GX*GY,X=new Float32Array(N),Y=new Float32Array(N),VX=new Float32Array(N),VY=new Float32Array(N),TX=new Float32Array(N*4);let grid,live=0;
   /* поле пружин: у корней волосы держатся крепко, к концам свободнее; рядом лежащие тянут друг друга */
-  const sim=d=>{const n=Math.max(1,Math.ceil(d/.008)),h=d/n;let e=0;for(let q=0;q<n;q++)for(let j=0;j<GY;j++){const y=j/(GY-1),fr=clamp((M.top-y)/(M.top-M.bot)),K=30+620*Math.pow(1-fr,3),fre=fr<=0?0:1;for(let i=0;i<GX;i++){const k=j*GX+i;if(!fre){X[k]=Y[k]=VX[k]=VY[k]=0;continue}const l=i?k-1:k,r=i<GX-1?k+1:k,u=j<GY-1?k+GX:k,b=j?k-GX:k;
-      const ax=(X[u]+X[b]-2*X[k])*900+(X[l]+X[r]-2*X[k])*260-X[k]*K-VX[k]*5.2,ay=(Y[u]+Y[b]-2*Y[k])*900+(Y[l]+Y[r]-2*Y[k])*260-Y[k]*K*1.6-VY[k]*7;VX[k]+=ax*h;VY[k]+=ay*h;X[k]+=VX[k]*h;Y[k]+=VY[k]*h;e=Math.max(e,Math.abs(X[k])+Math.abs(VX[k])*.1)}}
-    for(let k=0;k<N;k++){TX[k*4]=X[k];TX[k*4+1]=Y[k]}grid.put(TX);return e>.0004};
-  const push=(p,dx,dy,r=.10)=>{for(let j=0;j<GY;j++)for(let i=0;i<GX;i++){const x=i/(GX-1)-p[0],y=(j/(GY-1)-p[1])*.8*1.25,w=Math.exp(-(x*x+y*y)/(r*r)),k=j*GX+i;VX[k]+=clamp(dx,-.12,.12)*w*15;VY[k]+=clamp(dy,-.1,.1)*w*7}live=1};
+  const sim=d=>{const n=Math.max(1,Math.ceil(d/.008)),h=d/n;let e=0;for(let q=0;q<n;q++){for(let j=0;j<GY;j++){const y=j/(GY-1),fr=clamp((M.top-y)/(M.top-M.bot)),K=30+620*Math.pow(1-fr,3),fre=fr<=0?0:1;for(let i=0;i<GX;i++){const k=j*GX+i;if(!fre){X[k]=Y[k]=VX[k]=VY[k]=0;continue}const l=i?k-1:k,r=i<GX-1?k+1:k,u=j<GY-1?k+GX:k,b=j?k-GX:k;
+      const ax=(X[u]+X[b]-2*X[k])*900+(X[l]+X[r]-2*X[k])*260-X[k]*K-VX[k]*3.8,ay=(Y[u]+Y[b]-2*Y[k])*900+(Y[l]+Y[r]-2*Y[k])*260-Y[k]*K*1.6-VY[k]*7;VX[k]+=ax*h;VY[k]+=ay*h}}
+      /* места меняются после всех скоростей: иначе соседи раскачивают друг друга, и волосы разлетаются */for(let k=0;k<N;k++){X[k]+=VX[k]*h;Y[k]+=VY[k]*h;e=Math.max(e,Math.abs(X[k])+Math.abs(VX[k])*.1)}}
+    for(let k=0;k<N;k++){/* сильнее чем на ширину пряди не сдвинуть */TX[k*4]=.12*Math.tanh(X[k]/.12);TX[k*4+1]=.06*Math.tanh(Y[k]/.06)}grid.put(TX);return e>.0004};
+  const push=(p,dx,dy,r=.10)=>{for(let j=0;j<GY;j++)for(let i=0;i<GX;i++){const x=i/(GX-1)-p[0],y=(j/(GY-1)-p[1])*.8*1.25,w=Math.exp(-(x*x+y*y)/(r*r)),k=j*GX+i;VX[k]+=clamp(dx,-.12,.12)*w*32;VY[k]+=clamp(dy,-.1,.1)*w*12}live=1};
   /* окно: фигура целиком, срез по краям блока */
 const fit=()=>{const A=S.w/S.h,B=.8;let h=.93,w=h*A/B;if(w<.88){w=.88;h=w*B/A}win=[.5-w/2,.015,w,h]};
   const at=e=>{const r=cv.getBoundingClientRect();return[win[0]+(e.clientX-r.left)/r.width*win[2],win[1]+(1-(e.clientY-r.top)/r.height)*win[3]]};

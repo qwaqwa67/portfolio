@@ -358,7 +358,7 @@ $('#cases').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if
   const left=x[3]-n,end=today0();end.setDate(end.getDate()+left);$('#domF').textContent=dm(end);
   r.className='res'+(left<0?' late':left<=7?' warn':'');
   r.innerHTML=left<0?`<span class="n">0</span><b>Срок прошёл ${Math.abs(left)} ${pl(Math.abs(left),['день','дня','дней'])} назад</b><span>Иногда его восстанавливают. Расскажите, что помешало</span>`
-   :`<span class="n">${left}</span><b>${pl(left,['день остался','дня осталось','дней осталось'])}</b><span class="vh">Срок истекает ${dm(end)}</span>`;put()};
+   :`<span class="n">${left}</span><b>${!left?'последний день сегодня':pl(left,['день остался','дня осталось','дней осталось'])}</b><span class="vh">Срок истекает ${dm(end)}</span>`;put()};
  $('#sit').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;si=+b.dataset.s;draw()});
  dI.addEventListener('input',draw);dI.addEventListener('change',draw);
  $$('[data-ago]').forEach(b=>b.addEventListener('click',()=>{dI.value=iso(ago(+b.dataset.ago));draw()}));

@@ -14,7 +14,7 @@ vec3 dith(vec3 c){return c+(h12(gl_FragCoord.xy)-.5)/255.;}
 /* фото по адресу: раскрывается заранее, чтобы загрузка в видеокарту не дёргала прокрутку */
 const pic=async u=>{const i=new Image;i.decoding='async';i.src=u;await i.decode();return i};
 const rest=()=>window.HOLD?.()||new Promise(ok=>requestAnimationFrame(()=>ok()));
-export const stage=(cv,frag,{max=1.7e6,alpha=false}={})=>{
+export const stage=(cv,frag,{max=1.7e6,alpha=true}={})=>{
   const g=cv.getContext('webgl2',{alpha,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:'low-power'});if(!g)return null;
   const S={g,w:0,h:0,k:1,dead:false,T:new Map,draw:()=>{}};
   const sh=(t,c)=>{const s=g.createShader(t);g.shaderSource(s,c);g.compileShader(s);return s},P=g.createProgram(),a=sh(g.VERTEX_SHADER,VS),b=sh(g.FRAGMENT_SHADER,HEAD+frag);
