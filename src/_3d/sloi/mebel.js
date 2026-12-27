@@ -2,6 +2,7 @@
    а «Детали» раскладывают шкаф на листы ЛДСП 2750 × 1830. Список деталей считает страница (partsOf), здесь он только оживает. */
 import{live,slabs,basis,tex,Vector3,Quaternion,Mesh,clamp,mix,io,out,drag,calm,glide,h as mkEl}from'./live.js';
 import{PlaneGeometry,MeshBasicMaterial,CanvasTexture}from'three';
+import{things}from'./veshi.js';
 const MM=.001,SHEET=[2750,1830],KERF=4,MAX=340,X=new Vector3(1,0,0),Y=new Vector3(0,1,0),Z=new Vector3(0,0,1),ID=new Quaternion;
 /* раскладка на листы: полосы по ширине, внутри полосы детали по длине */
 export const pack=L=>{const S=[];for(const d of[...L].sort((a,b)=>b.b-a.b||b.a-a.a)){let ok=null;for(const s of S){for(const r of s.rows)if(d.b<=r.b&&r.x+d.a<=SHEET[0]){ok=[s,r];break}if(ok)break;const y=s.rows.reduce((m,r)=>m+r.b+KERF,0);if(y+d.b<=SHEET[1]){const r={y,b:d.b,x:0};s.rows.push(r);ok=[s,r];break}}
@@ -9,7 +10,7 @@ export const pack=L=>{const S=[];for(const d of[...L].sort((a,b)=>b.b-a.b||b.a-a
 export async function start(el,o){
   const cv=el.querySelector('canvas'),still=calm();o.map=await tex(o.url+'wood.jpg',{srgb:false});
   const S=live(el,cv,{fov:24,r:2.4,center:[0,1.2,.3],env:.55,ex:1.12,key:{dir:[-.62,.72,.8],pow:1.75,soft:.2,color:'#fff0dc'},sky:{pow:1.05,axis:[0,.62,.8]},panels:[[-5.9,1.6,2.5,.1,4.4,4,4.4],[5.9,1.4,3,.1,3,1.2,2],[0,3.9,1,6,.1,4,2.6],[-1.6,1.4,5.9,2.2,4,.1,2.8],[2.6,1.2,5.9,.5,4,.1,2.2]],amb:.42});
-  const B=slabs(MAX,{map:o.map,scale:.8});S.scene.add(B.mesh);S.floor(26,{k:.5,color:'#3a2413'});
+  const B=slabs(MAX,{map:o.map,scale:.8});S.scene.add(B.mesh);const TH=things(S,S.lit(0,0,1));S.floor(26,{k:.5,color:'#3a2413'});
   let st={...o.state},mode='front',P=new Map,T=0,ord=[],paint=true,secs=[],sheets=0,cut=null,labels=[],lab=0,labTo=0,ready=false,auto=true;
   const lf=S.lit(0,0,1),lt=S.lit(0,1,0),tn={},tint=(h,l)=>tn[h+l]=tn[h+l]||S.tint(h,l);
   const wood=c=>c==='#c9a27a'?{hex:'#d3ae86',wood:1,kind:0}:c==='#5a4232'?{hex:'#6e5140',wood:1,kind:1}:{hex:c==='#f1eee8'?'#f4f1ea':'#74787d',wood:.25,kind:2};
@@ -28,7 +29,7 @@ export async function start(el,o){
   const build=()=>{const L=o.parts(st),seen=new Set;for(const d of L){seen.add(d.k);let p=P.get(d.k);const nw=!p||p.dead;if(!p){p={k:d.k,u:(P.size*.377)%1,v:(P.size*.619)%1};P.set(d.k,p)}p.d0=d;p.m=d.m;p.dead=false;p.nw=nw}
     for(const p of P.values())if(!seen.has(p.k)&&!p.dead){p.dead=true;const c=cur(p);send(p,{p:c.p,q:c.q,h:new Vector3(1e-5,1e-5,1e-5)},.2)}
     if(mode==='cut')layout();for(const p of P.values()){if(p.dead)continue;const b=aim(p,mode);if(p.nw){p.a={p:b.p.clone(),q:b.q.clone(),h:new Vector3(1e-5,1e-5,1e-5)};p.b=p.a;p.t0=T;p.dur=1e-4;p.e=out;p.lift=0;p.nw=false}send(p,b,.26)}
-    secs=o.secs(st);paint=true;tags();if(mode==='cut'){base();text()}aimCam()};
+    secs=o.secs(st);TH.lay(L,secs,st);paint=true;tags();if(mode==='cut'){base();text()}aimCam()};
   /* --- листы под деталями и подписи размеров --- */
   const bases=[];const base=()=>{for(let i=0;i<Math.max(sheets,bases.length);i++){let b=bases[i];if(!b)b=bases[i]={k:'base'+i,m:'base',u:.2*i,v:.3*i,d0:{w:SHEET[0],h:12,d:SHEET[1]},a:null};const on=mode==='cut'&&i<sheets,[x,z]=on?cut.at(i):[b.x||0,b.z||0];b.x=x;b.z=z;const c={p:new Vector3((x+SHEET[0]/2)*MM,on?.006:-.09,(z+SHEET[1]/2)*MM),q:q0.clone(),h:on?new Vector3(SHEET[0],12,SHEET[1]).multiplyScalar(MM/2).addScalar(.006).setY(.006):new Vector3(1e-5,1e-5,1e-5)};if(!b.a)b.a={p:c.p.clone(),q:q0.clone(),h:new Vector3(1e-5,1e-5,1e-5)},b.b=b.a,b.t0=T,b.dur=1e-4,b.e=out;send(b,c,on?.5:.3)}};
   const text=()=>{for(const l of labels){S.scene.remove(l);l.material.map.dispose();l.material.dispose();l.geometry.dispose()}labels=[];if(mode!=='cut')return;const K=S.small?.42:.5,dark=st.c==='#5a4232'||st.c==='#6f7378',px=Math.max(76,2.2*cut.k/S.h*(S.small?6.6:7.4));
@@ -47,11 +48,11 @@ export async function start(el,o){
   const FN={rod:'Штанга',shelf:'Полки',draw:'Ящики',hall:'Вешалка'};
   const tags=()=>{tg.innerHTML=mode==='open'?secs.map((s,i)=>s.t==='hall'?'':`<button type="button" data-i="${i}">${FN[s.t]}</button>`).join(''):''};
   tg.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){o.on('fill',+b.dataset.i);tg.querySelector(`[data-i="${b.dataset.i}"]`)?.focus({preventScroll:true})}});
-  const over=()=>{const W=st.W*MM/2,H=st.H*MM,D=st.D*MM,on=mode==='shut'||mode==='open';ui.classList.toggle('on',on&&ready);if(!on)return;const a=S.px(-W,0,D),b=S.px(W,0,D),c=S.px(-W,H,D),low=Math.max(a[1],b[1]);
-    const dx=(b[0]-a[0]),dy=(b[1]-a[1]),l=Math.hypot(dx,dy)||1,nx=-dy/l*24,ny=dx/l*24,a2=[a[0]+nx,a[1]+ny],b2=[b[0]+nx,b[1]+ny],h1=[a[0]-24,a[1]],h2=[c[0]-24,c[1]];
-    ln.setAttribute('d',`M${a[0]} ${a[1]+4}L${a2[0]} ${a2[1]+6}M${b[0]} ${b[1]+4}L${b2[0]} ${b2[1]+6}M${a2}L${b2}M${a[0]-4} ${a[1]}L${h1[0]-6} ${h1[1]}M${c[0]-4} ${c[1]}L${h2[0]-6} ${h2[1]}M${h1}L${h2}`);
+  const over=()=>{const W=st.W*MM/2,H=st.H*MM,D=st.D*MM,on=mode==='shut'||mode==='open';ui.classList.toggle('on',on&&ready);if(!on)return;const a=S.px(-W,0,D),b=S.px(W,0,D),bk=S.px(-W,0,0),zl=bk[0]<a[0]?0:D/* высоту меряем по самому левому ребру, иначе линия ложится на боковину */,al=zl?a:bk,c=S.px(-W,H,zl);
+    const dx=(b[0]-a[0]),dy=(b[1]-a[1]),l=Math.hypot(dx,dy)||1,nx=-dy/l*24,ny=dx/l*24,a2=[a[0]+nx,a[1]+ny],b2=[b[0]+nx,b[1]+ny],h1=[al[0]-20,al[1]],h2=[c[0]-20,c[1]];
+    ln.setAttribute('d',`M${a[0]} ${a[1]+4}L${a2[0]} ${a2[1]+6}M${b[0]} ${b[1]+4}L${b2[0]} ${b2[1]+6}M${a2}L${b2}M${al[0]-4} ${al[1]}L${h1[0]-6} ${h1[1]}M${c[0]-4} ${c[1]}L${h2[0]-6} ${h2[1]}M${h1}L${h2}`);
     bW.style.transform=`translate(${(a2[0]+b2[0])/2}px,${Math.min((a2[1]+b2[1])/2,S.h-26)}px) translate(-50%,-50%)`;bH.style.transform=`translate(${Math.max((h1[0]+h2[0])/2,38)}px,${(h1[1]+h2[1])/2}px) translate(-50%,-50%)`;
-    if(mode==='open')tg.querySelectorAll('button').forEach(b=>{const s=secs[+b.dataset.i],q=S.px(s.x*MM,st.H*MM*(S.w<600?.66:.5),D*.96);b.style.transform=`translate(${q[0]}px,${q[1]}px) translate(-50%,-50%)`})};
+    if(mode==='open')tg.querySelectorAll('button').forEach(b=>{const s=secs[+b.dataset.i],q=S.px(s.x*MM,(st.H-178)*MM/* в верхнем отсеке: вещи и полки остаются на виду */,D*.96);b.style.transform=`translate(${q[0]}px,${q[1]}px) translate(-50%,-50%)`})};
   const nums=()=>{bW.textContent=st.W;bH.textContent=st.H;bW.setAttribute('aria-valuenow',st.W);bH.setAttribute('aria-valuenow',st.H)};
   /* тянуть за размер: шкаф меняется сразу */
   const pull=(b,k,lo,hi,dir)=>{let v0=0,p0=0,id=null;b.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;b.setPointerCapture(id);v0=st[k];p0=k==='W'?e.clientX:e.clientY;auto=false;b.classList.add('on');e.preventDefault();b.focus({preventScroll:true})});
@@ -63,13 +64,13 @@ export async function start(el,o){
   const D3=new Vector3,CV={};let last=0;
   const tick=d=>{T+=d;let mv=false,i=0;for(const n in C){if(still){if(C[n]!==G[n])mv=true;C[n]=G[n]}else if(glide(C,CV,n,G[n],mode==='front'?9.5:6.4,d,n==='f'?.02:.0008))mv=true}
     for(const[a,b,s]of[[sway,swayTo,0],[tilt,tiltTo,1]]){const e=b-a;if(Math.abs(e)>.0006){s?tilt+=still?e:e*Math.min(1,7*d):sway+=still?e:e*Math.min(1,9*d);mv=true}}
-    place();const all=[...P.values(),...bases];ord=[];for(const p of all){const c=cur(p),dn=T-p.t0>=p.dur;if(!dn)mv=true;if(dn&&p.dead){P.delete(p.k);paint=true;continue}if(c.h.x<2e-4&&c.h.y<2e-4)continue;if(i>=MAX)break;B.set(i,c.p,c.q,c.h);if(paint){const g=grainOf(p.d0);B.paint(i,{...MAT(p.m,st.c),bevel:p.m==='mir'||p.m==='gls'?.0016:.0011,grain:g.g,u:p.u,v:p.v})}i++}
+    place();if(TH.step(d,still))mv=true;const all=[...P.values(),...bases];ord=[];for(const p of all){const c=cur(p),dn=T-p.t0>=p.dur;if(!dn)mv=true;if(dn&&p.dead){P.delete(p.k);paint=true;continue}if(c.h.x<2e-4&&c.h.y<2e-4)continue;if(i>=MAX)break;B.set(i,c.p,c.q,c.h);if(paint){const g=grainOf(p.d0);B.paint(i,{...MAT(p.m,st.c),bevel:p.m==='mir'||p.m==='gls'?.0016:.0011,grain:g.g,u:p.u,v:p.v})}i++}
     const n=i;if(paint||n!==last){let j=0;for(const p of all){if(P.has(p.k)||p.k.startsWith('base')){const c=p.b;if(j<n&&cur(p).h.x>=2e-4||cur(p).h.y>=2e-4){const g=grainOf(p.d0);B.paint(j++,{...MAT(p.m,st.c),bevel:.0012,grain:g.g,u:p.u,v:p.v})}}}}B.done(n,paint||n!==last);paint=false;last=n;
     if(labels.length){const t=labTo&&!mv?1:labTo&&T-labT>1.2?1:0,e=t-lab;if(Math.abs(e)>.01){lab+=still?e:e*Math.min(1,8*d);mv=true}else lab=t;for(const l of labels)l.material.opacity=lab;if(!labTo&&lab<.02){labels.forEach(l=>S.scene.remove(l));labels=[]}else if(labTo&&t===0)mv=true}
     over();return mv};
   let labT=0;const go=S.run(tick);
   /* --- смена вида --- */
-  const to=m=>{if(m===mode)return;const was=mode;mode=m;paint=true;swayTo=0;el.dataset.mode=m;if(m==='cut'){layout();labT=T;labTo=1;lab=0}else labTo=0;const L=[...P.values()].filter(p=>!p.dead),n=L.length;
+  const to=m=>{if(m===mode)return;const was=mode;mode=m;TH.show(m==='open'||m==='shut');paint=true;swayTo=0;el.dataset.mode=m;if(m==='cut'){layout();labT=T;labTo=1;lab=0}else labTo=0;const L=[...P.values()].filter(p=>!p.dead),n=L.length;
     if(m==='cut'||was==='cut'){base();const ord=cut.L.length?new Map(cut.L.map((c,i)=>[c.p,i])):new Map;L.forEach((p,i)=>{const j=ord.get(p)??i;send(p,aim(p,m),.95,(m==='cut'?j:n-j)*.018,io,.55)});if(m==='cut')text()}
     else L.forEach((p,i)=>send(p,aim(p,m),p.d0.door!=null?.85:.4,p.d0.door!=null?p.d0.door*.07:0,io));
     tags();aimCam();go()};
