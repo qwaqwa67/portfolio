@@ -136,8 +136,8 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .tile .go:hover{background:var(--sand);color:var(--gr-d)}
 .none{grid-column:1/-1;background:var(--lime);padding:40px;text-align:center;color:var(--mut)}
 /* калькулятор */
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;background:#fff;border:1px solid var(--line)}
-.cin{padding:clamp(20px,3vw,34px);display:grid;gap:18px;align-content:start;border-right:1px solid var(--line)}
+.calc{display:grid;grid-template-columns:minmax(300px,372px) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line)}
+.cin{padding:clamp(20px,2.2vw,28px);display:grid;gap:15px;align-content:start;border-right:1px solid var(--line)}
 .cin label,.fld{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
 .mode{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gr)}
 .mode button{border:0;background:transparent;padding:12px;font:600 14px Commissioner,sans-serif;color:var(--ink);cursor:pointer}
@@ -159,11 +159,39 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .lay input:focus-visible+span{outline:2px solid var(--sand-d);outline-offset:2px}
 .cin label.chk{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--gr)}
-.cout{display:grid;grid-template-rows:auto 1fr}
-.prev{position:relative;background:#e9e4dc;padding:24px 24px 38px;display:grid;place-items:center;min-height:300px;border-bottom:1px solid var(--line)}
-.prev svg{width:100%;max-height:340px}
-.prev .lg{position:absolute;right:14px;bottom:10px;font:500 12px var(--mono);color:var(--mut)}
-.res{padding:clamp(20px,3vw,30px);display:grid;gap:18px;align-content:start}
+.cout{display:contents}
+.prev{position:relative;background:#e9e4dc;display:grid;min-height:640px;overflow:hidden}
+.prev canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;cursor:grab;touch-action:pan-y;outline:0;transition:opacity .5s}
+.prev.live canvas{opacity:1}.prev canvas.gr{cursor:grabbing}.prev canvas.nr{cursor:zoom-out}
+.prev canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--sand-d)}
+.pvf{padding:24px 24px 62px;display:grid;place-items:center;min-height:300px;transition:opacity .4s}
+.pvf svg{width:100%;max-height:420px}
+.pvf .lg{position:absolute;right:14px;top:12px;font:500 12px var(--mono);color:var(--mut)}
+.prev.live .pvf{opacity:0;visibility:hidden}
+.pdl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--gr);stroke-width:1.1}
+.pdl path+path{stroke:var(--brick);stroke-width:2}
+.ptg{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;padding:1px 6px 2px;background:#e9e4dc;color:var(--gr);font:500 13px/1.25 var(--mono);white-space:nowrap}
+.ptg.on{visibility:visible}.ptg.tot{font-size:14px;color:var(--ink)}.ptg.bad{background:var(--brick);color:#fff}
+.pvc{position:absolute;left:0;top:0;padding:12px 14px 10px 16px;background:#e9e4dc;display:none;gap:2px;pointer-events:none;font:500 13px/1.3 var(--mono);color:var(--gr)}
+.pvc b{display:block;font-size:20px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.pvh{position:absolute;right:16px;top:14px;display:none;border:1px solid var(--gr);background:#fffdf9;color:var(--ink);padding:10px 14px;font:600 14px Commissioner,sans-serif;cursor:pointer}
+.prev.live .pvc,.prev.live .pvh{display:grid}
+.pvb{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 16px;min-height:54px;background:#fffdf9;border-top:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--mut)}
+.pvb p b{color:var(--ink);font-weight:600}.pvb p .bd{color:var(--brick);font-weight:600}
+.pvb button{flex:none;border:0;background:var(--gr);color:#fff;padding:10px 14px;font:600 14px Commissioner,sans-serif;cursor:pointer}
+.pvb button[disabled]{background:none;color:var(--sage);padding-inline:0;cursor:default}
+.flh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.flh .svc{font-size:13px}
+.grt{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.grt>div{display:flex;gap:8px}
+.grt label{position:relative;cursor:pointer}.grt input{position:absolute;opacity:0;inset:0}
+.grt i{display:block;width:36px;height:36px;border:1px solid var(--line);box-shadow:inset 0 0 0 4px #fff}
+.grt input:checked+i{border-color:var(--gr);box-shadow:inset 0 0 0 4px #fff,0 0 0 1px var(--gr)}
+.grt .jw{gap:0;border:1px solid var(--gr)}.grt .jw span{display:block;padding:8px 10px;font:500 14px var(--mono);color:var(--ink)}
+.grt .jw input:checked+span{background:var(--gr);color:#fff}
+.grt input:focus-visible+*{outline:2px solid var(--sand-d);outline-offset:2px}
+@media(hover:hover){.pvh:hover{background:var(--gr);color:#fff}.pvb button:not([disabled]):hover{background:var(--gr-d)}}
+.res{grid-column:1/-1;padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);align-content:start;border-top:1px solid var(--line)}
+.res .rnums{grid-column:1/-1}.res .bill{grid-row:2/5}.res .rb{align-self:start}
 .rnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
 .rnums div{padding:14px}
 .rnums div+div{border-left:1px solid var(--line)}
@@ -173,6 +201,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max
 .bill div{display:flex;justify-content:space-between;gap:10px}
 .bill div span:last-child{font-family:var(--mono);white-space:nowrap}
 .bill .disc{color:var(--sage);font-weight:600}
+.bill .more span:first-child{color:var(--brick)}
 .bill .tot{border-top:1px solid var(--ink);padding-top:10px;margin-top:4px;font-size:20px;font-weight:600}
 .tier{display:grid;gap:8px}
 .tier .bar{position:relative;height:8px;background:var(--lime)}
@@ -224,9 +253,11 @@ body .kit-modal>div{border-radius:2px}
 footer{background:var(--gr-d);color:#b9b2a7;padding:28px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--sand);text-decoration:none}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.cin{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.cin{border-right:0}.prev{order:-1;min-height:420px;border-bottom:1px solid var(--line)}}
 @media(max-width:900px){.links{display:none}.wall{grid-template-columns:repeat(4,minmax(0,1fr))}.stock,.addr{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fbar .sel{margin-left:0}}
 @media(max-width:600px){.ntel{display:none}.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.wall span{font-size:11px;padding:18px 6px 6px}.wall span small{display:none}.hq button span{display:none}.hq button{padding:0 18px}.hq input{height:56px;padding:0 14px}.hres a{grid-template-columns:40px minmax(0,1fr) auto;gap:10px;padding:10px 12px}.hres a svg{width:40px;height:40px}.tile{padding:10px}.tile .pr{flex-direction:column;align-items:stretch}.tile h3{font-size:15px}.dims{grid-template-columns:repeat(2,minmax(0,1fr))}.rnums b{font-size:20px}.rnums div{padding:10px}.prev{min-height:220px;padding:16px}.fbar .sel{width:100%}}
+@media(max-width:700px){.res{grid-template-columns:minmax(0,1fr)}.res .bill{grid-row:auto}.prev{min-height:0;height:min(98vw,430px)}.pvf{padding:14px 14px 66px;min-height:0}.pvf svg{max-height:330px}.ptg{font-size:12px;padding:0 4px 1px}.ptg.tot{font-size:12px}.pvc{padding:8px 10px 7px 12px}.pvc b{font-size:18px}.pvh{right:12px;top:10px;padding:9px 12px}.pvb{padding:8px 12px;font-size:13px}
+@supports(position:sticky){@media(min-height:740px){.prev.live{position:sticky;top:64px;z-index:3}.prev.live~*{z-index:0}}}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -260,7 +291,7 @@ footer a{color:var(--sand);text-decoration:none}
 <section class="band" id="plitka"><div class="wrap" id="plW"></div></section>
 
 <section class="band" id="raschet" style="background:#ebe6de"><div class="wrap">
-  <div class="sh"><h2>Калькулятор плитки</h2><p>Считаю площадь, запас на подрезку, упаковки, клей и затирку. Скидка от объёма применяется сама.</p></div>
+  <div class="sh"><h2>Калькулятор плитки</h2><p>Соберите комнату и подвиньте раскладку: сразу видно, где придётся резать плитку, сколько нужно упаковок, клея и затирки.</p></div>
   <div class="calc">
     <div class="cin">
       <label for="tsel">Плитка<select id="tsel" data-cs></select></label>
@@ -270,16 +301,17 @@ footer a{color:var(--sand);text-decoration:none}
         <label>Ширина<span class="num"><input type="number" id="dW" value="2.4" min="0.5" max="30" step="0.1" inputmode="decimal"><span>м</span></span></label>
         <label id="hBox" hidden>Высота<span class="num"><input type="number" id="dH" value="2.5" min="1" max="6" step="0.1" inputmode="decimal"><span>м</span></span></label>
       </div>
-      <div class="fld">Раскладка<div class="lay" id="lay">
+      <div class="fld"><span class="flh">Раскладка<button type="button" class="svc" id="trn">Повернуть плитку</button></span><div class="lay" id="lay">
         <label><input type="radio" name="lay" value="straight" checked><span><svg viewBox="0 0 44 44"><g fill="#c8a27a" stroke="#fff" stroke-width="2"><rect x="0" y="0" width="22" height="22"/><rect x="22" y="0" width="22" height="22"/><rect x="0" y="22" width="22" height="22"/><rect x="22" y="22" width="22" height="22"/></g></svg>Прямая<small>+5%</small></span></label>
         <label><input type="radio" name="lay" value="offset"><span><svg viewBox="0 0 44 44"><g fill="#c8a27a" stroke="#fff" stroke-width="2"><rect x="-11" y="0" width="22" height="15"/><rect x="11" y="0" width="22" height="15"/><rect x="33" y="0" width="22" height="15"/><rect x="0" y="15" width="22" height="15"/><rect x="22" y="15" width="22" height="15"/><rect x="-11" y="30" width="22" height="15"/><rect x="11" y="30" width="22" height="15"/><rect x="33" y="30" width="22" height="15"/></g></svg>Со смещением<small>+8%</small></span></label>
         <label><input type="radio" name="lay" value="diag"><span><svg viewBox="0 0 44 44"><g fill="#c8a27a" stroke="#fff" stroke-width="2" transform="rotate(45 22 22)"><rect x="-4" y="-4" width="17" height="17"/><rect x="13" y="-4" width="17" height="17"/><rect x="30" y="-4" width="17" height="17"/><rect x="-4" y="13" width="17" height="17"/><rect x="13" y="13" width="17" height="17"/><rect x="30" y="13" width="17" height="17"/><rect x="-4" y="30" width="17" height="17"/><rect x="13" y="30" width="17" height="17"/><rect x="30" y="30" width="17" height="17"/></g></svg>По диагонали<small>+15%</small></span></label>
       </div></div>
+      <div class="fld">Затирка и ширина шва<div class="grt" id="grt"><div role="radiogroup" aria-label="Цвет затирки"><label title="Белая"><input type="radio" name="grc" value="0" aria-label="Белая"><i style="background:#f3f0ea"></i></label><label title="Серая"><input type="radio" name="grc" value="1" aria-label="Серая" checked><i style="background:#a6a49e"></i></label><label title="Песочная"><input type="radio" name="grc" value="2" aria-label="Песочная"><i style="background:#c9b08c"></i></label><label title="Графит"><input type="radio" name="grc" value="3" aria-label="Графит"><i style="background:#3f4548"></i></label></div><div class="jw" role="radiogroup" aria-label="Ширина шва, мм"><label><input type="radio" name="grj" value="2" checked><span>2 мм</span></label><label><input type="radio" name="grj" value="3"><span>3</span></label><label><input type="radio" name="grj" value="5"><span>5</span></label></div></div></div>
       <label class="chk" id="doorBox" hidden><input type="checkbox" id="door" checked>Вычесть дверной проём 0,8 × 2 м</label>
       <label class="chk"><input type="checkbox" id="mix" checked>Добавить клей и затирку</label>
     </div>
     <div class="cout">
-      <div class="prev" id="prev" aria-hidden="true"></div>
+      <div class="prev" id="prev"><div class="pvf" id="pvf" aria-hidden="true"></div><canvas id="pvx" tabindex="0" role="img" aria-label="Комната с плиткой. Стрелки сдвигают раскладку на 1 см"></canvas><p class="pvc" aria-hidden="true"><b id="pcP"></b><span id="pcN"></span></p><button type="button" class="pvh" id="pvN">Рассмотреть шов</button><div class="pvb"><p id="pvS"></p><button type="button" id="pvA">Выровнять</button></div></div>
       <div class="res" aria-live="polite">
         <div class="rnums"><div><b id="rA">0</b><span>м² с запасом</span></div><div><b id="rP">0</b><span id="rPs">упаковок</span></div><div><b id="rN">0</b><span>плиток</span></div></div>
         <div class="bill" id="bill"></div>
@@ -419,28 +451,57 @@ drawGrid();
 /* калькулятор */
 const tsel=$('#tsel');tsel.innerHTML=T.map(t=>`<option value="${t[0]}">${esc(t[1])}, ${t[4]}×${t[5]} · ${t[7]} р./м²</option>`).join('');
 let mode='floor';const RES={straight:.05,offset:.08,diag:.15};
+/* раскладка: sh — где проходит первый шов от угла (м), al — выравнивать саму, PL — живая комната */
+const GRC=[['белая','#f3f0ea'],['серая','#a6a49e'],['песочная','#c9b08c'],['графит','#3f4548']];let sh={x:0,y:0},al=false,PL=null,trn=null;
+/* длинной стороной вдоль: кирпич, доска и любая раскладка со смещением; кнопкой можно повернуть */
+const turned=(t,lay)=>t[4]<t[5]&&(trn??(lay==='offset'||['oak','clk','bor'].includes(t[0]))),laid=(t,lay)=>turned(t,lay)?Object.assign([...t],{4:t[5],5:t[4]}):t;
+const md=(a,b)=>{const q=((a%b)+b)%b;return q<.05||b-q<.05?0:q};
+/* полосы у стен: len — длина стены, o — первый шов, p — шаг плитки (см). a и b — подрезанные края, n — целых между ними */
+const strip=(len,o,p)=>{const a=md(o,p);if(a>=len-.05)return{a:len<p-.05?len:0,b:0,n:len<p-.05?0:1};const b=md(len-a,p);return{a,b,n:Math.round((len-a-b)/p)}};
+/* сколько плиток уходит на ряд: обрезок с одного края идёт на другой, если хватает */
+const eff=(s,p)=>{const q=v=>v?1/Math.max(1,Math.floor(p/(v+.3))):0;return s.n+(s.a&&s.b&&s.a+s.b<=p-.3?Math.min(1,q(s.a)+q(s.b)):q(s.a)+q(s.b))};
+const thin=(v,p)=>v>0&&v<Math.min(p*.36,p-.1)&&v<22;
+const wall1=(t,w,h,lay,s)=>{t=laid(t,lay);const tw=t[4],th=t[5],X=s.x*100,Y=s.y*100;
+ if(lay==='diag'){if(w*h/(tw*th)>5000)return{need:0,full:0,cut:0};const c=Math.SQRT1_2,R=(x,y)=>[(x*c-y*c)+X,(x*c+y*c)+Y],m=(w+h)*1.1+tw+th;let need=0,full=0,cut=0;const I=Math.ceil(m/tw),J=Math.ceil(m/th);
+  const clip=(P,k,v,sg)=>{const o=[];P.forEach((a,i)=>{const b=P[(i+1)%P.length],da=sg*(a[k]-v),db=sg*(b[k]-v);if(da>=0)o.push(a);if(da*db<0){const q=da/(da-db);o.push([a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q])}});return o};
+  for(let i=-I;i<I;i++)for(let j=-J;j<J;j++){const cc=R((i+.5)*tw,(j+.5)*th),rr=Math.hypot(tw,th)/2;if(cc[0]<-rr||cc[1]<-rr||cc[0]>w+rr||cc[1]>h+rr)continue;let P=[R(i*tw,j*th),R((i+1)*tw,j*th),R((i+1)*tw,(j+1)*th),R(i*tw,(j+1)*th)];if(P.every(p=>p[0]>=-.05&&p[0]<=w+.05&&p[1]>=-.05&&p[1]<=h+.05)){full++;need++;continue}P=clip(clip(clip(clip(P,0,0,1),0,w,-1),1,0,1),1,h,-1);if(P.length<3)continue;let a=0;P.forEach((p,k)=>{const q=P[(k+1)%P.length];a+=p[0]*q[1]-q[0]*p[1]});a=Math.abs(a)/2/(tw*th);if(a<.004)continue;cut++;need+=a>.5?1:a>.25?.5:.25}
+  return{need:Math.ceil(need-.01),full,cut}}
+ const y=strip(h,Y,th);if(lay!=='offset'){const x=strip(w,X,tw),nx=x.n+!!x.a+!!x.b,ny=y.n+!!y.a+!!y.b;return{need:Math.ceil(eff(x,tw)*eff(y,th)-.01),full:x.n*y.n,cut:nx*ny-x.n*y.n,x,y}}
+ const A=[strip(w,X,tw),strip(w,X+tw/2,tw)],ny=y.n+!!y.a+!!y.b,j0=-Math.ceil(Y/th-.01);let need=0,full=0,all=0;for(let r=0;r<ny;r++){const x=A[((j0+r)%2+2)%2],cutR=(r===0&&y.a)||(r===ny-1&&y.b);all+=x.n+!!x.a+!!x.b;if(!cutR)full+=x.n;need+=eff(x,tw)*(cutR?eff({n:0,a:r===0&&y.a?y.a:y.b,b:0},th):1)}
+ return{need:Math.ceil(need-.01),full,cut:all-full,x:A[0],x2:A[1],y}};
+const planOf=(t,L,W,H,lay,s)=>{if(mode==='floor')return wall1(t,L*100,W*100,lay,s);const a=wall1(t,L*100,H*100,lay,s),b=wall1(t,W*100,H*100,lay,s),d=$('#door').checked?Math.floor(80/t[4])*Math.floor(200/t[5]):0;return{...a,need:Math.max(0,2*(a.need+b.need)-d),full:Math.max(0,2*(a.full+b.full)-d),cut:2*(a.cut+b.cut),w:b}};
+const badOf=(p,t,lay=C.lay)=>{if(!p.x)return[];t=laid(t,lay);const r=[],tw=t[4],th=t[5],n=mode==='floor'?['слева','справа','у дальней стены','у ближнего края']:['слева','справа','у пола','под потолком'];for(const[q,k,l]of[[p.x.a,tw,0],[p.x.b,tw,1],[p.y.a,th,2],[p.y.b,th,3]])if(thin(q,k))r.push([n[l],q]);if(p.x2)for(const[q,l]of[[p.x2.a,0],[p.x2.b,1]])if(thin(q,tw)&&!r.some(z=>z[0]===n[l]))r.push([n[l],q]);if(p.w&&p.w.x&&thin(p.w.x.b,tw))r.push(['на боковой стене',p.w.x.b]);return r};
+/* лучшее место: без узких полос, симметрично, без лишних плиток */
+const best=(t,L,W,H,lay)=>{const key=[t[0],L,W,H,lay,mode,trn,$('#door').checked].join();if(best.k===key)return best.v;const q=laid(t,lay),tw=q[4]/100,th=q[5]/100,h=mode==='floor'?W:H;if(lay==='diag')return{x:L/2,y:h/2};let b=null;const nice=[0,L,L/2,L/2+tw/2],X=lay==='offset'?[...nice,...Array.from({length:20},(_,i)=>i/20*tw)]:nice;
+ for(const x of X)for(const y of[0,h,h/2,h/2+th/2]){const s={x:((x%tw)+tw)%tw,y:((y%th)+th)%th},p=planOf(t,L,W,H,lay,s),sy=Math.abs(p.x.a-p.x.b)/q[4]+Math.abs(p.y.a-p.y.b)/q[5]*.6,c=badOf(p,t,lay).length*2.2+sy*.5+Math.ceil(p.need/Math.round(t[6]/(t[4]*t[5]/1e4)))*1.1+p.cut/(p.cut+p.full+1);if(!b||c<b.c-1e-6)b={c,s}}best.k=key;return best.v=b.s};
 const TIERS=[[20,5],[50,10],[100,15]];
 const val=id=>Math.max(+$(id).min,Math.min(+$(id).max,parseFloat(String($(id).value).replace(',','.'))||0));
 let C={};
-const calc=()=>{const t=byId(tsel.value),L=val('#dL'),W=val('#dW'),H=val('#dH'),lay=$('[name=lay]:checked').value;
+const calc=fast=>{const t=byId(tsel.value),L=val('#dL'),W=val('#dW'),H=val('#dH'),lay=$('[name=lay]:checked').value;
  let area=mode==='floor'?L*W:2*(L+W)*H-($('#door').checked?1.6:0);area=Math.max(.5,area);
- const need=area*(1+RES[lay]),packs=Math.ceil(need/t[6]-1e-9),m2=packs*t[6],per=Math.round(t[6]/(t[4]*t[5]/1e4)),pcs=packs*per;
+ if(al&&fast!==true)sh=best(t,L,W,H,lay);
+ const need=area*(1+RES[lay]),per=Math.round(t[6]/(t[4]*t[5]/1e4)),pk0=Math.ceil(need/t[6]-1e-9),plan=planOf(t,L,W,H,lay,sh),packs=Math.max(pk0,Math.ceil(plan.need/per)),m2=packs*t[6],pcs=packs*per,jw=+$('[name=grj]:checked').value,gc=GRC[+$('[name=grc]:checked').value];
  const tr=[...TIERS].reverse().find(x=>m2>=x[0]),disc=tr?tr[1]:0,base=m2*t[7],dsum=base*disc/100;
  /* клей ~5 кг/м² (мешок 25 кг), затирка по формуле (a+b)/(a·b)·ширина шва·толщина·1,6 (пакет 2 кг) */
- const glue=Math.ceil(area*5/25),gr=Math.ceil((t[4]*10+t[5]*10)/(t[4]*10*t[5]*10)*2*9*1.6*area/2),mix=$('#mix').checked;
- C={t,L,W,H,lay,area,packs,m2,pcs,per,disc,base,dsum,glue,gr,mix,total:base-dsum+(mix?glue*19+gr*12:0)};
+ const glue=Math.ceil(area*5/25),gr=Math.ceil((t[4]*10+t[5]*10)/(t[4]*10*t[5]*10)*jw*9*1.6*area/2),mix=$('#mix').checked;
+ C={t,L,W,H,lay,area,packs,m2,pcs,per,disc,base,dsum,glue,gr,mix,plan,jw,gc,extra:packs-pk0,total:base-dsum+(mix?glue*19+gr*12:0)};
  $('#rA').textContent=fx(m2);$('#rP').textContent=packs;$('#rPs').textContent=pl(packs,['упаковка','упаковки','упаковок']);$('#rN').textContent=pcs;
- $('#bill').innerHTML=`<div><span>Площадь ${mode==='floor'?'пола':'стен'}</span><span>${fx(area)} м²</span></div><div><span>Запас на подрезку ${Math.round(RES[lay]*100)}%</span><span>${fx(need)} м²</span></div><div><span>Плитка: ${packs} × ${fx(t[6])} м² × ${t[7]} р.</span><span>${rub(base)}</span></div>${disc?`<div class="disc"><span>Скидка от объёма ${disc}%</span><span>−${rub(dsum)}</span></div>`:''}${mix?`<div><span>Клей, ${glue} ${pl(glue,['мешок','мешка','мешков'])} по 25 кг</span><span>${rub(glue*19)}</span></div><div><span>Затирка, ${gr} ${pl(gr,['пакет','пакета','пакетов'])} по 2 кг</span><span>${rub(gr*12)}</span></div>`:''}<div class="tot"><span>Итого</span><span>${rub(C.total)}</span></div>`;
+ $('#bill').innerHTML=`<div><span>Площадь ${mode==='floor'?'пола':'стен'}</span><span>${fx(area)} м²</span></div><div><span>Запас на подрезку ${Math.round(RES[lay]*100)}%</span><span>${fx(need)} м²</span></div>${plan.need?`<div${packs>pk0?' class="more"':''}><span>По раскладке уйдёт${packs>pk0?', поэтому +'+(packs-pk0)+' уп.':''}</span><span>${plan.need} ${pl(plan.need,['плитка','плитки','плиток'])}</span></div>`:''}<div><span>Плитка: ${packs} × ${fx(t[6])} м² × ${t[7]} р.</span><span>${rub(base)}</span></div>${disc?`<div class="disc"><span>Скидка от объёма ${disc}%</span><span>−${rub(dsum)}</span></div>`:''}${mix?`<div><span>Клей, ${glue} ${pl(glue,['мешок','мешка','мешков'])} по 25 кг</span><span>${rub(glue*19)}</span></div><div><span>Затирка ${gc[0]}, ${gr} ${pl(gr,['пакет','пакета','пакетов'])} по 2 кг</span><span>${rub(gr*12)}</span></div>`:''}<div class="tot"><span>Итого</span><span>${rub(C.total)}</span></div>`;
  const nx=TIERS.find(x=>m2<x[0]),mx=120,pos=v=>Math.min(100,v/mx*100);
  $('#tier').innerHTML=`<div class="bar"><i style="width:${pos(m2)}%"></i>${TIERS.map(x=>`<b style="left:${pos(x[0])}%"></b>`).join('')}</div><div class="marks">${TIERS.map(x=>`<span style="left:${pos(x[0])}%">−${x[1]}%<br>от ${x[0]} м²</span>`).join('')}</div><p>${nx?`До скидки ${nx[1]}% не хватает <b>${fx(nx[0]-m2,1)} м²</b>${tr?`, сейчас ${disc}%`:''}. Можно взять плитку и в соседнюю комнату.`:`<b>Максимальная скидка 15%</b> уже в расчёте.`}</p>`;
- drawPrev();drawStock()};
+ paintPlan();if(fast!==true)drawPrev();drawStock()};
+/* строка под комнатой: целые, подрезка, узкие полосы */
+const cm=v=>fx(v,1)+' см',scSt=()=>({t:C.t,mode,L:C.L,W:C.W,H:C.H,lay:C.lay,tr:turned(C.t,C.lay),j:C.jw,grout:C.gc[1],door:$('#door').checked,wet:C.t[8].includes('bath')});
+const paintPlan=()=>{const p=C.plan,b=badOf(p,C.t),B=$('#pvA');$('#pcP').textContent=`${C.packs} уп.`;$('#pcN').textContent=rub(C.total);
+ $('#pvS').innerHTML=p.need?`Целых <b>${p.full}</b>, с подрезкой <b>${p.cut}</b>${b.length?`. <span class="bd">Узкая полоса ${b[0][0]}: ${cm(b[0][1])}</span>`:''}`:'Большая площадь: считаю по квадратным метрам и запасу';
+ const q=best(C.t,C.L,C.W,C.H,C.lay),lt=laid(C.t,C.lay),pe=[lt[4]/100,lt[5]/100*(C.lay==='offset'?2:1)],same=['x','y'].every((k,i)=>{const d=Math.abs(q[k]-sh[k])%pe[i];return Math.min(d,pe[i]-d)<.006});B.disabled=C.lay!=='diag'&&same;B.textContent=B.disabled?(b.length?'Лучший вариант':'Раскладка ровная'):'Выровнять';const R=$('#trn');R.hidden=C.t[4]===C.t[5]};
 /* превью раскладки: комната в сантиметрах, плитка через SVG-pattern */
-const drawPrev=()=>{const {t,L,W,H,lay}=C,rw=L*100,rh=(mode==='floor'?W:H)*100,j=Math.max(rw,rh)/320,tw=t[4],th=t[5],r=rng(11);
+const drawPrev=()=>{if(PL){PL.set({...scSt(),sh});return}const {t,L,W,H,lay}=C,rw=L*100,rh=(mode==='floor'?W:H)*100,j=Math.max(rw,rh)/320,lt=laid(t,lay),tw=lt[4],th=lt[5],r=rng(11);
  let cell='',pw=tw,ph=th;
  if(lay==='offset'){ph=th*2;cell=face(t,0,0,tw-j,th-j,r)+face(t,-tw/2,th,tw-j,th-j,r)+face(t,tw/2,th,tw-j,th-j,r)}else cell=face(t,0,0,tw-j,th-j,r);
  const door=mode==='wall'&&$('#door').checked?`<rect x="${Math.min(rw-90,30)}" y="${rh-200}" width="80" height="200" fill="#e9e4dc" stroke="#3d4448" stroke-width="${j*1.5}"/>`:'';
  const fs=Math.max(rw,rh)/22;
- $('#prev').innerHTML=`<span class="lg">${mode==='floor'?'пол':'одна стена'} · плитка ${tw}×${th} см · шов 2 мм</span><svg viewBox="${-fs*1.6} ${-fs*1.6} ${rw+fs*2.2} ${rh+fs*2.2}"><defs><pattern id="pt" width="${pw}" height="${ph}" patternUnits="userSpaceOnUse"${lay==='diag'?' patternTransform="rotate(45)"':''}><rect width="${pw}" height="${ph}" fill="#fbfaf7"/>${cell}</pattern></defs><rect width="${rw}" height="${rh}" fill="url(#pt)"/>${door}<rect width="${rw}" height="${rh}" fill="none" stroke="#3d4448" stroke-width="${j*2}"/><g font-family="IBM Plex Mono,monospace" font-size="${fs}" fill="#3d4448" text-anchor="middle"><text x="${rw/2}" y="${-fs*.5}">${fx(L)} м</text><text transform="translate(${-fs*.5} ${rh/2}) rotate(-90)">${fx(mode==='floor'?W:H)} м</text></g></svg>`};
+ $('#pvf').innerHTML=`<span class="lg">${mode==='floor'?'пол':'одна стена'} · плитка ${t[4]}×${t[5]} см · шов ${C.jw} мм</span><svg viewBox="${-fs*1.6} ${-fs*1.6} ${rw+fs*2.2} ${rh+fs*2.2}"><defs><pattern id="pt" x="${sh.x*100}" y="${mode==='floor'?sh.y*100:rh-sh.y*100}" width="${pw}" height="${ph}" patternUnits="userSpaceOnUse"${lay==='diag'?' patternTransform="rotate(45)"':''}><rect width="${pw}" height="${ph}" fill="${C.gc[1]}"/>${cell}</pattern></defs><rect width="${rw}" height="${rh}" fill="url(#pt)"/>${door}<rect width="${rw}" height="${rh}" fill="none" stroke="#3d4448" stroke-width="${j*2}"/><g font-family="IBM Plex Mono,monospace" font-size="${fs}" fill="#3d4448" text-anchor="middle"><text x="${rw/2}" y="${-fs*.5}">${fx(L)} м</text><text transform="translate(${-fs*.5} ${rh/2}) rotate(-90)">${fx(mode==='floor'?W:H)} м</text></g></svg>`};
 /* остатки по складам для текущего расчёта */
 const drawStock=()=>{const {t,packs}=C;const st=t[9],mx=Math.max(packs,...st);const ok=st.map(q=>q>=packs);const best=ok.indexOf(true);
  $('#stH').textContent=`«${t[1]}», нужно ${packs} ${pl(packs,['упаковка','упаковки','упаковок'])}. Бронь на 3 дня без предоплаты.`;
@@ -453,7 +514,7 @@ $('#stock').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if
  kit.init();const u=kit.user&&kit.user();if(u){const f=m.querySelector('form');f.querySelector('[type=text]').value=u.name;f.querySelector('[type=tel]').value=u.phone}
  m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!kit.check(e.target))return;t9(i,q);m.close();const o=kit.order({sum:Math.round(pr),items:[{t:`${C.t[1]} ${tSize(C.t)}, ${q} уп. (${fx(m2)} м²)`,q:1,p:Math.round(pr)}],st:'ready',step:1,flow:['Бронь','Собран','Получен'],ship:`Самовывоз: склад «${WH[i][0]}», ${WH[i][1]}, бронь до ${new Date(Date.now()+3*864e5).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}`,pay:'При получении'});
   kit.modal(`<div class="bk" style="text-align:center;display:grid;gap:12px;justify-items:center"><h3 style="padding:0 34px">Бронь № ${o.no}</h3><p style="color:var(--mut)">${q} уп. ждут вас на складе «${WH[i][0]}» 3 дня. Назовите номер брони на складе, оплата при получении.</p>${kit.user()?'<a class="btn" href="#kabinet" data-kit-close>Бронь в личном кабинете</a>':'<button class="btn" type="button" data-kit-close>Хорошо</button>'}</div>`)})});
-$('#toBuy').addEventListener('click',()=>{const c=C,items=[{t:`${c.t[1]} ${tSize(c.t)}, ${c.packs} уп. (${fx(c.m2)} м²)`,q:1,p:Math.round(c.base)}];if(c.mix){items.push({t:`Клей, ${c.glue} ${pl(c.glue,['мешок','мешка','мешков'])} по 25 кг`,q:1,p:c.glue*19},{t:`Затирка, ${c.gr} ${pl(c.gr,['пакет','пакета','пакетов'])} по 2 кг`,q:1,p:c.gr*12})}buy(items,Math.round(items.reduce((a,x)=>a+x.p,0)),Math.round(c.dsum))});
+$('#toBuy').addEventListener('click',()=>{const c=C,items=[{t:`${c.t[1]} ${tSize(c.t)}, ${c.packs} уп. (${fx(c.m2)} м²)`,q:1,p:Math.round(c.base)}];if(c.mix){items.push({t:`Клей, ${c.glue} ${pl(c.glue,['мешок','мешка','мешков'])} по 25 кг`,q:1,p:c.glue*19},{t:`Затирка ${c.gc[0]}, ${c.gr} ${pl(c.gr,['пакет','пакета','пакетов'])} по 2 кг`,q:1,p:c.gr*12})}buy(items,Math.round(items.reduce((a,x)=>a+x.p,0)),Math.round(c.dsum))});
 $('#svCalc').addEventListener('click',()=>{if(!window.kit)return;kit.auth.require('Чтобы сохранить расчёт').then(u=>{if(!u)return;const c=C;kit.push('calcs',{t:c.t[1],id:c.t[0],mode,L:c.L,W:c.W,H:c.H,lay:c.lay,m2:c.m2,packs:c.packs,sum:Math.round(c.total),d:Date.now()});kit.toast('Расчёт сохранён','Он в личном кабинете, во вкладке «Мои расчёты»')})});
 window.tileCalcs=el=>{const L=kit.db('calcs'),ui=kit.ui;el.innerHTML=L.length?L.map((c,i)=>`<article class="kit-card" data-i="${i}"><header><b>${ui.esc(c.t)}</b>${ui.badge(c.mode==='floor'?'Пол':'Стены','info')}</header>${ui.kv([['Размеры',c.mode==='floor'?`${fx(c.L)} × ${fx(c.W)} м`:`${fx(c.L)} × ${fx(c.W)} м, высота ${fx(c.H)} м`],['Нужно',`${c.packs} уп., ${fx(c.m2)} м²`],['Сумма',ui.money(c.sum)],['Сохранён',ui.dt(c.d,{day:'numeric',month:'long'})]])}<footer><button type="button" class="kit-lnk" data-open>Открыть в калькуляторе</button><button type="button" class="kit-lnk" data-del>Удалить</button></footer></article>`).join(''):ui.empty('Расчётов пока нет','Посчитайте плитку в калькуляторе и нажмите «Сохранить расчёт».',ui.go('raschet','Открыть калькулятор'));
  el.onclick=e=>{const a=e.target.closest('[data-open],[data-del]');if(!a)return;const i=+a.closest('[data-i]').dataset.i,L=kit.db('calcs'),c=L[i];if(a.hasAttribute('data-del')){L.splice(i,1);kit.db('calcs',L);window.tileCalcs(el);return}
@@ -463,7 +524,13 @@ const t9=(i,q)=>{C.t[9][i]-=q;calc();drawGrid()};
 tsel.addEventListener('change',calc);
 $('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$$('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#hBox').hidden=$('#doorBox').hidden=mode==='floor';calc()});
 ['#dL','#dW','#dH'].forEach(id=>$(id).addEventListener('input',calc));
-$('#lay').addEventListener('change',calc);$('#door').addEventListener('change',calc);$('#mix').addEventListener('change',calc);
+$('#lay').addEventListener('change',calc);$('#door').addEventListener('change',calc);$('#mix').addEventListener('change',calc);$('#grt').addEventListener('change',calc);
+$('#pvA').addEventListener('click',()=>{al=true;calc()});$('#trn').addEventListener('click',()=>{trn=!turned(C.t,C.lay);if(!al)sh={x:0,y:0};calc()});$('#lay').addEventListener('change',()=>{trn=null},true);tsel.addEventListener('change',()=>{trn=null;if(!al)sh={x:0,y:0}},true);$('#mode').addEventListener('click',()=>{if(!al)sh={x:0,y:0}},true);$('#pvN').addEventListener('click',()=>PL&&PL.near(!$('#pvN').dataset.on));
+/* живая комната */
+{let w=0;const pv=$('#prev'),later=()=>{if(!w)w=requestAnimationFrame(()=>{w=0;calc(true)})};
+addEventListener('DOMContentLoaded',()=>kit.scene(pv,{js:'__SL_PLITKA__',name:'plitka',data:()=>({url:'__SLK_PLITKA__',img:n=>`img/tiles-${n}-2${innerWidth>1000||devicePixelRatio>2?'':'-s'}.jpg`,state:{...scSt(),sh},pad:()=>innerWidth<=700?[mode==='wall'?66:34,20,84,20]:[40,34,86,34],
+ strips:s=>{const p=wall1(C.t,C.L*100,(mode==='floor'?C.W:C.H)*100,C.lay==='diag'?'diag0':C.lay,s);if(C.lay==='diag'||!p.x)return null;const f=(q,k)=>[q.a/100,q.b/100,thin(q.a,k),thin(q.b,k)],lt=laid(C.t,C.lay);return{x:f(p.x,lt[4]),y:f(p.y,lt[5])}},
+ on:{shift:s=>{al=false;const lt=laid(C.t,C.lay),a=lt[4]/100,b=lt[5]/100*(C.lay==='offset'?2:1);sh=C.lay==='diag'?s:{x:((s.x%a)+a)%a,y:((s.y%b)+b)%b};later()},near:k=>{const b=$('#pvN');k?b.dataset.on=1:delete b.dataset.on;b.textContent=k?'Вся комната':'Рассмотреть шов'}}})}).then(a=>{if(!a)return;PL=a;a.set({...scSt(),sh})}));}
 calc();
 /* данные для кабинета владельца (_shared/admin.js) */
 window.ADM={get T(){return T},get WH(){return WH},get tSize(){return tSize}};

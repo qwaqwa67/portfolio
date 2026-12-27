@@ -52,9 +52,9 @@ void main(){vec4 c=texture2D(t,q);float a=clamp(c.a,0.,1.);if(a<.0015){gl_FragCo
   S.look=(k,v)=>{end.uniforms[k].value=v};
   const pass=(m,t)=>{quad.material=m;m.uniforms.t.value=cur.texture;R.setRenderTarget(t);R.autoClear=false;R.render(qs,qc);R.autoClear=true};
   S.render=moving=>{if(S.dead||!cur)return;R.info.reset();const n=moving?0:S.n;lamps(moving?0:n+1);lum();if(!moving&&n){const j=n%64+1;cam.setViewOffset(cur.width,cur.height,halton(j,2)-.5,halton(j,3)-.5,cur.width,cur.height)}else cam.clearViewOffset();
-    R.setRenderTarget(cur);R.render(scene,cam);cam.clearViewOffset();const a=1/(n+1);add.blendAlpha=a;pass(add,acc);end.uniforms.t.value=acc.texture;quad.material=end;R.setRenderTarget(null);R.render(qs,qc);S.n=moving?0:n+1};
+    R.setRenderTarget(cur);R.render(scene,cam);cam.clearViewOffset();const a=1/(n+1);add.blendAlpha=a;pass(add,acc);end.uniforms.t.value=acc.texture;quad.material=end;R.setRenderTarget(null);R.render(qs,qc);S.n=moving?0:n+1;S.seen=true};
   S.fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||S.dead)return;const k=Math.min(devicePixelRatio||1,2,Math.sqrt(max/(w*h)))*grade();if(w===S.w&&h===S.h&&k===S.k&&cur)return;const re=w!==S.w||h!==S.h;S.w=w;S.h=h;S.k=k;const a=Math.round(w*k),b=Math.round(h*k);R.setPixelRatio(1);R.setSize(a,b,false);
-    if(!cur){cur=new WebGLRenderTarget(a,b,{type:HalfFloatType,samples:4});acc=new WebGLRenderTarget(a,b,{type:HalfFloatType,depthBuffer:false})}else{cur.setSize(a,b);acc.setSize(a,b)}cam.aspect=w/h;cam.updateProjectionMatrix();S.n=0;re&&S.size&&S.size();S.go&&S.go()};
+    if(!cur){cur=new WebGLRenderTarget(a,b,{type:HalfFloatType,samples:4});acc=new WebGLRenderTarget(a,b,{type:HalfFloatType,depthBuffer:false})}else{cur.setSize(a,b);acc.setSize(a,b)}cam.aspect=w/h;cam.updateProjectionMatrix();S.n=0;re&&S.size&&S.size();if(re&&S.seen)S.render(true);/* без пустого кадра, когда поменялся размер */S.go&&S.go()};
   /* tick(d) двигает сцену и говорит, есть ли движение */
   S.run=tick=>{const still=calm();S.tk=tick;S.go=loop(el,d=>{if(S.dead||window.__frz/* снимок в проверках */)return false;const m=tick(d);if(m&&!still){S.render(true);return true}if(m)S.n=0;S.render(false);if(still)while(S.n<Math.min(N,20))S.render(false);return S.n<N});const kick=S.go;S.kick=()=>{S.n=0;kick()};S.go=S.kick;return S.kick};
   S.view=(r,x,y,z)=>{rad=r;c.set(x,y,z);size()};
