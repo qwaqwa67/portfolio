@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Юристы «Статья и точка»</title>
-<!--фото: law-01 law-02 law-03 law-04 law-05 law-06 law-07 law-08 law-09 -->
+<!--фото: law-01 law-02 law-03 law-04 law-05 law-06 law-07 law-08 law-09 srok-3d srok-3dm -->
 <meta name="description" content="Юридическая компания «Статья и точка»: виды дел с ценами, пошаговая форма, которая помогает описать ситуацию, проверяет сроки и говорит, какие документы взять на встречу. Демо-сайт.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%23141a2e%22/%3E%3Ctext x=%2214%22 y=%2224%22 font-family=%22Georgia%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23b8a07a%22%3E§%3C/text%3E%3Ccircle cx=%2224%22 cy=%2222%22 r=%222.4%22 fill=%22%23b8a07a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +69,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 @media(hover:hover){.sit button:hover{border-color:var(--br)}}
 /* домино сроков */
 .dom{grid-area:v;position:relative;align-self:center;aspect-ratio:1/.8;margin:0 calc(-1*clamp(0px,2vw,30px)) 0 0}
-.dom canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s;touch-action:pan-y}.dom.live canvas{opacity:1}.dom.flat canvas{display:none}
+.dom-i{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .2s .7s}.dom.live .dom-i{opacity:0}.dom canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s;touch-action:pan-y}.dom.live canvas{opacity:1}.dom.flat canvas{display:none}
 .dl{position:absolute;left:0;top:0;font:500 14px/1 "IBM Plex Sans",sans-serif;padding:7px 11px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .4s .3s;pointer-events:none}.dom.live .dl{opacity:1}
 .dl.now{background:#e2c48f;color:#141a2e}.dl.fin{background:#a63a30;color:#fff}.dom.late .now{opacity:0!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dom.flat .vh,.dom.soon .vh{position:static;width:auto;height:auto;clip-path:none}
@@ -77,8 +77,8 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max
 .res .n{font:500 clamp(74px,9.4vw,136px)/.8 Spectral,serif;color:#f6f0e2;font-variant-numeric:lining-nums tabular-nums}
 .res b{font-weight:500;font-size:clamp(16px,1.35vw,19px);line-height:1.3}.res span:not(.n){font-size:clamp(14px,1.1vw,15.5px);line-height:1.4;color:#aab0c2}
 .res.warn .n,.res.late .n{color:#ec8b7d}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "v" "c";grid-template-rows:none;gap:14px}.dom{aspect-ratio:1/.82;margin:0 -14px}.hero .lead{margin-top:14px!important;font-size:16.5px!important}.dl{font-size:13px;padding:6px 9px}}
-@media(min-width:600px) and (max-width:900px){.dom{aspect-ratio:1/.72;max-width:640px;width:100%;margin:0 auto}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "v" "c";grid-template-rows:none;gap:14px}.dom{aspect-ratio:1/.82;margin:0 -14px 12px}.hero .lead{margin-top:14px!important;font-size:16.5px!important}.dl{font-size:13px;padding:6px 9px}}
+@media(min-width:600px) and (max-width:900px){.dom{aspect-ratio:1/.72;max-width:640px;width:100%;margin:0 auto 12px}}
 @media(max-width:520px){.hero .cta .btn{width:100%}.hero .cta .line{display:none}.dt button{padding:10px 7px}}
 .hero .lead{margin-top:16px;font-size:17.5px;color:#c3c7d4;max-width:30em}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
@@ -224,6 +224,7 @@ footer a{color:var(--br);text-decoration:none}
     <p class="lead">Первые 20 минут консультации бесплатно, ответ на любое обращение в течение суток.</p>
   </div>
   <div class="dom soon" id="dom">
+    <picture><source media="(max-width:600px)" srcset="img/srok-3dm-t.jpg 400w, img/srok-3dm-s.jpg 800w, img/srok-3dm.jpg 1140w" sizes="100vw"><img class="dom-i" src="img/srok-3d-s.jpg" srcset="img/srok-3d-t.jpg 400w, img/srok-3d-s.jpg 800w, img/srok-3d.jpg 1422w" sizes="(max-width:900px) 640px, 710px" alt="" decoding="async"></picture>
     <canvas aria-hidden="true"></canvas>
     <span class="dl now" aria-hidden="true">Сегодня</span><span class="dl fin" id="domF" aria-hidden="true"></span>
     <div class="res" id="res" aria-live="polite"></div>
