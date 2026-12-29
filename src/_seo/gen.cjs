@@ -36,7 +36,7 @@ const I={
  phone:'<path d="M6.6 3.8l2.4-.3 1.6 4-1.9 1.4a11 11 0 006.4 6.4l1.4-1.9 4 1.6-.3 2.4a2 2 0 01-2.1 1.8C10.4 18.6 5.4 13.6 4.8 5.9a2 2 0 011.8-2.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'};
 const sprite='<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+Object.entries(I).map(([k,v])=>`<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('')+'</svg>';
 const ic=(k,c='')=>`<svg class="ico${c?' '+c:''}" aria-hidden="true"><use href="#i-${k}"/></svg>`;
-const FAV='<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%231d1d1f%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2217%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-family=%22Arial,sans-serif%22 font-weight=%22600%22%3EИ%3C/text%3E%3C/svg%3E">';
+const FAV='<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-120.png" type="image/png" sizes="120x120"><link rel="apple-touch-icon" href="/apple-touch-icon.png">';
 const FONT='https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap';
 const ld=g=>`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':g}).replace(/</g,'\\u003c')}</script>`;
 
