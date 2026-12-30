@@ -1,0 +1,41 @@
+name: Бот для постов в MAX
+
+# Выкладывает бота (.github/max-bot) на Cloudflare Workers и подключает его к Telegram.
+# Секреты репозитория: TG_TOKEN, TG_CHAT_ID, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID и, по желанию, ANTHROPIC_API_KEY.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/max-bot/**'
+      - '.github/workflows/max-bot.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: max-bot
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: .github/max-bot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: node deploy.mjs
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
