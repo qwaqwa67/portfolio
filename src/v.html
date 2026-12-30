@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Открыть чат в Viber</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-content:center;gap:14px;padding:24px;font:500 17px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center}
+a{display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 32px;border-radius:16px;background:#6b4eea;color:#fff;font-weight:700;font-size:19px;text-decoration:none}a:active{opacity:.7}
+a:focus-visible{outline:3px solid #15181b;outline-offset:3px}p{margin:0;opacity:.7;max-width:32ch}[hidden]{display:none}
+</style></head><body>
+<a id="a" href="#" hidden>Открыть чат в Viber</a><p id="p">Ссылка без номера, открыть нечего.</p>
+<script>
+/* Служебная страница, не удалять: открывает чат Viber с готовым текстом. В меню и карте сайта её нет.
+   Номер и текст стоят в адресе после решётки: браузер не отправляет их на сервер.
+   Адрес: /v.html#375291234567.Текст%20письма */
+{
+const m=/^#(\d{9,15})(?:\.([\s\S]*))?$/.exec(location.hash);
+if(m){
+ let t='';try{t=decodeURIComponent(m[2]||'')}catch(e){}
+ const u='viber://chat?number=%2B'+m[1]+(t?'&draft='+encodeURIComponent(t):''),a=document.getElementById('a');
+ a.href=u;a.hidden=false;document.getElementById('p').textContent='Если Viber не открылся сам, нажми кнопку.';
+ location.href=u;
+}
+}
+</script></body></html>
