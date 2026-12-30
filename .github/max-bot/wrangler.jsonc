@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "max-bot",
+  "main": "bot.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": true},
+  "ai": {"binding": "AI"},
+  "durable_objects": {"bindings": [{"name": "CHAT", "class_name": "Chat"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["Chat"]}]
+}
